@@ -1,0 +1,184 @@
+{
+  "source": {
+    "repository": "QSOLKCB/VANILLAJS",
+    "ref": "refs/pull/159/merge",
+    "event": "pull_request",
+    "run": "47487020670",
+    "attempt": "1",
+    "sha": "10bf7ad638ba306719bd4b9533c47bf8ccbe4dbc"
+  },
+  "authority": {
+    "ok": true,
+    "reason": "Effective main review controls and readable active policy sources observed; producer approval remains separately required",
+    "policyDigest": "be98d177a982b31137c1277146993edec35bbbd9d65c0e7c4366988ce458101b",
+    "snapshot": {
+      "schema": 3,
+      "rules": [
+        {
+          "type": "deletion",
+          "ruleset_source_type": "Repository",
+          "ruleset_source": "QSOLKCB/VANILLAJS",
+          "ruleset_id": 28804290
+        },
+        {
+          "type": "non_fast_forward",
+          "ruleset_source_type": "Repository",
+          "ruleset_source": "QSOLKCB/VANILLAJS",
+          "ruleset_id": 28804290
+        },
+        {
+          "type": "pull_request",
+          "parameters": {
+            "required_approving_review_count": 1,
+            "dismiss_stale_reviews_on_push": true,
+            "required_reviewers": [],
+            "require_code_owner_review": false,
+            "dismissal_restriction": {
+              "enabled": false,
+              "allowed_actors": []
+            },
+            "require_last_push_approval": false,
+            "required_review_thread_resolution": false,
+            "require_extra_approval_for_unattributed_changes": false,
+            "allowed_merge_methods": [
+              "merge",
+              "squash",
+              "rebase"
+            ]
+          },
+          "ruleset_source_type": "Repository",
+          "ruleset_source": "QSOLKCB/VANILLAJS",
+          "ruleset_id": 28804290
+        }
+      ],
+      "classic": null,
+      "rulesets": [
+        {
+          "id": 28804290,
+          "name": "CI-INVARIANT-001 \u2014 Reviewed Main",
+          "target": "branch",
+          "source_type": "Repository",
+          "source": "QSOLKCB/VANILLAJS",
+          "enforcement": "active",
+          "conditions": {
+            "ref_name": {
+              "exclude": [],
+              "include": [
+                "~DEFAULT_BRANCH"
+              ]
+            }
+          },
+          "rules": [
+            {
+              "type": "deletion"
+            },
+            {
+              "type": "non_fast_forward"
+            },
+            {
+              "type": "pull_request",
+              "parameters": {
+                "required_approving_review_count": 1,
+                "dismiss_stale_reviews_on_push": true,
+                "required_reviewers": [],
+                "require_code_owner_review": false,
+                "dismissal_restriction": {
+                  "enabled": false,
+                  "allowed_actors": []
+                },
+                "require_last_push_approval": false,
+                "required_review_thread_resolution": false,
+                "require_extra_approval_for_unattributed_changes": false,
+                "allowed_merge_methods": [
+                  "merge",
+                  "squash",
+                  "rebase"
+                ]
+              }
+            }
+          ],
+          "node_id": "RRS_lACqUmVwb3NpdG9yec5WAhRbzgG3hMI",
+          "created_at": "2026-12-05T05:04:00.276Z",
+          "updated_at": "2026-12-05T05:05:15.217Z",
+          "current_user_can_bypass": "never",
+          "_links": {
+            "self": {
+              "href": "https://api.github.com/repos/QSOLKCB/VANILLAJS/rulesets/28804290"
+            },
+            "html": {
+              "href": "https://github.com/QSOLKCB/VANILLAJS/rules/28804290"
+            }
+          }
+        }
+      ],
+      "visibility": [
+        {
+          "ruleset": 28804290,
+          "bypassActors": "NOT_EXPOSED"
+        }
+      ]
+    },
+    "requiredApprovals": 1,
+    "trustLimitations": [
+      "Current policy observation does not establish historical enforcement.",
+      "Producer PR reviews must be qualified separately; effective rules alone never prove an execution was reviewed.",
+      "Workflow-token ruleset responses do not expose bypass actors; no empty-bypass claim is made."
+    ],
+    "endpoints": [
+      {
+        "path": "repos/QSOLKCB/VANILLAJS/branches/main",
+        "status": "READABLE"
+      },
+      {
+        "path": "repos/QSOLKCB/VANILLAJS/rules/branches/main",
+        "status": "READABLE"
+      },
+      {
+        "path": "repos/QSOLKCB/VANILLAJS/branches/main/protection",
+        "status": "INACCESSIBLE",
+        "reason": "GitHub 403 repos/QSOLKCB/VANILLAJS/branches/main/protection"
+      },
+      {
+        "path": "repos/QSOLKCB/VANILLAJS/rulesets/28804290",
+        "status": "READABLE"
+      }
+    ]
+  },
+  "groups": {
+    "home": {
+      "reuse": false,
+      "reason": "qualification 0/1: exact source/environment executions missing",
+      "issues": []
+    },
+    "render": {
+      "reuse": false,
+      "reason": "qualification 0/1: exact source/environment executions missing",
+      "issues": []
+    },
+    "play": {
+      "reuse": false,
+      "reason": "qualification 0/1: exact source/environment executions missing",
+      "issues": []
+    },
+    "worlds": {
+      "reuse": false,
+      "reason": "qualification 0/1: exact source/environment executions missing",
+      "issues": []
+    },
+    "research": {
+      "reuse": false,
+      "reason": "qualification 0/1: exact source/environment executions missing",
+      "issues": []
+    },
+    "donor": {
+      "reuse": false,
+      "reason": "qualification 0/1: exact source/environment executions missing",
+      "issues": []
+    },
+    "editor": {
+      "reuse": false,
+      "reason": "qualification 0/1: exact source/environment executions missing",
+      "issues": []
+    }
+  }
+}

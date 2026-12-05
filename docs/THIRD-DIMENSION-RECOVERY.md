@@ -153,3 +153,51 @@ checks across nine files; 21/21 capsule Python tests; formal source pins and
 build/offline checks PASS. Actual follow-up Actions result remains pending.
 The complete Bun compatibility result remains the earlier 1,500-test boundary;
 no new complete-suite PASS is claimed after these targeted corrections.
+
+## Final observed source boundary
+
+Verified source commit: `dcb53c8fd7d5821987f62e4cfd905a0e4aba0b7f`, tree
+`44604f2cd3312082e4ff42ddf96762640863f176`. Base main remains the original
+`3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff` / `9544dfaf1eb59508136a1fc1c553e65f99d034f2`.
+PR #159 is draft and the milestone remains INCOMPLETE.
+
+Second hosted observations are complete, not pending:
+- Flight 47487020670 and Endurance 47487020514 actual-token authority jobs PASS.
+  Effective policy, run/artifact/digest, direct PR/reviews and producer-tree reads
+  qualify. Classic protection GET is 403; bypass metadata is NOT_EXPOSED. Both
+  producer review observations are NOT QUALIFIED (PR #158 reviews empty).
+- Hosted legacy Node active suite: 1,513 tests PASS / zero fail. This is Node/V8
+  evidence, not Bun migration qualification. Local Bun/JSC road hash failure
+  remains unresolved; the original golden is unchanged.
+- Flight's seven actual source profiles have zero dependency-analysis issues.
+  All seven stop NOT RUN, qualification 0/1; workers/deploy do not execute.
+- All four Endurance groups stop NOT RUN / zero new cycles; no results REUSED.
+- Five Chromium launch/version preflights executed (four Endurance, one Flight).
+  No pages/scenes or historical workload cycles ran. These are tooling checks,
+  not GPU lifecycle, render, screenshot or performance qualification.
+- All 22 other guarded browser jobs stopped NOT RUN. The repaired capsule job
+  succeeds, including its actual hosted reproduction. Overall workflow results
+  remain five success / 24 failure, reflecting unfulfilled browser obligations.
+- Local exact committed-source capsule build/check: 1,965 members, SHA-256
+  `55585b647fe203976fa19e74538b4ca6d6ed19d4cd701188c2f7b4388368b620`.
+  That local check ran no Lean or browser; hosted proof results are separate.
+
+Raw logs, immutable artifact ZIPs, API digests and all job/step outcomes are in
+`evidence/CI-INVARIANT-002/ci-followup/`. No CI runs remain pending for that source
+commit. A subsequent evidence-only publication commit deliberately does not
+re-execute CI; its status is NOT RUN, never inherited PASS. Its exact candidate
+identity is in the PR body; `git rev-parse HEAD HEAD^{tree}` resolves the local tip.
+
+Outstanding owner/reviewer boundary: no historical evidence-admission decision
+exists and no reviewed producer receipt matches the current execution inputs.
+Do not rerun historical suites automatically to fill this gap. Establish the
+bounded group-specific observation contract and prepare an exact admission or
+necessary execution request for independent review. BUN-002 still needs native
+bun:test/tooling migration and independent JSC reference qualification. PR3–PR6
+remain unimplemented; do not create empty PRs or claim completed milestones.
+
+Hosted PR execution used synthetic merge commit
+`10bf7ad638ba306719bd4b9533c47bf8ccbe4dbc`; GitHub confirms its tree is exactly
+`44604f2cd3312082e4ff42ddf96762640863f176`, equal to candidate dcb53c8.
+The run is PR-produced and cannot become reusable main authority. Its metadata
+qualification observations are separate from any execution receipt admission.

@@ -127,3 +127,14 @@ The initial capsule's independent manifest check also failed; its corrected iner
 overlay validation retains the complete old manifest and external Git binding.
 Raw first-attempt diagnostics, artifacts and job outcomes are preserved, including
 those failures. They are not relabelled as passing later results.
+
+The corrected source candidate `dcb53c8fd7d5821987f62e4cfd905a0e4aba0b7f`
+completed hosted qualification. Both actual-token probes passed; direct PR #158
+review reads returned no approvals. The legacy Node/V8 suite executed 1,513 tests
+with zero failures. Seven Flight profiles had zero closure issues but no matching
+qualified executions; all seven stopped NOT RUN. All four Endurance groups also
+stopped with zero cycles. The capsule reproduction job passed. Five Chromium
+launch/version checks ran, with no scene workloads; no graphical capability or
+performance evidence is claimed. The workflow set remains five success and 24
+failure because those browser obligations are unfulfilled. See
+`evidence/CI-INVARIANT-002/ci-followup/` for exact source-bound outcomes.
