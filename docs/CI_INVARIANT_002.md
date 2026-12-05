@@ -1,9 +1,32 @@
 # CI-INVARIANT-002 — qualification candidate
 
-This is an incomplete first milestone of the Third Dimension programme. It is
-not approval to merge, Bun migration, or graphical engine delivery. Concrete
-owner historical admissions now qualify locally; actual Actions-token validation
-and the three specifically authorized browser checks remain pending.
+The first milestone is implemented and hosted qualification passed for source
+`30a435cfb66c30dc2dd1b160ce215c0a4294a998`, tree
+`4c594275a20729eddf6c11e01ad1b6d9f108d744`. All29 workflows succeeded.
+This is PR1 qualification, not a merge, release, Bun migration or graphical engine
+delivery. The owner controls promotion; independent human approval is not required
+under the selected authority policy.
+
+Actual Actions-token probes qualified with main approvals0. Flight reused52
+original checks in seven suites; Endurance reused four groups/eight labs. Their
+browser provisioning, preflights and workloads were skipped. Standalone results:
+16 REUSED, two ARCHIVAL, one optional measurement NOT RUN. No new execution
+receipts were fabricated from those inferences.
+
+Exactly the three owner-authorized hosted checks executed successfully:
+
+| Existing check | Harness duration | Original artifact | GitHub SHA-256 digest |
+|---|---:|---:|---|
+| ALIEN |22.65935s|15920859983|`00c986bb0b4bbab866a7b0a66f49d01d46d063097774c817c2c34b9b69e98629`|
+| Racing |95.67434s|15920813519|`461c1aae3d0dc5c61fc25a7ecb4bc1059c62bf6047e716afc86879a23a2b938c`|
+| Dreamline |96.86718s|15921267595|`e1eacf5a81f1b8278161ef3128c2e53f8268d525405d8f16601a7940ce875ce8`|
+
+These durations exclude provisioning. They are observations, not speedup claims.
+All used Chromium156.0.8078.4/Playwright1.64.0 on hosted image20261129.29.1.
+ALIEN/Racing used Node22.23.5; Dreamline used Node24.22.3. Candidate and synthetic
+merge checkout identities are recorded separately; their trees are equal.
+Actual reports, screenshots, input inventories, raw logs and immutable artifact
+metadata are in `evidence/CI-INVARIANT-002/owner-hosted-30a435c/`.
 
 ## Architecture and execution scope
 
@@ -135,7 +158,7 @@ measurement scope. VOIDWARD additionally reuses the exact15 shared Flight assert
 separate checked coverage bridge; its standalone wrapper is not represented as
 newly executed. Further disposition details are in the workload classification.
 
-## Verification and outstanding work
+## Verification and next milestone
 
 Raw unit, oracle, integrity, static-closure, build and offline verification logs
 are under `evidence/CI-INVARIANT-002/`. Counts and exact boundary identities are
@@ -154,8 +177,9 @@ ANIM-001/MATERIAL-002, PROC-001. Only the first has implementation changes here.
 Owner acceptance remains required. Independent human approval is an optional
 stronger authority policy, not a universal reuse prerequisite. No merges, tags,
 releases, rule changes or personal GPU runner execution are authorized by this
-candidate. Resolve the remaining CI admission/dependency scope before claiming
-the milestone accepted or presenting later milestones as complete.
+candidate. PR1 implementation is qualified; owner acceptance and promotion remain separate.
+BUN-002 now follows as its own stacked change, including the retained numerical
+contract failure. Later milestones must obtain their own acceptance evidence.
 
 ## First hosted qualification observations
 

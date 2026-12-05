@@ -1,0 +1,628 @@
+﻿2026-12-05T07:17:07.1857269Z Current runner version: '2.338.2'
+2026-12-05T07:17:07.1894922Z ##[group]Runner Image Provisioner
+2026-12-05T07:17:07.1895560Z Hosted Compute Agent
+2026-12-05T07:17:07.1895996Z Version: 20261111.635
+2026-12-05T07:17:07.1896410Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-05T07:17:07.1896933Z Build Date: 2026-11-11T01:49:01Z
+2026-12-05T07:17:07.1897416Z Worker ID: {7c68aa5a-b99a-4672-9056-9bcf690494fe}
+2026-12-05T07:17:07.1897920Z Region: centralus
+2026-12-05T07:17:07.1898302Z Cloud: Azure
+2026-12-05T07:17:07.1898663Z ##[endgroup]
+2026-12-05T07:17:07.1899750Z ##[group]Operating System
+2026-12-05T07:17:07.1900151Z Ubuntu
+2026-12-05T07:17:07.1900528Z 24.04.5
+2026-12-05T07:17:07.1900918Z LTS
+2026-12-05T07:17:07.1901262Z ##[endgroup]
+2026-12-05T07:17:07.1901643Z ##[group]Runner Image
+2026-12-05T07:17:07.1902099Z Image: ubuntu-24.04
+2026-12-05T07:17:07.1902490Z Version: 20261129.29.1
+2026-12-05T07:17:07.1903348Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-05T07:17:07.1904447Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-05T07:17:07.1905098Z ##[endgroup]
+2026-12-05T07:17:07.1905895Z ##[group]GITHUB_TOKEN Permissions
+2026-12-05T07:17:07.1907359Z Actions: read
+2026-12-05T07:17:07.1907730Z Contents: read
+2026-12-05T07:17:07.1908165Z Metadata: read
+2026-12-05T07:17:07.1908574Z ##[endgroup]
+2026-12-05T07:17:07.1910002Z Secret source: Actions
+2026-12-05T07:17:07.1910621Z Cache mode: write
+2026-12-05T07:17:07.1911091Z Prepare workflow directory
+2026-12-05T07:17:07.2139678Z Prepare all required actions
+2026-12-05T07:17:07.2186322Z Getting action download info
+2026-12-05T07:17:07.4872607Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-05T07:17:07.6303119Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-05T07:17:07.7452311Z Download action repository 'actions/cache@9255dc7a253b0ccc959486e2bca901246202afeb' (SHA:9255dc7a253b0ccc959486e2bca901246202afeb)
+2026-12-05T07:17:07.9568111Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-05T07:17:08.1626008Z Complete job name: acceptance
+2026-12-05T07:17:08.2255722Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-05T07:17:08.2256334Z with:
+2026-12-05T07:17:08.2256604Z   repository: QSOLKCB/VANILLAJS
+2026-12-05T07:17:08.2259270Z   token: ***
+2026-12-05T07:17:08.2259528Z   ssh-strict: true
+2026-12-05T07:17:08.2259801Z   ssh-user: git
+2026-12-05T07:17:08.2260076Z   persist-credentials: true
+2026-12-05T07:17:08.2260382Z   clean: true
+2026-12-05T07:17:08.2260658Z   sparse-checkout-cone-mode: true
+2026-12-05T07:17:08.2260994Z   fetch-depth: 1
+2026-12-05T07:17:08.2261260Z   fetch-tags: false
+2026-12-05T07:17:08.2261537Z   show-progress: true
+2026-12-05T07:17:08.2261849Z   lfs: false
+2026-12-05T07:17:08.2262114Z   submodules: false
+2026-12-05T07:17:08.2262408Z   set-safe-directory: true
+2026-12-05T07:17:08.2262733Z   allow-unsafe-pr-checkout: false
+2026-12-05T07:17:08.2263142Z ##[endgroup]
+2026-12-05T07:17:08.4556481Z Syncing repository: QSOLKCB/VANILLAJS
+2026-12-05T07:17:08.4559233Z ##[group]Getting Git version info
+2026-12-05T07:17:08.4559851Z Working directory is '/home/runner/work/VANILLAJS/VANILLAJS'
+2026-12-05T07:17:08.4560532Z [command]/usr/bin/git version
+2026-12-05T07:17:08.4575696Z git version 2.56.1
+2026-12-05T07:17:08.4590050Z ##[endgroup]
+2026-12-05T07:17:08.4600991Z Temporarily overriding HOME='/home/runner/work/_temp/efd26438-41ab-4349-94c1-c5bcb1c7478b' before making global git config changes
+2026-12-05T07:17:08.4602655Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T07:17:08.4605063Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/VANILLAJS/VANILLAJS
+2026-12-05T07:17:08.4652414Z Deleting the contents of '/home/runner/work/VANILLAJS/VANILLAJS'
+2026-12-05T07:17:08.4655779Z ##[group]Initializing the repository
+2026-12-05T07:17:08.4658317Z [command]/usr/bin/git init /home/runner/work/VANILLAJS/VANILLAJS
+2026-12-05T07:17:08.4746337Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-05T07:17:08.4747067Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-05T07:17:08.4747712Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-05T07:17:08.4748211Z hint: call:
+2026-12-05T07:17:08.4748490Z hint:
+2026-12-05T07:17:08.4748934Z hint: 	git config --global init.defaultBranch <name>
+2026-12-05T07:17:08.4749364Z hint:
+2026-12-05T07:17:08.4749739Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-05T07:17:08.4750382Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-05T07:17:08.4750878Z hint:
+2026-12-05T07:17:08.4751186Z hint: 	git branch -m <name>
+2026-12-05T07:17:08.4755474Z hint:
+2026-12-05T07:17:08.4756122Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-05T07:17:08.4757208Z Initialized empty Git repository in /home/runner/work/VANILLAJS/VANILLAJS/.git/
+2026-12-05T07:17:08.4762532Z [command]/usr/bin/git remote add origin https://github.com/QSOLKCB/VANILLAJS
+2026-12-05T07:17:08.4808194Z ##[endgroup]
+2026-12-05T07:17:08.4808944Z ##[group]Disabling automatic garbage collection
+2026-12-05T07:17:08.4811113Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-05T07:17:08.4837128Z ##[endgroup]
+2026-12-05T07:17:08.4837595Z ##[group]Setting up auth
+2026-12-05T07:17:08.4842012Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T07:17:08.4872397Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T07:17:08.5192418Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T07:17:08.5218174Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T07:17:08.5407227Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T07:17:08.5435015Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T07:17:08.5623436Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-05T07:17:08.5656789Z ##[endgroup]
+2026-12-05T07:17:08.5657415Z ##[group]Fetching the repository
+2026-12-05T07:17:08.5665884Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +5dbfdcaa55d386e5d111d70128a266f237f27983:refs/remotes/pull/159/merge
+2026-12-05T07:17:11.1966223Z From https://github.com/QSOLKCB/VANILLAJS
+2026-12-05T07:17:11.1966953Z  * [new ref]         5dbfdcaa55d386e5d111d70128a266f237f27983 -> pull/159/merge
+2026-12-05T07:17:11.1970361Z ##[endgroup]
+2026-12-05T07:17:11.1970686Z ##[group]Determining the checkout info
+2026-12-05T07:17:11.1973148Z ##[endgroup]
+2026-12-05T07:17:11.1978804Z [command]/usr/bin/git sparse-checkout disable
+2026-12-05T07:17:11.2037203Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-05T07:17:11.2062525Z ##[group]Checking out the ref
+2026-12-05T07:17:11.2065255Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/159/merge
+2026-12-05T07:17:11.5830308Z Note: switching to 'refs/remotes/pull/159/merge'.
+2026-12-05T07:17:11.5830650Z 
+2026-12-05T07:17:11.5831110Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-05T07:17:11.5831568Z changes and commit them, and you can discard any commits you make in this
+2026-12-05T07:17:11.5832178Z state without impacting any branches by switching back to a branch.
+2026-12-05T07:17:11.5832361Z 
+2026-12-05T07:17:11.5832501Z If you want to create a new branch to retain commits you create, you may
+2026-12-05T07:17:11.5832774Z do so (now or later) by using -c with the switch command. Example:
+2026-12-05T07:17:11.5832937Z 
+2026-12-05T07:17:11.5833006Z   git switch -c <new-branch-name>
+2026-12-05T07:17:11.5833113Z 
+2026-12-05T07:17:11.5833196Z Or undo this operation with:
+2026-12-05T07:17:11.5833303Z 
+2026-12-05T07:17:11.5833363Z   git switch -
+2026-12-05T07:17:11.5833470Z 
+2026-12-05T07:17:11.5833773Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-05T07:17:11.5833947Z 
+2026-12-05T07:17:11.5834148Z HEAD is now at 5dbfdca Merge 30a435cfb66c30dc2dd1b160ce215c0a4294a998 into 3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff
+2026-12-05T07:17:11.5902529Z ##[endgroup]
+2026-12-05T07:17:11.5943383Z [command]/usr/bin/git log -1 --format=%H
+2026-12-05T07:17:11.5964567Z 5dbfdcaa55d386e5d111d70128a266f237f27983
+2026-12-05T07:17:11.6194621Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+2026-12-05T07:17:11.6194864Z with:
+2026-12-05T07:17:11.6195006Z   node-version: 22
+2026-12-05T07:17:11.6195139Z   always-auth: false
+2026-12-05T07:17:11.6195269Z   check-latest: false
+2026-12-05T07:17:11.6196683Z   token: ***
+2026-12-05T07:17:11.6196810Z ##[endgroup]
+2026-12-05T07:17:11.7229124Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-05T07:17:11.7231768Z (node:2130) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T07:17:11.7232150Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T07:17:11.7234069Z ##[group]Environment details
+2026-12-05T07:17:12.0333910Z node: v22.23.5
+2026-12-05T07:17:12.0334181Z npm: 10.9.9
+2026-12-05T07:17:12.0334357Z yarn: 1.22.22
+2026-12-05T07:17:12.0334907Z ##[endgroup]
+2026-12-05T07:17:12.0498207Z ##[group]Run node --test tests/replay-audit.test.js tests/integer-replay.test.js tests/combat3d.test.js tests/trajectory.test.js tests/vehicle3d.test.js
+2026-12-05T07:17:12.0498894Z [36;1mnode --test tests/replay-audit.test.js tests/integer-replay.test.js tests/combat3d.test.js tests/trajectory.test.js tests/vehicle3d.test.js[0m
+2026-12-05T07:17:12.0499273Z [36;1mnode scripts/check.js[0m
+2026-12-05T07:17:12.0499429Z [36;1mnode scripts/build.js[0m
+2026-12-05T07:17:12.0499588Z [36;1mnode scripts/verify-offline.js[0m
+2026-12-05T07:17:12.0547348Z shell: /usr/bin/bash -e {0}
+2026-12-05T07:17:12.0547513Z ##[endgroup]
+2026-12-05T07:17:12.1360791Z TAP version 13
+2026-12-05T07:17:12.1854217Z # Subtest: weapon reserve pickups preserve timers and refuse malformed amounts
+2026-12-05T07:17:12.1885055Z ok 1 - weapon reserve pickups preserve timers and refuse malformed amounts
+2026-12-05T07:17:12.1885625Z   ---
+2026-12-05T07:17:12.1885948Z   duration_ms: 1.254731
+2026-12-05T07:17:12.1886394Z   type: 'test'
+2026-12-05T07:17:12.1886684Z   ...
+2026-12-05T07:17:12.1887287Z # Subtest: precision requires fresh trigger; automatic cadence, magazine and reload are simulation timed
+2026-12-05T07:17:12.1888167Z ok 2 - precision requires fresh trigger; automatic cadence, magazine and reload are simulation timed
+2026-12-05T07:17:12.1888703Z   ---
+2026-12-05T07:17:12.1888981Z   duration_ms: 4.966367
+2026-12-05T07:17:12.1889271Z   type: 'test'
+2026-12-05T07:17:12.1889532Z   ...
+2026-12-05T07:17:12.1890054Z # Subtest: nearest region, head/body multiplier, range and independent axis-aligned reference
+2026-12-05T07:17:12.1890789Z ok 3 - nearest region, head/body multiplier, range and independent axis-aligned reference
+2026-12-05T07:17:12.1891256Z   ---
+2026-12-05T07:17:12.1891512Z   duration_ms: 4.718974
+2026-12-05T07:17:12.1891796Z   type: 'test'
+2026-12-05T07:17:12.1892053Z   ...
+2026-12-05T07:17:12.1892528Z # Subtest: stone occlusion, wood budget, actor penetration, friendly blocking and falloff
+2026-12-05T07:17:12.1893801Z ok 4 - stone occlusion, wood budget, actor penetration, friendly blocking and falloff
+2026-12-05T07:17:12.1894257Z   ---
+2026-12-05T07:17:12.1894627Z   duration_ms: 0.814138
+2026-12-05T07:17:12.1894908Z   type: 'test'
+2026-12-05T07:17:12.1895168Z   ...
+2026-12-05T07:17:12.1895596Z # Subtest: wall wins equal-distance hitscan ties regardless of source order
+2026-12-05T07:17:12.1896248Z ok 5 - wall wins equal-distance hitscan ties regardless of source order
+2026-12-05T07:17:12.1896650Z   ---
+2026-12-05T07:17:12.1896909Z   duration_ms: 0.236336
+2026-12-05T07:17:12.1897196Z   type: 'test'
+2026-12-05T07:17:12.1897451Z   ...
+2026-12-05T07:17:12.1897849Z # Subtest: zero-damage range-edge impacts cannot contribute assists
+2026-12-05T07:17:12.1898403Z ok 6 - zero-damage range-edge impacts cannot contribute assists
+2026-12-05T07:17:12.1898698Z   ---
+2026-12-05T07:17:12.1898875Z   duration_ms: 0.517821
+2026-12-05T07:17:12.1899075Z   type: 'test'
+2026-12-05T07:17:12.1899249Z   ...
+2026-12-05T07:17:12.1899548Z # Subtest: simultaneous eligible shots trade in stable actor order and attribute assists
+2026-12-05T07:17:12.1899918Z ok 7 - simultaneous eligible shots trade in stable actor order and attribute assists
+2026-12-05T07:17:12.1900145Z   ---
+2026-12-05T07:17:12.1900262Z   duration_ms: 1.149213
+2026-12-05T07:17:12.1900393Z   type: 'test'
+2026-12-05T07:17:12.1900509Z   ...
+2026-12-05T07:17:12.1900757Z # Subtest: armour absorbs 60 percent up to its remainder; death and respawn are explicit
+2026-12-05T07:17:12.1901110Z ok 8 - armour absorbs 60 percent up to its remainder; death and respawn are explicit
+2026-12-05T07:17:12.1901331Z   ---
+2026-12-05T07:17:12.1901444Z   duration_ms: 0.376788
+2026-12-05T07:17:12.1901575Z   type: 'test'
+2026-12-05T07:17:12.1901690Z   ...
+2026-12-05T07:17:12.1901937Z # Subtest: projectiles travel finite distances, hit level geometry and expire at range
+2026-12-05T07:17:12.1902296Z ok 9 - projectiles travel finite distances, hit level geometry and expire at range
+2026-12-05T07:17:12.1902779Z   ---
+2026-12-05T07:17:12.1902909Z   duration_ms: 2.479027
+2026-12-05T07:17:12.1903040Z   type: 'test'
+2026-12-05T07:17:12.1903157Z   ...
+2026-12-05T07:17:12.1903396Z # Subtest: splash is radial, bounded, blocked by walls and obeys self-damage policy
+2026-12-05T07:17:12.1903961Z ok 10 - splash is radial, bounded, blocked by walls and obeys self-damage policy
+2026-12-05T07:17:12.1904179Z   ---
+2026-12-05T07:17:12.1904297Z   duration_ms: 1.761674
+2026-12-05T07:17:12.1904429Z   type: 'test'
+2026-12-05T07:17:12.1904546Z   ...
+2026-12-05T07:17:12.1904817Z # Subtest: all rejected commands and poses preserve state, including mixed valid/invalid batches
+2026-12-05T07:17:12.1905236Z ok 11 - all rejected commands and poses preserve state, including mixed valid/invalid batches
+2026-12-05T07:17:12.1905485Z   ---
+2026-12-05T07:17:12.1905602Z   duration_ms: 1.291688
+2026-12-05T07:17:12.1905733Z   type: 'test'
+2026-12-05T07:17:12.1905884Z   ...
+2026-12-05T07:17:12.1906271Z # Subtest: budgets, detached state, bad definitions and duplicate IDs fail closed
+2026-12-05T07:17:12.1906620Z ok 12 - budgets, detached state, bad definitions and duplicate IDs fail closed
+2026-12-05T07:17:12.1906838Z   ---
+2026-12-05T07:17:12.1906955Z   duration_ms: 0.461346
+2026-12-05T07:17:12.1907090Z   type: 'test'
+2026-12-05T07:17:12.1907208Z   ...
+2026-12-05T07:17:12.2324984Z # Subtest: complete source-pinned tape reproduces canonical integer engine
+2026-12-05T07:17:12.2342192Z ok 13 - complete source-pinned tape reproduces canonical integer engine
+2026-12-05T07:17:12.2342823Z   ---
+2026-12-05T07:17:12.2343177Z   duration_ms: 15.741812
+2026-12-05T07:17:12.2343743Z   type: 'test'
+2026-12-05T07:17:12.2344136Z   ...
+2026-12-05T07:17:12.2344669Z # Subtest: each restored checkpoint produces exactly the same subsequent state
+2026-12-05T07:17:12.2345363Z ok 14 - each restored checkpoint produces exactly the same subsequent state
+2026-12-05T07:17:12.2345905Z   ---
+2026-12-05T07:17:12.2346224Z   duration_ms: 15.830722
+2026-12-05T07:17:12.2346605Z   type: 'test'
+2026-12-05T07:17:12.2347394Z   ...
+2026-12-05T07:17:12.2347931Z # Subtest: unconsumed commands after terminal status can never pass by digest alone
+2026-12-05T07:17:12.2348655Z ok 15 - unconsumed commands after terminal status can never pass by digest alone
+2026-12-05T07:17:12.2349149Z   ---
+2026-12-05T07:17:12.2349462Z   duration_ms: 0.495307
+2026-12-05T07:17:12.2349805Z   type: 'test'
+2026-12-05T07:17:12.2350111Z   ...
+2026-12-05T07:17:12.2350702Z # Subtest: unknown build, unknown fields, truncation, sparse frames and digest drift fail closed
+2026-12-05T07:17:12.2351494Z ok 16 - unknown build, unknown fields, truncation, sparse frames and digest drift fail closed
+2026-12-05T07:17:12.2352027Z   ---
+2026-12-05T07:17:12.2352342Z   duration_ms: 1.509626
+2026-12-05T07:17:12.2352678Z   type: 'test'
+2026-12-05T07:17:12.2352988Z   ...
+2026-12-05T07:17:12.2353642Z # Subtest: preflight rejects invalid body commands before replay execution
+2026-12-05T07:17:12.2354337Z ok 17 - preflight rejects invalid body commands before replay execution
+2026-12-05T07:17:12.2354802Z   ---
+2026-12-05T07:17:12.2355111Z   duration_ms: 25.396753
+2026-12-05T07:17:12.2355465Z   type: 'test'
+2026-12-05T07:17:12.2355769Z   ...
+2026-12-05T07:17:12.2356369Z # Subtest: tape stores independently owned snapshots and command records
+2026-12-05T07:17:12.2357012Z ok 18 - tape stores independently owned snapshots and command records
+2026-12-05T07:17:12.2357481Z   ---
+2026-12-05T07:17:12.2357799Z   duration_ms: 0.805935
+2026-12-05T07:17:12.2358134Z   type: 'test'
+2026-12-05T07:17:12.2358435Z   ...
+2026-12-05T07:17:12.2358890Z # Subtest: failed input validation must not issue success records
+2026-12-05T07:17:12.2359467Z ok 19 - failed input validation must not issue success records
+2026-12-05T07:17:12.2359906Z   ---
+2026-12-05T07:17:12.2360216Z   duration_ms: 0.452171
+2026-12-05T07:17:12.2360548Z   type: 'test'
+2026-12-05T07:17:12.2360857Z   ...
+2026-12-05T07:17:12.2545545Z # Subtest: actual FPS authoritative damage and independent replay receipt
+2026-12-05T07:17:12.2554456Z ok 20 - actual FPS authoritative damage and independent replay receipt
+2026-12-05T07:17:12.2562430Z   ---
+2026-12-05T07:17:12.2562828Z   duration_ms: 31.380433
+2026-12-05T07:17:12.2563184Z   type: 'test'
+2026-12-05T07:17:12.2563607Z   ...
+2026-12-05T07:17:12.2564207Z # Subtest: verified imported six-tick command tape is exportable with byte identity and rate parity
+2026-12-05T07:17:12.2565005Z ok 21 - verified imported six-tick command tape is exportable with byte identity and rate parity
+2026-12-05T07:17:12.2565532Z   ---
+2026-12-05T07:17:12.2565829Z   duration_ms: 28.28001
+2026-12-05T07:17:12.2566146Z   type: 'test'
+2026-12-05T07:17:12.2566443Z   ...
+2026-12-05T07:17:12.2566844Z # Subtest: real guided contact and full terminal-tape gate
+2026-12-05T07:17:12.2567370Z ok 22 - real guided contact and full terminal-tape gate
+2026-12-05T07:17:12.2567749Z   ---
+2026-12-05T07:17:12.2568037Z   duration_ms: 11.789217
+2026-12-05T07:17:12.2568353Z   type: 'test'
+2026-12-05T07:17:12.2568662Z   ...
+2026-12-05T07:17:12.3800162Z # Subtest: real vehicle and integer engines produce distinct correct authority modes
+2026-12-05T07:17:12.3801185Z ok 23 - real vehicle and integer engines produce distinct correct authority modes
+2026-12-05T07:17:12.3804034Z   ---
+2026-12-05T07:17:12.3813031Z   duration_ms: 128.26606
+2026-12-05T07:17:12.3818492Z   type: 'test'
+2026-12-05T07:17:12.3825577Z   ...
+2026-12-05T07:17:12.5595615Z # Subtest: real 30/60/144 Hz interleaved tick/sample schedules preserve authoritative results
+2026-12-05T07:17:12.5596118Z ok 24 - real 30/60/144 Hz interleaved tick/sample schedules preserve authoritative results
+2026-12-05T07:17:12.5596380Z   ---
+2026-12-05T07:17:12.5596523Z   duration_ms: 179.544512
+2026-12-05T07:17:12.5596675Z   type: 'test'
+2026-12-05T07:17:12.5596800Z   ...
+2026-12-05T07:17:12.6138343Z # Subtest: sampling callbacks are read-only and rendering failure cannot forge a parity PASS
+2026-12-05T07:17:12.6141624Z ok 25 - sampling callbacks are read-only and rendering failure cannot forge a parity PASS
+2026-12-05T07:17:12.6142724Z   ---
+2026-12-05T07:17:12.6143007Z   duration_ms: 54.525222
+2026-12-05T07:17:12.6143308Z   type: 'test'
+2026-12-05T07:17:12.6143744Z   ...
+2026-12-05T07:17:12.6269220Z # Subtest: stale, forged, truncated and altered receipts never pass
+2026-12-05T07:17:12.6294446Z ok 26 - stale, forged, truncated and altered receipts never pass
+2026-12-05T07:17:12.6326965Z   ---
+2026-12-05T07:17:12.6349028Z   duration_ms: 10.200648
+2026-12-05T07:17:12.6349296Z   type: 'test'
+2026-12-05T07:17:12.6349489Z   ...
+2026-12-05T07:17:12.6349947Z # Subtest: reject invalid late commands, executable inputs, sparse tape and cross-model data
+2026-12-05T07:17:12.6350590Z ok 27 - reject invalid late commands, executable inputs, sparse tape and cross-model data
+2026-12-05T07:17:12.6350977Z   ---
+2026-12-05T07:17:12.6351163Z   duration_ms: 2.006365
+2026-12-05T07:17:12.6351376Z   type: 'test'
+2026-12-05T07:17:12.6351668Z   ...
+2026-12-05T07:17:12.6427414Z # Subtest: visible physical boresight acquires lock; occlusion rejects with no shot
+2026-12-05T07:17:12.6428083Z ok 28 - visible physical boresight acquires lock; occlusion rejects with no shot
+2026-12-05T07:17:12.6428444Z   ---
+2026-12-05T07:17:12.6428741Z   duration_ms: 2.814033
+2026-12-05T07:17:12.6428984Z   type: 'test'
+2026-12-05T07:17:12.6429237Z   ...
+2026-12-05T07:17:12.6429619Z # Subtest: moving target uses swept actor contact and reports classification without damage
+2026-12-05T07:17:12.6430104Z ok 29 - moving target uses swept actor contact and reports classification without damage
+2026-12-05T07:17:12.6430672Z   ---
+2026-12-05T07:17:12.6430989Z   duration_ms: 3.640148
+2026-12-05T07:17:12.6431246Z   type: 'test'
+2026-12-05T07:17:12.6431463Z   ...
+2026-12-05T07:17:12.6431830Z # Subtest: wall wins collision when it lies ahead of actor; same-time classification safe
+2026-12-05T07:17:12.6432297Z ok 30 - wall wins collision when it lies ahead of actor; same-time classification safe
+2026-12-05T07:17:12.6432729Z   ---
+2026-12-05T07:17:12.6433445Z   duration_ms: 0.673576
+2026-12-05T07:17:12.6433886Z   type: 'test'
+2026-12-05T07:17:12.6434161Z   ...
+2026-12-05T07:17:12.6434578Z # Subtest: split-step equality, replay and source immutability
+2026-12-05T07:17:12.6435098Z ok 31 - split-step equality, replay and source immutability
+2026-12-05T07:17:12.6435490Z   ---
+2026-12-05T07:17:12.6435774Z   duration_ms: 4.074813
+2026-12-05T07:17:12.6436054Z   type: 'test'
+2026-12-05T07:17:12.6436273Z   ...
+2026-12-05T07:17:12.6436776Z # Subtest: negative controls reject bad IDs, accessor records, count and malformed data
+2026-12-05T07:17:12.6437289Z ok 32 - negative controls reject bad IDs, accessor records, count and malformed data
+2026-12-05T07:17:12.6437616Z   ---
+2026-12-05T07:17:12.6437833Z   duration_ms: 0.659423
+2026-12-05T07:17:12.6438066Z   type: 'test'
+2026-12-05T07:17:12.6438284Z   ...
+2026-12-05T07:17:13.0654434Z # Subtest: vehicle recipes are versioned, owned, stable and distinguish arcade/simulation response
+2026-12-05T07:17:13.0666393Z ok 33 - vehicle recipes are versioned, owned, stable and distinguish arcade/simulation response
+2026-12-05T07:17:13.0666975Z   ---
+2026-12-05T07:17:13.0667314Z   duration_ms: 4.302857
+2026-12-05T07:17:13.0667740Z   type: 'test'
+2026-12-05T07:17:13.0668119Z   ...
+2026-12-05T07:17:13.0672482Z # Subtest: vehicle recipe admission rejects invalid envelopes, dimensions, ratios and untrusted executable fields
+2026-12-05T07:17:13.0673722Z ok 34 - vehicle recipe admission rejects invalid envelopes, dimensions, ratios and untrusted executable fields
+2026-12-05T07:17:13.0676662Z   ---
+2026-12-05T07:17:13.0677139Z   duration_ms: 2.802856
+2026-12-05T07:17:13.0677503Z   type: 'test'
+2026-12-05T07:17:13.0677812Z   ...
+2026-12-05T07:17:13.0678341Z # Subtest: vehicle state/control validation rejects before changing accepted state
+2026-12-05T07:17:13.0679047Z ok 35 - vehicle state/control validation rejects before changing accepted state
+2026-12-05T07:17:13.0679531Z   ---
+2026-12-05T07:17:13.0679843Z   duration_ms: 2.478877
+2026-12-05T07:17:13.0680654Z   type: 'test'
+2026-12-05T07:17:13.0680962Z   ...
+2026-12-05T07:17:13.0681457Z # Subtest: surface and collider data reject malformed results transactionally
+2026-12-05T07:17:13.0682113Z ok 36 - surface and collider data reject malformed results transactionally
+2026-12-05T07:17:13.0682576Z   ---
+2026-12-05T07:17:13.0682881Z   duration_ms: 3.869764
+2026-12-05T07:17:13.0683211Z   type: 'test'
+2026-12-05T07:17:13.0683694Z   ...
+2026-12-05T07:17:13.0684260Z # Subtest: engine torque and selected driven wheels change traction while preserving pure inputs
+2026-12-05T07:17:13.0685050Z ok 37 - engine torque and selected driven wheels change traction while preserving pure inputs
+2026-12-05T07:17:13.0685563Z   ---
+2026-12-05T07:17:13.0685877Z   duration_ms: 427.731768
+2026-12-05T07:17:13.0686216Z   type: 'test'
+2026-12-05T07:17:13.0686665Z   ...
+2026-12-05T07:17:13.0687274Z # Subtest: manual neutral, reverse safety, cooldown and automatic gear changes affect real movement
+2026-12-05T07:17:13.0688094Z ok 38 - manual neutral, reverse safety, cooldown and automatic gear changes affect real movement
+2026-12-05T07:17:13.0688695Z   ---
+2026-12-05T07:17:13.0689009Z   duration_ms: 101.034689
+2026-12-05T07:17:13.0689347Z   type: 'test'
+2026-12-05T07:17:13.0689651Z   ...
+2026-12-05T07:17:13.0690197Z # Subtest: braking settles without reverse creep, and cancelling controls removes drive force
+2026-12-05T07:17:13.0690966Z ok 39 - braking settles without reverse creep, and cancelling controls removes drive force
+2026-12-05T07:17:13.0691482Z   ---
+2026-12-05T07:17:13.0691788Z   duration_ms: 175.495336
+2026-12-05T07:17:13.0692125Z   type: 'test'
+2026-12-05T07:17:13.0692429Z   ...
+2026-12-05T07:17:13.0692922Z # Subtest: weight transfer loads the rear under acceleration and front under braking
+2026-12-05T07:17:13.0693387Z ok 40 - weight transfer loads the rear under acceleration and front under braking
+2026-12-05T07:17:13.0693947Z   ---
+2026-12-05T07:17:13.0694129Z   duration_ms: 32.831797
+2026-12-05T07:17:13.0694565Z   type: 'test'
+2026-12-05T07:17:13.0694746Z   ...
+2026-12-05T07:17:13.0695020Z # Subtest: airborne spin and recover are explicit bounded state transitions with no hidden clock
+2026-12-05T07:17:13.0695423Z ok 41 - airborne spin and recover are explicit bounded state transitions with no hidden clock
+2026-12-05T07:17:13.0695664Z   ---
+2026-12-05T07:17:13.0695780Z   duration_ms: 3.898468
+2026-12-05T07:17:13.0695914Z   type: 'test'
+2026-12-05T07:17:13.0696029Z   ...
+2026-12-05T07:17:13.0696295Z # Subtest: visual pose separates COM, steering convention and legacy compression limits
+2026-12-05T07:17:13.0698264Z ok 42 - visual pose separates COM, steering convention and legacy compression limits
+2026-12-05T07:17:13.0698627Z   ---
+2026-12-05T07:17:13.0698807Z   duration_ms: 20.232533
+2026-12-05T07:17:13.0699013Z   type: 'test'
+2026-12-05T07:17:13.0699190Z   ...
+2026-12-05T07:17:13.0699675Z # Subtest: adversarial angular speed and input velocity are capped with an explicit recovery signal
+2026-12-05T07:17:13.0700330Z ok 43 - adversarial angular speed and input velocity are capped with an explicit recovery signal
+2026-12-05T07:17:13.0700726Z   ---
+2026-12-05T07:17:13.0700902Z   duration_ms: 2.06914
+2026-12-05T07:17:13.0701102Z   type: 'test'
+2026-12-05T07:17:13.0701285Z   ...
+2026-12-05T07:17:13.0702149Z # Subtest: a provider failure after an internal substep leaves caller state unchanged
+2026-12-05T07:17:13.0706758Z ok 44 - a provider failure after an internal substep leaves caller state unchanged
+2026-12-05T07:17:13.0727024Z   ---
+2026-12-05T07:17:13.0727247Z   duration_ms: 0.457519
+2026-12-05T07:17:13.0727457Z   type: 'test'
+2026-12-05T07:17:13.0727635Z   ...
+2026-12-05T07:17:13.0728035Z # Subtest: wheel presentation rolls toward -Z with negative right-handed X rotation
+2026-12-05T07:17:13.0728584Z ok 45 - wheel presentation rolls toward -Z with negative right-handed X rotation
+2026-12-05T07:17:13.0728930Z   ---
+2026-12-05T07:17:13.0729115Z   duration_ms: 0.420304
+2026-12-05T07:17:13.0729322Z   type: 'test'
+2026-12-05T07:17:13.0729729Z   ...
+2026-12-05T07:17:13.0811350Z 1..45
+2026-12-05T07:17:13.0811567Z # tests 45
+2026-12-05T07:17:13.0811756Z # suites 0
+2026-12-05T07:17:13.0811944Z # pass 45
+2026-12-05T07:17:13.0812130Z # fail 0
+2026-12-05T07:17:13.0812319Z # cancelled 0
+2026-12-05T07:17:13.0812517Z # skipped 0
+2026-12-05T07:17:13.0812703Z # todo 0
+2026-12-05T07:17:13.0812905Z # duration_ms 979.806775
+2026-12-05T07:17:25.1582562Z Verified VOIDWARD source pin, 27 donor files and 9 native dependencies.
+2026-12-05T07:17:25.1614967Z Verified SubHunt release pins and 9 adapted/retained files.
+2026-12-05T07:17:25.1627961Z Verified SOCCERWEB v3.1.1 pin, 11 source records and 4 adapted/retained targets.
+2026-12-05T07:17:25.1655553Z Verified Outruin pin, 8 source records and 15 pursuit adaptations/original files.
+2026-12-05T07:17:25.1690002Z Verified Spooky v0.1.0 pin, 8 source records and 10 Skyguard adaptations/original files.
+2026-12-05T07:17:25.8302376Z Verified Demoscene source/asset closure and full-minute PCM/WAV receipt; fresh command parity (archive uses a different runtime).
+2026-12-05T07:17:25.8890687Z Checked 615 JavaScript files, 87 module contracts and 2 research experiments.
+2026-12-05T07:17:26.0702974Z Documentation audit: 909 local links, 167 source imports, unchanged historical archives, published baseline references and 13 workflows passed.
+2026-12-05T07:17:26.6874426Z Packaged 1107 files into dist/; SHA-256 manifest written.
+2026-12-05T07:17:26.8401735Z {"kind":"qsol.vanillajs.offline-package.v1","verified":1107,"bytes":8584171,"workerSha256":"ff9b4908575c686912d790dcf03e6f3e2d91a5e131493560e1c0caef9a84181b"}
+2026-12-05T07:17:26.8491485Z ##[group]Run node scripts/replay-audit-workload.mjs --check
+2026-12-05T07:17:26.8491786Z [36;1mnode scripts/replay-audit-workload.mjs --check[0m
+2026-12-05T07:17:26.8529598Z shell: /usr/bin/bash -e {0}
+2026-12-05T07:17:26.8529769Z ##[endgroup]
+2026-12-05T07:17:27.0784850Z {
+2026-12-05T07:17:27.0785300Z   "format": "qsol.vanillajs.replay-audit-001.host-workload.v1",
+2026-12-05T07:17:27.0785796Z   "checkoutSHA": "5dbfdcaa55d386e5d111d70128a266f237f27983",
+2026-12-05T07:17:27.0786113Z   "runner": "20261129.29.1",
+2026-12-05T07:17:27.0786326Z   "node": "v22.23.5",
+2026-12-05T07:17:27.0786536Z   "platform": "linux",
+2026-12-05T07:17:27.0786736Z   "arch": "x64",
+2026-12-05T07:17:27.0786978Z   "kind": "untrusted-host-cpu-diagnostic",
+2026-12-05T07:17:27.0787256Z   "nativeGPUVerified": false,
+2026-12-05T07:17:27.0787480Z   "checks": [
+2026-12-05T07:17:27.0787709Z     "source-tape repeated execution equality",
+2026-12-05T07:17:27.0788010Z     "independent full tick verification",
+2026-12-05T07:17:27.0788342Z     "trusted real FPS/air/vehicle/integer engine adapters"
+2026-12-05T07:17:27.0788550Z   ],
+2026-12-05T07:17:27.0788661Z   "models": [
+2026-12-05T07:17:27.0788776Z     {
+2026-12-05T07:17:27.0788914Z       "model": "fps",
+2026-12-05T07:17:27.0789141Z       "declaredSourceBuild": "e9121ea7297b0aeca1da131b695e7c3371a98745",
+2026-12-05T07:17:27.0789385Z       "mode": "float-same-runtime",
+2026-12-05T07:17:27.0789564Z       "ticks": 5,
+2026-12-05T07:17:27.0789820Z       "traceSha256": "1f8b956062215a6bdc847b285c7d874546a2a5225d85add833173f6dd71986dd",
+2026-12-05T07:17:27.0790192Z       "finalSha256": "96f0971f823c3409d1c96ab4b49ea20b985cbeca8fffe304047b90fc7ee20126",
+2026-12-05T07:17:27.0790453Z       "eventCount": 4,
+2026-12-05T07:17:27.0790609Z       "measuredHostMilliseconds": {
+2026-12-05T07:17:27.0790788Z         "minimum": 0.9399370000000005,
+2026-12-05T07:17:27.0790974Z         "median": 1.377956999999995,
+2026-12-05T07:17:27.0791159Z         "maximum": 1.9013050000000007
+2026-12-05T07:17:27.0791309Z       }
+2026-12-05T07:17:27.0791417Z     },
+2026-12-05T07:17:27.0791542Z     {
+2026-12-05T07:17:27.0791654Z       "model": "air",
+2026-12-05T07:17:27.0791875Z       "declaredSourceBuild": "e9121ea7297b0aeca1da131b695e7c3371a98745",
+2026-12-05T07:17:27.0792103Z       "mode": "float-same-runtime",
+2026-12-05T07:17:27.0792268Z       "ticks": 17,
+2026-12-05T07:17:27.0792535Z       "traceSha256": "0cd3b37383f487f8af169a217dd0faf26fa70287742b59547857730f09fb3450",
+2026-12-05T07:17:27.0793138Z       "finalSha256": "41673586d9f72bcd2d8febd29c3fb20d4263337a452913e675880c5b926fbae7",
+2026-12-05T07:17:27.0793392Z       "eventCount": 1,
+2026-12-05T07:17:27.0793776Z       "measuredHostMilliseconds": {
+2026-12-05T07:17:27.0793949Z         "minimum": 1.269674000000002,
+2026-12-05T07:17:27.0794127Z         "median": 1.6640879999999996,
+2026-12-05T07:17:27.0794291Z         "maximum": 2.8752489999999966
+2026-12-05T07:17:27.0794449Z       }
+2026-12-05T07:17:27.0794556Z     },
+2026-12-05T07:17:27.0794675Z     {
+2026-12-05T07:17:27.0794818Z       "model": "racing",
+2026-12-05T07:17:27.0795046Z       "declaredSourceBuild": "e9121ea7297b0aeca1da131b695e7c3371a98745",
+2026-12-05T07:17:27.0795289Z       "mode": "float-same-runtime",
+2026-12-05T07:17:27.0795455Z       "ticks": 60,
+2026-12-05T07:17:27.0795681Z       "traceSha256": "35bc1773234b922ac7369b08f72cd6e3a600a3d16728f023a11afa989cb17725",
+2026-12-05T07:17:27.0796062Z       "finalSha256": "4cb4be54eb22dab12058a4193f29e5131e56a4f3a779bb6373139c5fc3dac81c",
+2026-12-05T07:17:27.0796350Z       "eventCount": 0,
+2026-12-05T07:17:27.0796503Z       "measuredHostMilliseconds": {
+2026-12-05T07:17:27.0796689Z         "minimum": 16.389511999999996,
+2026-12-05T07:17:27.0796870Z         "median": 17.519263999999993,
+2026-12-05T07:17:27.0797027Z         "maximum": 19.375231
+2026-12-05T07:17:27.0797162Z       }
+2026-12-05T07:17:27.0797293Z     },
+2026-12-05T07:17:27.0797418Z     {
+2026-12-05T07:17:27.0797537Z       "model": "integer",
+2026-12-05T07:17:27.0797953Z       "declaredSourceBuild": "e9121ea7297b0aeca1da131b695e7c3371a98745",
+2026-12-05T07:17:27.0798196Z       "mode": "integer-exact",
+2026-12-05T07:17:27.0798344Z       "ticks": 40,
+2026-12-05T07:17:27.0798588Z       "traceSha256": "99522134279997dded1eaad82504afe93c85386e04909c18e7eba4d1dc74d2d7",
+2026-12-05T07:17:27.0798946Z       "finalSha256": "c5c573618b3e6705b970645250965dd82989b1ec7bb48c4f922d0fefc8bb69d1",
+2026-12-05T07:17:27.0799187Z       "eventCount": 0,
+2026-12-05T07:17:27.0799359Z       "measuredHostMilliseconds": {
+2026-12-05T07:17:27.0799525Z         "minimum": 2.3269169999999804,
+2026-12-05T07:17:27.0799707Z         "median": 2.600599999999986,
+2026-12-05T07:17:27.0799868Z         "maximum": 2.9621540000000266
+2026-12-05T07:17:27.0800029Z       }
+2026-12-05T07:17:27.0800133Z     }
+2026-12-05T07:17:27.0800250Z   ]
+2026-12-05T07:17:27.0800362Z }
+2026-12-05T07:17:27.0949961Z Prepare all required actions
+2026-12-05T07:17:27.0950342Z Getting action download info
+2026-12-05T07:17:27.2273683Z ##[group]Run ./.github/actions/historical-execution-scope
+2026-12-05T07:17:27.2273938Z ##[endgroup]
+2026-12-05T07:17:27.2315274Z ##[start-action display=Read exact historical source objects for evidence comparison;id=historical-scope.__run]
+2026-12-05T07:17:27.2338720Z ##[group]Run set -euo pipefail
+2026-12-05T07:17:27.2338915Z [36;1mset -euo pipefail[0m
+2026-12-05T07:17:27.2339103Z [36;1mproducer=3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff[0m
+2026-12-05T07:17:27.2339370Z [36;1mif ! git cat-file -e "$producer^{commit}" 2>/dev/null; then[0m
+2026-12-05T07:17:27.2339611Z [36;1m  git fetch --no-tags --depth=1 origin "$producer"[0m
+2026-12-05T07:17:27.2339799Z [36;1mfi[0m
+2026-12-05T07:17:27.2339929Z [36;1mcase "$GITHUB_WORKFLOW_REF" in[0m
+2026-12-05T07:17:27.2340133Z [36;1m  */blit-001.yml@*|*/copper-001.yml@*|*/fx-pipe-001.yml@*)[0m
+2026-12-05T07:17:27.2340500Z [36;1m    for producer in e1bbcab0e67ebd1739d7a306f0b3fc01850dda10 9d95d74b355ec17add32db0b55f0f71130f9c004; do[0m
+2026-12-05T07:17:27.2340835Z [36;1m      if ! git cat-file -e "$producer^{commit}" 2>/dev/null; then[0m
+2026-12-05T07:17:27.2341073Z [36;1m        git fetch --no-tags --depth=1 origin "$producer"[0m
+2026-12-05T07:17:27.2341255Z [36;1m      fi[0m
+2026-12-05T07:17:27.2341374Z [36;1m    done[0m
+2026-12-05T07:17:27.2341490Z [36;1m    ;;[0m
+2026-12-05T07:17:27.2341602Z [36;1mesac[0m
+2026-12-05T07:17:27.2380139Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-05T07:17:27.2380491Z ##[endgroup]
+2026-12-05T07:17:27.5388258Z From https://github.com/QSOLKCB/VANILLAJS
+2026-12-05T07:17:27.5388721Z  * branch            3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff -> FETCH_HEAD
+2026-12-05T07:17:27.5405742Z ##[end-action id=historical-scope.__run;outcome=success;conclusion=success;duration_ms=308]
+2026-12-05T07:17:27.5413023Z ##[start-action display=Classify and qualify the exact browser obligation;id=historical-scope.scope]
+2026-12-05T07:17:27.5428791Z ##[group]Run set -euo pipefail
+2026-12-05T07:17:27.5428999Z [36;1mset -euo pipefail[0m
+2026-12-05T07:17:27.5429228Z [36;1mworkflow="${GITHUB_WORKFLOW_REF#QSOLKCB/VANILLAJS/.github/workflows/}"[0m
+2026-12-05T07:17:27.5429474Z [36;1mworkflow="${workflow%%@*}"[0m
+2026-12-05T07:17:27.5429743Z [36;1mnode scripts/ci-historical-workload.mjs --workflow "$workflow" --job "$GITHUB_JOB" \[0m
+2026-12-05T07:17:27.5430068Z [36;1m  --registry scripts/ci-owner-workload-admissions.json \[0m
+2026-12-05T07:17:27.5430338Z [36;1m  --out "$RUNNER_TEMP/historical-scope/$GITHUB_JOB.json"[0m
+2026-12-05T07:17:27.5467113Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-05T07:17:27.5467310Z env:
+2026-12-05T07:17:27.5468872Z   GITHUB_TOKEN: ***
+2026-12-05T07:17:27.5469007Z ##[endgroup]
+2026-12-05T07:17:29.2907474Z .github/workflows/replay-audit-001.yml/acceptance: REUSED; 0 new browser cycles. Owner-admitted unchanged complete package and host inputs in the original execution domain
+2026-12-05T07:17:29.3082693Z ##[end-action id=historical-scope.scope;outcome=success;conclusion=success;duration_ms=1766]
+2026-12-05T07:17:29.3086886Z ##[start-action display=Preserve scope decisions without claiming browser execution;id=historical-scope.__actions_upload-artifact]
+2026-12-05T07:17:29.3151489Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-05T07:17:29.3151717Z with:
+2026-12-05T07:17:29.3151863Z   name: historical-scope-acceptance-47493256565-1
+2026-12-05T07:17:29.3152088Z   path: /home/runner/work/_temp/historical-scope/acceptance.json
+2026-12-05T07:17:29.3152301Z   if-no-files-found: warn
+2026-12-05T07:17:29.3152435Z   retention-days: 90
+2026-12-05T07:17:29.3152564Z   compression-level: 6
+2026-12-05T07:17:29.3152687Z   overwrite: false
+2026-12-05T07:17:29.3152815Z   include-hidden-files: false
+2026-12-05T07:17:29.3152960Z ##[endgroup]
+2026-12-05T07:17:29.4355887Z (node:6592) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T07:17:29.4356469Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T07:17:29.4373049Z With the provided path, there will be 1 file uploaded
+2026-12-05T07:17:29.4376494Z Artifact name is valid!
+2026-12-05T07:17:29.4376938Z Root directory input is valid!
+2026-12-05T07:17:29.7130600Z Beginning upload of artifact content to blob storage
+2026-12-05T07:17:29.7256281Z (node:6592) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-05T07:17:29.8690696Z Uploaded bytes 1610
+2026-12-05T07:17:29.9104150Z Finished uploading artifact content to blob storage!
+2026-12-05T07:17:29.9104945Z SHA256 digest of uploaded artifact zip is 7bb670e9810aaf4ff22c8c3fa090b995ef044a1f86f9617e223aed83c5f3e812
+2026-12-05T07:17:29.9105469Z Finalizing artifact upload
+2026-12-05T07:17:30.2556148Z Artifact historical-scope-acceptance-47493256565-1.zip successfully finalized. Artifact ID 15920788445
+2026-12-05T07:17:30.2557194Z Artifact historical-scope-acceptance-47493256565-1 has been successfully uploaded! Final size is 1610 bytes. Artifact ID is 15920788445
+2026-12-05T07:17:30.2562143Z Artifact download URL: https://github.com/QSOLKCB/VANILLAJS/actions/runs/47493256565/artifacts/15920788445
+2026-12-05T07:17:30.2671841Z ##[end-action id=historical-scope.__actions_upload-artifact;outcome=success;conclusion=success;duration_ms=958]
+2026-12-05T07:17:30.2760642Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-05T07:17:30.2761021Z with:
+2026-12-05T07:17:30.2761250Z   name: replay-audit-47493256565
+2026-12-05T07:17:30.2761783Z   path: browser-artifacts/replay-audit-001.png
+browser-artifacts/replay-audit-001.json
+browser-artifacts/replay-audit-workload.json
+dist/manifest.json
+
+2026-12-05T07:17:30.2762307Z   if-no-files-found: warn
+2026-12-05T07:17:30.2762529Z   compression-level: 6
+2026-12-05T07:17:30.2762801Z   overwrite: false
+2026-12-05T07:17:30.2763026Z   include-hidden-files: false
+2026-12-05T07:17:30.2763367Z ##[endgroup]
+2026-12-05T07:17:30.4002312Z (node:6604) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T07:17:30.4002919Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T07:17:30.4035397Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-05T07:17:30.4038060Z The least common ancestor is /home/runner/work/VANILLAJS/VANILLAJS. This will be the root directory of the artifact
+2026-12-05T07:17:30.4038832Z With the provided path, there will be 2 files uploaded
+2026-12-05T07:17:30.4044235Z Artifact name is valid!
+2026-12-05T07:17:30.4044550Z Root directory input is valid!
+2026-12-05T07:17:30.6496733Z Beginning upload of artifact content to blob storage
+2026-12-05T07:17:30.6712343Z (node:6604) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-05T07:17:30.8669915Z Uploaded bytes 48966
+2026-12-05T07:17:30.9128795Z Finished uploading artifact content to blob storage!
+2026-12-05T07:17:30.9129331Z SHA256 digest of uploaded artifact zip is 99a3dbff0cbd2702c4944de7f11312a1f1049399a945dfa8133ea31da790cc7a
+2026-12-05T07:17:30.9131810Z Finalizing artifact upload
+2026-12-05T07:17:31.2474024Z Artifact replay-audit-47493256565.zip successfully finalized. Artifact ID 15920932903
+2026-12-05T07:17:31.2474592Z Artifact replay-audit-47493256565 has been successfully uploaded! Final size is 48966 bytes. Artifact ID is 15920932903
+2026-12-05T07:17:31.2479372Z Artifact download URL: https://github.com/QSOLKCB/VANILLAJS/actions/runs/47493256565/artifacts/15920932903
+2026-12-05T07:17:31.2654143Z Post job cleanup.
+2026-12-05T07:17:31.3518270Z (node:6616) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T07:17:31.3518998Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T07:17:31.3644396Z Post job cleanup.
+2026-12-05T07:17:31.4235477Z [command]/usr/bin/git version
+2026-12-05T07:17:31.4270716Z git version 2.56.1
+2026-12-05T07:17:31.4298072Z Temporarily overriding HOME='/home/runner/work/_temp/35bda2bb-868d-41b8-93ca-e5aad2acca3a' before making global git config changes
+2026-12-05T07:17:31.4298994Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T07:17:31.4299826Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/VANILLAJS/VANILLAJS
+2026-12-05T07:17:31.4336772Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T07:17:31.4368062Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T07:17:31.4625029Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T07:17:31.4648402Z http.https://github.com/.extraheader
+2026-12-05T07:17:31.4656725Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-05T07:17:31.4689158Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T07:17:31.4905629Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T07:17:31.4935448Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T07:17:31.5269638Z Cleaning up orphan processes
+2026-12-05T07:17:31.5525251Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

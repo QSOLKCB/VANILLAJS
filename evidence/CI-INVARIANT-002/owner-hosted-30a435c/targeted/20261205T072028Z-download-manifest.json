@@ -1,0 +1,18 @@
+[
+  {
+    "path": "145590545282.log.gz",
+    "endpoint": "repos/QSOLKCB/VANILLAJS/actions/jobs/145590545282/logs",
+    "sha256": "af5f67aa83c1b8fb03e0821d1a5232a2b1de503078a58b854aaefa9ce4525a81",
+    "originalLogSHA256": "d8a9326a02a17e0e4615952877e7c7191b9bcfa20624bb9ee0b6e1ab2ef7ee96",
+    "bytes": 9939
+  },
+  {
+    "path": "15920813519.zip",
+    "name": "racing-001-chromium",
+    "endpoint": "repos/QSOLKCB/VANILLAJS/actions/artifacts/15920813519/zip",
+    "sha256": "461c1aae3d0dc5c61fc25a7ecb4bc1059c62bf6047e716afc86879a23a2b938c",
+    "apiDigest": "sha256:461c1aae3d0dc5c61fc25a7ecb4bc1059c62bf6047e716afc86879a23a2b938c",
+    "bytes": 3870913,
+    "inventory": "15920813519-inventory.json"
+  }
+]

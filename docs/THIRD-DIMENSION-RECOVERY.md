@@ -1,5 +1,79 @@
 # Third Dimension recovery
 
+## PR1 hosted qualification complete — resume BUN-002
+
+Verified implementation source: `30a435cfb66c30dc2dd1b160ce215c0a4294a998`, tree
+`4c594275a20729eddf6c11e01ad1b6d9f108d744`, branch `codex/ci-invariant-002`,
+PR https://github.com/QSOLKCB/VANILLAJS/pull/159. Base remains
+`3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff` / `9544dfaf1eb59508136a1fc1c553e65f99d034f2`.
+GitHub synthetic merge checkout `5dbfdcaa55d386e5d111d70128a266f237f27983`
+has the same tree. Dreamline checked out the candidate directly. Do not replace
+these producer identities with a later documentation/evidence delivery commit.
+
+All29 hosted workflows completed SUCCESS. Flight actual1630/1630 Node tests
+passed; Flight7suites/52originalchecks and Endurance4groups/8labs REUSED with0
+new browser cycles. Their browser setup, cache/install, preflight and workload
+steps were all skipped, and no new main execution receipt was published.
+Standalone scope artifacts prove16 REUSED,2 ARCHIVAL and FPSmeasurement NOT RUN
+(required:false,scopeSatisfied:true). All82 standalone browser/tooling steps skipped.
+Both actual workflow-token probes fully qualified; no expiry fallback was needed.
+Final live rules read: protectedmain, mandatoryPR, force/delete prohibited,
+requiredapprovals0, exposedbypassactors[]; no administrative edits performed.
+
+Exactly3 authorized new hosted harnesses PASS: ALIEN22.65935s/Racing95.67434s/
+Dreamline96.86718s. Original artifacts15920859983/15920813519/15921267595 and
+actual2/8/5PNG captures are preserved with verified API SHA256s. Image20261129.29.1,
+Playwright1.64.0,Chromium156.0.8078.4 revision1248; Node22.23.5 ALIEN/Racing,
+Node24.22.3 Dreamline. Raw intentional negative-test diagnostics remain retained.
+No personal GPU execution, no extra historical scenario, no rerun/cancel/dispatch.
+
+All raw metadata, logs, decoded decisions, reports and original ZIPs:
+`evidence/CI-INVARIANT-002/owner-hosted-30a435c/`. `all-runs-summary.json`
+records29/29 outcomes; `live-protection-and-pr.json` records final rules and PR.
+Exact full-PR file inventory: `owner-implementation-inventory.json` (331files at
+verifiedsource). The subsequent delivery increment changes only documentation
+and retained evidence and intentionally does not repeat these unchanged workloads.
+Its status is NOT RUN, never substituted for the source-bound executed reports.
+
+PR1 implementation is qualified. Owner acceptance/promotion remains pending;
+do not merge/tag/release. No independent human-approval prerequisite remains.
+Next actionable step: create dependency-stacked `codex/bun-002` from the delivered
+PR159 branch in an isolated worktree. Preserve all original tests and negative
+assertions, resolve the existing Bun/JSC road-normal golden through an independent
+frozen reference contract, migrate to native bun:test and qualified tooling,
+prove bounded PATH independence. Later INTEROP/ASSET/ANIM-MATERIAL/PROC remain
+unimplemented. The earlier snapshots below retain chronology; they do not undo
+this verified completion boundary.
+
+## Earlier published correction — hosted qualification in progress
+
+Published PR159 branch `codex/ci-invariant-002` at
+`30a435cfb66c30dc2dd1b160ce215c0a4294a998`, tree
+`4c594275a20729eddf6c11e01ad1b6d9f108d744` on5December2026.
+Exact full-PR file inventory: `owner-implementation-inventory.json`.
+The initial automatic push review rejected publication; after exact scope checks
+and clarification of the owner's explicit PR/three-check authorization, the same
+push passed review. GitHub OAuth then lacked workflow scope; the already-authorized
+GitHub app updated only this existing branch with expected-head protection.
+No credentials, permission settings, main refs or release objects were changed.
+
+Actual hosted CI started07:17UTC. Flight47493256550 and Endurance47493256500
+actual-token probes passed: protected main, configured approvals0, exact metadata
+endpoints readable. Endurance completed SUCCESS with4groups REUSED/8original labs,
+zero new cycles; every browser setup/cache/install/preflight/workload step skipped.
+ALIEN47493256563 browser job145590543415 succeeded; original fresh artifact
+15920859983 awaits complete final evidence review. Racing47493256509 and
+Dreamline47493256432 are in progress. Flight's CPU inventory is still running.
+No qualification is inferred merely from a green job; actual decision/report
+artifacts are being downloaded and SHA256-verified under
+`evidence/CI-INVARIANT-002/owner-hosted-30a435c/`.
+
+Next action: collect all29workflow conclusions, confirm all intended REUSED/
+ARCHIVAL/NOT RUN dispositions, review3fresh report/environment/duration identities,
+recheck live rules, and commit evidence without rerunning unchanged browser code.
+Do not redispatch or merge. Once PR1 qualifies, resume BUN-002. Later milestones
+remain unimplemented. Any new failure must be retained and fixed, not hidden.
+
 ## Current owner correction — local qualification boundary
 
 Branch: `codex/ci-invariant-002`; existing PR159. Last coherent local commit

@@ -1,0 +1,361 @@
+{
+  "schema": "qsol.vanillajs.hosted-flight-package-inspection.v1",
+  "inspection": "READ_ONLY_STATIC",
+  "inputArchiveSHA256": "2dea8e797d44558511e9b63a413242e8005f481bca04f6c6d05b0d8f6fc657f3",
+  "inputTGZSHA256": "e3e03fb9d540905c38c691d76a03fb0ed8f88a8bab896f7ab3e648062d51e3de",
+  "evidenceArchiveSHA256": "b7893b0c23988cd34bc49e98af53e63e0ff5d5b601e2ae248dfa499ec89ce1a4",
+  "packageManifestSHA256": "2237c78ae9fe73df2f352c20341543acae2f7a75900c76ffe70d31783243d998",
+  "packageFiles": 1107,
+  "plan": {
+    "sha256": "e946fea507827de452ef3ed6979961f9235356edad4ccf9af818c64db60955c4",
+    "source": {
+      "repository": "QSOLKCB/VANILLAJS",
+      "ref": "refs/pull/159/merge",
+      "event": "pull_request",
+      "run": "47493256550",
+      "attempt": "1",
+      "sha": "5dbfdcaa55d386e5d111d70128a266f237f27983"
+    },
+    "workflow": ".github/workflows/flight-lab.yml",
+    "authority": {
+      "ok": true,
+      "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+      "reason": "Protected main and mandatory PR controls observed under owner-controlled authority; no external review required by this evidence policy",
+      "policyDigest": "d1d03bfd09968f5a81a3e124aed53ee897b09f60dfa314ec51bff14aef1b1733",
+      "snapshot": {
+        "schema": 4,
+        "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+        "rules": [
+          {
+            "type": "deletion",
+            "ruleset_source_type": "Repository",
+            "ruleset_source": "QSOLKCB/VANILLAJS",
+            "ruleset_id": 28804290
+          },
+          {
+            "type": "non_fast_forward",
+            "ruleset_source_type": "Repository",
+            "ruleset_source": "QSOLKCB/VANILLAJS",
+            "ruleset_id": 28804290
+          },
+          {
+            "type": "pull_request",
+            "parameters": {
+              "required_approving_review_count": 0,
+              "dismiss_stale_reviews_on_push": true,
+              "required_reviewers": [],
+              "require_code_owner_review": false,
+              "dismissal_restriction": {
+                "enabled": false,
+                "allowed_actors": []
+              },
+              "require_last_push_approval": false,
+              "required_review_thread_resolution": false,
+              "require_extra_approval_for_unattributed_changes": false,
+              "allowed_merge_methods": [
+                "merge",
+                "squash",
+                "rebase"
+              ]
+            },
+            "ruleset_source_type": "Repository",
+            "ruleset_source": "QSOLKCB/VANILLAJS",
+            "ruleset_id": 28804290
+          }
+        ],
+        "classic": null,
+        "rulesets": [
+          {
+            "id": 28804290,
+            "name": "CI-INVARIANT-001 \u2014 Reviewed Main",
+            "target": "branch",
+            "source_type": "Repository",
+            "source": "QSOLKCB/VANILLAJS",
+            "enforcement": "active",
+            "conditions": {
+              "ref_name": {
+                "exclude": [],
+                "include": [
+                  "~DEFAULT_BRANCH"
+                ]
+              }
+            },
+            "rules": [
+              {
+                "type": "deletion"
+              },
+              {
+                "type": "non_fast_forward"
+              },
+              {
+                "type": "pull_request",
+                "parameters": {
+                  "required_approving_review_count": 0,
+                  "dismiss_stale_reviews_on_push": true,
+                  "required_reviewers": [],
+                  "require_code_owner_review": false,
+                  "dismissal_restriction": {
+                    "enabled": false,
+                    "allowed_actors": []
+                  },
+                  "require_last_push_approval": false,
+                  "required_review_thread_resolution": false,
+                  "require_extra_approval_for_unattributed_changes": false,
+                  "allowed_merge_methods": [
+                    "merge",
+                    "squash",
+                    "rebase"
+                  ]
+                }
+              }
+            ],
+            "node_id": "RRS_lACqUmVwb3NpdG9yec5WAhRbzgG3hMI",
+            "created_at": "2026-12-05T05:04:00.276Z",
+            "updated_at": "2026-12-05T06:35:25.442Z",
+            "current_user_can_bypass": "never",
+            "_links": {
+              "self": {
+                "href": "https://api.github.com/repos/QSOLKCB/VANILLAJS/rulesets/28804290"
+              },
+              "html": {
+                "href": "https://github.com/QSOLKCB/VANILLAJS/rules/28804290"
+              }
+            }
+          }
+        ],
+        "visibility": [
+          {
+            "ruleset": 28804290,
+            "bypassActors": "NOT_EXPOSED"
+          }
+        ]
+      },
+      "requiredApprovals": 0,
+      "configuredApprovalCount": 0,
+      "trustLimitations": [
+        "Current policy observation does not establish historical enforcement.",
+        "Owner-controlled provenance is not independent human review; historical admission requires its own exact pinned decision.",
+        "Workflow-token ruleset responses do not expose bypass actors; no empty-bypass claim is made."
+      ],
+      "endpoints": [
+        {
+          "path": "repos/QSOLKCB/VANILLAJS/branches/main",
+          "status": "READABLE"
+        },
+        {
+          "path": "repos/QSOLKCB/VANILLAJS/rules/branches/main",
+          "status": "READABLE"
+        },
+        {
+          "path": "repos/QSOLKCB/VANILLAJS/branches/main/protection",
+          "status": "INACCESSIBLE",
+          "reason": "GitHub 403 repos/QSOLKCB/VANILLAJS/branches/main/protection"
+        },
+        {
+          "path": "repos/QSOLKCB/VANILLAJS/rulesets/28804290",
+          "status": "READABLE"
+        }
+      ]
+    },
+    "environment": {
+      "arch": "x64",
+      "browserManifestSHA256": "2cfd419f71ac6475d81e1301fa86c34cf2a2a6bae2a0da4b5a2b18310216b6bf",
+      "chromium": "156.0.8078.4",
+      "imageVersion": "20261116.376.1",
+      "locale": "default",
+      "node": "v22.23.5",
+      "platform": "linux",
+      "playwright": "1.64.0",
+      "renderer": "headless-swiftshader",
+      "timezone": "system"
+    },
+    "decisions": {
+      "home": {
+        "reuse": true,
+        "reason": "Owner-admitted original execution: exact package, executor, complete checks and declared historical runtime match; no new execution.",
+        "runs": [
+          "45392966295"
+        ],
+        "changed": [],
+        "evidenceKind": "qsol.vanillajs.owner-flight-inference.v1"
+      },
+      "render": {
+        "reuse": true,
+        "reason": "Owner-admitted original execution: exact package, executor, complete checks and declared historical runtime match; no new execution.",
+        "runs": [
+          "45392966295"
+        ],
+        "changed": [],
+        "evidenceKind": "qsol.vanillajs.owner-flight-inference.v1"
+      },
+      "play": {
+        "reuse": true,
+        "reason": "Owner-admitted original execution: exact package, executor, complete checks and declared historical runtime match; no new execution.",
+        "runs": [
+          "45392966295"
+        ],
+        "changed": [],
+        "evidenceKind": "qsol.vanillajs.owner-flight-inference.v1"
+      },
+      "worlds": {
+        "reuse": true,
+        "reason": "Owner-admitted original execution: exact package, executor, complete checks and declared historical runtime match; no new execution.",
+        "runs": [
+          "45392966295"
+        ],
+        "changed": [],
+        "evidenceKind": "qsol.vanillajs.owner-flight-inference.v1"
+      },
+      "research": {
+        "reuse": true,
+        "reason": "Owner-admitted original execution: exact package, executor, complete checks and declared historical runtime match; no new execution.",
+        "runs": [
+          "45392966295"
+        ],
+        "changed": [],
+        "evidenceKind": "qsol.vanillajs.owner-flight-inference.v1"
+      },
+      "donor": {
+        "reuse": true,
+        "reason": "Owner-admitted original execution: exact package, executor, complete checks and declared historical runtime match; no new execution.",
+        "runs": [
+          "45392966295"
+        ],
+        "changed": [],
+        "evidenceKind": "qsol.vanillajs.owner-flight-inference.v1"
+      },
+      "editor": {
+        "reuse": true,
+        "reason": "Owner-admitted original execution: exact package, executor, complete checks and declared historical runtime match; no new execution.",
+        "runs": [
+          "45392966295"
+        ],
+        "changed": [],
+        "evidenceKind": "qsol.vanillajs.owner-flight-inference.v1"
+      }
+    },
+    "profiles": {
+      "home": {
+        "fingerprint": "adf30629a33d988065e5e52e3da87f1f595fc4b60a519948ebed38589dedd9af",
+        "issues": []
+      },
+      "render": {
+        "fingerprint": "521a34741fe99592cb87b256a6e4e116a257200dd9a663f51fe8c2b073279a4b",
+        "issues": []
+      },
+      "play": {
+        "fingerprint": "fd2e0c84eaa4abe03ab2f4152cdf57c9ad56ba7965dfd4ec87b0561174a5815e",
+        "issues": []
+      },
+      "worlds": {
+        "fingerprint": "f980da0af1343530eb8d8b0d1c361b0b513e06cd19f10efb243d32923ae4f7a3",
+        "issues": []
+      },
+      "research": {
+        "fingerprint": "acd0c8a97c91ddf579d7b44aefe8a62bb502ecb3be5361a8c8544c0eadadfa47",
+        "issues": []
+      },
+      "donor": {
+        "fingerprint": "5239e41c400e4c600337ed2bba2dc4be2de3ec51390fbf1b169fa34944f5b3d8",
+        "issues": []
+      },
+      "editor": {
+        "fingerprint": "a76f26661d5896c268096e50f5e7baa2accd1cbd9b35ed6579f1e30318e33534",
+        "issues": []
+      }
+    }
+  },
+  "newCheckReports": [],
+  "evidenceInventory": [
+    {
+      "path": "VANILLAJS/VANILLAJS/plan.json",
+      "bytes": 3937639,
+      "sha256": "e946fea507827de452ef3ed6979961f9235356edad4ccf9af818c64db60955c4"
+    },
+    {
+      "path": "VANILLAJS/VANILLAJS/dist/manifest.json",
+      "bytes": 214828,
+      "sha256": "2237c78ae9fe73df2f352c20341543acae2f7a75900c76ffe70d31783243d998"
+    },
+    {
+      "path": "VANILLAJS/VANILLAJS/ci-invariant-workload.json",
+      "bytes": 148764,
+      "sha256": "5d53b655643929fe458ad82f5c027787b374bab44d289ab98be8763b622b1953"
+    },
+    {
+      "path": "VANILLAJS/VANILLAJS/integer-evidence.json",
+      "bytes": 410,
+      "sha256": "dcf758808229f3e20a98aa9fca3696c9a27355190927f6ee2e54cdf9df6c84b4"
+    },
+    {
+      "path": "VANILLAJS/VANILLAJS/adaptive-query-workload.json",
+      "bytes": 6780,
+      "sha256": "85494fe0a30a776ecb29bb8df92a3ebfa5f14c324c3d5c8992d9525a77e94318"
+    },
+    {
+      "path": "VANILLAJS/VANILLAJS/navigation-workload.json",
+      "bytes": 2678,
+      "sha256": "c8658279be12bdab97441f8d852e0f68d3711aa75270f96fe36285be79fb6288"
+    },
+    {
+      "path": "VANILLAJS/VANILLAJS/navigation-pool-workload.json",
+      "bytes": 6498,
+      "sha256": "c5fe12177f74be746348b7f57bffd7ddd7bbc6e388acf9e458f5b0412586ac6d"
+    },
+    {
+      "path": "VANILLAJS/VANILLAJS/geometry-candidate-workload.json",
+      "bytes": 3428,
+      "sha256": "aea1cc5e63c951a73a2fb0eca78391c4381fb943b25216c651772dddd6e43855"
+    },
+    {
+      "path": "VANILLAJS/VANILLAJS/bloat-nexus-uff-workload.json",
+      "bytes": 6178,
+      "sha256": "188831a55e3ae78c4f2b9b63a7039b7fcd23937f1d0fa72b3e5599505ab9a1f2"
+    },
+    {
+      "path": "VANILLAJS/VANILLAJS/donor-upgrade-workload.json",
+      "bytes": 1812,
+      "sha256": "57cee926c63fbfbbfd6015c52668fb46d23bca92f376e77b5b713452b4a4ef69"
+    },
+    {
+      "path": "VANILLAJS/VANILLAJS/lab2d-evidence.json",
+      "bytes": 3514,
+      "sha256": "aef5306883f857ae9299636640e303145f57513a59c25fae5c62b84ab317f943"
+    },
+    {
+      "path": "VANILLAJS/VANILLAJS/geometry-layer2-workload.json",
+      "bytes": 2178,
+      "sha256": "42ac0edf147fb9c9eafcea28ec2182485691e50909ea475e63d6d5ff6c2a2258"
+    },
+    {
+      "path": "VANILLAJS/VANILLAJS/omi-evidence.json",
+      "bytes": 1474,
+      "sha256": "becabd57954c170397a896ffd086bcee5140ca2d92ab1a08384858dfa6162e73"
+    },
+    {
+      "path": "VANILLAJS/VANILLAJS/omi-machine-evidence.json",
+      "bytes": 799,
+      "sha256": "abca979bdad3c7a64261d393f188e3772be1d64faadb3515bd18490c7a15d640"
+    },
+    {
+      "path": "VANILLAJS/VANILLAJS/vault-evidence.json",
+      "bytes": 2980,
+      "sha256": "03b59322e40ab99eabad6e69dd195a86e9da2e5017c77a8dbbb4e84e82339eab"
+    },
+    {
+      "path": "VANILLAJS/VANILLAJS/opt-render-workload.json",
+      "bytes": 6290,
+      "sha256": "fcfad64c5464f6822989748780d48ca98ed8bdd5eccdcf47d4542e0b30a36028"
+    },
+    {
+      "path": "VANILLAJS/VANILLAJS/geometry-workload.json",
+      "bytes": 5500,
+      "sha256": "090b8985500d3bf1b8633184c62f8c0fd717783cef407948a6b8bd071654cccb"
+    },
+    {
+      "path": "VANILLAJS/VANILLAJS/geometry-batch-workload.json",
+      "bytes": 3119,
+      "sha256": "e1402c6f041945581246e942dceeadd09ede101a557c47db8a964fc51814a6b8"
+    }
+  ]
+}

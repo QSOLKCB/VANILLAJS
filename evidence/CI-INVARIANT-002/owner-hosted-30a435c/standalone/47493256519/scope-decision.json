@@ -1,0 +1,1571 @@
+{
+  "schema": "qsol.vanillajs.voidward-coverage-inference.v1",
+  "status": "REUSED",
+  "ok": true,
+  "required": true,
+  "scopeSatisfied": true,
+  "execute": false,
+  "executed": false,
+  "reused": true,
+  "cycles": 0,
+  "humanReview": false,
+  "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+  "authorityDigest": "d1d03bfd09968f5a81a3e124aed53ee897b09f60dfa314ec51bff14aef1b1733",
+  "ownerDirective": "THIRD-DIMENSION-OWNER-CONTROLLED-2026-12-05",
+  "workflow": ".github/workflows/voidward-focused.yml",
+  "job": "acceptance",
+  "scope": "SHARED_VERIFY_VOIDWARD_LAB_FUNCTIONAL_ASSERTIONS_V1",
+  "originalChecks": 15,
+  "newChecks": 0,
+  "inputContract": "COMPLETE_FLIGHT_PACKAGE_AND_EXECUTOR_V1",
+  "environmentScope": "HISTORICAL_PINNED",
+  "environment": {
+    "kind": "ORIGINAL_PINNED_RUNTIME",
+    "environment": {
+      "arch": "x64",
+      "browserManifestSHA256": "2cfd419f71ac6475d81e1301fa86c34cf2a2a6bae2a0da4b5a2b18310216b6bf",
+      "chromium": "156.0.8078.4",
+      "imageVersion": "20261116.376.1",
+      "locale": "default",
+      "node": "v22.23.5",
+      "platform": "linux",
+      "playwright": "1.64.0",
+      "renderer": "headless-swiftshader",
+      "timezone": "system"
+    },
+    "executionTarget": {
+      "nodeMajor": 22,
+      "playwright": "1.64.0",
+      "chromium": "156.0.8078.4",
+      "runnerOS": "ubuntu-24.04",
+      "arch": "x64",
+      "browserArgs": [
+        "--use-angle=swiftshader",
+        "--enable-unsafe-swiftshader"
+      ],
+      "customExecutable": false
+    }
+  },
+  "originalProducer": {
+    "repository": "QSOLKCB/VANILLAJS",
+    "workflow": ".github/workflows/flight-lab.yml",
+    "run": "45392966295",
+    "attempt": "1",
+    "sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+    "tree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+    "mergedPR": 158
+  },
+  "originalArtifact": {
+    "id": 14919539148,
+    "sha256": "c162b2f56f7370641ccfc70e154fd8eb9e1e08a73b8b452e7a6a2b030b25908f"
+  },
+  "originalReports": [
+    {
+      "member": "VANILLAJS/VANILLAJS/browser-artifacts/flight-shard-1-worlds/voidward/expansion-result.json",
+      "sha256": "0d387282fd8a31dd6dbe3dd9a0d000767853f3d49dfdbaf21e7acbad23cd6f59",
+      "identity": "636fb0f59632f3ef780d470c0b124e061b4429d4fe9dfd129cfb1060966299a5"
+    },
+    {
+      "member": "VANILLAJS/VANILLAJS/browser-artifacts/flight-shard-1-worlds/voidward/offline-diagnostics.json",
+      "sha256": "c6cebee0b723962d989c322404af34732485cf714492134ee97dcb5c2911a438",
+      "identity": "84698bdbba43cca03879a82230c6d7c596134557595da7771720f9fe14a22c76"
+    },
+    {
+      "member": "VANILLAJS/VANILLAJS/browser-artifacts/flight-shard-1-worlds/voidward/performance-raw.json",
+      "sha256": "7f769ca940a3b3c532b5a65c41d2b601097fd1dfba3387954db013a447377227",
+      "identity": "74861fde1b30eb066cdeb0dbf0a18e085cdfa131cd2fd0253705d577d500b8f6"
+    }
+  ],
+  "originalReport": {
+    "status": "PASS",
+    "checks": {
+      "all-campaign-empires": {
+        "status": "PASS",
+        "elapsedMs": 61520
+      },
+      "editor-handoff-transaction": {
+        "status": "PASS",
+        "elapsedMs": 2054
+      },
+      "player-orders": {
+        "status": "PASS",
+        "elapsedMs": 3234
+      },
+      "group-orders": {
+        "status": "PASS",
+        "elapsedMs": 864
+      },
+      "ship-refit-construction": {
+        "status": "PASS",
+        "elapsedMs": 1243
+      },
+      "diplomacy-combat": {
+        "status": "PASS",
+        "elapsedMs": 6426
+      },
+      "creator-roundtrip": {
+        "status": "PASS",
+        "elapsedMs": 11046
+      },
+      "legacy-save-migration": {
+        "status": "PASS",
+        "elapsedMs": 2225
+      },
+      "large-save-roundtrip": {
+        "status": "PASS",
+        "elapsedMs": 2893
+      },
+      "campaign-progress": {
+        "status": "PASS",
+        "elapsedMs": 670
+      },
+      "large-list-filtering": {
+        "status": "PASS",
+        "elapsedMs": 5601
+      },
+      "audio-preferences": {
+        "status": "PASS",
+        "elapsedMs": 1384
+      },
+      "keyboard-responsive-touch": {
+        "status": "PASS",
+        "elapsedMs": 8319
+      },
+      "offline": {
+        "status": "PASS",
+        "elapsedMs": 423
+      },
+      "render-parity-performance": {
+        "status": "PASS",
+        "elapsedMs": 7998
+      }
+    },
+    "environment": {
+      "node": "v22.23.5",
+      "browser": "156.0.8078.4"
+    },
+    "coverage": {
+      "touch": "emulated",
+      "manualGameplay": "scripted UI actions",
+      "listening": "not assessed",
+      "hardwareAcceleration": "reported by owner runner separately"
+    },
+    "campaigns": [
+      {
+        "campaign": "frontier",
+        "player": 0,
+        "turn": 2
+      },
+      {
+        "campaign": "machine-dawn",
+        "player": 0,
+        "turn": 2
+      },
+      {
+        "campaign": "grand-frontier",
+        "player": 0,
+        "turn": 2
+      },
+      {
+        "campaign": "grand-frontier",
+        "player": 1,
+        "turn": 2
+      },
+      {
+        "campaign": "grand-frontier",
+        "player": 2,
+        "turn": 2
+      },
+      {
+        "campaign": "fallen-gates",
+        "player": 0,
+        "turn": 2
+      },
+      {
+        "campaign": "fallen-gates",
+        "player": 1,
+        "turn": 2
+      },
+      {
+        "campaign": "fallen-gates",
+        "player": 2,
+        "turn": 2
+      },
+      {
+        "campaign": "outer-rim",
+        "player": 0,
+        "turn": 2
+      },
+      {
+        "campaign": "helix-accord",
+        "player": 0,
+        "turn": 2
+      },
+      {
+        "campaign": "helix-accord",
+        "player": 1,
+        "turn": 2
+      },
+      {
+        "campaign": "helix-accord",
+        "player": 2,
+        "turn": 2
+      },
+      {
+        "campaign": "emberwake",
+        "player": 0,
+        "turn": 2
+      },
+      {
+        "campaign": "emberwake",
+        "player": 1,
+        "turn": 2
+      },
+      {
+        "campaign": "emberwake",
+        "player": 2,
+        "turn": 2
+      },
+      {
+        "campaign": "glass-meridian",
+        "player": 0,
+        "turn": 2
+      },
+      {
+        "campaign": "glass-meridian",
+        "player": 1,
+        "turn": 2
+      },
+      {
+        "campaign": "glass-meridian",
+        "player": 2,
+        "turn": 2
+      }
+    ],
+    "largeSave": {
+      "status": "PASS",
+      "fixtureBytes": 2429209,
+      "workload": "Generated validated synthetic boundary fixture with populated report history; not a played campaign; no turns simulated in browser",
+      "timingMeaning": "Single Node monotonic wall-time sample per UI transfer, including Playwright protocol, import completion or download/read; not pure simulation time",
+      "fixtureImportMs": 406.70543999999063,
+      "uiExportDownloadMs": 115.155998000002,
+      "exportedBytes": 2429209,
+      "exportedFile": "large-save-export.json",
+      "uiExportReimportMs": 791.4793499999796,
+      "stateParity": "Every authoritative state field and every pack file compared after import, UI export and reimport from a different active campaign"
+    },
+    "chartLabels": {
+      "buttons": 32,
+      "visible": 17,
+      "crowded": 15,
+      "overlaps": [],
+      "accessibleNamesComplete": true
+    },
+    "audioSignal": {
+      "meters": 1,
+      "peak": 0.028453245759010315,
+      "meaning": "Nonzero signal on nodes connected to the real audio destination; no human listening claim."
+    },
+    "performance": [
+      {
+        "campaign": "machine-dawn",
+        "render": [
+          {
+            "width": 600,
+            "height": 420,
+            "referenceMs": [
+              0.5,
+              0.29999999998835847,
+              0.20000000001164153,
+              0.29999999998835847,
+              0.40000000002328306
+            ],
+            "productionMs": [
+              0.40000000002328306,
+              0.29999999998835847,
+              0.29999999998835847,
+              0.20000000001164153,
+              0.19999999995343387
+            ],
+            "strategy": "reference",
+            "cache": {
+              "entries": 0,
+              "bytes": 0,
+              "mode": "reference"
+            }
+          },
+          {
+            "width": 900,
+            "height": 620,
+            "referenceMs": [
+              0.5,
+              0.29999999998835847,
+              0.3999999999650754,
+              0.29999999998835847,
+              0.40000000002328306
+            ],
+            "productionMs": [
+              0.40000000002328306,
+              0.20000000001164153,
+              0.20000000001164153,
+              0.29999999998835847,
+              0.29999999998835847
+            ],
+            "strategy": "reference",
+            "cache": {
+              "entries": 0,
+              "bytes": 0,
+              "mode": "reference"
+            }
+          }
+        ],
+        "failures": [],
+        "parity": {
+          "status": "PASS",
+          "comparison": "all RGBA bytes; three planet palettes; two map sizes; zero tolerance"
+        },
+        "approximateHeap": {
+          "usedJSHeapSize": 64000000,
+          "totalJSHeapSize": 103000000
+        },
+        "saveBytes": 11009,
+        "domNodes": 256,
+        "canvasCount": 6,
+        "dpr": 1,
+        "gpuTrace": {
+          "status": "NOT_RUN"
+        },
+        "commandToTwoAnimationFramesMs": [
+          30.79999999998836,
+          31,
+          31.79999999998836,
+          26.900000000023283,
+          29.600000000034925
+        ],
+        "latencyMeaning": "DOM click capture to second animation frame; includes simulation, persistence and rendering, not input device latency"
+      },
+      {
+        "campaign": "grand-frontier",
+        "render": [
+          {
+            "width": 600,
+            "height": 420,
+            "referenceMs": [
+              0.5999999999767169,
+              0.3999999999650754,
+              0.5,
+              0.3999999999650754,
+              0.6999999999534339
+            ],
+            "productionMs": [
+              0.40000000002328306,
+              0.6000000000349246,
+              0.29999999998835847,
+              0.30000000004656613,
+              0.5
+            ],
+            "strategy": "reference",
+            "cache": {
+              "entries": 0,
+              "bytes": 0,
+              "mode": "reference"
+            }
+          },
+          {
+            "width": 900,
+            "height": 620,
+            "referenceMs": [
+              0.5999999999767169,
+              0.40000000002328306,
+              0.3999999999650754,
+              0.40000000002328306,
+              0.40000000002328306
+            ],
+            "productionMs": [
+              0.29999999998835847,
+              0.20000000001164153,
+              0.20000000001164153,
+              0.3999999999650754,
+              0.29999999998835847
+            ],
+            "strategy": "reference",
+            "cache": {
+              "entries": 0,
+              "bytes": 0,
+              "mode": "reference"
+            }
+          }
+        ],
+        "failures": [],
+        "parity": {
+          "status": "PASS",
+          "comparison": "all RGBA bytes; three planet palettes; two map sizes; zero tolerance"
+        },
+        "approximateHeap": {
+          "usedJSHeapSize": 64000000,
+          "totalJSHeapSize": 103000000
+        },
+        "saveBytes": 34849,
+        "domNodes": 264,
+        "canvasCount": 6,
+        "dpr": 1,
+        "gpuTrace": {
+          "status": "NOT_RUN"
+        },
+        "commandToTwoAnimationFramesMs": [
+          30.29999999998836,
+          33.70000000001164,
+          39.899999999965075,
+          30.70000000001164,
+          29.70000000001164
+        ],
+        "latencyMeaning": "DOM click capture to second animation frame; includes simulation, persistence and rendering, not input device latency"
+      }
+    ],
+    "pageErrors": [],
+    "httpFailures": [],
+    "externalRequests": [],
+    "finished": "2026-11-24T12:31:25.332Z"
+  },
+  "originalOfflineReport": {
+    "kind": "qsol.voidward.offline-boot-diagnostics.v1",
+    "status": "PASS",
+    "phase": "offline-end-turn",
+    "events": [
+      {
+        "elapsedMs": 64,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/index.html",
+        "type": "document"
+      },
+      {
+        "elapsedMs": 66,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/index.html",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 78,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/style.css",
+        "type": "stylesheet"
+      },
+      {
+        "elapsedMs": 78,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/app.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 82,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/style.css",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 86,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/app.js",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 86,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/content.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 86,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/core.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 86,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/save-codec.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 86,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/render.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 86,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/workshop.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 86,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/workbench-bridge.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 87,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/audio.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 87,
+        "kind": "request",
+        "path": "/VANILLAJS/offline/register.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 87,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/registry.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 87,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/games/shared/qsol-input.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 91,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/content.js",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 93,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/core.js",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 94,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/save-codec.js",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 95,
+        "kind": "request",
+        "path": "/VANILLAJS/modules/integer-math/index.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 95,
+        "kind": "request",
+        "path": "/VANILLAJS/modules/exact-rational/index.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 95,
+        "kind": "request",
+        "path": "/VANILLAJS/modules/exact-graph/index.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 95,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/render.js",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 96,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/galaxy/data/uff-demo.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 96,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/galaxy/uff-physics.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 96,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/galaxy/galaxy-core.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 96,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/gluball/gluball-core.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 96,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/offline-games/shared/surface-detail.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 97,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/workshop.js",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 99,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/audio.js",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 99,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/workbench-bridge.js",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 99,
+        "kind": "request",
+        "path": "/VANILLAJS/modules/mod-sdk/index.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 99,
+        "kind": "request",
+        "path": "/VANILLAJS/modules/math/index.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 99,
+        "kind": "request",
+        "path": "/VANILLAJS/modules/audio2d/index.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 99,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/sonification/APP/js/namespace.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 99,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/sonification/APP/js/math64.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 99,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/sonification/APP/js/synthesis.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 99,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/editor/asset-foundry.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 99,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/editor/model.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 99,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/editor/components.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 99,
+        "kind": "response",
+        "path": "/VANILLAJS/offline/register.js",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 99,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/registry.js",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 99,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/machine-dawn/hooks.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 99,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/games/shared/qsol-input.js",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 104,
+        "kind": "response",
+        "path": "/VANILLAJS/modules/integer-math/index.js",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 104,
+        "kind": "response",
+        "path": "/VANILLAJS/modules/exact-rational/index.js",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 105,
+        "kind": "response",
+        "path": "/VANILLAJS/modules/exact-graph/index.js",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 105,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/galaxy/data/uff-demo.js",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 106,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/galaxy/uff-physics.js",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 107,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/galaxy/galaxy-core.js",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 108,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/gluball/gluball-core.js",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 108,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/offline-games/shared/surface-detail.js",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 109,
+        "kind": "response",
+        "path": "/VANILLAJS/modules/mod-sdk/index.js",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 110,
+        "kind": "response",
+        "path": "/VANILLAJS/modules/math/index.js",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 111,
+        "kind": "response",
+        "path": "/VANILLAJS/modules/audio2d/index.js",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 111,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/sonification/APP/js/namespace.js",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 113,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/sonification/APP/js/math64.js",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 113,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/sonification/APP/js/synthesis.js",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 113,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/editor/asset-foundry.js",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 113,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/editor/components.js",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 113,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/editor/model.js",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 114,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/machine-dawn/hooks.js",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 115,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/arcade/js/audio.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 116,
+        "kind": "request",
+        "path": "/VANILLAJS/manifest.json",
+        "type": "fetch"
+      },
+      {
+        "elapsedMs": 120,
+        "kind": "requestfailed",
+        "path": "/VANILLAJS/manifest.json",
+        "urlHasSearch": false,
+        "errorText": "net::ERR_INTERNET_DISCONNECTED"
+      },
+      {
+        "elapsedMs": 120,
+        "kind": "console-error",
+        "message": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      },
+      {
+        "elapsedMs": 120,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/arcade/js/audio.js",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 125,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/campaign.txt",
+        "type": "fetch"
+      },
+      {
+        "elapsedMs": 125,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/rules.txt",
+        "type": "fetch"
+      },
+      {
+        "elapsedMs": 126,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/empire_names.txt",
+        "type": "fetch"
+      },
+      {
+        "elapsedMs": 126,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/empires.txt",
+        "type": "fetch"
+      },
+      {
+        "elapsedMs": 126,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/system_names.txt",
+        "type": "fetch"
+      },
+      {
+        "elapsedMs": 126,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/planet_names.txt",
+        "type": "fetch"
+      },
+      {
+        "elapsedMs": 127,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/planet_types.txt",
+        "type": "fetch"
+      },
+      {
+        "elapsedMs": 127,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/hulls.txt",
+        "type": "fetch"
+      },
+      {
+        "elapsedMs": 128,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/components.txt",
+        "type": "fetch"
+      },
+      {
+        "elapsedMs": 128,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/ships.txt",
+        "type": "fetch"
+      },
+      {
+        "elapsedMs": 128,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/buildings.txt",
+        "type": "fetch"
+      },
+      {
+        "elapsedMs": 129,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/research.txt",
+        "type": "fetch"
+      },
+      {
+        "elapsedMs": 129,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/map.txt",
+        "type": "fetch"
+      },
+      {
+        "elapsedMs": 129,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/music.txt",
+        "type": "fetch"
+      },
+      {
+        "elapsedMs": 129,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/campaign.txt",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 138,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/rules.txt",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 138,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/empire_names.txt",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 138,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/empires.txt",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 138,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/system_names.txt",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 138,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/planet_names.txt",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 138,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/planet_types.txt",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 139,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/hulls.txt",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 139,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/components.txt",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 139,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/ships.txt",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 139,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/buildings.txt",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 139,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/research.txt",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 140,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/map.txt",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 140,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/music.txt",
+        "status": 200,
+        "fromServiceWorker": true
+      }
+    ],
+    "firstEvents": [
+      {
+        "elapsedMs": 64,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/index.html",
+        "type": "document"
+      },
+      {
+        "elapsedMs": 66,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/index.html",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 78,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/style.css",
+        "type": "stylesheet"
+      },
+      {
+        "elapsedMs": 78,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/app.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 82,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/style.css",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 86,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/app.js",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 86,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/content.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 86,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/core.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 86,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/save-codec.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 86,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/render.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 86,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/workshop.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 86,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/workbench-bridge.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 87,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/audio.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 87,
+        "kind": "request",
+        "path": "/VANILLAJS/offline/register.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 87,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/registry.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 87,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/games/shared/qsol-input.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 91,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/content.js",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 93,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/core.js",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 94,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/save-codec.js",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 95,
+        "kind": "request",
+        "path": "/VANILLAJS/modules/integer-math/index.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 95,
+        "kind": "request",
+        "path": "/VANILLAJS/modules/exact-rational/index.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 95,
+        "kind": "request",
+        "path": "/VANILLAJS/modules/exact-graph/index.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 95,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/render.js",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 96,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/galaxy/data/uff-demo.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 96,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/galaxy/uff-physics.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 96,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/galaxy/galaxy-core.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 96,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/gluball/gluball-core.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 96,
+        "kind": "request",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/offline-games/shared/surface-detail.js",
+        "type": "script"
+      },
+      {
+        "elapsedMs": 97,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/workshop.js",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 99,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/audio.js",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 99,
+        "kind": "response",
+        "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/workbench-bridge.js",
+        "status": 200,
+        "fromServiceWorker": true
+      },
+      {
+        "elapsedMs": 99,
+        "kind": "request",
+        "path": "/VANILLAJS/modules/mod-sdk/index.js",
+        "type": "script"
+      }
+    ],
+    "discardedEvents": 0,
+    "before": {
+      "readyState": "complete",
+      "appLoading": false,
+      "hookReady": true,
+      "turn": 2,
+      "controllerPath": "/VANILLAJS/service-worker.js",
+      "activeWorkerPath": "/VANILLAJS/service-worker.js",
+      "activeWorkerState": "activated",
+      "cacheCount": 1,
+      "cacheNames": [
+        "qsol-vanillajs:http://127.0.0.1:33563/VANILLAJS/:b734e99384a05a0b89bb27e6f8468ab1c17606bb278791734a89afa03d220c1c"
+      ]
+    },
+    "cacheAdmission": {
+      "found": true,
+      "expected": 1106,
+      "present": 1106,
+      "missing": [],
+      "missingCount": 0
+    },
+    "expectedTurn": 2,
+    "after": {
+      "readyState": "complete",
+      "appLoading": false,
+      "hookReady": true,
+      "turn": 3,
+      "controllerPath": "/VANILLAJS/service-worker.js",
+      "activeWorkerPath": "/VANILLAJS/service-worker.js",
+      "activeWorkerState": "activated",
+      "cacheCount": 1,
+      "cacheNames": [
+        "qsol-vanillajs:http://127.0.0.1:33563/VANILLAJS/:b734e99384a05a0b89bb27e6f8468ab1c17606bb278791734a89afa03d220c1c"
+      ]
+    },
+    "elapsedMs": 419
+  },
+  "originalPerformance": {
+    "status": "ARCHIVAL",
+    "observations": [
+      {
+        "campaign": "machine-dawn",
+        "render": [
+          {
+            "width": 600,
+            "height": 420,
+            "referenceMs": [
+              0.5,
+              0.29999999998835847,
+              0.20000000001164153,
+              0.29999999998835847,
+              0.40000000002328306
+            ],
+            "productionMs": [
+              0.40000000002328306,
+              0.29999999998835847,
+              0.29999999998835847,
+              0.20000000001164153,
+              0.19999999995343387
+            ],
+            "strategy": "reference",
+            "cache": {
+              "entries": 0,
+              "bytes": 0,
+              "mode": "reference"
+            }
+          },
+          {
+            "width": 900,
+            "height": 620,
+            "referenceMs": [
+              0.5,
+              0.29999999998835847,
+              0.3999999999650754,
+              0.29999999998835847,
+              0.40000000002328306
+            ],
+            "productionMs": [
+              0.40000000002328306,
+              0.20000000001164153,
+              0.20000000001164153,
+              0.29999999998835847,
+              0.29999999998835847
+            ],
+            "strategy": "reference",
+            "cache": {
+              "entries": 0,
+              "bytes": 0,
+              "mode": "reference"
+            }
+          }
+        ],
+        "failures": [],
+        "parity": {
+          "status": "PASS",
+          "comparison": "all RGBA bytes; three planet palettes; two map sizes; zero tolerance"
+        },
+        "approximateHeap": {
+          "usedJSHeapSize": 64000000,
+          "totalJSHeapSize": 103000000
+        },
+        "saveBytes": 11009,
+        "domNodes": 256,
+        "canvasCount": 6,
+        "dpr": 1,
+        "gpuTrace": {
+          "status": "NOT_RUN"
+        },
+        "commandToTwoAnimationFramesMs": [
+          30.79999999998836,
+          31,
+          31.79999999998836,
+          26.900000000023283,
+          29.600000000034925
+        ],
+        "latencyMeaning": "DOM click capture to second animation frame; includes simulation, persistence and rendering, not input device latency"
+      },
+      {
+        "campaign": "grand-frontier",
+        "render": [
+          {
+            "width": 600,
+            "height": 420,
+            "referenceMs": [
+              0.5999999999767169,
+              0.3999999999650754,
+              0.5,
+              0.3999999999650754,
+              0.6999999999534339
+            ],
+            "productionMs": [
+              0.40000000002328306,
+              0.6000000000349246,
+              0.29999999998835847,
+              0.30000000004656613,
+              0.5
+            ],
+            "strategy": "reference",
+            "cache": {
+              "entries": 0,
+              "bytes": 0,
+              "mode": "reference"
+            }
+          },
+          {
+            "width": 900,
+            "height": 620,
+            "referenceMs": [
+              0.5999999999767169,
+              0.40000000002328306,
+              0.3999999999650754,
+              0.40000000002328306,
+              0.40000000002328306
+            ],
+            "productionMs": [
+              0.29999999998835847,
+              0.20000000001164153,
+              0.20000000001164153,
+              0.3999999999650754,
+              0.29999999998835847
+            ],
+            "strategy": "reference",
+            "cache": {
+              "entries": 0,
+              "bytes": 0,
+              "mode": "reference"
+            }
+          }
+        ],
+        "failures": [],
+        "parity": {
+          "status": "PASS",
+          "comparison": "all RGBA bytes; three planet palettes; two map sizes; zero tolerance"
+        },
+        "approximateHeap": {
+          "usedJSHeapSize": 64000000,
+          "totalJSHeapSize": 103000000
+        },
+        "saveBytes": 34849,
+        "domNodes": 264,
+        "canvasCount": 6,
+        "dpr": 1,
+        "gpuTrace": {
+          "status": "NOT_RUN"
+        },
+        "commandToTwoAnimationFramesMs": [
+          30.29999999998836,
+          33.70000000001164,
+          39.899999999965075,
+          30.70000000001164,
+          29.70000000001164
+        ],
+        "latencyMeaning": "DOM click capture to second animation frame; includes simulation, persistence and rendering, not input device latency"
+      }
+    ]
+  },
+  "flightAdmission": {
+    "kind": "qsol.vanillajs.owner-flight-inference.v1",
+    "status": "REUSED",
+    "reuse": true,
+    "executed": false,
+    "newCycles": 0,
+    "newChecks": 0,
+    "originalChecks": 52,
+    "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+    "humanReview": false,
+    "ownerDirective": "THIRD-DIMENSION-OWNER-CONTROLLED-2026-12-05",
+    "producer": {
+      "repository": "QSOLKCB/VANILLAJS",
+      "workflow": ".github/workflows/flight-lab.yml",
+      "run": "45392966295",
+      "attempt": "1",
+      "sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+      "tree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+      "mergedPR": 158
+    },
+    "authorityDigest": "d1d03bfd09968f5a81a3e124aed53ee897b09f60dfa314ec51bff14aef1b1733",
+    "domain": {
+      "kind": "ORIGINAL_PINNED_RUNTIME",
+      "environment": {
+        "arch": "x64",
+        "browserManifestSHA256": "2cfd419f71ac6475d81e1301fa86c34cf2a2a6bae2a0da4b5a2b18310216b6bf",
+        "chromium": "156.0.8078.4",
+        "imageVersion": "20261116.376.1",
+        "locale": "default",
+        "node": "v22.23.5",
+        "platform": "linux",
+        "playwright": "1.64.0",
+        "renderer": "headless-swiftshader",
+        "timezone": "system"
+      },
+      "executionTarget": {
+        "nodeMajor": 22,
+        "playwright": "1.64.0",
+        "chromium": "156.0.8078.4",
+        "runnerOS": "ubuntu-24.04",
+        "arch": "x64",
+        "browserArgs": [
+          "--use-angle=swiftshader",
+          "--enable-unsafe-swiftshader"
+        ],
+        "customExecutable": false
+      }
+    },
+    "artifacts": [
+      {
+        "id": 14919427452,
+        "sha256": "197b6b0d6179684d42b929e7eb16fffb931cb0918cd575b3a5cb5d35c301b797"
+      },
+      {
+        "id": 14919539148,
+        "sha256": "c162b2f56f7370641ccfc70e154fd8eb9e1e08a73b8b452e7a6a2b030b25908f"
+      }
+    ],
+    "fingerprints": {
+      "home": "adf30629a33d988065e5e52e3da87f1f595fc4b60a519948ebed38589dedd9af",
+      "render": "521a34741fe99592cb87b256a6e4e116a257200dd9a663f51fe8c2b073279a4b",
+      "play": "fd2e0c84eaa4abe03ab2f4152cdf57c9ad56ba7965dfd4ec87b0561174a5815e",
+      "worlds": "f980da0af1343530eb8d8b0d1c361b0b513e06cd19f10efb243d32923ae4f7a3",
+      "research": "acd0c8a97c91ddf579d7b44aefe8a62bb502ecb3be5361a8c8544c0eadadfa47",
+      "donor": "5239e41c400e4c600337ed2bba2dc4be2de3ec51390fbf1b169fa34944f5b3d8",
+      "editor": "a76f26661d5896c268096e50f5e7baa2accd1cbd9b35ed6579f1e30318e33534"
+    },
+    "limitations": [
+      "Original execution predates current branch protection and has no independent human approval.",
+      "No original reusable execution receipt was published; this is separately authorized inference from complete original reports.",
+      "Original timings remain archival; no present-day performance or environment observation is claimed.",
+      "Conditional scope is ORIGINAL_PINNED_RUNTIME; any changed requested execution domain rejects."
+    ],
+    "reason": "Owner-admitted original execution: exact package, executor, complete checks and declared historical runtime match; no new execution.",
+    "admissionRecordSHA256": "e0c6d2fea52665c6f620559038211d184dd9285c1f8096c7a7887cbbb0bf16c2",
+    "liveArtifactObservations": [
+      {
+        "artifact": 14919427452,
+        "status": "LIVE METADATA MATCH"
+      },
+      {
+        "artifact": 14919539148,
+        "status": "LIVE METADATA MATCH"
+      }
+    ]
+  },
+  "bridge": {
+    "origin": "/VANILLAJS/ on a fresh 127.0.0.1 port",
+    "browser": "Dedicated child Chromium; headless SwiftShader; no caller context reused",
+    "context": {
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "reducedMotion": "reduce",
+      "acceptDownloads": true
+    },
+    "options": {
+      "launchOptions": "same default",
+      "traceGPU": false,
+      "originalOut": "browser-artifacts/voidward",
+      "focusedOut": "browser-artifacts/voidward-focused"
+    },
+    "out": "Write-only artifacts; downloads read Playwright temporary paths and fixtures read exact source/package files",
+    "serviceWorker": "Real service worker; entire package and manifest byte-equal, including all 1106 precached members",
+    "responseProjection": "Equal bytes/status for package members; equal MIME for consumed HTML/JS/CSS/JSON/TXT; unasserted favicon and unused precache MIME excluded"
+  },
+  "limitations": [
+    "The 15 original shared-function assertions are consolidated; the focused wrapper did not execute in this inference.",
+    "Standalone HTTP error bodies, nonfunctional MIME differences, output-directory availability and focused console formatting are NOT RUN browser observations outside this shared assertion scope.",
+    "Original timings, memory, screenshots and scheduling observations remain ARCHIVAL; no current-host performance, GPU or pixel claim.",
+    "Any package inventory/byte, executor closure, requested target, wrapper, function or admission policy change requires requalification."
+  ],
+  "standaloneWrapper": {
+    "status": "NOT RUN",
+    "executed": false,
+    "cycles": 0
+  },
+  "reason": "Owner-admitted Flight execution covers the identical shared VOIDWARD functional assertions; no new focused browser execution"
+}

@@ -1,0 +1,57 @@
+{
+  "schema": "qsol.vanillajs.historical-workload-decision.v1",
+  "status": "REUSED",
+  "execute": false,
+  "reused": true,
+  "archival": false,
+  "required": true,
+  "scopeSatisfied": true,
+  "executed": false,
+  "cycles": 0,
+  "humanReview": false,
+  "reason": "Owner-admitted unchanged closed package subset and host inputs in the original execution domain",
+  "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+  "environmentScope": "HISTORICAL_PINNED",
+  "environment": {
+    "node": "v22.23.5",
+    "chromium": "156.0.8078.4",
+    "playwright": "1.64.0",
+    "runnerImage": "ubuntu-24.04/20261116.376.1",
+    "platform": "linux",
+    "architecture": "x64",
+    "browserContext": "exact original harness flags; serviceWorkers block; no offline registration or global manifest requests",
+    "graphicsBackendObservation": "original declared Canvas2D or ANGLE SwiftShader, not native GPU qualification"
+  },
+  "originalProducer": {
+    "repository": "QSOLKCB/VANILLAJS",
+    "run": 45068806399,
+    "attempt": 1,
+    "sha": "e1bbcab0e67ebd1739d7a306f0b3fc01850dda10",
+    "tree": "ee9f7e103ff43aeea67a29f77033ec94ac087c5c",
+    "runHeadSHA": "82410676f611d007441b555ea828b38430ce4aa3",
+    "integratedSHA": "9d95d74b355ec17add32db0b55f0f71130f9c004",
+    "integratedTree": "ee9f7e103ff43aeea67a29f77033ec94ac087c5c",
+    "event": "pull_request",
+    "branch": "feat/copper-001-raster-conductor",
+    "mergedPR": 155
+  },
+  "originalArtifact": {
+    "id": 14772362726,
+    "digest": "sha256:3ee333341bab69045f57812b64df2d0e37e48feb9000d9e3e619a747196328a9"
+  },
+  "originalReport": {
+    "path": "fx-pipe-evidence/fx-pipe-001.json",
+    "sha256": "0c35058acbcfdd42a6700f1c45e1773b4ede434daf1f276aa640f5f4e1a2e88e"
+  },
+  "artifactRetention": "qsol.vanillajs.owner-preserved-artifact.v1",
+  "inputContract": "PINNED_CLOSED_PACKAGE_SUBSET_V1",
+  "performance": "ARCHIVAL; no current timings, native GPU claim or fresh browser PASS",
+  "limitations": [
+    "Explicit owner admission of a historical PR execution; never ordinary main receipt authority or independent human approval.",
+    "Authenticated PR155 integration has the identical full Git tree to the original synthetic tested merge; source commit identities remain distinct.",
+    "Runtime roots are copied unchanged by original build; current packaged bytes and closed dependencies checked independently. Workers blocked, no manifest reads.",
+    "Original timings and pixels remain archival; reuse applies only in declared original runtime domain; zero new browser execution."
+  ],
+  "workflow": ".github/workflows/fx-pipe-001.yml",
+  "job": "fx-pipe-001"
+}

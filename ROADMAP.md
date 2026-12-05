@@ -192,8 +192,8 @@ historical execution from this change's results. Evidence and proofs stay intact
 ## Third Dimension programme — implementation pending qualification
 
 Dependency order: CI-INVARIANT-002 → BUN-002 → INTEROP-001 → ASSET-001 →
-ANIM-001 / MATERIAL-002 → PROC-001. The current candidate implements part of the
-first milestone only. [Recovery record](docs/THIRD-DIMENSION-RECOVERY.md) records
+ANIM-001 / MATERIAL-002 → PROC-001. The first milestone is implemented and hosted-qualified in PR159. BUN-002 is
+next; the remaining five milestones are not yet implemented. [Recovery record](docs/THIRD-DIMENSION-RECOVERY.md) records
 exact boundaries and outstanding work. No future API in this programme exists
 until its own implementation and acceptance evidence is published.
 

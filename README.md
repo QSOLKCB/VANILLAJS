@@ -66,7 +66,8 @@ The private package and catalogue `1.0.0` fields are historical metadata.
 adds owner-controlled authority, explicit historical admission and dependency
 closure checks. Human approvals are optional under the stronger review policy;
 owner-admitted reuse preserves original producer identities and reports zero new
-browser cycles. Hosted qualification remains in progress.
+browser cycles. Hosted PR1 qualification passed; the three explicitly authorized
+ALIEN/Racing/Dreamline checks executed successfully.
 The six-part engine programme is incomplete; no Three.js or new asset pipeline
 is included in this candidate.
 

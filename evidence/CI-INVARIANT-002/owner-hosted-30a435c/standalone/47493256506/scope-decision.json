@@ -1,0 +1,42 @@
+{
+  "schema": "qsol.vanillajs.historical-workload-decision.v1",
+  "status": "ARCHIVAL",
+  "execute": false,
+  "reused": false,
+  "archival": true,
+  "required": false,
+  "scopeSatisfied": true,
+  "executed": false,
+  "cycles": 0,
+  "humanReview": false,
+  "reason": "Preserved original measurement integrity and provenance verified; no current observation or functional PASS",
+  "originalProducer": {
+    "repository": "QSOLKCB/VANILLAJS",
+    "run": 45045601468,
+    "attempt": 1,
+    "runHeadSHA": "aa9d0a2c6f69f5158781a140031ac3d8ffaf1646",
+    "sha": "c0036204e95b876e2e14ad6169ed501bb61012dd",
+    "tree": "cb098d88ce045b58dd1ce4c2a0fff66de8374158",
+    "event": "pull_request",
+    "branch": "feat/gc-profile-001-allocation-observatory"
+  },
+  "originalArtifact": {
+    "id": 14763209307,
+    "digest": "sha256:42c72957a3e3a3690ac3bcec5bfd69184ce29a0122292031af6decc3704ff59d"
+  },
+  "originalReport": {
+    "path": "gc-profile-evidence/gc-profile-001.json",
+    "sha256": "5b947830e1c3e64d860242faff6bcee931aea8cfdbd3dca416e50d1980a1b638"
+  },
+  "originalReportStatus": "OBSERVATIONS",
+  "performance": "ARCHIVAL; raw distributions refer only to the original execution",
+  "limitations": [
+    "Original successful PR measurement is archival only; no current-source reuse or main-execution claim.",
+    "Actual synthetic merge checkout is distinct from API PR-head metadata.",
+    "Timings and raw distributions remain tied to original environment; no current native GPU claim.",
+    "Current research-tool validity and new performance claims retain their separate targeted qualification obligations.",
+    "Separately named preserved-artifact admission binds exact original ZIP and sealed original nonexpired API metadata; expiry or later 404 of the remote artifact does not create a new execution. Unpinned or missing bytes remain unqualified."
+  ],
+  "workflow": ".github/workflows/gc-profile-001.yml",
+  "job": "allocation-observatory"
+}
