@@ -99,3 +99,8 @@ qualification work, collect authority-only CI results and preserve exact blocker
 Do not create empty PR2–PR6 or claim six delivered implementations. No merges,
 release/tag changes or policy changes. Independent approval and owner acceptance
 remain outstanding. Browser reruns require the owner's applicable authorization.
+
+Implementation committed as `fcb0bf0e062d3909f23653d7e336dee721a956df`, tree `fbb423d791965b5d838e5dcb0ab6bca4766493b3`. The exact
+changed-file inventory is `evidence/CI-INVARIANT-002/implementation-boundary.json`.
+Subsequent recovery/evidence-only commits do not change this implementation
+identity; final PR candidate SHA/tree is recorded in the PR description.
