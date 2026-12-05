@@ -2,6 +2,7 @@
 // Owner-pinned historical admission only. No browser, cache lookup, execution
 // receipt creation, or discovery of arbitrary PR-produced artifacts occurs here.
 import assert from 'node:assert/strict';
+import {readBunHistoricalBridge,projectBunHistoricalRows,BUN_BRIDGE_DOMAIN} from './bun-historical-bridge.mjs';
 import {readFile,lstat,readdir,writeFile,appendFile,mkdir} from 'node:fs/promises';
 import {resolve,join,relative,dirname,isAbsolute} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -221,8 +222,11 @@ async function retainedArtifactMetadata(api,prefix,entry,original){
 
 export async function historicalWorkloadAdmission({root,entry,api,authority,requestedEnvironment=entry?.environment,now=Date.now()}={}){
   need(root&&entry&&typeof api==='function','root, pinned admission and metadata API required');
-  const currentTargetBindings=[];
+  let currentTargetBindings=[];
   for(const row of targetBindings(entry.targetBindings))currentTargetBindings.push({path:row.path,sha256:hash(await regular(root,row.path))});
+  const workflow=(await regular(root,entry.workflow)).toString();
+  const sourceBridge=workflow.includes("bun-version: '1.4.5'")?await readBunHistoricalBridge({root,workflow:entry.workflow,originalEnvironment:requestedEnvironment}):undefined;
+  if(sourceBridge)currentTargetBindings=projectBunHistoricalRows(sourceBridge,currentTargetBindings);
   const targetEnvironmentOverrides=Object.fromEntries(TARGET_OVERRIDES.filter(key=>process.env[key]!==undefined).map(key=>[key,process.env[key]]));
   const metadata=JSON.parse(await sealed(root,entry.metadata,2*1024*1024));
   const originalPR=JSON.parse(await sealed(root,entry.mergedPRMetadata,2*1024*1024));
@@ -249,22 +253,24 @@ export async function historicalWorkloadAdmission({root,entry,api,authority,requ
   need(hash(producerWorkflow)===entry.execution.originalWorkflowSHA256&&producerWorkflow.toString('utf8').includes('node '+entry.harness),'original workflow invocation differs');
   const originalTree=git('rev-parse',p.sha+'^{tree}').toString().trim();
   const integratedTree=p.event==='pull_request'?git('rev-parse',p.integratedSHA+'^{tree}').toString().trim():originalTree;
-  const originalSources=[],currentSources=[];
+  const originalSources=[];let currentSources=[];
   for(const row of sourceBindings(entry.sourceBindings,'admitted')){
     const old=git('show',p.sha+':'+row.path),current=await regular(root,row.path);
     originalSources.push({path:row.path,sha256:hash(old),gitBlob:gitBlob(old)});
     currentSources.push({path:row.path,sha256:hash(current),gitBlob:gitBlob(current)});
   }
+  if(sourceBridge)currentSources=projectBunHistoricalRows(sourceBridge,currentSources);
   let currentManifest,smallInputs,smallReportValidator;
   if(entry.inputContract==='PINNED_CLOSED_PACKAGE_SUBSET_V1'){
     const small=await import('./ci-small-workload-admission.mjs');
-    smallInputs=await small.qualifySmallInputs({entry,root,producerSHA:p.sha,report:reported.json,requestedEnvironment});
+    smallInputs=await small.qualifySmallInputs({entry,root,producerSHA:p.sha,report:reported.json,requestedEnvironment,sourceBridge});
     smallReportValidator=small.qualifySmallReport;
   }else currentManifest=await readVerifiedPackage(root);
   authority??=await auditAuthority(api,{model:OWNER_CONTROLLED_MODEL});
-  return qualifyHistoricalWorkload({entry,run,job,artifact,report:reported.json,reportSHA256:reported.sha256,
+  const result=qualifyHistoricalWorkload({entry,run,job,artifact,report:reported.json,reportSHA256:reported.sha256,
     archiveSHA256:contents.archiveSHA256,originalManifest:original?.json,currentManifest,originalSources,currentSources,
     originalTree,integratedTree,mergedPR:pr,requestedEnvironment,authority,originalArtifact,smallInputs,smallReportValidator,currentTargetBindings,targetEnvironmentOverrides,now});
+  return sourceBridge?{...result,sourceBridge,environmentScope:BUN_BRIDGE_DOMAIN}:result;
 }
 
 export async function archivalMeasurementAdmission({root,entry,api,now=Date.now()}={}){

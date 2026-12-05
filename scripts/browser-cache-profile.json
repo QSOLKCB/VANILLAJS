@@ -117,7 +117,11 @@
     "scripts/browser-owner-admission.mjs",
     "scripts/read-flight-owner-archive.py",
     "scripts/owner-evidence-admissions.json",
-    "scripts/js-runtime.mjs"
+    "scripts/js-runtime.mjs",
+    "scripts/bun-historical-bridge.mjs",
+    "scripts/bun-historical-bridge.json",
+    "scripts/browser-tooling.py",
+    "scripts/browser-tooling-pins.json"
   ],
   "auditedHarnesses": {
     "scripts/browser-tutorial.js": "c57104e045f7e84b49e396084659d01a36ea78567424a5d73d081a7976309173",

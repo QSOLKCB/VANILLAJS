@@ -14,7 +14,7 @@
     },
     ".github/workflows/flight-lab.yml": {
       "historicalSHA256": "104b7bdc9956fa1c6ac93d99600a8a1e655bdeab69e5aa0c7a22785d98c9371f",
-      "candidateSHA256": "645e09b63f482d12141db2041c1f8e20fee0585c518d47fc38b1521e8413e9ab"
+      "candidateSHA256": "4d24ffa46647f97f0560389800e7b88b24411fe3a4dae7739562eb2903f81198"
     },
     ".github/workflows/q16-formal.yml": {
       "historicalSHA256": "7bc3e6b4043c6d5c140996e78abdf6c6b3520cd49d22c3bd1fa66957ece05b71",

@@ -1,3 +1,40 @@
+# BUN-002 historical inference implementation boundary
+
+Branch `codex/bun-002`, worktree `/home/trent/VANILLAJS-bun`. Previous coherent
+checkpoint `5c9c253f98d9b17503def60064d383fb65dea9c8`, tree
+`97aae2afd6984d22c644d9ac09b10cbaab5afd12`. A second coherent commit now adds
+the explicit original-Node source inference bridge, retaining separate Bun
+orchestration observations. No old receipt is relabeled as Bun execution.
+
+132 targeted tests passed;21 actual source/package admissions qualified with
+synthetic authority clearly marked, zero browser cycles, and seven complete
+closure profiles with zero issues. Manifest SHA256
+`8f85477109adfad3819d56cc12cbda5b5aa200827870bc65bf0ab5b5f6bfa5dc`.
+Original historical registries are unchanged. Explicit automatic-miss guards
+stop Flight/Endurance before provisioning; manual main full-run remains.
+Capsule helper/manifest closure added; four targeted JS tests including the
+original22 Python capsule tests passed. Checkpoint capsule1995members integrity
+passed, SHA25647d86afc028174eaed6aca7645d11760dfd3adaf9c996335a90b4338e1f86d63;
+that capsule refers to5c9c253, not the forthcoming second commit.
+
+Next: complete full original inventory from the new committed candidate under
+bounded PATH `/tmp/vanillajs-bun-node-free-d1kgn2__` (no node/npm/npx), preserve
+all results externally before evidence delivery, rebuild exact candidate
+capsule, verify packaged output and source, then create stacked BUN draft PR.
+Three existing checks (ALIEN/Racing/Dreamline) remain blocked on owner promotion
+of PR159 before its fresh PR evidence can be considered merged-source authority.
+No automatic historical execution or unmerged-PR cache admission is permitted.
+PR2 qualification is not yet complete; no new PR has been published.
+
+PR3 preparation now lives in `/home/trent/VANILLAJS-interop`, branch
+`codex/interop-001` based on5c9c253. Rebase onto final BUN prerequisite before
+publication. Three r182 vendor and adapter CPU tests exist there, with a native
+fixture/lab in progress; no PR3 browser acceptance is claimed. Asset/procedural
+prototypes are isolated under `/tmp/vanillajs-asset-implementation` and
+`/tmp/vanillajs-proc-implementation` and must not enter BUN or INTEROP commits.
+
+---
+
 # Active BUN-002 continuation — 5 December 2026
 
 Working repository: `/home/trent/VANILLAJS-bun`, branch `codex/bun-002`, stacked

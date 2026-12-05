@@ -207,6 +207,12 @@ jobs:
         run: |
           echo 'Browser NOT RUN (0 workload cycles): authority permits only pinned evidence evaluation and historical admission failed; browser provisioning is not authorized.' | tee -a "$GITHUB_STEP_SUMMARY"
           exit 1
+      - name: Require explicit execution scope before browser provisioning
+        id: explicit-execution-scope
+        if: steps.historical.outputs.reused != 'true' && !(github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.full_browser == true)
+        run: |
+          echo 'Browser NOT RUN (0 workload cycles): historical qualification is unresolved; only explicit main full-run dispatch authorizes this workload.' | tee -a "$GITHUB_STEP_SUMMARY"
+          exit 1
       - uses: ./.github/actions/flight-tooling
         if: steps.historical.outputs.reused != 'true'
       - name: Authenticate previous main executions and plan the browser work once

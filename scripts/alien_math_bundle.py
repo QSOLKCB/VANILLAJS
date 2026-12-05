@@ -38,7 +38,8 @@ LIVE_TOOLING_PATHS = LIVE_TOOLING_SCOPES['qsol.alien-math-006.live-tooling.v3']
 # when present in the selected Git revision; never discover arbitrary tooling.
 OPTIONAL_EXTRA = ('scripts/browser-producer-review.mjs', 'scripts/browser-owner-admission.mjs',
                   'scripts/public-documents.mjs', 'scripts/public-documents.json',
-                  'scripts/js-runtime.mjs', 'scripts/js-syntax.mjs', '.bun-version')
+                  'scripts/js-runtime.mjs', 'scripts/js-syntax.mjs', '.bun-version',
+                  'scripts/bun-historical-bridge.mjs', 'scripts/bun-historical-bridge.json')
 PUBLIC = ('modules/', 'demos/', 'api/', 'offline/')
 EXTRA = (
     'LICENSE', 'NOTICE', 'AGENTS.md', 'README.md', 'ROADMAP.md', 'MODULES.json',

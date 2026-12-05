@@ -8,6 +8,7 @@ import {createHash} from 'node:crypto';
 import {hash,gitBlob,identity} from './browser-dependencies.mjs';
 import {SUITES,SHARDS,CHECKS,selectedChecks} from './browser-shards.mjs';
 import {OWNER_CONTROLLED_MODEL} from './browser-producer-review.mjs';
+import {readBunHistoricalBridge,projectBunHistoricalRows,projectBunHistoricalText,assertHistoricalSourceDomain,BUN_BRIDGE_DOMAIN} from './bun-historical-bridge.mjs';
 export const OWNER_ADMISSION_KIND='qsol.vanillajs.owner-flight-inference.v1';
 export const OWNER_ADMISSION_REGISTRY='scripts/owner-evidence-admissions.json';
 const sha=/^[a-f0-9]{64}$/,git=/^[a-f0-9]{40}$/;
@@ -30,6 +31,11 @@ export async function declaredFlightDomain(root=resolve(import.meta.dirname,'..'
   const row=await readFlightOwnerAdmission(root);
   assert.ok(!environment.PLAYWRIGHT_CHROMIUM_EXECUTABLE,'custom Chromium changes the declared domain');
   assert.ok(!environment.TZ||environment.TZ===row.environment.timezone,'timezone override changes the declared domain');
+  const currentWorkflow=(await file(root,'.github/workflows/flight-lab.yml')).toString();
+  if(currentWorkflow.includes("bun-version: '1.4.5'")){
+    const sourceBridge=await readBunHistoricalBridge({root,workflow:row.producer.workflow,originalEnvironment:row.environment,environment});
+    return {kind:BUN_BRIDGE_DOMAIN,environment:structuredClone(row.environment),executionTarget:structuredClone(row.executionTarget),sourceBridge};
+  }
   for(const path of ['.github/actions/flight-tooling/action.yml','scripts/flight-browser-preflight.mjs']){
     const pin=row.executorSources.find(p=>p.path===path);assert.ok(pin,'missing tooling declaration pin');await pinned(root,pin);
   }
@@ -72,7 +78,7 @@ export function qualifyFlightHistorical({record,archive,metadata,proof,currentPa
   assert.equal(record.ownerDirective.id,'THIRD-DIMENSION-OWNER-CONTROLLED-2026-12-05');assert.equal(record.ownerDirective.humanReview,false);
   assert.equal(row.schema,'qsol.vanillajs.owner-flight-admission.v1');assert.equal(row.status,'CONDITIONAL_OWNER_ADMISSION');assert.equal(row.governanceModel,OWNER_CONTROLLED_MODEL);
   assert.equal(row.retentionPolicy,'PINNED_OWNER_ADMITTED_COPY_INDEPENDENT_OF_REMOTE_RETENTION');
-  assert.deepEqual(domain,{kind:'ORIGINAL_PINNED_RUNTIME',environment:row.environment,executionTarget:row.executionTarget},'requested execution domain differs');
+  assertHistoricalSourceDomain(domain,{kind:'ORIGINAL_PINNED_RUNTIME',environment:row.environment,executionTarget:row.executionTarget});
   assert.equal(producer.repository,'QSOLKCB/VANILLAJS');assert.equal(producer.workflow,'.github/workflows/flight-lab.yml');
   const {run,artifacts,jobs,pr}=metadata;
   assert.equal(String(run.id),producer.run);assert.equal(String(run.run_attempt),producer.attempt);assert.equal(run.head_sha,producer.sha);
@@ -108,7 +114,9 @@ export function qualifyFlightHistorical({record,archive,metadata,proof,currentPa
     governanceModel:OWNER_CONTROLLED_MODEL,humanReview:false,ownerDirective:record.ownerDirective.id,producer:structuredClone(producer),
     authorityDigest:authority.policyDigest,domain:structuredClone(domain),artifacts:[row.inputArchive,row.evidenceArchive].map(p=>({id:p.artifactId,sha256:p.sha256})),
     fingerprints:Object.fromEntries(SUITES.map(suite=>[suite,profiles[suite].fingerprint])),
-    limitations:structuredClone(row.limitations),reason:'Owner-admitted original execution: exact package, executor, complete checks and declared historical runtime match; no new execution.'};
+    limitations:structuredClone(row.limitations),reason:domain.sourceBridge?
+      'Owner-admitted source evidence in the original Node domain; exact bounded Bun source projection and separate synthetic orchestration qualification. No historical scenario executed under Bun.':
+      'Owner-admitted original execution: exact package, executor, complete checks and declared historical runtime match; no new execution.'};
 }
 
 async function packageRows(root,prefix=''){
@@ -121,15 +129,18 @@ async function packageRows(root,prefix=''){
 export async function admitFlightHistorical({root=resolve(import.meta.dirname,'..'),profiles,authority,domain,forceFull=false,api}={}){
   try{
     assert.equal(forceFull,false,'manual full-run override');const loaded=await registry(root),record=loaded.record,row=record.flight;
-    assert.deepEqual(domain,await declaredFlightDomain(root),'declared target configuration changed');
+    const observedDomain=await declaredFlightDomain(root);assert.deepEqual(domain,observedDomain,'declared target configuration changed');
+    const bunBridge=observedDomain.sourceBridge;
     const metadata={};for(const [key,pin] of Object.entries({run:row.runMetadata,artifacts:row.artifactMetadata,jobs:row.jobsMetadata,pr:row.prMetadata}))metadata[key]=JSON.parse(await pinned(root,pin));
     metadata.pr=metadata.pr.responses['pulls/'+row.producer.mergedPR];const proof=JSON.parse(await pinned(root,row.producerProof));
     await pinned(root,row.inputArchive);await pinned(root,row.evidenceArchive);
     const read=spawnSync('python3',[join(root,'scripts/read-flight-owner-archive.py'),'--input',join(root,row.inputArchive.path),'--evidence',join(root,row.evidenceArchive.path)],{encoding:'utf8',timeout:30000,maxBuffer:16*1024*1024});
     assert.equal(read.status,0,'bounded original archive inspection failed');const archive=JSON.parse(read.stdout);
     assert.equal(hash(await file(root,'dist/manifest.json')),row.packageManifestSHA256,'current package manifest differs');
-    const currentSources=await Promise.all(row.executorSources.map(async pin=>{const bytes=await file(root,pin.path);return {path:pin.path,sha256:hash(bytes),gitBlob:gitBlob(bytes)};}));
-    const bridge=(await file(root,row.executorBridge.source)).toString();assert.equal(hash(bridge),row.executorBridge.admittedSourceSHA256,'current execution wrapper changed');
+    let currentSources=await Promise.all(row.executorSources.map(async pin=>{const bytes=await file(root,pin.path);return {path:pin.path,sha256:hash(bytes),gitBlob:gitBlob(bytes)};}));
+    if(bunBridge)currentSources=projectBunHistoricalRows(bunBridge,currentSources);
+    const wrapper=(await file(root,row.executorBridge.source)).toString();
+    const bridge=bunBridge?projectBunHistoricalText(bunBridge,row.executorBridge.source,wrapper):wrapper;assert.equal(hash(bridge),row.executorBridge.admittedSourceSHA256,'current execution wrapper changed');
     for(const section of row.executorBridge.sections)assert.equal(hash(segment(bridge,section.start,section.end)),section.admittedSHA256,'current execution bridge changed');
     for(const pin of row.executorBridge.admittedDependencies)await pinned(root,pin);
     const live=[];

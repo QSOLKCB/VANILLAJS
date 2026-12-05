@@ -1,0 +1,190 @@
+{
+  "schema": "qsol.vanillajs.bun-historical-source-local-audit.v1",
+  "kind": "LOCAL_STATIC_BOUNDARY_QUALIFICATION",
+  "authority": "SYNTHETIC_UNIT_FIXTURE_ONLY; actual GitHub authority remains a CI obligation",
+  "browserStatus": "NOT RUN",
+  "historicalCycles": 0,
+  "domain": "ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1",
+  "profiles": {
+    "home": [],
+    "render": [],
+    "play": [],
+    "worlds": [],
+    "research": [],
+    "donor": [],
+    "editor": []
+  },
+  "observations": [
+    {
+      "scope": "Flight",
+      "status": "REUSED",
+      "executed": false,
+      "cycles": 0,
+      "reason": "Owner-admitted original execution: exact package, executor, complete checks and declared historical runtime match; no new execution.",
+      "domain": "ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1"
+    },
+    {
+      "scope": "Endurance/racing",
+      "status": "REUSED",
+      "executed": false,
+      "cycles": 0,
+      "reason": "Explicit owner admission: unchanged source observations in the original pinned endurance environment",
+      "domain": "ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1"
+    },
+    {
+      "scope": "Endurance/combat",
+      "status": "REUSED",
+      "executed": false,
+      "cycles": 0,
+      "reason": "Explicit owner admission: unchanged source observations in the original pinned endurance environment",
+      "domain": "ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1"
+    },
+    {
+      "scope": "Endurance/creator",
+      "status": "REUSED",
+      "executed": false,
+      "cycles": 0,
+      "reason": "Explicit owner admission: unchanged source observations in the original pinned endurance environment",
+      "domain": "ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1"
+    },
+    {
+      "scope": "Endurance/visual",
+      "status": "REUSED",
+      "executed": false,
+      "cycles": 0,
+      "reason": "Explicit owner admission: unchanged source observations in the original pinned endurance environment",
+      "domain": "ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1"
+    },
+    {
+      "scope": ".github/workflows/cad-forge.yml",
+      "status": "REUSED",
+      "executed": false,
+      "cycles": 0,
+      "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain",
+      "domain": "ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1"
+    },
+    {
+      "scope": ".github/workflows/cad-lab.yml",
+      "status": "REUSED",
+      "executed": false,
+      "cycles": 0,
+      "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain",
+      "domain": "ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1"
+    },
+    {
+      "scope": ".github/workflows/cad-profile.yml",
+      "status": "REUSED",
+      "executed": false,
+      "cycles": 0,
+      "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain",
+      "domain": "ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1"
+    },
+    {
+      "scope": ".github/workflows/cockpit-lab.yml",
+      "status": "REUSED",
+      "executed": false,
+      "cycles": 0,
+      "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain",
+      "domain": "ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1"
+    },
+    {
+      "scope": ".github/workflows/creator-interop-001.yml",
+      "status": "REUSED",
+      "executed": false,
+      "cycles": 0,
+      "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain",
+      "domain": "ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1"
+    },
+    {
+      "scope": ".github/workflows/material-001.yml",
+      "status": "REUSED",
+      "executed": false,
+      "cycles": 0,
+      "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain",
+      "domain": "ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1"
+    },
+    {
+      "scope": ".github/workflows/replay-audit-001.yml",
+      "status": "REUSED",
+      "executed": false,
+      "cycles": 0,
+      "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain",
+      "domain": "ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1"
+    },
+    {
+      "scope": ".github/workflows/replay-transport-001.yml",
+      "status": "REUSED",
+      "executed": false,
+      "cycles": 0,
+      "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain",
+      "domain": "ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1"
+    },
+    {
+      "scope": ".github/workflows/sensing-lab.yml",
+      "status": "REUSED",
+      "executed": false,
+      "cycles": 0,
+      "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain",
+      "domain": "ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1"
+    },
+    {
+      "scope": ".github/workflows/tactics-lab.yml",
+      "status": "REUSED",
+      "executed": false,
+      "cycles": 0,
+      "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain",
+      "domain": "ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1"
+    },
+    {
+      "scope": ".github/workflows/trajectory-001.yml",
+      "status": "REUSED",
+      "executed": false,
+      "cycles": 0,
+      "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain",
+      "domain": "ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1"
+    },
+    {
+      "scope": ".github/workflows/world-vis.yml",
+      "status": "REUSED",
+      "executed": false,
+      "cycles": 0,
+      "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain",
+      "domain": "ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1"
+    },
+    {
+      "scope": ".github/workflows/blit-001.yml",
+      "status": "REUSED",
+      "executed": false,
+      "cycles": 0,
+      "reason": "Owner-admitted unchanged closed package subset and host inputs in the original execution domain",
+      "domain": "ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1"
+    },
+    {
+      "scope": ".github/workflows/copper-001.yml",
+      "status": "REUSED",
+      "executed": false,
+      "cycles": 0,
+      "reason": "Owner-admitted unchanged closed package subset and host inputs in the original execution domain",
+      "domain": "ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1"
+    },
+    {
+      "scope": ".github/workflows/fx-pipe-001.yml",
+      "status": "REUSED",
+      "executed": false,
+      "cycles": 0,
+      "reason": "Owner-admitted unchanged closed package subset and host inputs in the original execution domain",
+      "domain": "ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1"
+    },
+    {
+      "scope": "VOIDWARD",
+      "status": "REUSED",
+      "executed": false,
+      "cycles": 0,
+      "reason": "Owner-admitted Flight execution covers the identical shared VOIDWARD functional assertions; no new focused browser execution",
+      "domain": "ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1"
+    }
+  ],
+  "status": "EXECUTED",
+  "passed": true,
+  "count": 21
+}

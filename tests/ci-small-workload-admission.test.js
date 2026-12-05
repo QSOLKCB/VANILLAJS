@@ -10,7 +10,13 @@ import {hash,identity} from '../scripts/browser-dependencies.mjs';
 import {qualifySmallReport,qualifySmallInputs} from '../scripts/ci-small-workload-admission.mjs';
 import {qualifyHistoricalWorkload} from '../scripts/ci-historical-workload.mjs';
 import {OWNER_CONTROLLED_MODEL} from '../scripts/browser-receipt-authority.mjs';
+import {verifyBunSourceDelta} from '../scripts/bun-historical-bridge.mjs';
 const ROOT=resolve(import.meta.dirname,'..');
+const bridgeManifest=JSON.parse(await readFile(join(ROOT,'scripts/bun-historical-bridge.json')));
+async function originalHostSource(path){
+  const candidate=await readFile(join(ROOT,path)),delta=bridgeManifest.files.find(row=>row.path===path);
+  return delta?verifyBunSourceDelta(delta,candidate):candidate;
+}
 const entriesPromise=readFile(join(ROOT,'scripts/ci-small-workload-admissions.json'),'utf8').then(JSON.parse).then(r=>r.entries);
 const reportsPromise=entriesPromise.then(entries=>entries.map(entry=>{
   const result=spawnSync('python3',['scripts/read-flight-owner-archive.py','--archive',entry.artifact.path,'--member',entry.report.member],
@@ -32,7 +38,9 @@ async function sourceFixture(index=0,{beforeCommit}={}){
   const root=await mkdtemp(join(tmpdir(),'small-workload-contract-'));
   try{
     const paths=new Set(['MODULES.json',...entry.subset.files.map(r=>r.path),...entry.sourceBindings.map(r=>r.path),...entry.subset.originalBuild.map(r=>r.path)]);
-    for(const path of paths)await put(root,path,await readFile(join(ROOT,path)));
+    // Original synthetic Node-domain source fixtures remain immutable in
+    // meaning; native test imports are independently reversed byte for byte.
+    for(const path of paths)await put(root,path,await originalHostSource(path));
     // Build sources are inert fixture bytes, not an assertion that today's
     // changed build scripts were the historical producer's build scripts.
     for(const row of entry.subset.originalBuild)row.sha256=hash(await readFile(join(root,row.path)));
@@ -80,7 +88,7 @@ test('original small evidence reaches only REUSED with zero cycles through the f
       originalTree:entry.producer.tree,integratedTree:entry.producer.integratedTree,mergedPR,
       requestedEnvironment:structuredClone(entry.environment),authority:{ok:true,governanceModel:OWNER_CONTROLLED_MODEL},
       smallInputs:await qualifySmallInputs(f),smallReportValidator:qualifySmallReport,
-      currentTargetBindings:await Promise.all(entry.targetBindings.map(async row=>({path:row.path,sha256:hash(await readFile(join(ROOT,row.path)))}))),now:Date.now()};
+      currentTargetBindings:await Promise.all(entry.targetBindings.map(async row=>({path:row.path,sha256:hash(await originalHostSource(row.path))}))),now:Date.now()};
     const result=qualifyHistoricalWorkload(input);
     assert.equal(result.status,'REUSED');assert.equal(result.executed,false);assert.equal(result.execute,false);assert.equal(result.cycles,0);
     assert.equal(result.humanReview,false);assert.equal(result.originalProducer.sha,entry.producer.sha);

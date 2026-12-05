@@ -10,6 +10,7 @@ import {OWNER_CONTROLLED_MODEL} from '../scripts/browser-producer-review.mjs';
 import {SUITES} from '../scripts/browser-shards.mjs';
 import {identity} from '../scripts/browser-dependencies.mjs';
 import {validateHistoricalPlan,verifiedShards,PROFILE} from '../scripts/browser-suite-cache.mjs';
+import {verifyBunSourceDelta,BUN_BRIDGE_MANIFEST,BUN_BRIDGE_DOMAIN} from '../scripts/bun-historical-bridge.mjs';
 const root=resolve(import.meta.dirname,'..'),read=path=>readFile(join(root,path),'utf8').then(JSON.parse);
 const fixturePromise=(async()=>{
   const record=await read('scripts/owner-evidence-admissions.json'),row=record.flight;
@@ -63,8 +64,12 @@ test('producer commit and complete nested tree proof reject substituted objects 
 test('declared domain validates tooling and worker configuration without launching Chromium',async()=>{
   const f=await fixture(),dir=await mkdtemp(join(tmpdir(),'flight-owner-domain-'));
   try{
+    const bridge=await read(BUN_BRIDGE_MANIFEST);
     for(const path of ['scripts/owner-evidence-admissions.json','.github/workflows/flight-lab.yml','.github/actions/flight-tooling/action.yml','scripts/flight-browser-preflight.mjs']){
-      await mkdir(dirname(join(dir,path)),{recursive:true});await writeFile(join(dir,path),await readFile(join(root,path)));
+      const actual=await readFile(join(root,path)),delta=bridge.files.find(row=>row.path===path);
+      // Exercise the original Node-target negative matrix against its exact
+      // frozen declarations. The current Bun domain is qualified separately.
+      await mkdir(dirname(join(dir,path)),{recursive:true});await writeFile(join(dir,path),delta?verifyBunSourceDelta(delta,actual):actual);
     }
     assert.deepEqual(await declaredFlightDomain(dir,{}),f.domain);
     await assert.rejects(declaredFlightDomain(dir,{PLAYWRIGHT_CHROMIUM_EXECUTABLE:'/custom'}));
@@ -75,6 +80,12 @@ test('declared domain validates tooling and worker configuration without launchi
     assert.equal((await admitFlightHistorical({root:dir,forceFull:true})).status,'NOT RUN');
   }finally{await rm(dir,{recursive:true,force:true});}
 });
+test('current Bun source domain retains original Flight execution identity and separately qualified orchestration',async()=>{
+  const domain=await declaredFlightDomain(root,{}),f=await fixture();assert.equal(domain.kind,BUN_BRIDGE_DOMAIN);
+  assert.deepEqual(domain.environment,f.domain.environment);assert.equal(domain.sourceBridge.historicalExecution.executed,false);
+  assert.equal(domain.sourceBridge.orchestrationQualification.status,'EXECUTED');
+  assert.equal(qualifyFlightHistorical({...f,domain}).executed,false);
+});
 const schedulingFixture=async()=>{
   const f=await fixture(),snapshot={schema:4,governanceModel:OWNER_CONTROLLED_MODEL,synthetic:'scheduler contract fixture only'};
   f.authority.snapshot=snapshot;f.authority.policyDigest=identity(snapshot);
@@ -84,6 +95,18 @@ const schedulingFixture=async()=>{
     plan:Object.fromEntries(SUITES.map(suite=>[suite,{reuse:true,reason:result.reason,runs:[result.producer.run],changed:[],evidenceKind:OWNER_ADMISSION_KIND}]))};
   return {data,context,admission:f.record.flight};
 };
+test('Bun source scheduling retains explicit archival attribution and rejects forged fresh or changed target claims',async()=>{
+  const f=await schedulingFixture(),domain=await declaredFlightDomain(root,{});
+  f.data.executionDomain=structuredClone(domain);f.data.ownerAdmission.domain=structuredClone(domain);
+  assert.equal(validateHistoricalPlan(f.data,f.context,f.admission),f.data);
+  for(const mutate of [d=>d.sourceBridge.historicalExecution.executed=true,d=>d.sourceBridge.historicalExecution.environment.node='Bun',
+    d=>d.sourceBridge.orchestrationQualification.status='REUSED',d=>d.sourceBridge.orchestrationQualification.artifact.sha256='0'.repeat(64),
+    d=>d.sourceBridge.requestedTarget.chromium='different',d=>d.sourceBridge.requestedTarget.runtime.version='1.4.6',
+    d=>d.sourceBridge.currentHostedEnvironment.status='PASS',d=>d.sourceBridge.manifestSHA256='0'.repeat(64)]){
+    const changed=structuredClone(f.data);mutate(changed.executionDomain);changed.ownerAdmission.domain=structuredClone(changed.executionDomain);
+    assert.throws(()=>validateHistoricalPlan(changed,f.context,f.admission));
+  }
+});
 test('historical scheduling requests no workers and cannot mint a fresh execution witness',async()=>{
   const {data,context,admission}=await schedulingFixture();
   assert.equal(validateHistoricalPlan(data,context,admission),data);

@@ -7,6 +7,7 @@ import {SUITES,selectedChecks,activeShards} from './browser-shards.mjs';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {assertQualifiedBun} from './js-runtime.mjs';
+import {assertHistoricalSourceDomain} from './bun-historical-bridge.mjs';
 import {assertLiveBrowserEnvironment,ENVIRONMENT_SCHEMA} from './flight-browser-preflight.mjs';
 import {hash,gitBlob,identity,closures,jsDependencies,resolveLocal} from './browser-dependencies.mjs';
 import {encodeReceipt} from './browser-receipt-codec.mjs';
@@ -157,7 +158,7 @@ export function validateHistoricalPlan(data,context,admission,forceFull=false){
   assert.equal(result.authorityDigest,data.authority.policyDigest);
   assert.deepEqual(result.artifacts,[admission.inputArchive,admission.evidenceArchive].map(row=>({id:row.artifactId,sha256:row.sha256})));
   const domain={kind:'ORIGINAL_PINNED_RUNTIME',environment:admission.environment,executionTarget:admission.executionTarget};
-  assert.deepEqual(data.executionDomain,domain);assert.deepEqual(result.domain,domain);
+  assertHistoricalSourceDomain(data.executionDomain,domain);assert.deepEqual(result.domain,data.executionDomain);
   assert.deepEqual(Object.keys(data.profiles).sort(),[...SUITES].sort());
   assert.deepEqual(Object.keys(result.fingerprints).sort(),[...SUITES].sort());assert.deepEqual(staleSuites(data),[]);
   for(const suite of SUITES){
@@ -190,7 +191,7 @@ async function prepareHistorical(){
   }
   await writeFile(join(out,'owner-admission.json'),JSON.stringify(result,null,2)+'\n');
   if(process.env.GITHUB_OUTPUT)await writeFile(process.env.GITHUB_OUTPUT,'reused='+Boolean(result.reuse)+'\n',{flag:'a'});
-  const summary=result.reuse?'Flight: REUSED 52 original checks across seven suites; 0 new checks/cycles; owner-admitted ORIGINAL_PINNED_RUNTIME. No present browser/performance claim.':
+  const summary=result.reuse?`Flight: REUSED 52 original checks across seven suites; 0 new checks/cycles; owner-admitted ${result.domain.kind}. Original Node attribution retained; no present historical browser/performance claim.`:
     'Flight historical admission: NOT RUN; '+result.reason;
   console.log(summary);if(process.env.GITHUB_STEP_SUMMARY)await writeFile(process.env.GITHUB_STEP_SUMMARY,summary+'\n',{flag:'a'});
   return result;
