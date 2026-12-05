@@ -1,0 +1,57 @@
+{
+  "schema": "qsol.vanillajs.historical-workload-decision.v1",
+  "status": "REUSED",
+  "execute": false,
+  "reused": true,
+  "archival": false,
+  "required": true,
+  "scopeSatisfied": true,
+  "executed": false,
+  "cycles": 0,
+  "humanReview": false,
+  "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain",
+  "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+  "environmentScope": "HISTORICAL_PINNED",
+  "environment": {
+    "node": "v22.23.5",
+    "chromium": "156.0.8078.4",
+    "playwright": "1.64.0",
+    "runnerImage": "ubuntu-24.04/20261116.376.1",
+    "platform": "linux",
+    "architecture": "x64",
+    "browserContext": "exact original harness launch/context options and defaults",
+    "graphicsBackendObservation": "not independently measured by all terminal reports; no native GPU claim"
+  },
+  "originalProducer": {
+    "repository": "QSOLKCB/VANILLAJS",
+    "run": 45392966383,
+    "attempt": 1,
+    "sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+    "tree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+    "event": "push",
+    "branch": "main",
+    "mergedPR": 158
+  },
+  "originalArtifact": {
+    "id": 14919167774,
+    "digest": "sha256:d7a80523b4b0830f3e966f3c40e8951d7f6d92babf8fc0c7e2ff285a4d4066f7"
+  },
+  "originalReport": {
+    "path": "browser-artifacts/material-001/acceptance.json",
+    "sha256": "9805a70e4d0b363bb8de6032e36d5cc64625e6cbf88f5991c644f646b813da41"
+  },
+  "artifactRetention": "qsol.vanillajs.owner-preserved-artifact.v1",
+  "inputContract": "COMPLETE_PACKAGE_V1",
+  "performance": "ARCHIVAL; no current timings, native GPU claim or fresh browser PASS",
+  "limitations": [
+    "Original execution predates present protection policy; no retroactive protection or independent review claim.",
+    "Owner admission concerns unchanged functional input in the original pinned execution domain, not execution on the current runner.",
+    "Original timings, screenshots and resource observations remain archival; no new browser cycles or native GPU performance claim.",
+    "Current complete package bytes must match the original manifest, including generated namespaces, styles, assets and service worker.",
+    "Build transformation effects are compared through every actual verified packaged output byte; no changed-file exclusion is used.",
+    "Separately named preserved-artifact admission binds exact original ZIP and sealed original nonexpired API metadata; expiry or later 404 of the remote artifact does not create a new execution. Unpinned or missing bytes remain unqualified.",
+    "Declared current workflow and scope-action bytes are separately pinned after inspecting unchanged Node/Playwright/runner/browser invocation settings; a target declaration change invalidates this admission. The current runner image itself is not a new browser observation."
+  ],
+  "workflow": ".github/workflows/material-001.yml",
+  "job": "acceptance"
+}

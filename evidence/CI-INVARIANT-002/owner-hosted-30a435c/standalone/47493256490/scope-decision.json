@@ -1,0 +1,42 @@
+{
+  "schema": "qsol.vanillajs.historical-workload-decision.v1",
+  "status": "ARCHIVAL",
+  "execute": false,
+  "reused": false,
+  "archival": true,
+  "required": false,
+  "scopeSatisfied": true,
+  "executed": false,
+  "cycles": 0,
+  "humanReview": false,
+  "reason": "Preserved original measurement integrity and provenance verified; no current observation or functional PASS",
+  "originalProducer": {
+    "repository": "QSOLKCB/VANILLAJS",
+    "run": 44166321400,
+    "attempt": 1,
+    "runHeadSHA": "eb2daedc02ca6dfb577f7d95422217d32223a5ff",
+    "sha": "0379fe6f84ebdc3f8456a020cdcc11c9812504e9",
+    "tree": "8a5c18e07b3b18506526fcf9c62919e7876520d0",
+    "event": "pull_request",
+    "branch": "codex/horizon-gpu-comparison"
+  },
+  "originalArtifact": {
+    "id": 14364314672,
+    "digest": "sha256:b75fc6cd602defa4bb2c24a0b2dbf8d21afdadf0fabd82ea3d5e82b33fddc22f"
+  },
+  "originalReport": {
+    "path": "comparison.json",
+    "sha256": "3e7a8c94e657431fef7969e8451aa3297901a32a449e1a3d9fc39631ee2a73ac"
+  },
+  "originalReportStatus": "DIAGNOSTIC",
+  "performance": "ARCHIVAL; raw distributions refer only to the original execution",
+  "limitations": [
+    "Original successful PR measurement is archival only; no current-source reuse or main-execution claim.",
+    "Actual synthetic merge checkout is distinct from API PR-head metadata.",
+    "Timings and raw distributions remain tied to original environment; no current native GPU claim.",
+    "Current research-tool validity and new performance claims retain their separate targeted qualification obligations.",
+    "Separately named preserved-artifact admission binds exact original ZIP and sealed original nonexpired API metadata; expiry or later 404 of the remote artifact does not create a new execution. Unpinned or missing bytes remain unqualified."
+  ],
+  "workflow": ".github/workflows/horizon-frame-comparison.yml",
+  "job": "compare"
+}

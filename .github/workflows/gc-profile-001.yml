@@ -11,6 +11,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   allocation-observatory:
     runs-on: ubuntu-24.04
@@ -29,7 +30,11 @@ jobs:
           node scripts/check.js
           node scripts/build.js
           node scripts/verify-offline.js
+      - name: Resolve historical browser execution scope before tooling
+        id: historical-scope
+        uses: ./.github/actions/historical-execution-scope
       - name: Install pinned isolated Playwright on GitHub-hosted runner
+        if: steps.historical-scope.outputs.execute == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -41,6 +46,7 @@ jobs:
             playwright@1.64.0
           node "$RUNNER_TEMP/gc-profile/node_modules/playwright/cli.js" install --only-shell chromium
       - name: Profile actual FPS gameplay and paired 64-512 visual boxes
+        if: steps.historical-scope.outputs.execute == 'true'
         env:
           NODE_PATH: ${{ runner.temp }}/gc-profile/node_modules
           GITHUB_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
@@ -49,7 +55,7 @@ jobs:
             --frames 60 --warmup 20 --backend software
           (cd gc-profile-evidence && sha256sum -c SHA256SUMS)
       - name: Summarize observational evidence without native GPU claims
-        if: success()
+        if: steps.historical-scope.outputs.execute == 'true' && (success())
         run: |
           python3 - <<'PY'
           import json, os

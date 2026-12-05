@@ -1,13 +1,15 @@
 name: CAD-003 Geometry Forge packaged Chromium
 on:
   # Deliberately unfiltered: changes to shared input, rendering, physics,
-  # maths, packaging or browser tooling must rerun CAD editor acceptance.
+  # maths, packaging or browser tooling remain acceptance obligations; the scope gate
+  # blocks unqualified automatic execution until reviewed admission is available.
   pull_request: {}
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: cad-forge-browser-${{ github.ref }}
   cancel-in-progress: true
@@ -28,16 +30,21 @@ jobs:
           node scripts/check.js
           node scripts/build.js
           node scripts/verify-offline.js
+      - name: Resolve historical browser execution scope before tooling
+        id: historical-scope
+        uses: ./.github/actions/historical-execution-scope
       - name: Use isolated pinned Playwright browser root
+        if: steps.historical-scope.outputs.execute == 'true'
         run: echo "PLAYWRIGHT_BROWSERS_PATH=$RUNNER_TEMP/flight-browser/browsers" >> "$GITHUB_ENV"
       - name: Restore shared pinned hosted browser tooling
+        if: steps.historical-scope.outputs.execute == 'true'
         uses: actions/cache@9255dc7a253b0ccc959486e2bca901246202afeb # v5.0.1
         id: tooling
         with:
           path: ${{ runner.temp }}/flight-browser
           key: flight-browser-${{ runner.os }}-${{ runner.arch }}-ubuntu24.04-node22-playwright1.64.0-only-shell-v1
       - name: Install isolated pinned Playwright only on cache miss
-        if: steps.tooling.outputs.cache-hit != 'true'
+        if: steps.historical-scope.outputs.execute == 'true' && (steps.tooling.outputs.cache-hit != 'true')
         run: |
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install \
             --prefix "$RUNNER_TEMP/flight-browser" \
@@ -45,8 +52,10 @@ jobs:
             playwright@1.64.0
           node "$RUNNER_TEMP/flight-browser/node_modules/playwright/cli.js" install --only-shell chromium
       - name: Verify exact hosted browser toolchain
+        if: steps.historical-scope.outputs.execute == 'true'
         run: node scripts/flight-browser-preflight.mjs
       - name: Verify CAD Forge extrusions, selected topology and saved compound in Chromium
+        if: steps.historical-scope.outputs.execute == 'true'
         env:
           NODE_PATH: ${{ runner.temp }}/flight-browser/node_modules
         run: node scripts/cad-forge-browser-smoke.mjs

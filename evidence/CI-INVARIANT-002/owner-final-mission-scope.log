@@ -1,0 +1,46 @@
+bun test v1.4.5 (a7733435c)
+
+tests/ci-workflow-authority.test.js:
+(pass) PR159 cannot provision Flight or Endurance after a failed owner admission [1.43ms]
+(pass) flight-lab: CPU/archive/package checks survive unavailable authority; browsers remain gated [2.46ms]
+(pass) lab-endurance: CPU/archive/package checks survive unavailable authority; browsers remain gated [0.61ms]
+(pass) workflow mutation is rejected: implicit success suppresses CPU work [1.54ms]
+(pass) workflow mutation is rejected: CPU checks are conditional on authority [0.39ms]
+(pass) workflow mutation is rejected: browser tooling precedes the authority gate [0.41ms]
+(pass) workflow mutation is rejected: browser tooling ignores gate failure [0.38ms]
+(pass) workflow mutation is rejected: authority gate is allowed to fail green [0.17ms]
+(pass) workflow mutation is rejected: Chromium workers ignore preparation failure [0.33ms]
+(pass) workflow mutation is rejected: manual-full qualification loses main boundary [0.19ms]
+(pass) workflow mutation is rejected: manual-full qualification loses explicit owner input [0.19ms]
+(pass) workflow mutation is rejected: pinned-only gate lets failed admission reach tooling [0.30ms]
+(pass) workflow mutation is rejected: pinned-only job output is disconnected [0.16ms]
+(pass) preserved-copy-only output never grants provisioning and explicit manual execution disables this restriction [0.07ms]
+(pass) flight-lab: pinned-only admission failure stops before a provisioning sentinel [15.39ms]
+(pass) lab-endurance: pinned-only admission failure stops before a provisioning sentinel [12.21ms]
+(pass) flight-lab: actual gate shell fails closed for each nonsuccess result [21.69ms]
+(pass) lab-endurance: actual gate shell fails closed for each nonsuccess result [18.52ms]
+(pass) Flight final result gate rejects skipped preparation instead of manufacturing a successful browser result [9.93ms]
+
+tests/lab-endurance-owner-admission.test.js:
+(pass) owner historical admission preserves complete original receipt and emits only zero-cycle inference [4.40ms]
+(pass) missing owner decision, forged report, wrong producer, failed run, foreign artifact and source changes reject historical admission [9.54ms]
+(pass) every requested browser/toolchain environment field remains binding for historical admission [4.51ms]
+(pass) historical admission derives relevant catalogue contracts from original source instead of copying the candidate [4.68ms]
+(pass) declared Endurance target rejects runtime, browser, operating-system and custom executable changes [1.62ms]
+(pass) historical and regular Endurance invocations cannot diverge in seeds, iterations, groups or module resolution [1.92ms]
+(pass) manual full-run override bypasses historical admission and never claims reuse or browser execution [21.40ms]
+
+tests/browser-owner-admission.test.js:
+(pass) owner admission uses all original 52 checks without creating an execution receipt or replacing producer identity [496.33ms]
+(pass) owner admission rejects missing evidence, wrong producer/branch/attempt, forged artifact and incomplete checks [176.06ms]
+(pass) relevant source, new assets, unknown closure and any changed runtime declaration reject [154.27ms]
+(pass) only separately named explicit owner admission may use preserved expired copies [64.14ms]
+(pass) producer commit and complete nested tree proof reject substituted objects and duplicate paths [41.80ms]
+(pass) declared domain validates tooling and worker configuration without launching Chromium [24.32ms]
+(pass) historical scheduling requests no workers and cannot mint a fresh execution witness [46.67ms]
+(pass) historical scheduling rejects transferred, future, malformed and falsely fresh plans [465.30ms]
+(pass) manual full override rejects historical scheduling and prepare-history performs no admission work [36.07ms]
+
+ 35 pass
+ 0 fail
+Ran 35 tests across 3 files. [1.67s]

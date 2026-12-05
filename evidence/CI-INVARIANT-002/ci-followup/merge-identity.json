@@ -1,0 +1,10 @@
+{
+  "candidate": "dcb53c8fd7d5821987f62e4cfd905a0e4aba0b7f",
+  "ciMergeCommit": "10bf7ad638ba306719bd4b9533c47bf8ccbe4dbc",
+  "ciTree": "44604f2cd3312082e4ff42ddf96762640863f176",
+  "parents": [
+    "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+    "dcb53c8fd7d5821987f62e4cfd905a0e4aba0b7f"
+  ],
+  "treeEqualsCandidate": true
+}

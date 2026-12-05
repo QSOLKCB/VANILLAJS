@@ -1,0 +1,232 @@
+TAP version 13
+# Subtest: owner admission uses all original 52 checks without creating an execution receipt or replacing producer identity
+ok 1 - owner admission uses all original 52 checks without creating an execution receipt or replacing producer identity
+  ---
+  duration_ms: 443.794429
+  type: 'test'
+  ...
+# Subtest: owner admission rejects missing evidence, wrong producer/branch/attempt, forged artifact and incomplete checks
+ok 2 - owner admission rejects missing evidence, wrong producer/branch/attempt, forged artifact and incomplete checks
+  ---
+  duration_ms: 158.123493
+  type: 'test'
+  ...
+# Subtest: relevant source, new assets, unknown closure and any changed runtime declaration reject
+ok 3 - relevant source, new assets, unknown closure and any changed runtime declaration reject
+  ---
+  duration_ms: 114.198537
+  type: 'test'
+  ...
+# Subtest: only separately named explicit owner admission may use preserved expired copies
+ok 4 - only separately named explicit owner admission may use preserved expired copies
+  ---
+  duration_ms: 48.26407
+  type: 'test'
+  ...
+# Subtest: producer commit and complete nested tree proof reject substituted objects and duplicate paths
+ok 5 - producer commit and complete nested tree proof reject substituted objects and duplicate paths
+  ---
+  duration_ms: 33.312025
+  type: 'test'
+  ...
+# Subtest: declared domain validates tooling and worker configuration without launching Chromium
+ok 6 - declared domain validates tooling and worker configuration without launching Chromium
+  ---
+  duration_ms: 22.223613
+  type: 'test'
+  ...
+# Subtest: historical scheduling requests no workers and cannot mint a fresh execution witness
+ok 7 - historical scheduling requests no workers and cannot mint a fresh execution witness
+  ---
+  duration_ms: 55.483037
+  type: 'test'
+  ...
+# Subtest: historical scheduling rejects transferred, future, malformed and falsely fresh plans
+ok 8 - historical scheduling rejects transferred, future, malformed and falsely fresh plans
+  ---
+  duration_ms: 366.512709
+  type: 'test'
+  ...
+# Subtest: manual full override rejects historical scheduling and prepare-history performs no admission work
+ok 9 - manual full override rejects historical scheduling and prepare-history performs no admission work
+  ---
+  duration_ms: 47.133039
+  type: 'test'
+  ...
+# Subtest: A/K: three distinct qualified executions reuse; retries and reuse never add evidence
+ok 10 - A/K: three distinct qualified executions reuse; retries and reuse never add evidence
+  ---
+  duration_ms: 9.70938
+  type: 'test'
+  ...
+# Subtest: B/C: documentation ignored; standalone unreachable math invalidates worker scopes only
+ok 11 - B/C: documentation ignored; standalone unreachable math invalidates worker scopes only
+  ---
+  duration_ms: 3.343174
+  type: 'test'
+  ...
+# Subtest: D: reachable runtime invalidates every consumer
+ok 12 - D: reachable runtime invalidates every consumer
+  ---
+  duration_ms: 3.889344
+  type: 'test'
+  ...
+# Subtest: E: oracle code, mathematical contract and domain identity are bound, not expected value alone
+ok 13 - E: oracle code, mathematical contract and domain identity are bound, not expected value alone
+  ---
+  duration_ms: 4.259584
+  type: 'test'
+  ...
+# Subtest: F: unknown imports, missing source, new unclassified packages and unsupported syntax fail closed
+ok 14 - F: unknown imports, missing source, new unclassified packages and unsupported syntax fail closed
+  ---
+  duration_ms: 7.457208
+  type: 'test'
+  ...
+# Subtest: G/H: scoped harness and all execution environment inputs invalidate identities
+ok 15 - G/H: scoped harness and all execution environment inputs invalidate identities
+  ---
+  duration_ms: 6.762347
+  type: 'test'
+  ...
+# Subtest: M: cross-suite imports and generated service-worker/index dependencies are explicit
+ok 16 - M: cross-suite imports and generated service-worker/index dependencies are explicit
+  ---
+  duration_ms: 6.772937
+  type: 'test'
+  ...
+# Subtest: literal static/re-export/dynamic imports, comments, strings, cycles and resource syntax
+ok 17 - literal static/re-export/dynamic imports, comments, strings, cycles and resource syntax
+  ---
+  duration_ms: 0.836971
+  type: 'test'
+  ...
+# Subtest: I/J: forged metadata, PR producer, source tree substitution, failed/reused run cannot authenticate
+ok 18 - I/J: forged metadata, PR producer, source tree substitution, failed/reused run cannot authenticate
+  ---
+  duration_ms: 1.619031
+  type: 'test'
+  ...
+# Subtest: I: corrupt, oversized, wrong digest or wrong ZIP membership never authenticates
+ok 19 - I: corrupt, oversized, wrong digest or wrong ZIP membership never authenticates
+  ---
+  duration_ms: 224.514542
+  type: 'test'
+  ...
+# Subtest: trust audit fails closed on absent protection, unreadable API or no required review
+ok 20 - trust audit fails closed on absent protection, unreadable API or no required review
+  ---
+  duration_ms: 1.242072
+  type: 'test'
+  ...
+# Subtest: immutable artifact is selected by authoritative run, never restored cache metadata
+ok 21 - immutable artifact is selected by authoritative run, never restored cache metadata
+  ---
+  duration_ms: 51.749423
+  type: 'test'
+  ...
+# Subtest: full source policies bind approval changes and reject new bypass or inactive rules
+ok 22 - full source policies bind approval changes and reject new bypass or inactive rules
+  ---
+  duration_ms: 200.406967
+  type: 'test'
+  ...
+# Subtest: unreadable ruleset source cannot qualify even alongside classic approval controls
+ok 23 - unreadable ruleset source cannot qualify even alongside classic approval controls
+  ---
+  duration_ms: 25.379447
+  type: 'test'
+  ...
+# Subtest: classic review protection remains a fallback with no effective rules source
+ok 24 - classic review protection remains a fallback with no effective rules source
+  ---
+  duration_ms: 0.26763
+  type: 'test'
+  ...
+# Subtest: direct authority audit rejects incomplete effective protection controls before receipt lookup
+ok 25 - direct authority audit rejects incomplete effective protection controls before receipt lookup
+  ---
+  duration_ms: 124.986999
+  type: 'test'
+  ...
+# Subtest: classic fallback requires explicit no-bypass and all equivalent review controls
+ok 26 - classic fallback requires explicit no-bypass and all equivalent review controls
+  ---
+  duration_ms: 0.951211
+  type: 'test'
+  ...
+# Subtest: read-only ruleset omission is unknown bypass visibility, never an empty policy claim
+ok 27 - read-only ruleset omission is unknown bypass visibility, never an empty policy claim
+  ---
+  duration_ms: 23.924235
+  type: 'test'
+  ...
+# Subtest: limited policy visibility admits reuse only with actual independent producer approval
+ok 28 - limited policy visibility admits reuse only with actual independent producer approval
+  ---
+  duration_ms: 79.493792
+  type: 'test'
+  ...
+# Subtest: merged Flight producer without qualified independent exact-head approval cannot be reused
+ok 29 - merged Flight producer without qualified independent exact-head approval cannot be reused
+  ---
+  duration_ms: 317.271748
+  type: 'test'
+  ...
+# Subtest: inaccessible reviewer permissions reject admission while preserving read-only policy access
+ok 30 - inaccessible reviewer permissions reject admission while preserving read-only policy access
+  ---
+  duration_ms: 50.231302
+  type: 'test'
+  ...
+# Subtest: effective rules without immutable source IDs fail closed
+ok 31 - effective rules without immutable source IDs fail closed
+  ---
+  duration_ms: 25.172846
+  type: 'test'
+  ...
+# Subtest: direct push without exact merged PR binding cannot supply Flight evidence
+ok 32 - direct push without exact merged PR binding cannot supply Flight evidence
+  ---
+  duration_ms: 200.433447
+  type: 'test'
+  ...
+# Subtest: L: manual full-browser selects all seven regardless of qualification
+ok 33 - L: manual full-browser selects all seven regardless of qualification
+  ---
+  duration_ms: 2.512732
+  type: 'test'
+  ...
+# Subtest: workflow retains mandatory gates, main-only artifact publication and no PR-scoped witness restore
+ok 34 - workflow retains mandatory gates, main-only artifact publication and no PR-scoped witness restore
+  ---
+  duration_ms: 11.436652
+  type: 'test'
+  ...
+# Subtest: seven hosted workers retain timeout headroom and only a complete plan can stage Pages
+ok 35 - seven hosted workers retain timeout headroom and only a complete plan can stage Pages
+  ---
+  duration_ms: 1816.696967
+  type: 'test'
+  ...
+# Subtest: independent Python fixture agrees on finite closure and qualification cases
+ok 36 - independent Python fixture agrees on finite closure and qualification cases
+  ---
+  duration_ms: 1.979502
+  type: 'test'
+  ...
+# Subtest: changed reachable executable cannot qualify until its closure audit is reviewed
+ok 37 - changed reachable executable cannot qualify until its closure audit is reviewed
+  ---
+  duration_ms: 2.470072
+  type: 'test'
+  ...
+1..37
+# tests 37
+# suites 0
+# pass 37
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3254.796572

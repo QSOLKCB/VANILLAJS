@@ -1,0 +1,2399 @@
+{
+  "candidate": "2b2044f902c20d6c3200d6c656a2b66397948886",
+  "observedAt": "2026-12-05",
+  "runs": [
+    {
+      "run": 47485995994,
+      "name": "Dreamline offline playback and bounded film verification",
+      "status": "completed",
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "id": 145567652217,
+          "name": "dreamline",
+          "status": "completed",
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Resolve historical browser execution scope before tooling",
+              "status": "completed",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Prepare isolated film test tools",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Verify real five-act fixture and failures",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Play complete production in offline Chromium",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 47485995968,
+      "name": "FreeDM open-model offline safety checks",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 145567652334,
+          "name": "verify",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "No-network open-model parity, SHA and action checks",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 47485996095,
+      "name": "Lab Endurance — 1000 Playwright cycles per lab",
+      "status": "completed",
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "id": 145567652588,
+          "name": "Read-only authority qualification (zero browser workloads)",
+          "status": "completed",
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Qualify actual workflow token before any browser workload",
+              "status": "completed",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Preserve endpoint diagnostics including failures",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 145567742175,
+          "name": "1000 cycles / ${{ matrix.group }} labs",
+          "status": "completed",
+          "conclusion": "skipped",
+          "steps": []
+        }
+      ]
+    },
+    {
+      "run": 47485996043,
+      "name": "QGAME-MATH-001 independent references",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 145567652414,
+          "name": "finite-and-numerical",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Independently regenerate finite, event, PCM and Decimal expectations",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Compare JavaScript outputs and adversarial admission",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 47485995995,
+      "name": "VOIDWARD focused packaged offline boot",
+      "status": "completed",
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "id": 145567652460,
+          "name": "acceptance",
+          "status": "completed",
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify source and immutable offline package",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Resolve historical browser execution scope before tooling",
+              "status": "completed",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Isolate Playwright browser tooling",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Restore pinned Playwright toolchain",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Install pinned browser only on cache miss",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Verify actual Chromium toolchain",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run complete VOIDWARD packaged game with real offline reload",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Preserve offline diagnostics and failure screenshots",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 47485996004,
+      "name": "SENSE-001 packaged Chromium",
+      "status": "completed",
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "id": 145567652767,
+          "name": "browser",
+          "status": "completed",
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify independent sensing and tactical mission contracts",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build and verify complete offline browser package",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Resolve historical browser execution scope before tooling",
+              "status": "completed",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Use isolated pinned Playwright browser root",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Restore shared pinned hosted browser tooling",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Install isolated pinned Playwright only on cache miss",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Verify exact hosted browser toolchain",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Play genuine tactics turns and confirm camera-invariant occlusion",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Retain screenshot, acceptance receipt and exact package manifest",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 47485996005,
+      "name": "GC-PROFILE-001 — hosted Allocation Observatory",
+      "status": "completed",
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "id": 145567652395,
+          "name": "allocation-observatory",
+          "status": "completed",
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify source and standard offline contracts",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Resolve historical browser execution scope before tooling",
+              "status": "completed",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Install pinned isolated Playwright on GitHub-hosted runner",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Profile actual FPS gameplay and paired 64-512 visual boxes",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Summarize observational evidence without native GPU claims",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Preserve exact source-bound raw samples and screenshots",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 47485996062,
+      "name": "CAD-001 packaged editor Chromium",
+      "status": "completed",
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "id": 145567652543,
+          "name": "browser",
+          "status": "completed",
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify attributed CAD geometry and editor asset contracts",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build and verify complete offline browser package",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Resolve historical browser execution scope before tooling",
+              "status": "completed",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Use isolated pinned Playwright browser root",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Restore shared pinned hosted browser tooling",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Install isolated pinned Playwright only on cache miss",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Verify exact hosted browser toolchain",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Generate and persist real parametric WebGL assets through Visual Editor",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Retain screenshot, acceptance receipt and exact package manifest",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 47485995978,
+      "name": "CREATOR-INTEROP-001 packaged Chromium",
+      "status": "completed",
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "id": 145567652208,
+          "name": "acceptance",
+          "status": "completed",
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Independent content, scene, perception and tactical tests",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Resolve historical browser execution scope before tooling",
+              "status": "completed",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Use isolated pinned hosted Chromium",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Restore verified browser tooling",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Install isolated browser tooling on cache miss",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Verify pinned Playwright and actual Chromium",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Exercise packaged World Foundry authoring and import",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Retain source-bound acceptance artifacts",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 47485996020,
+      "name": "RACING-001 packaged Chromium",
+      "status": "completed",
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "id": 145567652181,
+          "name": "racing-browser",
+          "status": "completed",
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Unit contracts, catalogue and offline package",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Resolve historical browser execution scope before tooling",
+              "status": "completed",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Pin isolated hosted Chromium tooling",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Exercise all five packaged racing modes in Chromium",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Retain observed screenshots and package manifest",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 47485996032,
+      "name": "TACTICS-001 packaged Chromium",
+      "status": "completed",
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "id": 145567652805,
+          "name": "browser",
+          "status": "completed",
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify real squad cover, orders, A* and replay contracts",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build and verify complete offline browser package",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Resolve historical browser execution scope before tooling",
+              "status": "completed",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Use isolated pinned Playwright browser root",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Restore shared pinned hosted browser tooling",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Install isolated pinned Playwright only on cache miss",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Verify exact hosted browser toolchain",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Execute actual squad orders and verify real occlusion in Chromium",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Retain screenshot, acceptance receipt and exact package manifest",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 47485996000,
+      "name": "FPS Lab - paired headless Chromium observations",
+      "status": "completed",
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "id": 145567652204,
+          "name": "headless-fps-lab",
+          "status": "completed",
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Confirm exact source checkout and build offline package",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Resolve historical browser execution scope before tooling",
+              "status": "completed",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Install isolated pinned Chromium test tooling on hosted runner",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Observe both FPS Lab workloads and render resolution profiles",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Summarise headless observations without GPU claims",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Preserve source-bound raw samples and screenshots",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 47485995996,
+      "name": "REPLAY-AUDIT-001 packaged Chromium",
+      "status": "completed",
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "id": 145567652254,
+          "name": "acceptance",
+          "status": "completed",
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test all native replay authorities and verify full offline package",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Reproduce complete source-bound playthrough receipts and hosted CPU observations",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Resolve historical browser execution scope before tooling",
+              "status": "completed",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Set isolated pinned Playwright browser root",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Restore pinned browser toolchain",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Install isolated pinned Chromium only on cache miss",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Verify pinned actual Chromium runtime",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Exercise source-packaged Evidence Chamber",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Retain screenshot, receipt and manifest",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 47485996045,
+      "name": "FX-PIPE-001 — bounded Q16 graphics and Chromium parity",
+      "status": "completed",
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "id": 145567652305,
+          "name": "fx-pipe-001",
+          "status": "completed",
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify exact checkout, numerical oracle and packaged source",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Record paired CPU graphics preparation observations",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Resolve historical browser execution scope before tooling",
+              "status": "completed",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Install isolated pinned browser test tooling on GitHub-hosted runner",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Verify actual packaged WebGL1 draw pixels",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Summarize scope-limited evidence",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Preserve source-bound CPU, browser and screenshot evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 47485996001,
+      "name": "ALIEN-MATH-FINAL research capsule and browser race",
+      "status": "completed",
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "id": 145567652245,
+          "name": "browser-race",
+          "status": "completed",
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Resolve historical browser execution scope before tooling",
+              "status": "completed",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Configure isolated browser paths on the runner",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run actions/cache@9255dc7a253b0ccc959486e2bca901246202afeb",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Install isolated pinned tooling on miss",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Real preflight and delayed-module negative controls (never reused)",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 145567652473,
+          "name": "capsule",
+          "status": "completed",
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Adversarial archive and draft identity checks (never reused)",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install the existing pinned Lean compiler",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build twice, verify external source identity and reproduce from capsule",
+              "status": "completed",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Upload review artifact (not a release or reusable main witness)",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 47485996048,
+      "name": "COCKPIT-001 packaged Chromium",
+      "status": "completed",
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "id": 145567652409,
+          "name": "browser",
+          "status": "completed",
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify isolated sight and airframe kernels",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build and verify complete offline browser package",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Resolve historical browser execution scope before tooling",
+              "status": "completed",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Use isolated pinned Playwright browser root",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Restore shared pinned hosted browser tooling",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Install isolated pinned Playwright only on cache miss",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Verify exact hosted browser toolchain",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Test real prop fighter, space, car and calibrated gun sights",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Retain screenshot, acceptance receipt and exact package manifest",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 47485996058,
+      "name": "CAD-002 packaged editor Chromium",
+      "status": "completed",
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "id": 145567652676,
+          "name": "browser",
+          "status": "completed",
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify attributed CAD geometry and editor asset contracts",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build and verify complete offline browser package",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Resolve historical browser execution scope before tooling",
+              "status": "completed",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Use isolated pinned Playwright browser root",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Restore shared pinned hosted browser tooling",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Install isolated pinned Playwright only on cache miss",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Verify exact hosted browser toolchain",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Edit snapped radial sketch, generate variant, restore project in Chromium",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Retain screenshot, acceptance receipt and exact package manifest",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 47485995997,
+      "name": "COPPER-001 — Raster Conductor scanline proof",
+      "status": "completed",
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "id": 145567652172,
+          "name": "copper-001",
+          "status": "completed",
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Fetch exact ALIEN-MATH-006 historical baseline for full Node regression",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Numerical oracle and complete offline source gates",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Resolve historical browser execution scope before tooling",
+              "status": "completed",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Install isolated pinned hosted Chromium",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Browser palette/scroll bypass and reset pixels",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Preserve browser and scanline receipts",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 47485995998,
+      "name": "BLIT-001 — Bitplane Forge numerical and Chromium proof",
+      "status": "completed",
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "id": 145567652072,
+          "name": "blit-001",
+          "status": "completed",
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Fetch exact ALIEN-MATH-006 historical baseline for full Node regression",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Source, numerical oracle and offline packaging",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Resolve historical browser execution scope before tooling",
+              "status": "completed",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Install isolated pinned hosted browser tooling",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Check actual Canvas2D pixels, mask, overlap and reset",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Upload bounded evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 47485995842,
+      "name": "HORIZON paired frame diagnostic",
+      "status": "completed",
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "id": 145567651934,
+          "name": "compare",
+          "status": "completed",
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Fetch HORIZON-009 comparison source",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Resolve historical browser execution scope before tooling",
+              "status": "completed",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Configure hosted browser",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run actions/cache/restore@9255dc7a253b0ccc959486e2bca901246202afeb",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Provision pinned software browser on hosted cache miss",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Compare packaged renderers in SwiftShader",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Keep measured rows and screenshots",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 47485995884,
+      "name": "FreeDM/Terra offline safety and evidence contracts",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 145567652164,
+          "name": "verify",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Pure Python source syntax, four-agent controls and budget limits",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Enforce action-only restrictions and no automatic paid dispatch",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 47485995896,
+      "name": "REPLAY-TRANSPORT-001 direct peer exchange",
+      "status": "completed",
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "id": 145567652239,
+          "name": "acceptance",
+          "status": "completed",
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Validate wire framing and build the offline package",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Resolve historical browser execution scope before tooling",
+              "status": "completed",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Set isolated pinned Playwright browser root",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Restore pinned browser toolchain",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Install isolated pinned Chromium only on cache miss",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Verify pinned actual Chromium runtime",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Exchange verified receipts between two native Chromium peers",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Retain receiver ledger, receipt and manifest",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 47485995841,
+      "name": "MATERIAL-001 grid and offline Chromium",
+      "status": "completed",
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "id": 145567652182,
+          "name": "acceptance",
+          "status": "completed",
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exercise material budgets and build the verified package",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Resolve historical browser execution scope before tooling",
+              "status": "completed",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Select the isolated Chromium toolchain",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Restore pinned browser tools",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Install pinned tools on cache miss",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Verify the pinned Chromium runtime",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Paint, restore and run the chamber offline",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Keep the browser receipt, screenshot and manifest",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 47485995941,
+      "name": "TRAJECTORY-001 packaged Chromium",
+      "status": "completed",
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "id": 145567652422,
+          "name": "acceptance",
+          "status": "completed",
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Independent trajectory tests and full source verification",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Resolve historical browser execution scope before tooling",
+              "status": "completed",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Use isolated pinned hosted Chromium",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Restore verified browser tooling",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Install isolated browser tooling on cache miss",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Verify pinned Playwright and actual Chromium",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Exercise actual packaged guidance lab",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Retain source-bound acceptance artifacts",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 47485995952,
+      "name": "WORLD-VIS-001 packaged HORIZON Chromium",
+      "status": "completed",
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "id": 145567652249,
+          "name": "browser",
+          "status": "completed",
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify attributed CAD geometry and editor asset contracts",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build and verify complete offline browser package",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Resolve historical browser execution scope before tooling",
+              "status": "completed",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Use isolated pinned Playwright browser root",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Restore shared pinned hosted browser tooling",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Install isolated pinned Playwright only on cache miss",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Verify exact hosted browser toolchain",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Verify HORIZON visible-tile pixel parity, resident LOD and camera recovery",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Retain screenshot, acceptance receipt and exact package manifest",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 47485995843,
+      "name": "CAD-003 Geometry Forge packaged Chromium",
+      "status": "completed",
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "id": 145567652200,
+          "name": "browser",
+          "status": "completed",
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify attributed CAD geometry and editor asset contracts",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build and verify complete offline browser package",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Resolve historical browser execution scope before tooling",
+              "status": "completed",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Use isolated pinned Playwright browser root",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Restore shared pinned hosted browser tooling",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Install isolated pinned Playwright only on cache miss",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Verify exact hosted browser toolchain",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Verify CAD Forge extrusions, selected topology and saved compound in Chromium",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Retain screenshot, acceptance receipt and exact package manifest",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 47485995908,
+      "name": "Flight Lab checks and Pages",
+      "status": "completed",
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "id": 145567652136,
+          "name": "Read-only authority qualification (zero browser workloads)",
+          "status": "completed",
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Qualify actual workflow token before any browser workload",
+              "status": "completed",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Preserve endpoint diagnostics including failures",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 145567706370,
+          "name": "verify",
+          "status": "completed",
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Require preparation and every scheduled Chromium worker",
+              "status": "completed",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run ./.github/actions/flight-inputs",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Collect the worker evidence from this preparation",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Verify completed check inventory and assemble eligible suite witnesses",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Publish immutable real executions on verified main only",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Preserve browser screenshots and package manifest",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Stage verified Pages artifact",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 145567706939,
+          "name": "Chromium / ${{ matrix.shard }}",
+          "status": "completed",
+          "conclusion": "skipped",
+          "steps": []
+        },
+        {
+          "id": 145567707081,
+          "name": "prepare",
+          "status": "completed",
+          "conclusion": "skipped",
+          "steps": []
+        },
+        {
+          "id": 145567742922,
+          "name": "deploy",
+          "status": "completed",
+          "conclusion": "skipped",
+          "steps": []
+        }
+      ]
+    },
+    {
+      "run": 47485995855,
+      "name": "Proof of Speed - paired CPU evidence",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 145567652160,
+          "name": "witness",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Assert exact checkout",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify full-output oracle, negative controls, cache failures and paid-API dry-run",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify package and SHA-256 offline inventory",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Record alternating, paired CPU observations including regressions",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Summarise without claiming GPU FPS",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Preserve source-bound receipts",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 47485995844,
+      "name": "ALIEN-MATH-006 Lean models and source correspondence",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 145567651972,
+          "name": "correspondence",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Check exact source inventory and unchanged historical baseline",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install existing pinned Lean toolchain",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify admission and forged-audit negative controls",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Reproduce all independent authoring mathematics fixtures",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Kernel-check exact statements and axioms, then compare finite source outputs",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Preserve observed verification report and source manifest",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

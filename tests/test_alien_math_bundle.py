@@ -93,13 +93,15 @@ class CapsuleTests(unittest.TestCase):
             'experiments/e8-geometry/index.js': 'export const fixture=true;\n',
         }
         build_sources = ['demos/horizon-lab/race-file-source.js', 'scripts/build.js', 'scripts/pursuit-package.mjs', 'scripts/fps-source-identity.mjs',
-                         'scripts/browser-dependencies.mjs', 'scripts/service-worker.template.js',
-                         'scripts/verify-offline.js', 'scripts/game-maker-runtime.mjs', 'scripts/horizon-race-runtime.mjs']
+                         'scripts/browser-dependencies.mjs', 'scripts/ci-execution-scope.mjs', 'scripts/service-worker.template.js',
+                         'scripts/verify-offline.js', 'scripts/game-maker-runtime.mjs', 'scripts/horizon-race-runtime.mjs',
+                         'scripts/public-documents.mjs', 'scripts/public-documents.json']
         # Derive the browser source fixture from the real capsule allowlist.
         # An omitted new import must fail inside the extracted package, rather
         # than pass merely because the developer checkout contains that file.
-        browser_sources = [path for path in cls.real_extra
-                           if path.startswith(('scripts/browser-', 'tests/browser-'))]
+        browser_sources = [path for path in (*cls.real_extra, *bundle.OPTIONAL_EXTRA)
+                           if path.startswith(('scripts/browser-', 'tests/browser-'))
+                           and (bundle.ROOT / path).is_file()]
         browser_sources += ['scripts/browser-reuse-policy.json', '.github/workflows/flight-lab.yml',
                             '.github/actions/flight-inputs/action.yml', '.github/actions/flight-tooling/action.yml',
                             'tests/fixtures/ci-invariant-001-input.json',
@@ -107,6 +109,9 @@ class CapsuleTests(unittest.TestCase):
         build_sources = list(dict.fromkeys(build_sources + browser_sources))
         for name in build_sources:
             fixture[name] = (bundle.ROOT / name).read_text()
+        fixture['scripts/public-documents.json'] = json.dumps({
+            'schema': 'qsol.vanillajs.public-documents.v1',
+            'files': ['docs/API.md', 'docs/CREATOR_GUIDE.md']}) + '\n'
         for name, text in fixture.items():
             target = cls.root / name
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -262,6 +267,154 @@ class CapsuleTests(unittest.TestCase):
             target.write_bytes(b'local-only bytes')
             self.assertEqual(bundle.payload_for(self.root, self.revision), self.payload)
         finally: target.write_bytes(original)
+
+
+
+class LiveToolingCapsuleTests(unittest.TestCase):
+    """Exercise the real candidate Git tree, rather than only a reduced manifest."""
+    @classmethod
+    def setUpClass(cls):
+        cls.temp = tempfile.TemporaryDirectory(prefix='alien-real-capsule-')
+        cls.root = Path(cls.temp.name)
+        cls.revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=bundle.ROOT).decode().strip()
+        cls.payload = bundle.payload_for(bundle.ROOT, cls.revision)
+        cls.archive = cls.root / 'candidate.tar.gz'
+        bundle.write_archive(cls.payload, cls.revision, cls.archive)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.temp.cleanup()
+
+    def source_candidate(self, path, raw):
+        """Construct valid Git witnesses for a deliberate candidate policy mutation.
+
+        Rehashing the outer archive is insufficient; these mutations are also
+        bound to a new external commit so they reach the inert policy gate.
+        No archive code or shell commands are executed.
+        """
+        payload = dict(self.payload)
+        objects = bundle.Objects(payload=payload)
+        def store(kind, body):
+            value = kind + b' ' + str(len(body)).encode() + b'\0' + body
+            oid = hashlib.sha1(value).hexdigest()
+            payload['provenance/objects/' + oid] = value
+            return oid
+        replacement = store(b'blob', raw)
+        def replace(oid, parts):
+            entries = bundle.tree_entries(objects.get(oid, b'tree'))
+            name, remaining = parts[0], parts[1:]
+            mode, child = entries[name]
+            entries[name] = (mode, replace(child, remaining) if remaining else replacement)
+            body = b''.join(mode.encode() + b' ' + name.encode() + b'\0' + bytes.fromhex(child)
+                            for name, (mode, child) in entries.items())
+            return store(b'tree', body)
+        tree = replace(objects.tree(self.revision), path.split('/'))
+        original = objects.get(self.revision, b'commit')
+        revision = store(b'commit', b'tree ' + tree.encode() + b'\n' + original.split(b'\n', 1)[1])
+        payload['source/' + path] = raw
+        # Keep exactly the witnesses used by the new candidate and frozen base.
+        witness = bundle.Objects(payload=payload)
+        paths = bundle.scope(witness, revision)
+        for name in paths:
+            self.assertEqual(witness.lookup(revision, name), payload['source/' + name])
+            witness.lookup(bundle.BASE, name)
+        payload = {name: value for name, value in payload.items()
+                   if name in witness.used or name in {'source/' + p for p in paths}}
+        return payload, revision
+
+    def test_actual_candidate_capsule_accepts_only_source_bound_tooling_overlay(self):
+        self.assertIn('source/' + bundle.LIVE_TOOLING, self.payload)
+        self.assertEqual(bundle.sha(self.payload['source/' + bundle.FORMAL]), bundle.FROZEN_MANIFEST_SHA256)
+        # check cannot execute a capsule verifier, Git, Lean, Node or browser.
+        with patch.object(bundle, 'command', side_effect=AssertionError('check must remain inert')):
+            members = bundle.check(self.archive, self.revision)
+        self.assertEqual(members, self.payload)
+        formal = json.loads(members['source/' + bundle.FORMAL])
+        policy = json.loads(members['source/' + bundle.LIVE_TOOLING])
+        scope = bundle.LIVE_TOOLING_SCOPES[policy['schema']]
+        for path in scope:
+            self.assertNotEqual(bundle.sha(members['source/' + path]), formal['files'][path])
+        self.assertEqual(set(bundle.live_tooling_pins(members, formal)), scope)
+
+    def test_versioned_policy_preserves_v1_and_admits_only_exact_v2_agents_extension(self):
+        members = dict(self.payload)
+        formal = json.loads(members['source/' + bundle.FORMAL])
+        policy = json.loads(members['source/' + bundle.LIVE_TOOLING])
+        policy['schema'] = 'qsol.alien-math-006.live-tooling.v1'
+        policy['files'].pop('AGENTS.md', None)
+        members['source/' + bundle.LIVE_TOOLING] = bundle.canonical(policy)
+        self.assertEqual(set(bundle.live_tooling_pins(members, formal)), bundle.LIVE_TOOLING_SCOPES[policy['schema']])
+        policy['files']['AGENTS.md'] = {
+            'historicalSHA256': formal['files']['AGENTS.md'],
+            'candidateSHA256': bundle.sha(members['source/AGENTS.md'])}
+        members['source/' + bundle.LIVE_TOOLING] = bundle.canonical(policy)
+        with self.assertRaisesRegex(ValueError, 'boundary mismatch'):
+            bundle.live_tooling_pins(members, formal)
+        policy['schema'] = 'qsol.alien-math-006.live-tooling.v2'
+        members['source/' + bundle.LIVE_TOOLING] = bundle.canonical(policy)
+        self.assertEqual(set(bundle.live_tooling_pins(members, formal)), bundle.LIVE_TOOLING_PATHS)
+        for mutate in [
+            lambda p: p.update(schema='qsol.alien-math-006.live-tooling.v3'),
+            lambda p: p.update(schema=[]),
+            lambda p: p['files'].pop('AGENTS.md'),
+            lambda p: p['files'].update({'modules/exact-rational/index.js': p['files']['AGENTS.md']}),
+            lambda p: p['files']['AGENTS.md'].update(candidateSHA256='0' * 64),
+        ]:
+            changed = json.loads(json.dumps(policy))
+            mutate(changed)
+            members['source/' + bundle.LIVE_TOOLING] = bundle.canonical(changed)
+            with self.assertRaises(ValueError):
+                bundle.live_tooling_pins(members, formal)
+
+    def test_rehashed_overlay_cannot_impersonate_external_source_revision(self):
+        changed = dict(self.payload)
+        policy = json.loads(changed['source/' + bundle.LIVE_TOOLING])
+        policy['independentApproval'] = True
+        changed['source/' + bundle.LIVE_TOOLING] = bundle.canonical(policy)
+        archive = self.root / 'unbound-policy.tar.gz'
+        bundle.write_archive(changed, self.revision, archive)
+        with self.assertRaisesRegex(ValueError, 'source differs from Git'):
+            bundle.check(archive, self.revision)
+
+    def test_source_bound_forged_policy_still_rejects_outside_narrow_boundary(self):
+        original = json.loads(self.payload['source/' + bundle.LIVE_TOOLING])
+        variants = []
+        for field, value in [('independentApproval', True), ('status', 'APPROVED'),
+                             ('frozenManifestSHA256', '0' * 64)]:
+            policy = json.loads(json.dumps(original)); policy[field] = value
+            variants.append((field, bundle.canonical(policy), 'boundary mismatch'))
+        policy = json.loads(json.dumps(original))
+        policy['files']['modules/exact-rational/index.js'] = {
+            'historicalSHA256': '0' * 64, 'candidateSHA256': '0' * 64}
+        variants.append(('mathematical-source', bundle.canonical(policy), 'boundary mismatch'))
+        policy = json.loads(json.dumps(original))
+        policy['files']['.github/workflows/flight-lab.yml']['historicalSHA256'] = '0' * 64
+        variants.append(('historical-digest', bundle.canonical(policy), 'historical identity mismatch'))
+        policy = json.loads(json.dumps(original))
+        policy['files']['scripts/verify_alien_math_006.py']['candidateSHA256'] = '0' * 64
+        variants.append(('candidate-digest', bundle.canonical(policy), 'candidate mismatch'))
+        duplicate = self.payload['source/' + bundle.LIVE_TOOLING].replace(b'"independentApproval": false',
+                    b'"independentApproval": false, "independentApproval": false')
+        variants.append(('duplicate-key', duplicate, 'duplicate live tooling field'))
+        for name, raw, message in variants:
+            with self.subTest(name=name):
+                payload, revision = self.source_candidate(bundle.LIVE_TOOLING, raw)
+                archive = self.root / (name + '.tar.gz')
+                bundle.write_archive(payload, revision, archive)
+                with self.assertRaisesRegex(ValueError, message):
+                    bundle.check(archive, revision)
+
+    def test_source_bound_frozen_manifest_change_is_rejected_even_with_new_git_identity(self):
+        raw = self.payload['source/' + bundle.FORMAL] + b'\n'
+        payload, revision = self.source_candidate(bundle.FORMAL, raw)
+        archive = self.root / 'changed-frozen-manifest.tar.gz'
+        bundle.write_archive(payload, revision, archive)
+        with self.assertRaisesRegex(ValueError, 'frozen manifest changed'):
+            bundle.check(archive, revision)
+
+    def test_wrong_external_commit_rejects_real_candidate(self):
+        with self.assertRaisesRegex(ValueError, 'manifest/source identity mismatch'):
+            bundle.check(self.archive, bundle.BASE)
 
 
 if __name__ == '__main__':

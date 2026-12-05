@@ -1,0 +1,16 @@
+bun test v1.4.5 (a7733435c)
+
+tests/ci-voidward-admission.test.js:
+(pass) original Flight evidence consolidates exactly 15 VOIDWARD assertions with zero new browser cycles [38.68ms]
+(pass) missing, forged and incomplete original reports cannot be covered by a generic Flight success [31.73ms]
+(pass) wrong producer, poisoned PR evidence, current authority changes and unqualified Flight results reject [31.03ms]
+(pass) changed wrapper, workload, target, source binding, runtime and full-run override reject [35.46ms]
+(pass) the upstream gate rejects changed or newly added package resources before coverage consolidation [79.97ms]
+(pass) the I/O gate returns NOT RUN without touching archives when manual-full, authority or target overrides reject [1.03ms]
+(pass) both actual HTTP wrappers serve equal package bytes/status and equal MIME for consumed code/document/data types [18.87ms]
+(pass) the current shared scenario isolates Chromium and reads downloads/fixtures independently from the artifact sink [0.85ms]
+(pass) favicon MIME and unused precache payload MIME are explicitly outside the shared assertion projection [5.54ms]
+
+ 9 pass
+ 0 fail
+Ran 9 tests across 1 file. [1057.00ms]

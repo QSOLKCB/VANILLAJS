@@ -1,0 +1,284 @@
+{
+  "jobs": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "run_id": 47493256687,
+        "response": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Action completed."
+            }
+          ],
+          "structuredContent": {
+            "jobs": [
+              {
+                "id": 145590543763,
+                "name": "blit-001",
+                "status": "completed",
+                "conclusion": "success",
+                "run_id": 47493256687,
+                "logs_url": null,
+                "steps": [
+                  {
+                    "name": "Set up job",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 1
+                  },
+                  {
+                    "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 2
+                  },
+                  {
+                    "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3
+                  },
+                  {
+                    "name": "Fetch exact ALIEN-MATH-006 historical baseline for full Node regression",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 4
+                  },
+                  {
+                    "name": "Source, numerical oracle and offline packaging",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 5
+                  },
+                  {
+                    "name": "Resolve historical browser execution scope before tooling",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 6
+                  },
+                  {
+                    "name": "Install isolated pinned hosted browser tooling",
+                    "status": "completed",
+                    "conclusion": "skipped",
+                    "number": 7
+                  },
+                  {
+                    "name": "Check actual Canvas2D pixels, mask, overlap and reset",
+                    "status": "completed",
+                    "conclusion": "skipped",
+                    "number": 8
+                  },
+                  {
+                    "name": "Upload bounded evidence",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 9
+                  },
+                  {
+                    "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 17
+                  },
+                  {
+                    "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 18
+                  },
+                  {
+                    "name": "Complete job",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 19
+                  }
+                ]
+              }
+            ]
+          },
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "run_id": 47493256414,
+        "response": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Action completed."
+            }
+          ],
+          "structuredContent": {
+            "jobs": [
+              {
+                "id": 145590542410,
+                "name": "copper-001",
+                "status": "completed",
+                "conclusion": "success",
+                "run_id": 47493256414,
+                "logs_url": null,
+                "steps": [
+                  {
+                    "name": "Set up job",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 1
+                  },
+                  {
+                    "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 2
+                  },
+                  {
+                    "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3
+                  },
+                  {
+                    "name": "Fetch exact ALIEN-MATH-006 historical baseline for full Node regression",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 4
+                  },
+                  {
+                    "name": "Numerical oracle and complete offline source gates",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 5
+                  },
+                  {
+                    "name": "Resolve historical browser execution scope before tooling",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 6
+                  },
+                  {
+                    "name": "Install isolated pinned hosted Chromium",
+                    "status": "completed",
+                    "conclusion": "skipped",
+                    "number": 7
+                  },
+                  {
+                    "name": "Browser palette/scroll bypass and reset pixels",
+                    "status": "completed",
+                    "conclusion": "skipped",
+                    "number": 8
+                  },
+                  {
+                    "name": "Preserve browser and scanline receipts",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 9
+                  },
+                  {
+                    "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 17
+                  },
+                  {
+                    "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 18
+                  },
+                  {
+                    "name": "Complete job",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 19
+                  }
+                ]
+              }
+            ]
+          },
+          "isError": false
+        }
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "run_id": 47493256687,
+        "response": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Action completed."
+            }
+          ],
+          "structuredContent": {
+            "artifacts": [
+              {
+                "id": 15921392466,
+                "name": "historical-scope-blit-001-47493256687-1",
+                "size_in_bytes": 1525,
+                "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15921392466",
+                "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15921392466/zip",
+                "expired": false,
+                "created_at": "2026-12-05T07:18:38Z",
+                "expires_at": "2027-03-05T07:17:04Z",
+                "updated_at": "2026-12-05T07:18:38Z",
+                "digest": "sha256:d9ffc7cbe379e3e5d20639746ce02c32b20b9bd9e91b19a457eeeb72bdbac5ae",
+                "workflow_run": {
+                  "id": 47493256687,
+                  "repository_id": 1442976859,
+                  "head_repository_id": 1442976859,
+                  "head_branch": "codex/ci-invariant-002",
+                  "head_sha": "30a435cfb66c30dc2dd1b160ce215c0a4294a998"
+                }
+              }
+            ]
+          },
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "run_id": 47493256414,
+        "response": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Action completed."
+            }
+          ],
+          "structuredContent": {
+            "artifacts": [
+              {
+                "id": 15921147774,
+                "name": "historical-scope-copper-001-47493256414-1",
+                "size_in_bytes": 1521,
+                "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15921147774",
+                "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15921147774/zip",
+                "expired": false,
+                "created_at": "2026-12-05T07:19:15Z",
+                "expires_at": "2027-03-05T07:17:04Z",
+                "updated_at": "2026-12-05T07:19:15Z",
+                "digest": "sha256:5687860d86082d1209cd046c7e5d3ee3e61b6a63824578a5bc4dd1e7c78a95ec",
+                "workflow_run": {
+                  "id": 47493256414,
+                  "repository_id": 1442976859,
+                  "head_repository_id": 1442976859,
+                  "head_branch": "codex/ci-invariant-002",
+                  "head_sha": "30a435cfb66c30dc2dd1b160ce215c0a4294a998"
+                }
+              }
+            ]
+          },
+          "isError": false
+        }
+      }
+    }
+  ]
+}

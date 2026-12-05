@@ -1,0 +1,258 @@
+﻿2026-12-05T05:52:12.1216598Z Current runner version: '2.338.2'
+2026-12-05T05:52:12.1240397Z ##[group]Runner Image Provisioner
+2026-12-05T05:52:12.1241304Z Hosted Compute Agent
+2026-12-05T05:52:12.1241821Z Version: 20261111.635
+2026-12-05T05:52:12.1242456Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-05T05:52:12.1243102Z Build Date: 2026-11-11T01:49:01Z
+2026-12-05T05:52:12.1243723Z Worker ID: {26a60d45-eb76-41e6-b53f-6ef9fa39414c}
+2026-12-05T05:52:12.1244392Z Region: westus3
+2026-12-05T05:52:12.1244893Z Cloud: Azure
+2026-12-05T05:52:12.1245421Z ##[endgroup]
+2026-12-05T05:52:12.1246571Z ##[group]Operating System
+2026-12-05T05:52:12.1247203Z Ubuntu
+2026-12-05T05:52:12.1247730Z 24.04.5
+2026-12-05T05:52:12.1248418Z LTS
+2026-12-05T05:52:12.1248956Z ##[endgroup]
+2026-12-05T05:52:12.1249467Z ##[group]Runner Image
+2026-12-05T05:52:12.1249995Z Image: ubuntu-24.04
+2026-12-05T05:52:12.1250589Z Version: 20261129.29.1
+2026-12-05T05:52:12.1251979Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-05T05:52:12.1253326Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-05T05:52:12.1254169Z ##[endgroup]
+2026-12-05T05:52:12.1255255Z ##[group]GITHUB_TOKEN Permissions
+2026-12-05T05:52:12.1257038Z Contents: read
+2026-12-05T05:52:12.1257656Z Metadata: read
+2026-12-05T05:52:12.1258455Z ##[endgroup]
+2026-12-05T05:52:12.1260404Z Secret source: Actions
+2026-12-05T05:52:12.1261222Z Cache mode: write
+2026-12-05T05:52:12.1261855Z Prepare workflow directory
+2026-12-05T05:52:12.1527453Z Prepare all required actions
+2026-12-05T05:52:12.1602830Z Getting action download info
+2026-12-05T05:52:12.4675803Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-05T05:52:12.6293313Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-05T05:52:12.7531672Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-05T05:52:12.9953295Z Complete job name: capsule
+2026-12-05T05:52:13.0655345Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-05T05:52:13.0656246Z with:
+2026-12-05T05:52:13.0656649Z   fetch-depth: 0
+2026-12-05T05:52:13.0657085Z   persist-credentials: false
+2026-12-05T05:52:13.0657560Z   repository: QSOLKCB/VANILLAJS
+2026-12-05T05:52:13.0660917Z   token: ***
+2026-12-05T05:52:13.0661295Z   ssh-strict: true
+2026-12-05T05:52:13.0661662Z   ssh-user: git
+2026-12-05T05:52:13.0662007Z   clean: true
+2026-12-05T05:52:13.0662374Z   sparse-checkout-cone-mode: true
+2026-12-05T05:52:13.0662805Z   fetch-tags: false
+2026-12-05T05:52:13.0663166Z   show-progress: true
+2026-12-05T05:52:13.0663540Z   lfs: false
+2026-12-05T05:52:13.0663880Z   submodules: false
+2026-12-05T05:52:13.0664249Z   set-safe-directory: true
+2026-12-05T05:52:13.0664659Z   allow-unsafe-pr-checkout: false
+2026-12-05T05:52:13.0665261Z ##[endgroup]
+2026-12-05T05:52:13.2588696Z Syncing repository: QSOLKCB/VANILLAJS
+2026-12-05T05:52:13.2590204Z ##[group]Getting Git version info
+2026-12-05T05:52:13.2590901Z Working directory is '/home/runner/work/VANILLAJS/VANILLAJS'
+2026-12-05T05:52:13.2591781Z [command]/usr/bin/git version
+2026-12-05T05:52:13.2644662Z git version 2.56.1
+2026-12-05T05:52:13.2660400Z ##[endgroup]
+2026-12-05T05:52:13.2673220Z Temporarily overriding HOME='/home/runner/work/_temp/dbcfb7d6-965c-4206-900e-d929f249edb8' before making global git config changes
+2026-12-05T05:52:13.2675196Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T05:52:13.2678177Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/VANILLAJS/VANILLAJS
+2026-12-05T05:52:13.2718880Z Deleting the contents of '/home/runner/work/VANILLAJS/VANILLAJS'
+2026-12-05T05:52:13.2723132Z ##[group]Initializing the repository
+2026-12-05T05:52:13.2725961Z [command]/usr/bin/git init /home/runner/work/VANILLAJS/VANILLAJS
+2026-12-05T05:52:13.2800551Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-05T05:52:13.2801676Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-05T05:52:13.2802605Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-05T05:52:13.2803303Z hint: call:
+2026-12-05T05:52:13.2803829Z hint:
+2026-12-05T05:52:13.2804477Z hint: 	git config --global init.defaultBranch <name>
+2026-12-05T05:52:13.2805263Z hint:
+2026-12-05T05:52:13.2805994Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-05T05:52:13.2806973Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-05T05:52:13.2807618Z hint:
+2026-12-05T05:52:13.2808167Z hint: 	git branch -m <name>
+2026-12-05T05:52:13.2808604Z hint:
+2026-12-05T05:52:13.2809146Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-05T05:52:13.2810058Z Initialized empty Git repository in /home/runner/work/VANILLAJS/VANILLAJS/.git/
+2026-12-05T05:52:13.2814471Z [command]/usr/bin/git remote add origin https://github.com/QSOLKCB/VANILLAJS
+2026-12-05T05:52:13.2853850Z ##[endgroup]
+2026-12-05T05:52:13.2854552Z ##[group]Disabling automatic garbage collection
+2026-12-05T05:52:13.2856685Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-05T05:52:13.2885255Z ##[endgroup]
+2026-12-05T05:52:13.2885899Z ##[group]Setting up auth
+2026-12-05T05:52:13.2891166Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T05:52:13.2921892Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T05:52:13.3219021Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T05:52:13.3247015Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T05:52:13.3445334Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T05:52:13.3474545Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T05:52:13.3673175Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-05T05:52:13.3713235Z ##[endgroup]
+2026-12-05T05:52:13.3714242Z ##[group]Fetching the repository
+2026-12-05T05:52:13.3724112Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +7532a505798d48f9a89ca310a140f1feaf0f346a:refs/remotes/pull/159/merge
+2026-12-05T05:52:15.1279053Z From https://github.com/QSOLKCB/VANILLAJS
+2026-12-05T05:52:15.1280980Z  * [new branch]      codex/ci-invariant-002                   -> origin/codex/ci-invariant-002
+2026-12-05T05:52:15.1282395Z  * [new branch]      codex/postmerge-ci-recovery              -> origin/codex/postmerge-ci-recovery
+2026-12-05T05:52:15.1284463Z  * [new branch]      evidence/comment001-commit-exact-pngs    -> origin/evidence/comment001-commit-exact-pngs
+2026-12-05T05:52:15.1286760Z  * [new branch]      feat/qfloat-adapter-and-arcade-rtx-witness -> origin/feat/qfloat-adapter-and-arcade-rtx-witness
+2026-12-05T05:52:15.1289019Z  * [new branch]      main                                     -> origin/main
+2026-12-05T05:52:15.1290915Z  * [new tag]         qfloat-001-research.1                    -> qfloat-001-research.1
+2026-12-05T05:52:15.1292195Z  * [new tag]         v1.0.0                                   -> v1.0.0
+2026-12-05T05:52:15.1293216Z  * [new tag]         v1.1.0                                   -> v1.1.0
+2026-12-05T05:52:15.1294257Z  * [new tag]         v1.1.1                                   -> v1.1.1
+2026-12-05T05:52:15.1295542Z  * [new tag]         v1.2.0                                   -> v1.2.0
+2026-12-05T05:52:15.1296536Z  * [new tag]         v1.3.0                                   -> v1.3.0
+2026-12-05T05:52:15.1297949Z  * [new tag]         v1.4.0                                   -> v1.4.0
+2026-12-05T05:52:15.1299592Z  * [new tag]         v1.5.0                                   -> v1.5.0
+2026-12-05T05:52:15.1300822Z  * [new tag]         v1.6.0                                   -> v1.6.0
+2026-12-05T05:52:15.1301983Z  * [new tag]         v1.7.0                                   -> v1.7.0
+2026-12-05T05:52:15.1303151Z  * [new tag]         v1.8.0                                   -> v1.8.0
+2026-12-05T05:52:15.1304302Z  * [new tag]         v1.9.0                                   -> v1.9.0
+2026-12-05T05:52:15.1305474Z  * [new tag]         v2.0.0                                   -> v2.0.0
+2026-12-05T05:52:15.1306654Z  * [new tag]         v2.1.0                                   -> v2.1.0
+2026-12-05T05:52:15.1307842Z  * [new tag]         v2.2.0                                   -> v2.2.0
+2026-12-05T05:52:15.1309415Z  * [new tag]         v2.3.0                                   -> v2.3.0
+2026-12-05T05:52:15.1310993Z  * [new tag]         v2.4.0                                   -> v2.4.0
+2026-12-05T05:52:15.1312524Z  * [new tag]         v2.5.0                                   -> v2.5.0
+2026-12-05T05:52:15.1314044Z  * [new tag]         v2.6.0                                   -> v2.6.0
+2026-12-05T05:52:15.1315595Z  * [new tag]         v2.7.0                                   -> v2.7.0
+2026-12-05T05:52:15.1317138Z  * [new tag]         v2.8.0                                   -> v2.8.0
+2026-12-05T05:52:15.1318830Z  * [new tag]         v2.9.0                                   -> v2.9.0
+2026-12-05T05:52:15.1320397Z  * [new tag]         v3.0.0                                   -> v3.0.0
+2026-12-05T05:52:15.1322040Z  * [new tag]         v3.1.0                                   -> v3.1.0
+2026-12-05T05:52:15.1323778Z  * [new tag]         v3.2.0                                   -> v3.2.0
+2026-12-05T05:52:15.1325509Z  * [new tag]         v3.3.0                                   -> v3.3.0
+2026-12-05T05:52:15.1408232Z  * [new tag]         v3.4.0                                   -> v3.4.0
+2026-12-05T05:52:15.1410332Z  * [new tag]         v3.5.0                                   -> v3.5.0
+2026-12-05T05:52:15.1412491Z  * [new ref]         7532a505798d48f9a89ca310a140f1feaf0f346a -> pull/159/merge
+2026-12-05T05:52:15.1417233Z ##[endgroup]
+2026-12-05T05:52:15.1419525Z ##[group]Determining the checkout info
+2026-12-05T05:52:15.1421919Z ##[endgroup]
+2026-12-05T05:52:15.1423278Z [command]/usr/bin/git sparse-checkout disable
+2026-12-05T05:52:15.1426576Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-05T05:52:15.1429858Z ##[group]Checking out the ref
+2026-12-05T05:52:15.1431724Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/159/merge
+2026-12-05T05:52:15.3828406Z Note: switching to 'refs/remotes/pull/159/merge'.
+2026-12-05T05:52:15.3829216Z 
+2026-12-05T05:52:15.3829479Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-05T05:52:15.3829993Z changes and commit them, and you can discard any commits you make in this
+2026-12-05T05:52:15.3830430Z state without impacting any branches by switching back to a branch.
+2026-12-05T05:52:15.3830676Z 
+2026-12-05T05:52:15.3830845Z If you want to create a new branch to retain commits you create, you may
+2026-12-05T05:52:15.3831248Z do so (now or later) by using -c with the switch command. Example:
+2026-12-05T05:52:15.3831493Z 
+2026-12-05T05:52:15.3831616Z   git switch -c <new-branch-name>
+2026-12-05T05:52:15.3831778Z 
+2026-12-05T05:52:15.3831921Z Or undo this operation with:
+2026-12-05T05:52:15.3832070Z 
+2026-12-05T05:52:15.3832173Z   git switch -
+2026-12-05T05:52:15.3832310Z 
+2026-12-05T05:52:15.3832565Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-05T05:52:15.3833080Z 
+2026-12-05T05:52:15.3833377Z HEAD is now at 7532a50 Merge 2b2044f902c20d6c3200d6c656a2b66397948886 into 3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff
+2026-12-05T05:52:15.3852920Z ##[endgroup]
+2026-12-05T05:52:15.3892017Z [command]/usr/bin/git log -1 --format=%H
+2026-12-05T05:52:15.3913446Z 7532a505798d48f9a89ca310a140f1feaf0f346a
+2026-12-05T05:52:15.3921523Z ##[group]Removing auth
+2026-12-05T05:52:15.3924180Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T05:52:15.3952038Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T05:52:15.4148820Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T05:52:15.4171614Z http.https://github.com/.extraheader
+2026-12-05T05:52:15.4177026Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-05T05:52:15.4205286Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T05:52:15.4403577Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T05:52:15.4430315Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T05:52:15.4623302Z ##[endgroup]
+2026-12-05T05:52:15.4913188Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+2026-12-05T05:52:15.4913583Z with:
+2026-12-05T05:52:15.4913799Z   node-version: 22
+2026-12-05T05:52:15.4914031Z   always-auth: false
+2026-12-05T05:52:15.4914251Z   check-latest: false
+2026-12-05T05:52:15.4916344Z   token: ***
+2026-12-05T05:52:15.4916603Z ##[endgroup]
+2026-12-05T05:52:15.6148793Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-05T05:52:15.6152499Z (node:2188) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T05:52:15.6153203Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T05:52:15.6154767Z ##[group]Environment details
+2026-12-05T05:52:15.9302816Z node: v22.23.5
+2026-12-05T05:52:15.9303207Z npm: 10.9.9
+2026-12-05T05:52:15.9303450Z yarn: 1.22.22
+2026-12-05T05:52:15.9304503Z ##[endgroup]
+2026-12-05T05:52:15.9442284Z ##[group]Run node --test tests/alien-math-final.test.js
+2026-12-05T05:52:15.9442716Z [36;1mnode --test tests/alien-math-final.test.js[0m
+2026-12-05T05:52:15.9490885Z shell: /usr/bin/bash -e {0}
+2026-12-05T05:52:15.9491114Z ##[endgroup]
+2026-12-05T05:52:15.9920196Z TAP version 13
+2026-12-05T05:52:18.0885455Z # Subtest: FINAL capsule determinism, independent source binding and adversarial archive controls
+2026-12-05T05:52:18.0905160Z ok 1 - FINAL capsule determinism, independent source binding and adversarial archive controls
+2026-12-05T05:52:18.0905611Z   ---
+2026-12-05T05:52:18.0905810Z   duration_ms: 2061.517573
+2026-12-05T05:52:18.0906024Z   type: 'test'
+2026-12-05T05:52:18.0906207Z   ...
+2026-12-05T05:52:18.0906589Z # Subtest: FINAL drafts cannot silently claim release publication or completed JS refinement
+2026-12-05T05:52:18.0907135Z ok 2 - FINAL drafts cannot silently claim release publication or completed JS refinement
+2026-12-05T05:52:18.0907480Z   ---
+2026-12-05T05:52:18.0907739Z   duration_ms: 1.20908
+2026-12-05T05:52:18.0907928Z   type: 'test'
+2026-12-05T05:52:18.0908324Z   ...
+2026-12-05T05:52:18.0984818Z 1..2
+2026-12-05T05:52:18.0985913Z # tests 2
+2026-12-05T05:52:18.0986611Z # suites 0
+2026-12-05T05:52:18.0987165Z # pass 2
+2026-12-05T05:52:18.0987623Z # fail 0
+2026-12-05T05:52:18.0988882Z # cancelled 0
+2026-12-05T05:52:18.0998952Z # skipped 0
+2026-12-05T05:52:18.1017150Z # todo 0
+2026-12-05T05:52:18.1019321Z # duration_ms 2116.926226
+2026-12-05T05:52:18.1078383Z ##[group]Run bash scripts/install-q16-lean.sh
+2026-12-05T05:52:18.1078924Z [36;1mbash scripts/install-q16-lean.sh[0m
+2026-12-05T05:52:18.1117553Z shell: /usr/bin/bash -e {0}
+2026-12-05T05:52:18.1117769Z ##[endgroup]
+2026-12-05T05:52:18.4852540Z Checking pinned leanprover/lean4:v4.35.0 distribution (attempt 1/2)
+2026-12-05T05:52:18.8552820Z info: Version 4.5.0 of elan is available! Use `elan self update` to update.
+2026-12-05T05:52:19.0927520Z info: downloading https://releases.lean-lang.org/lean4/v4.35.0/lean-4.35.0-linux.tar.zst
+2026-12-05T05:52:23.8991164Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.35.0
+2026-12-05T05:52:31.7560801Z 
+2026-12-05T05:52:31.7875540Z leanprover/lean4:v4.35.0 installed - Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+2026-12-05T05:52:31.7876292Z 
+2026-12-05T05:52:32.1185781Z info: default toolchain set to 'leanprover/lean4:v4.35.0'
+2026-12-05T05:52:32.1523802Z Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+2026-12-05T05:52:32.1935899Z Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
+2026-12-05T05:52:32.3705983Z ##[group]Run set -euo pipefail
+2026-12-05T05:52:32.3706285Z [36;1mset -euo pipefail[0m
+2026-12-05T05:52:32.3706507Z [36;1mcandidate_sha=$(git rev-parse HEAD)[0m
+2026-12-05T05:52:32.3706979Z [36;1mpython3 scripts/alien_math_bundle.py build --revision "$candidate_sha" --archive "$RUNNER_TEMP/alien-final-a.tar.gz"[0m
+2026-12-05T05:52:32.3707608Z [36;1mpython3 scripts/alien_math_bundle.py build --revision "$candidate_sha" --archive "$RUNNER_TEMP/alien-final-b.tar.gz"[0m
+2026-12-05T05:52:32.3708326Z [36;1mcmp "$RUNNER_TEMP/alien-final-a.tar.gz" "$RUNNER_TEMP/alien-final-b.tar.gz"[0m
+2026-12-05T05:52:32.3708771Z [36;1msha256sum "$RUNNER_TEMP/alien-final-a.tar.gz" > "$RUNNER_TEMP/alien-final.sha256"[0m
+2026-12-05T05:52:32.3709600Z [36;1mpython3 scripts/alien_math_bundle.py reproduce --revision "$candidate_sha" --archive "$RUNNER_TEMP/alien-final-a.tar.gz" --destination "$RUNNER_TEMP/alien-final-reproduction" --lean "$(lean --print-prefix)/bin/lean"[0m
+2026-12-05T05:52:32.3748250Z shell: /usr/bin/bash -e {0}
+2026-12-05T05:52:32.3748473Z ##[endgroup]
+2026-12-05T05:52:36.4463302Z Traceback (most recent call last):
+2026-12-05T05:52:36.4464085Z   File "/home/runner/work/VANILLAJS/VANILLAJS/scripts/alien_math_bundle.py", line 303, in <module>
+2026-12-05T05:52:36.4464885Z     main()
+2026-12-05T05:52:36.4465432Z   File "/home/runner/work/VANILLAJS/VANILLAJS/scripts/alien_math_bundle.py", line 291, in main
+2026-12-05T05:52:36.4466100Z     members = check(args.archive, args.revision)
+2026-12-05T05:52:36.4466515Z               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05T05:52:36.4467159Z   File "/home/runner/work/VANILLAJS/VANILLAJS/scripts/alien_math_bundle.py", line 233, in check
+2026-12-05T05:52:36.4468148Z     need(sha(members['source/' + path]) == digest, 'formal source pin mismatch: ' + path)
+2026-12-05T05:52:36.4468726Z   File "/home/runner/work/VANILLAJS/VANILLAJS/scripts/alien_math_bundle.py", line 66, in need
+2026-12-05T05:52:36.4469150Z     raise ValueError(message)
+2026-12-05T05:52:36.4469522Z ValueError: formal source pin mismatch: .github/workflows/flight-lab.yml
+2026-12-05T05:52:36.4661631Z ##[error]Process completed with exit code 1.
+2026-12-05T05:52:36.5073020Z Post job cleanup.
+2026-12-05T05:52:36.5753275Z [command]/usr/bin/git version
+2026-12-05T05:52:36.5785774Z git version 2.56.1
+2026-12-05T05:52:36.5814848Z Temporarily overriding HOME='/home/runner/work/_temp/72a71035-c93e-4696-b16d-d9f62f817c40' before making global git config changes
+2026-12-05T05:52:36.5816410Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T05:52:36.5819441Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/VANILLAJS/VANILLAJS
+2026-12-05T05:52:36.5924636Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T05:52:36.5954968Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T05:52:36.6158535Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T05:52:36.6188881Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T05:52:36.6389419Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T05:52:36.6418327Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T05:52:36.6893513Z Cleaning up orphan processes
+2026-12-05T05:52:36.7215229Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

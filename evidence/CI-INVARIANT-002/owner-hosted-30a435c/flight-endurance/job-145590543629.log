@@ -1,0 +1,193 @@
+﻿2026-12-05T07:17:07.8433673Z Current runner version: '2.338.2'
+2026-12-05T07:17:07.8475651Z ##[group]Runner Image Provisioner
+2026-12-05T07:17:07.8476344Z Hosted Compute Agent
+2026-12-05T07:17:07.8476732Z Version: 20261111.635
+2026-12-05T07:17:07.8477226Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-05T07:17:07.8477742Z Build Date: 2026-11-11T01:49:01Z
+2026-12-05T07:17:07.8478175Z Worker ID: {7b7e21e9-72e0-46b9-b488-81d5949638a6}
+2026-12-05T07:17:07.8478675Z Region: westus3
+2026-12-05T07:17:07.8479046Z Cloud: Azure
+2026-12-05T07:17:07.8479434Z ##[endgroup]
+2026-12-05T07:17:07.8480377Z ##[group]Operating System
+2026-12-05T07:17:07.8480774Z Ubuntu
+2026-12-05T07:17:07.8481169Z 24.04.5
+2026-12-05T07:17:07.8481520Z LTS
+2026-12-05T07:17:07.8481857Z ##[endgroup]
+2026-12-05T07:17:07.8482345Z ##[group]Runner Image
+2026-12-05T07:17:07.8482751Z Image: ubuntu-24.04
+2026-12-05T07:17:07.8483164Z Version: 20261129.29.1
+2026-12-05T07:17:07.8484005Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-05T07:17:07.8485158Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-05T07:17:07.8485760Z ##[endgroup]
+2026-12-05T07:17:07.8486558Z ##[group]GITHUB_TOKEN Permissions
+2026-12-05T07:17:07.8488170Z Actions: read
+2026-12-05T07:17:07.8488644Z Contents: read
+2026-12-05T07:17:07.8489017Z Metadata: read
+2026-12-05T07:17:07.8489374Z ##[endgroup]
+2026-12-05T07:17:07.8490950Z Secret source: Actions
+2026-12-05T07:17:07.8491544Z Cache mode: write
+2026-12-05T07:17:07.8492116Z Prepare workflow directory
+2026-12-05T07:17:07.9521327Z Prepare all required actions
+2026-12-05T07:17:07.9591420Z Getting action download info
+2026-12-05T07:17:08.2470484Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-05T07:17:08.3942292Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-05T07:17:08.5407129Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-05T07:17:08.9194662Z Complete job name: Read-only authority qualification (zero browser workloads)
+2026-12-05T07:17:09.2169603Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-05T07:17:09.2170237Z with:
+2026-12-05T07:17:09.2170522Z   repository: QSOLKCB/VANILLAJS
+2026-12-05T07:17:09.2173038Z   token: ***
+2026-12-05T07:17:09.2173303Z   ssh-strict: true
+2026-12-05T07:17:09.2173578Z   ssh-user: git
+2026-12-05T07:17:09.2173857Z   persist-credentials: true
+2026-12-05T07:17:09.2174295Z   clean: true
+2026-12-05T07:17:09.2174578Z   sparse-checkout-cone-mode: true
+2026-12-05T07:17:09.2174902Z   fetch-depth: 1
+2026-12-05T07:17:09.2175171Z   fetch-tags: false
+2026-12-05T07:17:09.2175458Z   show-progress: true
+2026-12-05T07:17:09.2175739Z   lfs: false
+2026-12-05T07:17:09.2176008Z   submodules: false
+2026-12-05T07:17:09.2176337Z   set-safe-directory: true
+2026-12-05T07:17:09.2176653Z   allow-unsafe-pr-checkout: false
+2026-12-05T07:17:09.2177070Z ##[endgroup]
+2026-12-05T07:17:09.4596016Z Syncing repository: QSOLKCB/VANILLAJS
+2026-12-05T07:17:09.4597729Z ##[group]Getting Git version info
+2026-12-05T07:17:09.4598664Z Working directory is '/home/runner/work/VANILLAJS/VANILLAJS'
+2026-12-05T07:17:09.4599947Z [command]/usr/bin/git version
+2026-12-05T07:17:09.4675768Z git version 2.56.1
+2026-12-05T07:17:09.4689725Z ##[endgroup]
+2026-12-05T07:17:09.4701514Z Temporarily overriding HOME='/home/runner/work/_temp/2aa9fbfa-7bbc-4c31-9f35-bdd49d586125' before making global git config changes
+2026-12-05T07:17:09.4705581Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T07:17:09.4707582Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/VANILLAJS/VANILLAJS
+2026-12-05T07:17:09.4752931Z Deleting the contents of '/home/runner/work/VANILLAJS/VANILLAJS'
+2026-12-05T07:17:09.4756896Z ##[group]Initializing the repository
+2026-12-05T07:17:09.4759922Z [command]/usr/bin/git init /home/runner/work/VANILLAJS/VANILLAJS
+2026-12-05T07:17:09.4848216Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-05T07:17:09.4850062Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-05T07:17:09.4851831Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-05T07:17:09.4853314Z hint: call:
+2026-12-05T07:17:09.4854185Z hint:
+2026-12-05T07:17:09.4855046Z hint: 	git config --global init.defaultBranch <name>
+2026-12-05T07:17:09.4856002Z hint:
+2026-12-05T07:17:09.4857180Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-05T07:17:09.4859295Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-05T07:17:09.4860980Z hint:
+2026-12-05T07:17:09.4861824Z hint: 	git branch -m <name>
+2026-12-05T07:17:09.4862813Z hint:
+2026-12-05T07:17:09.4864596Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-05T07:17:09.4866772Z Initialized empty Git repository in /home/runner/work/VANILLAJS/VANILLAJS/.git/
+2026-12-05T07:17:09.4869553Z [command]/usr/bin/git remote add origin https://github.com/QSOLKCB/VANILLAJS
+2026-12-05T07:17:09.4913893Z ##[endgroup]
+2026-12-05T07:17:09.4915275Z ##[group]Disabling automatic garbage collection
+2026-12-05T07:17:09.4916515Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-05T07:17:09.4945703Z ##[endgroup]
+2026-12-05T07:17:09.4946670Z ##[group]Setting up auth
+2026-12-05T07:17:09.4950300Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T07:17:09.4983876Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T07:17:09.5305756Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T07:17:09.5335016Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T07:17:09.5529541Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T07:17:09.5558843Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T07:17:09.5755461Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-05T07:17:09.5802998Z ##[endgroup]
+2026-12-05T07:17:09.5804557Z ##[group]Fetching the repository
+2026-12-05T07:17:09.5813625Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +5dbfdcaa55d386e5d111d70128a266f237f27983:refs/remotes/pull/159/merge
+2026-12-05T07:17:12.1659957Z From https://github.com/QSOLKCB/VANILLAJS
+2026-12-05T07:17:12.1661079Z  * [new ref]         5dbfdcaa55d386e5d111d70128a266f237f27983 -> pull/159/merge
+2026-12-05T07:17:12.1663081Z ##[endgroup]
+2026-12-05T07:17:12.1663588Z ##[group]Determining the checkout info
+2026-12-05T07:17:12.1665249Z ##[endgroup]
+2026-12-05T07:17:12.1669120Z [command]/usr/bin/git sparse-checkout disable
+2026-12-05T07:17:12.1754190Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-05T07:17:12.1779821Z ##[group]Checking out the ref
+2026-12-05T07:17:12.1782446Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/159/merge
+2026-12-05T07:17:12.5569028Z Note: switching to 'refs/remotes/pull/159/merge'.
+2026-12-05T07:17:12.5569426Z 
+2026-12-05T07:17:12.5569647Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-05T07:17:12.5570128Z changes and commit them, and you can discard any commits you make in this
+2026-12-05T07:17:12.5570609Z state without impacting any branches by switching back to a branch.
+2026-12-05T07:17:12.5571456Z 
+2026-12-05T07:17:12.5571688Z If you want to create a new branch to retain commits you create, you may
+2026-12-05T07:17:12.5572131Z do so (now or later) by using -c with the switch command. Example:
+2026-12-05T07:17:12.5572744Z 
+2026-12-05T07:17:12.5572922Z   git switch -c <new-branch-name>
+2026-12-05T07:17:12.5573106Z 
+2026-12-05T07:17:12.5573242Z Or undo this operation with:
+2026-12-05T07:17:12.5573409Z 
+2026-12-05T07:17:12.5573514Z   git switch -
+2026-12-05T07:17:12.5573709Z 
+2026-12-05T07:17:12.5574244Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-05T07:17:12.5574598Z 
+2026-12-05T07:17:12.5575095Z HEAD is now at 5dbfdca Merge 30a435cfb66c30dc2dd1b160ce215c0a4294a998 into 3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff
+2026-12-05T07:17:12.5642810Z ##[endgroup]
+2026-12-05T07:17:12.5687223Z [command]/usr/bin/git log -1 --format=%H
+2026-12-05T07:17:12.5711825Z 5dbfdcaa55d386e5d111d70128a266f237f27983
+2026-12-05T07:17:12.8204678Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+2026-12-05T07:17:12.8205159Z with:
+2026-12-05T07:17:12.8205426Z   node-version: 22
+2026-12-05T07:17:12.8205725Z   always-auth: false
+2026-12-05T07:17:12.8206025Z   check-latest: false
+2026-12-05T07:17:12.8207988Z   token: ***
+2026-12-05T07:17:12.8208266Z ##[endgroup]
+2026-12-05T07:17:12.9280381Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-05T07:17:12.9284281Z (node:2116) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T07:17:12.9284983Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T07:17:12.9286327Z ##[group]Environment details
+2026-12-05T07:17:15.5376015Z node: v22.23.5
+2026-12-05T07:17:15.5376359Z npm: 10.9.9
+2026-12-05T07:17:15.5376477Z yarn: 1.22.22
+2026-12-05T07:17:15.5377616Z ##[endgroup]
+2026-12-05T07:17:15.5646347Z ##[group]Run node scripts/ci-authority-probe.mjs --out authority-probe.json
+2026-12-05T07:17:15.5646810Z [36;1mnode scripts/ci-authority-probe.mjs --out authority-probe.json[0m
+2026-12-05T07:17:15.5773587Z shell: /usr/bin/bash -e {0}
+2026-12-05T07:17:15.5773809Z env:
+2026-12-05T07:17:15.5775793Z   GITHUB_TOKEN: ***
+2026-12-05T07:17:15.5775933Z   CI_AUTHORITY_FULL_RUN: false
+2026-12-05T07:17:15.5776077Z ##[endgroup]
+2026-12-05T07:17:20.4099260Z Authority probe EXECUTED; metadata qualified=true; workflow token qualified=true; preserved-copy evaluation authorized=false; manual execution authorized=false; execution gate satisfied=true; browser NOT RUN (0 cycles); report /home/runner/work/VANILLAJS/VANILLAJS/authority-probe.json
+2026-12-05T07:17:20.4641705Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-05T07:17:20.4641944Z with:
+2026-12-05T07:17:20.4642122Z   name: authority-probe-Flight Lab checks and Pages-47493256550-1
+2026-12-05T07:17:20.4642339Z   path: authority-probe.json
+2026-12-05T07:17:20.4642487Z   if-no-files-found: error
+2026-12-05T07:17:20.4642638Z   retention-days: 90
+2026-12-05T07:17:20.4642765Z   compression-level: 6
+2026-12-05T07:17:20.4642894Z   overwrite: false
+2026-12-05T07:17:20.4643019Z   include-hidden-files: false
+2026-12-05T07:17:20.4643162Z ##[endgroup]
+2026-12-05T07:17:20.5912580Z (node:2165) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T07:17:20.5913059Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T07:17:20.5929906Z With the provided path, there will be 1 file uploaded
+2026-12-05T07:17:20.5932797Z Artifact name is valid!
+2026-12-05T07:17:20.5933287Z Root directory input is valid!
+2026-12-05T07:17:21.0153864Z Beginning upload of artifact content to blob storage
+2026-12-05T07:17:21.0280727Z (node:2165) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-05T07:17:21.2388254Z Uploaded bytes 3011
+2026-12-05T07:17:21.2959630Z Finished uploading artifact content to blob storage!
+2026-12-05T07:17:21.2960397Z SHA256 digest of uploaded artifact zip is 425c7833178de488e73dac3198834237da3c72d0212289feeedf5cc6e7531bed
+2026-12-05T07:17:21.2960899Z Finalizing artifact upload
+2026-12-05T07:17:21.6258253Z Artifact authority-probe-Flight Lab checks and Pages-47493256550-1.zip successfully finalized. Artifact ID 15921203440
+2026-12-05T07:17:21.6259067Z Artifact authority-probe-Flight Lab checks and Pages-47493256550-1 has been successfully uploaded! Final size is 3011 bytes. Artifact ID is 15921203440
+2026-12-05T07:17:21.6264757Z Artifact download URL: https://github.com/QSOLKCB/VANILLAJS/actions/runs/47493256550/artifacts/15921203440
+2026-12-05T07:17:21.6835915Z Post job cleanup.
+2026-12-05T07:17:21.7769132Z (node:2178) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T07:17:21.7769624Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T07:17:21.8435499Z Post job cleanup.
+2026-12-05T07:17:21.9044957Z [command]/usr/bin/git version
+2026-12-05T07:17:21.9077392Z git version 2.56.1
+2026-12-05T07:17:21.9102193Z Temporarily overriding HOME='/home/runner/work/_temp/38f2ce93-d4ef-4b41-a6bf-f12cb6ae4243' before making global git config changes
+2026-12-05T07:17:21.9102682Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T07:17:21.9106946Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/VANILLAJS/VANILLAJS
+2026-12-05T07:17:21.9141579Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T07:17:21.9173825Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T07:17:21.9386137Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T07:17:21.9413385Z http.https://github.com/.extraheader
+2026-12-05T07:17:21.9424275Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-05T07:17:21.9462813Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T07:17:21.9701363Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T07:17:21.9739305Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T07:17:22.0108487Z Evaluate and set job outputs
+2026-12-05T07:17:22.0141900Z Set output 'pinned-only'
+2026-12-05T07:17:22.0143058Z Cleaning up orphan processes
+2026-12-05T07:17:22.0421770Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

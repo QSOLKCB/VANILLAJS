@@ -1,0 +1,18 @@
+[
+  {
+    "path": "145590543663.log.gz",
+    "endpoint": "repos/QSOLKCB/VANILLAJS/actions/jobs/145590543663/logs",
+    "sha256": "56200d9b6ebcb571bff429d697b3cd3a6018c484c660dd44b0077c28625dc1a2",
+    "originalLogSHA256": "cef8221bf7ce76f997f05f4ff21f4f166f55fc59244e97e506f17edb6062329f",
+    "bytes": 23706
+  },
+  {
+    "path": "15921267595.zip",
+    "name": "dreamline-offline-chromium",
+    "endpoint": "repos/QSOLKCB/VANILLAJS/actions/artifacts/15921267595/zip",
+    "sha256": "e1eacf5a81f1b8278161ef3128c2e53f8268d525405d8f16601a7940ce875ce8",
+    "apiDigest": "sha256:e1eacf5a81f1b8278161ef3128c2e53f8268d525405d8f16601a7940ce875ce8",
+    "bytes": 1237633,
+    "inventory": "15921267595-inventory.json"
+  }
+]

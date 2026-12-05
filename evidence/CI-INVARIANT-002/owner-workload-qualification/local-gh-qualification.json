@@ -1,0 +1,1418 @@
+{
+  "schema": "qsol.vanillajs.local-owner-workload-qualification.v1",
+  "observedAt": "2026-12-05T07:04:54.415Z",
+  "credentialDomain": "LOCAL_CREDENTIAL_DOMAIN",
+  "scope": "Live read-only local GitHub metadata and actual package/source admission; actual Actions-token permissions and hosted CI are NOT established. Zero browser executions.",
+  "registryHashes": [
+    {
+      "path": "scripts/ci-owner-workload-admissions.json",
+      "sha256": "74c52f6451f74a4e035b4a0bc2dcf5ce6f10c7a76ad79c282c0832fc9e2ec42e"
+    },
+    {
+      "path": "scripts/ci-small-workload-admissions.json",
+      "sha256": "08fc4e32ccc14fd3b8fc9ac295b790280d747dd1153b0fe07c58515dca415999"
+    }
+  ],
+  "authority": {
+    "ok": true,
+    "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+    "reason": "Protected main and mandatory PR controls observed under owner-controlled authority; no external review required by this evidence policy",
+    "policyDigest": "4ab0e51914de39361151157cd6b64da5915ef1f09811a3228b080e701bcda5ab",
+    "snapshot": {
+      "schema": 4,
+      "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+      "rules": [
+        {
+          "type": "deletion",
+          "ruleset_source_type": "Repository",
+          "ruleset_source": "QSOLKCB/VANILLAJS",
+          "ruleset_id": 28804290
+        },
+        {
+          "type": "non_fast_forward",
+          "ruleset_source_type": "Repository",
+          "ruleset_source": "QSOLKCB/VANILLAJS",
+          "ruleset_id": 28804290
+        },
+        {
+          "type": "pull_request",
+          "parameters": {
+            "required_approving_review_count": 0,
+            "dismiss_stale_reviews_on_push": true,
+            "required_reviewers": [],
+            "require_code_owner_review": false,
+            "dismissal_restriction": {
+              "enabled": false,
+              "allowed_actors": []
+            },
+            "require_last_push_approval": false,
+            "required_review_thread_resolution": false,
+            "require_extra_approval_for_unattributed_changes": false,
+            "allowed_merge_methods": [
+              "merge",
+              "squash",
+              "rebase"
+            ]
+          },
+          "ruleset_source_type": "Repository",
+          "ruleset_source": "QSOLKCB/VANILLAJS",
+          "ruleset_id": 28804290
+        }
+      ],
+      "classic": null,
+      "rulesets": [
+        {
+          "id": 28804290,
+          "name": "CI-INVARIANT-001 — Reviewed Main",
+          "target": "branch",
+          "source_type": "Repository",
+          "source": "QSOLKCB/VANILLAJS",
+          "enforcement": "active",
+          "conditions": {
+            "ref_name": {
+              "exclude": [],
+              "include": [
+                "~DEFAULT_BRANCH"
+              ]
+            }
+          },
+          "rules": [
+            {
+              "type": "deletion"
+            },
+            {
+              "type": "non_fast_forward"
+            },
+            {
+              "type": "pull_request",
+              "parameters": {
+                "required_approving_review_count": 0,
+                "dismiss_stale_reviews_on_push": true,
+                "required_reviewers": [],
+                "require_code_owner_review": false,
+                "dismissal_restriction": {
+                  "enabled": false,
+                  "allowed_actors": []
+                },
+                "require_last_push_approval": false,
+                "required_review_thread_resolution": false,
+                "require_extra_approval_for_unattributed_changes": false,
+                "allowed_merge_methods": [
+                  "merge",
+                  "squash",
+                  "rebase"
+                ]
+              }
+            }
+          ],
+          "node_id": "RRS_lACqUmVwb3NpdG9yec5WAhRbzgG3hMI",
+          "created_at": "2026-12-05T15:34:00.276+10:30",
+          "updated_at": "2026-12-05T17:05:25.442+10:30",
+          "bypass_actors": [],
+          "current_user_can_bypass": "never",
+          "_links": {
+            "self": {
+              "href": "https://api.github.com/repos/QSOLKCB/VANILLAJS/rulesets/28804290"
+            },
+            "html": {
+              "href": "https://github.com/QSOLKCB/VANILLAJS/rules/28804290"
+            }
+          }
+        }
+      ],
+      "visibility": [
+        {
+          "ruleset": 28804290,
+          "bypassActors": "OBSERVED_EMPTY"
+        }
+      ]
+    },
+    "requiredApprovals": 0,
+    "configuredApprovalCount": 0,
+    "trustLimitations": [
+      "Current policy observation does not establish historical enforcement.",
+      "Owner-controlled provenance is not independent human review; historical admission requires its own exact pinned decision."
+    ],
+    "endpoints": [
+      {
+        "path": "repos/QSOLKCB/VANILLAJS/branches/main",
+        "status": "READABLE"
+      },
+      {
+        "path": "repos/QSOLKCB/VANILLAJS/rules/branches/main",
+        "status": "READABLE"
+      },
+      {
+        "path": "repos/QSOLKCB/VANILLAJS/branches/main/protection",
+        "status": "INACCESSIBLE",
+        "reason": "GitHub 404 repos/QSOLKCB/VANILLAJS/branches/main/protection"
+      },
+      {
+        "path": "repos/QSOLKCB/VANILLAJS/rulesets/28804290",
+        "status": "READABLE"
+      }
+    ]
+  },
+  "endpoints": [
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/branches/main",
+      "status": "READABLE",
+      "contentIdentity": "44496428180574141b9f2dcffeedee037d93c027a06fb79e8828139cd96361be"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/rules/branches/main",
+      "status": "READABLE",
+      "contentIdentity": "3e5eaa5c7f4d3802823327d59cc5dd8aa03bb08dc8cf116b8bab7b6702d3e5f3"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/branches/main/protection",
+      "status": "INACCESSIBLE",
+      "reason": "GitHub 404 repos/QSOLKCB/VANILLAJS/branches/main/protection"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/rulesets/28804290",
+      "status": "READABLE",
+      "contentIdentity": "02c8086ab770c3cb364885d54875e9958ecd1799b01c44a9826fe507890fdf90"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/runs/45392966533",
+      "status": "READABLE",
+      "contentIdentity": "b0e2b6082b424b30b44915d51f8144da31752be82b2986a1064f262f07981177"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/jobs/138441212664",
+      "status": "READABLE",
+      "contentIdentity": "216bda2860ae6a1242fbb305a41c3f1c9644ccbe9a13c0b7c94425f326f57b92"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/artifacts/14919202872",
+      "status": "READABLE",
+      "contentIdentity": "b0b5e87ffc76c1faf916feb6bbd683d35cf038067fe2c40d12466fe3f943ffed"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/pulls/158",
+      "status": "READABLE",
+      "contentIdentity": "8668c18b4775a25fb331de2fa27e4b1ffe35c261b8624b3a3cdb525baecfab07"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/runs/45392966540",
+      "status": "READABLE",
+      "contentIdentity": "476a2f3d5a4123399e7674690c42c4388d21ba9c35f0594dbbd9d6e4d345be68"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/jobs/138441212597",
+      "status": "READABLE",
+      "contentIdentity": "3a38b5657b6f83fd00f7f8c387275a12104b37c9a75dab8030ac8bc5884f2b15"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/artifacts/14918509827",
+      "status": "READABLE",
+      "contentIdentity": "55a5c421ee4d0bc9a1da90e4a7fb388df52d12da79fac611804b4895639702d8"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/runs/45392966257",
+      "status": "READABLE",
+      "contentIdentity": "8c1b0004c6c4e991007f054c25332a1e432aaadc5478c30f17784f60cd8ea2e5"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/jobs/138441212020",
+      "status": "READABLE",
+      "contentIdentity": "6780691fd058959803f168c0a6434bbc90156710994461e215d0c17f76282924"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/artifacts/14919297258",
+      "status": "READABLE",
+      "contentIdentity": "38b04cb057b9afc38c828068e2dcbb99f882bce0243bbe662c6369382dd823cd"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/runs/45392966273",
+      "status": "READABLE",
+      "contentIdentity": "562d32e586a204e0a41d0768ee1c83379bc9f3379269ac0deae57636b7fd10e2"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/jobs/138441212116",
+      "status": "READABLE",
+      "contentIdentity": "4cef94abe850c51d7bc3ebcbae56d967fc0649c7c632537023b884c349d23726"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/artifacts/14919612222",
+      "status": "READABLE",
+      "contentIdentity": "d9684fd010ab4a82026698c7aabfbf268105c54714e1d04c9dfbe6aeb98e82c1"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/runs/45392966375",
+      "status": "READABLE",
+      "contentIdentity": "dd84e78e0673a8bb614c1c50c71e559c2fbdd947a6b79e68f1748fd6be984dea"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/jobs/138441212863",
+      "status": "READABLE",
+      "contentIdentity": "3e2412508ffc8d4eceeb2fe8b4ee0413a5b503bc6f2ade8ebc1853981d1be4b3"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/artifacts/14920460382",
+      "status": "READABLE",
+      "contentIdentity": "611195797afa47e33325cd80cafe318d467143e2cd203650fbe5348ffec91808"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/runs/45045601468",
+      "status": "READABLE",
+      "contentIdentity": "113c7ef5d34c5a343e62036e57171c5a097b49acd5d7bdff6485b4685937fc6c"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/jobs/137279408795",
+      "status": "READABLE",
+      "contentIdentity": "c7ff242052022f1398fcdd594f17dd3e4709f7cab2001866d8e38ae22fa0d47d"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/artifacts/14763209307",
+      "status": "READABLE",
+      "contentIdentity": "c635a0afe197b39887d774bccecf6660b9536defb0d6f6174ca121d4cb499ecc"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/runs/44166321400",
+      "status": "READABLE",
+      "contentIdentity": "f5b6e9d36fc11b4c096050d8246f867b4248286c85abb31a5f7a292c2b3565e0"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/jobs/134333233415",
+      "status": "READABLE",
+      "contentIdentity": "df0d6f6947adc14c242ec4777153705156663a0ebb677b5b03240e2d2957ef15"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/artifacts/14364314672",
+      "status": "READABLE",
+      "contentIdentity": "52a1bf3f403bd359568e250a579d4fd843f6c8c6a47ea3553ca63ecb98f45e10"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/runs/45392966383",
+      "status": "READABLE",
+      "contentIdentity": "a3ee42c2a659f98fb91f41e9d9c15ac1b82678573ce2a1f0305baa8c9aca7967"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/jobs/138441212914",
+      "status": "READABLE",
+      "contentIdentity": "41cfc57d805410bd9ed508e47f786dc67c1e5c0c1f2bf39016a4186aafe12347"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/artifacts/14919167774",
+      "status": "READABLE",
+      "contentIdentity": "f7019361033491b82c1353486e1e46345765898dc7b793c16096576cef95a344"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/runs/45392966269",
+      "status": "READABLE",
+      "contentIdentity": "878d96b5a1b34b8b922a224636918e0fda56a8be9972c996bcaec58a98318b86"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/jobs/138441212240",
+      "status": "READABLE",
+      "contentIdentity": "22b99875ae636e5d1eb744ecf66832987bd86a464db9134b6a64800b0935cf3a"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/artifacts/14919317302",
+      "status": "READABLE",
+      "contentIdentity": "533eee7a9bb88124bc722d520f1f4272c7d9f57105a77722c0befc63f855f5c2"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/runs/45392966464",
+      "status": "READABLE",
+      "contentIdentity": "d2df9c4d69ac5de6ca09ca369a607ee427655f55cd88279a3a4cdc619065060c"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/jobs/138441213673",
+      "status": "READABLE",
+      "contentIdentity": "a87062d598c25350f430b25be4d071513cad745e21fb1118e9306b60a4fd7b02"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/artifacts/14919342302",
+      "status": "READABLE",
+      "contentIdentity": "6edd3615b16c32f9962c01c76c44ac0b5aeb9c6df60abf26db60c7065b23b5c7"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/runs/45392966240",
+      "status": "READABLE",
+      "contentIdentity": "a4e141d25b2bdf7ab8b7f62b3ffc177075c506d453c0f3e63d9ebded6673e755"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/jobs/138441211661",
+      "status": "READABLE",
+      "contentIdentity": "09687a94c5fc87ce44b495407654f76df554ab415eceeb3f5edd84b9ce84395b"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/artifacts/14918928336",
+      "status": "READABLE",
+      "contentIdentity": "7ea7925a05a7abb656bcc09b36a42848299d56c6cee13f5d674bd658ae4d725c"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/runs/45392967030",
+      "status": "READABLE",
+      "contentIdentity": "7a241ebf55cadfb426cb346a55ed654035a9e5f9a3a6bf9fa11bbd7156c5a9cc"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/jobs/138441214684",
+      "status": "READABLE",
+      "contentIdentity": "090e0f9b856bb694de65cf408a2ba5b14e2d142abed30eb75f597e816a1a4ede"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/artifacts/14918684174",
+      "status": "READABLE",
+      "contentIdentity": "1199376cd5c7377d7b46ba8d2df7dc10e233b82222c461329641e8391e28463a"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/runs/45392966617",
+      "status": "READABLE",
+      "contentIdentity": "702cbab6b887e0e545807e04dec782d6474b14623a4032b9bc16da040bd6bb94"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/jobs/138441213547",
+      "status": "READABLE",
+      "contentIdentity": "fe6fcd0e3be8350875677958ce8ccafda18885f1235f2d4c91882b835fe89500"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/artifacts/14919352408",
+      "status": "READABLE",
+      "contentIdentity": "b8b5ef93214719ec5bd1ad99126440783e98f2f10a4e297f6b236d6dd58501f8"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/runs/45392966401",
+      "status": "READABLE",
+      "contentIdentity": "3d3f3c9c37b4803cccf1ce070dd89f14c9ce139183d2f440b9a49a59f5cabb54"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/jobs/138441213501",
+      "status": "READABLE",
+      "contentIdentity": "8d1c397a04a80005bad39209dda3f26b8343e48f0acbe73e7250ef8980b75a63"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/artifacts/14920086237",
+      "status": "READABLE",
+      "contentIdentity": "690de734cf6acad98b9c7849172f27c9938880c1018cfdccd88dc2d9b55a02f7"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/runs/45068806122",
+      "status": "READABLE",
+      "contentIdentity": "36514fc8dc16531f4dca1a24fd2dbf319cc4a4ccbfe665c1b1f2137d7bdae11e"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/jobs/137350893830",
+      "status": "READABLE",
+      "contentIdentity": "91cabb4a3a5267da1dbd2357554baaeac3b0cf496bbe6125c6cfa0113d4f4a97"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/artifacts/14772213516",
+      "status": "READABLE",
+      "contentIdentity": "c815a42e502507b917485b1e6a5d3b634370706b939393d20f4d8a152c236123"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/pulls/155",
+      "status": "READABLE",
+      "contentIdentity": "d408452647e850d6ad60893256a32547ed20e195a5fe2d0b71e9ce8b30787bbe"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/runs/45068806272",
+      "status": "READABLE",
+      "contentIdentity": "0fc0088cbc1b93afe9ea450a67817febb8eff0b6f0e1cac9ef98456f395f17d3"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/jobs/137350895474",
+      "status": "READABLE",
+      "contentIdentity": "ab33351cfd337632e3c6b41162600df76a7c0e191a37f466be3dfca1177c7eb7"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/artifacts/14772656853",
+      "status": "READABLE",
+      "contentIdentity": "9eee044072b877023b203bdf4022a5033dafbe32d23da648139e729fe1d28a81"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/runs/45068806399",
+      "status": "READABLE",
+      "contentIdentity": "8f7cb8087024fbeb1374a90383b8b5762a90f81a89af248be20f7dc3da8af807"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/jobs/137350895762",
+      "status": "READABLE",
+      "contentIdentity": "b51009599efb2b82fdb6beed6af2121c307b70d436de9a22921da22af0b032a7"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/artifacts/14772362726",
+      "status": "READABLE",
+      "contentIdentity": "8ad52b310e2fc96487b1160136b9cf02494108885b5c6d90a27c7985d2907b4f"
+    }
+  ],
+  "results": [
+    {
+      "workflow": ".github/workflows/cad-forge.yml",
+      "job": "browser",
+      "result": {
+        "schema": "qsol.vanillajs.historical-workload-decision.v1",
+        "status": "REUSED",
+        "execute": false,
+        "reused": true,
+        "archival": false,
+        "required": true,
+        "scopeSatisfied": true,
+        "executed": false,
+        "cycles": 0,
+        "humanReview": false,
+        "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain",
+        "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+        "environmentScope": "HISTORICAL_PINNED",
+        "environment": {
+          "node": "v22.23.5",
+          "chromium": "156.0.8078.4",
+          "playwright": "1.64.0",
+          "runnerImage": "ubuntu-24.04/20261116.376.1",
+          "platform": "linux",
+          "architecture": "x64",
+          "browserContext": "exact original harness launch/context options and defaults",
+          "graphicsBackendObservation": "not independently measured by all terminal reports; no native GPU claim"
+        },
+        "originalProducer": {
+          "repository": "QSOLKCB/VANILLAJS",
+          "run": 45392966533,
+          "attempt": 1,
+          "sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+          "tree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+          "event": "push",
+          "branch": "main",
+          "mergedPR": 158
+        },
+        "originalArtifact": {
+          "id": 14919202872,
+          "digest": "sha256:59e9ad1c976edb48f27ae376b9798cd8e818c3f7b8b0346f55f4115511f0a4b4"
+        },
+        "originalReport": {
+          "path": "browser-artifacts/cad-003-acceptance.json",
+          "sha256": "822d0c5291cae2436332ed34a525291d5a27ef16c7c5eea88c03f166fb6301a9"
+        },
+        "artifactRetention": "qsol.vanillajs.owner-preserved-artifact.v1",
+        "inputContract": "COMPLETE_PACKAGE_V1",
+        "performance": "ARCHIVAL; no current timings, native GPU claim or fresh browser PASS",
+        "limitations": [
+          "Original execution predates present protection policy; no retroactive protection or independent review claim.",
+          "Owner admission concerns unchanged functional input in the original pinned execution domain, not execution on the current runner.",
+          "Original timings, screenshots and resource observations remain archival; no new browser cycles or native GPU performance claim.",
+          "Current complete package bytes must match the original manifest, including generated namespaces, styles, assets and service worker.",
+          "Build transformation effects are compared through every actual verified packaged output byte; no changed-file exclusion is used.",
+          "Separately named preserved-artifact admission binds exact original ZIP and sealed original nonexpired API metadata; expiry or later 404 of the remote artifact does not create a new execution. Unpinned or missing bytes remain unqualified.",
+          "Declared current workflow and scope-action bytes are separately pinned after inspecting unchanged Node/Playwright/runner/browser invocation settings; a target declaration change invalidates this admission. The current runner image itself is not a new browser observation."
+        ]
+      }
+    },
+    {
+      "workflow": ".github/workflows/cad-lab.yml",
+      "job": "browser",
+      "result": {
+        "schema": "qsol.vanillajs.historical-workload-decision.v1",
+        "status": "REUSED",
+        "execute": false,
+        "reused": true,
+        "archival": false,
+        "required": true,
+        "scopeSatisfied": true,
+        "executed": false,
+        "cycles": 0,
+        "humanReview": false,
+        "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain",
+        "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+        "environmentScope": "HISTORICAL_PINNED",
+        "environment": {
+          "node": "v22.23.5",
+          "chromium": "156.0.8078.4",
+          "playwright": "1.64.0",
+          "runnerImage": "ubuntu-24.04/20261116.376.1",
+          "platform": "linux",
+          "architecture": "x64",
+          "browserContext": "exact original harness launch/context options and defaults",
+          "graphicsBackendObservation": "not independently measured by all terminal reports; no native GPU claim"
+        },
+        "originalProducer": {
+          "repository": "QSOLKCB/VANILLAJS",
+          "run": 45392966540,
+          "attempt": 1,
+          "sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+          "tree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+          "event": "push",
+          "branch": "main",
+          "mergedPR": 158
+        },
+        "originalArtifact": {
+          "id": 14918509827,
+          "digest": "sha256:f9136cd74a5828c934d4c5c14e71918eecbce21528662b9f2613e7bb9058ddb9"
+        },
+        "originalReport": {
+          "path": "browser-artifacts/cad-001-acceptance.json",
+          "sha256": "1454d018c37391eab24413625af222f89dedb7db0a5ac4052c5e6a8457a64949"
+        },
+        "artifactRetention": "qsol.vanillajs.owner-preserved-artifact.v1",
+        "inputContract": "COMPLETE_PACKAGE_V1",
+        "performance": "ARCHIVAL; no current timings, native GPU claim or fresh browser PASS",
+        "limitations": [
+          "Original execution predates present protection policy; no retroactive protection or independent review claim.",
+          "Owner admission concerns unchanged functional input in the original pinned execution domain, not execution on the current runner.",
+          "Original timings, screenshots and resource observations remain archival; no new browser cycles or native GPU performance claim.",
+          "Current complete package bytes must match the original manifest, including generated namespaces, styles, assets and service worker.",
+          "Build transformation effects are compared through every actual verified packaged output byte; no changed-file exclusion is used.",
+          "Separately named preserved-artifact admission binds exact original ZIP and sealed original nonexpired API metadata; expiry or later 404 of the remote artifact does not create a new execution. Unpinned or missing bytes remain unqualified.",
+          "Declared current workflow and scope-action bytes are separately pinned after inspecting unchanged Node/Playwright/runner/browser invocation settings; a target declaration change invalidates this admission. The current runner image itself is not a new browser observation."
+        ]
+      }
+    },
+    {
+      "workflow": ".github/workflows/cad-profile.yml",
+      "job": "browser",
+      "result": {
+        "schema": "qsol.vanillajs.historical-workload-decision.v1",
+        "status": "REUSED",
+        "execute": false,
+        "reused": true,
+        "archival": false,
+        "required": true,
+        "scopeSatisfied": true,
+        "executed": false,
+        "cycles": 0,
+        "humanReview": false,
+        "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain",
+        "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+        "environmentScope": "HISTORICAL_PINNED",
+        "environment": {
+          "node": "v22.23.5",
+          "chromium": "156.0.8078.4",
+          "playwright": "1.64.0",
+          "runnerImage": "ubuntu-24.04/20261116.376.1",
+          "platform": "linux",
+          "architecture": "x64",
+          "browserContext": "exact original harness launch/context options and defaults",
+          "graphicsBackendObservation": "not independently measured by all terminal reports; no native GPU claim"
+        },
+        "originalProducer": {
+          "repository": "QSOLKCB/VANILLAJS",
+          "run": 45392966257,
+          "attempt": 1,
+          "sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+          "tree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+          "event": "push",
+          "branch": "main",
+          "mergedPR": 158
+        },
+        "originalArtifact": {
+          "id": 14919297258,
+          "digest": "sha256:153c287e377761c2969ec5e79fa2122b945c75c5271abfb8c952539a2ad895d3"
+        },
+        "originalReport": {
+          "path": "browser-artifacts/cad-002-acceptance.json",
+          "sha256": "8873e4f801ef1fa4e000691104b92307b3638f1a65a7f3279fd4680120477636"
+        },
+        "artifactRetention": "qsol.vanillajs.owner-preserved-artifact.v1",
+        "inputContract": "COMPLETE_PACKAGE_V1",
+        "performance": "ARCHIVAL; no current timings, native GPU claim or fresh browser PASS",
+        "limitations": [
+          "Original execution predates present protection policy; no retroactive protection or independent review claim.",
+          "Owner admission concerns unchanged functional input in the original pinned execution domain, not execution on the current runner.",
+          "Original timings, screenshots and resource observations remain archival; no new browser cycles or native GPU performance claim.",
+          "Current complete package bytes must match the original manifest, including generated namespaces, styles, assets and service worker.",
+          "Build transformation effects are compared through every actual verified packaged output byte; no changed-file exclusion is used.",
+          "Separately named preserved-artifact admission binds exact original ZIP and sealed original nonexpired API metadata; expiry or later 404 of the remote artifact does not create a new execution. Unpinned or missing bytes remain unqualified.",
+          "Declared current workflow and scope-action bytes are separately pinned after inspecting unchanged Node/Playwright/runner/browser invocation settings; a target declaration change invalidates this admission. The current runner image itself is not a new browser observation."
+        ]
+      }
+    },
+    {
+      "workflow": ".github/workflows/cockpit-lab.yml",
+      "job": "browser",
+      "result": {
+        "schema": "qsol.vanillajs.historical-workload-decision.v1",
+        "status": "REUSED",
+        "execute": false,
+        "reused": true,
+        "archival": false,
+        "required": true,
+        "scopeSatisfied": true,
+        "executed": false,
+        "cycles": 0,
+        "humanReview": false,
+        "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain",
+        "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+        "environmentScope": "HISTORICAL_PINNED",
+        "environment": {
+          "node": "v22.23.5",
+          "chromium": "156.0.8078.4",
+          "playwright": "1.64.0",
+          "runnerImage": "ubuntu-24.04/20261116.376.1",
+          "platform": "linux",
+          "architecture": "x64",
+          "browserContext": "exact original harness launch/context options and defaults",
+          "graphicsBackendObservation": "not independently measured by all terminal reports; no native GPU claim"
+        },
+        "originalProducer": {
+          "repository": "QSOLKCB/VANILLAJS",
+          "run": 45392966273,
+          "attempt": 1,
+          "sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+          "tree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+          "event": "push",
+          "branch": "main",
+          "mergedPR": 158
+        },
+        "originalArtifact": {
+          "id": 14919612222,
+          "digest": "sha256:9bdc03433d8fbfbc6a8d2ac4ab0f53cda06f768798b6478fc683bf45b81aaa55"
+        },
+        "originalReport": {
+          "path": "browser-artifacts/cockpit-smoke.json",
+          "sha256": "2431a9d5102b70575f5739d88375855f8472399e1c98b2e5250d8f866bf83713"
+        },
+        "artifactRetention": "qsol.vanillajs.owner-preserved-artifact.v1",
+        "inputContract": "COMPLETE_PACKAGE_V1",
+        "performance": "ARCHIVAL; no current timings, native GPU claim or fresh browser PASS",
+        "limitations": [
+          "Original execution predates present protection policy; no retroactive protection or independent review claim.",
+          "Owner admission concerns unchanged functional input in the original pinned execution domain, not execution on the current runner.",
+          "Original timings, screenshots and resource observations remain archival; no new browser cycles or native GPU performance claim.",
+          "Current complete package bytes must match the original manifest, including generated namespaces, styles, assets and service worker.",
+          "Build transformation effects are compared through every actual verified packaged output byte; no changed-file exclusion is used.",
+          "Separately named preserved-artifact admission binds exact original ZIP and sealed original nonexpired API metadata; expiry or later 404 of the remote artifact does not create a new execution. Unpinned or missing bytes remain unqualified.",
+          "Declared current workflow and scope-action bytes are separately pinned after inspecting unchanged Node/Playwright/runner/browser invocation settings; a target declaration change invalidates this admission. The current runner image itself is not a new browser observation."
+        ]
+      }
+    },
+    {
+      "workflow": ".github/workflows/creator-interop-001.yml",
+      "job": "acceptance",
+      "result": {
+        "schema": "qsol.vanillajs.historical-workload-decision.v1",
+        "status": "REUSED",
+        "execute": false,
+        "reused": true,
+        "archival": false,
+        "required": true,
+        "scopeSatisfied": true,
+        "executed": false,
+        "cycles": 0,
+        "humanReview": false,
+        "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain",
+        "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+        "environmentScope": "HISTORICAL_PINNED",
+        "environment": {
+          "node": "v22.23.5",
+          "chromium": "156.0.8078.4",
+          "playwright": "1.64.0",
+          "runnerImage": "ubuntu-24.04/20261116.376.1",
+          "platform": "linux",
+          "architecture": "x64",
+          "browserContext": "exact original harness launch/context options and defaults",
+          "graphicsBackendObservation": "not independently measured by all terminal reports; no native GPU claim"
+        },
+        "originalProducer": {
+          "repository": "QSOLKCB/VANILLAJS",
+          "run": 45392966375,
+          "attempt": 1,
+          "sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+          "tree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+          "event": "push",
+          "branch": "main",
+          "mergedPR": 158
+        },
+        "originalArtifact": {
+          "id": 14920460382,
+          "digest": "sha256:91a365afc2d1f5fdf57272d4b2f7540cccf3558103172f81818b5994f99c6a7f"
+        },
+        "originalReport": {
+          "path": "browser-artifacts/creator-interop-001.json",
+          "sha256": "75164ad14f7ac94539ddcb695de8e622bc857670a1cdec6ea37ffb55134101cd"
+        },
+        "artifactRetention": "qsol.vanillajs.owner-preserved-artifact.v1",
+        "inputContract": "COMPLETE_PACKAGE_V1",
+        "performance": "ARCHIVAL; no current timings, native GPU claim or fresh browser PASS",
+        "limitations": [
+          "Original execution predates present protection policy; no retroactive protection or independent review claim.",
+          "Owner admission concerns unchanged functional input in the original pinned execution domain, not execution on the current runner.",
+          "Original timings, screenshots and resource observations remain archival; no new browser cycles or native GPU performance claim.",
+          "Current complete package bytes must match the original manifest, including generated namespaces, styles, assets and service worker.",
+          "Build transformation effects are compared through every actual verified packaged output byte; no changed-file exclusion is used.",
+          "Separately named preserved-artifact admission binds exact original ZIP and sealed original nonexpired API metadata; expiry or later 404 of the remote artifact does not create a new execution. Unpinned or missing bytes remain unqualified.",
+          "Declared current workflow and scope-action bytes are separately pinned after inspecting unchanged Node/Playwright/runner/browser invocation settings; a target declaration change invalidates this admission. The current runner image itself is not a new browser observation."
+        ]
+      }
+    },
+    {
+      "workflow": ".github/workflows/gc-profile-001.yml",
+      "job": "allocation-observatory",
+      "result": {
+        "schema": "qsol.vanillajs.historical-workload-decision.v1",
+        "status": "ARCHIVAL",
+        "execute": false,
+        "reused": false,
+        "archival": true,
+        "required": false,
+        "scopeSatisfied": true,
+        "executed": false,
+        "cycles": 0,
+        "humanReview": false,
+        "reason": "Preserved original measurement integrity and provenance verified; no current observation or functional PASS",
+        "originalProducer": {
+          "repository": "QSOLKCB/VANILLAJS",
+          "run": 45045601468,
+          "attempt": 1,
+          "runHeadSHA": "aa9d0a2c6f69f5158781a140031ac3d8ffaf1646",
+          "sha": "c0036204e95b876e2e14ad6169ed501bb61012dd",
+          "tree": "cb098d88ce045b58dd1ce4c2a0fff66de8374158",
+          "event": "pull_request",
+          "branch": "feat/gc-profile-001-allocation-observatory"
+        },
+        "originalArtifact": {
+          "id": 14763209307,
+          "digest": "sha256:42c72957a3e3a3690ac3bcec5bfd69184ce29a0122292031af6decc3704ff59d"
+        },
+        "originalReport": {
+          "path": "gc-profile-evidence/gc-profile-001.json",
+          "sha256": "5b947830e1c3e64d860242faff6bcee931aea8cfdbd3dca416e50d1980a1b638"
+        },
+        "originalReportStatus": "OBSERVATIONS",
+        "performance": "ARCHIVAL; raw distributions refer only to the original execution",
+        "limitations": [
+          "Original successful PR measurement is archival only; no current-source reuse or main-execution claim.",
+          "Actual synthetic merge checkout is distinct from API PR-head metadata.",
+          "Timings and raw distributions remain tied to original environment; no current native GPU claim.",
+          "Current research-tool validity and new performance claims retain their separate targeted qualification obligations.",
+          "Separately named preserved-artifact admission binds exact original ZIP and sealed original nonexpired API metadata; expiry or later 404 of the remote artifact does not create a new execution. Unpinned or missing bytes remain unqualified."
+        ]
+      }
+    },
+    {
+      "workflow": ".github/workflows/horizon-frame-comparison.yml",
+      "job": "compare",
+      "result": {
+        "schema": "qsol.vanillajs.historical-workload-decision.v1",
+        "status": "ARCHIVAL",
+        "execute": false,
+        "reused": false,
+        "archival": true,
+        "required": false,
+        "scopeSatisfied": true,
+        "executed": false,
+        "cycles": 0,
+        "humanReview": false,
+        "reason": "Preserved original measurement integrity and provenance verified; no current observation or functional PASS",
+        "originalProducer": {
+          "repository": "QSOLKCB/VANILLAJS",
+          "run": 44166321400,
+          "attempt": 1,
+          "runHeadSHA": "eb2daedc02ca6dfb577f7d95422217d32223a5ff",
+          "sha": "0379fe6f84ebdc3f8456a020cdcc11c9812504e9",
+          "tree": "8a5c18e07b3b18506526fcf9c62919e7876520d0",
+          "event": "pull_request",
+          "branch": "codex/horizon-gpu-comparison"
+        },
+        "originalArtifact": {
+          "id": 14364314672,
+          "digest": "sha256:b75fc6cd602defa4bb2c24a0b2dbf8d21afdadf0fabd82ea3d5e82b33fddc22f"
+        },
+        "originalReport": {
+          "path": "comparison.json",
+          "sha256": "3e7a8c94e657431fef7969e8451aa3297901a32a449e1a3d9fc39631ee2a73ac"
+        },
+        "originalReportStatus": "DIAGNOSTIC",
+        "performance": "ARCHIVAL; raw distributions refer only to the original execution",
+        "limitations": [
+          "Original successful PR measurement is archival only; no current-source reuse or main-execution claim.",
+          "Actual synthetic merge checkout is distinct from API PR-head metadata.",
+          "Timings and raw distributions remain tied to original environment; no current native GPU claim.",
+          "Current research-tool validity and new performance claims retain their separate targeted qualification obligations.",
+          "Separately named preserved-artifact admission binds exact original ZIP and sealed original nonexpired API metadata; expiry or later 404 of the remote artifact does not create a new execution. Unpinned or missing bytes remain unqualified."
+        ]
+      }
+    },
+    {
+      "workflow": ".github/workflows/material-001.yml",
+      "job": "acceptance",
+      "result": {
+        "schema": "qsol.vanillajs.historical-workload-decision.v1",
+        "status": "REUSED",
+        "execute": false,
+        "reused": true,
+        "archival": false,
+        "required": true,
+        "scopeSatisfied": true,
+        "executed": false,
+        "cycles": 0,
+        "humanReview": false,
+        "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain",
+        "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+        "environmentScope": "HISTORICAL_PINNED",
+        "environment": {
+          "node": "v22.23.5",
+          "chromium": "156.0.8078.4",
+          "playwright": "1.64.0",
+          "runnerImage": "ubuntu-24.04/20261116.376.1",
+          "platform": "linux",
+          "architecture": "x64",
+          "browserContext": "exact original harness launch/context options and defaults",
+          "graphicsBackendObservation": "not independently measured by all terminal reports; no native GPU claim"
+        },
+        "originalProducer": {
+          "repository": "QSOLKCB/VANILLAJS",
+          "run": 45392966383,
+          "attempt": 1,
+          "sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+          "tree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+          "event": "push",
+          "branch": "main",
+          "mergedPR": 158
+        },
+        "originalArtifact": {
+          "id": 14919167774,
+          "digest": "sha256:d7a80523b4b0830f3e966f3c40e8951d7f6d92babf8fc0c7e2ff285a4d4066f7"
+        },
+        "originalReport": {
+          "path": "browser-artifacts/material-001/acceptance.json",
+          "sha256": "9805a70e4d0b363bb8de6032e36d5cc64625e6cbf88f5991c644f646b813da41"
+        },
+        "artifactRetention": "qsol.vanillajs.owner-preserved-artifact.v1",
+        "inputContract": "COMPLETE_PACKAGE_V1",
+        "performance": "ARCHIVAL; no current timings, native GPU claim or fresh browser PASS",
+        "limitations": [
+          "Original execution predates present protection policy; no retroactive protection or independent review claim.",
+          "Owner admission concerns unchanged functional input in the original pinned execution domain, not execution on the current runner.",
+          "Original timings, screenshots and resource observations remain archival; no new browser cycles or native GPU performance claim.",
+          "Current complete package bytes must match the original manifest, including generated namespaces, styles, assets and service worker.",
+          "Build transformation effects are compared through every actual verified packaged output byte; no changed-file exclusion is used.",
+          "Separately named preserved-artifact admission binds exact original ZIP and sealed original nonexpired API metadata; expiry or later 404 of the remote artifact does not create a new execution. Unpinned or missing bytes remain unqualified.",
+          "Declared current workflow and scope-action bytes are separately pinned after inspecting unchanged Node/Playwright/runner/browser invocation settings; a target declaration change invalidates this admission. The current runner image itself is not a new browser observation."
+        ]
+      }
+    },
+    {
+      "workflow": ".github/workflows/replay-audit-001.yml",
+      "job": "acceptance",
+      "result": {
+        "schema": "qsol.vanillajs.historical-workload-decision.v1",
+        "status": "REUSED",
+        "execute": false,
+        "reused": true,
+        "archival": false,
+        "required": true,
+        "scopeSatisfied": true,
+        "executed": false,
+        "cycles": 0,
+        "humanReview": false,
+        "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain",
+        "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+        "environmentScope": "HISTORICAL_PINNED",
+        "environment": {
+          "node": "v22.23.5",
+          "chromium": "156.0.8078.4",
+          "playwright": "1.64.0",
+          "runnerImage": "ubuntu-24.04/20261116.376.1",
+          "platform": "linux",
+          "architecture": "x64",
+          "browserContext": "exact original harness launch/context options and defaults",
+          "graphicsBackendObservation": "not independently measured by all terminal reports; no native GPU claim"
+        },
+        "originalProducer": {
+          "repository": "QSOLKCB/VANILLAJS",
+          "run": 45392966269,
+          "attempt": 1,
+          "sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+          "tree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+          "event": "push",
+          "branch": "main",
+          "mergedPR": 158
+        },
+        "originalArtifact": {
+          "id": 14919317302,
+          "digest": "sha256:e9cf7655c388f5274c521afad4ca126fbad3ddf626ac29982887165253ef99be"
+        },
+        "originalReport": {
+          "path": "browser-artifacts/replay-audit-001.json",
+          "sha256": "3153dbbcde9ce4948694071a6fb36200594410e432ff68d3a252049ba671ca09"
+        },
+        "artifactRetention": "qsol.vanillajs.owner-preserved-artifact.v1",
+        "inputContract": "COMPLETE_PACKAGE_V1",
+        "performance": "ARCHIVAL; no current timings, native GPU claim or fresh browser PASS",
+        "limitations": [
+          "Original execution predates present protection policy; no retroactive protection or independent review claim.",
+          "Owner admission concerns unchanged functional input in the original pinned execution domain, not execution on the current runner.",
+          "Original timings, screenshots and resource observations remain archival; no new browser cycles or native GPU performance claim.",
+          "Current complete package bytes must match the original manifest, including generated namespaces, styles, assets and service worker.",
+          "Build transformation effects are compared through every actual verified packaged output byte; no changed-file exclusion is used.",
+          "Separately named preserved-artifact admission binds exact original ZIP and sealed original nonexpired API metadata; expiry or later 404 of the remote artifact does not create a new execution. Unpinned or missing bytes remain unqualified.",
+          "Declared current workflow and scope-action bytes are separately pinned after inspecting unchanged Node/Playwright/runner/browser invocation settings; a target declaration change invalidates this admission. The current runner image itself is not a new browser observation."
+        ]
+      }
+    },
+    {
+      "workflow": ".github/workflows/replay-transport-001.yml",
+      "job": "acceptance",
+      "result": {
+        "schema": "qsol.vanillajs.historical-workload-decision.v1",
+        "status": "REUSED",
+        "execute": false,
+        "reused": true,
+        "archival": false,
+        "required": true,
+        "scopeSatisfied": true,
+        "executed": false,
+        "cycles": 0,
+        "humanReview": false,
+        "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain",
+        "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+        "environmentScope": "HISTORICAL_PINNED",
+        "environment": {
+          "node": "v22.23.5",
+          "chromium": "156.0.8078.4",
+          "playwright": "1.64.0",
+          "runnerImage": "ubuntu-24.04/20261116.376.1",
+          "platform": "linux",
+          "architecture": "x64",
+          "browserContext": "exact original harness launch/context options and defaults",
+          "graphicsBackendObservation": "not independently measured by all terminal reports; no native GPU claim"
+        },
+        "originalProducer": {
+          "repository": "QSOLKCB/VANILLAJS",
+          "run": 45392966464,
+          "attempt": 1,
+          "sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+          "tree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+          "event": "push",
+          "branch": "main",
+          "mergedPR": 158
+        },
+        "originalArtifact": {
+          "id": 14919342302,
+          "digest": "sha256:e74471277ca3aeeec49d8353feac8c9ced01473511141555dafe8b6c1e14c4db"
+        },
+        "originalReport": {
+          "path": "browser-artifacts/replay-transport-001/acceptance.json",
+          "sha256": "edd25b58c4bfc83845746c8f7552113d273640bbd6b62b16a08a0a0b0697ebd7"
+        },
+        "artifactRetention": "qsol.vanillajs.owner-preserved-artifact.v1",
+        "inputContract": "COMPLETE_PACKAGE_V1",
+        "performance": "ARCHIVAL; no current timings, native GPU claim or fresh browser PASS",
+        "limitations": [
+          "Original execution predates present protection policy; no retroactive protection or independent review claim.",
+          "Owner admission concerns unchanged functional input in the original pinned execution domain, not execution on the current runner.",
+          "Original timings, screenshots and resource observations remain archival; no new browser cycles or native GPU performance claim.",
+          "Current complete package bytes must match the original manifest, including generated namespaces, styles, assets and service worker.",
+          "Build transformation effects are compared through every actual verified packaged output byte; no changed-file exclusion is used.",
+          "Separately named preserved-artifact admission binds exact original ZIP and sealed original nonexpired API metadata; expiry or later 404 of the remote artifact does not create a new execution. Unpinned or missing bytes remain unqualified.",
+          "Declared current workflow and scope-action bytes are separately pinned after inspecting unchanged Node/Playwright/runner/browser invocation settings; a target declaration change invalidates this admission. The current runner image itself is not a new browser observation."
+        ]
+      }
+    },
+    {
+      "workflow": ".github/workflows/sensing-lab.yml",
+      "job": "browser",
+      "result": {
+        "schema": "qsol.vanillajs.historical-workload-decision.v1",
+        "status": "REUSED",
+        "execute": false,
+        "reused": true,
+        "archival": false,
+        "required": true,
+        "scopeSatisfied": true,
+        "executed": false,
+        "cycles": 0,
+        "humanReview": false,
+        "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain",
+        "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+        "environmentScope": "HISTORICAL_PINNED",
+        "environment": {
+          "node": "v22.23.5",
+          "chromium": "156.0.8078.4",
+          "playwright": "1.64.0",
+          "runnerImage": "ubuntu-24.04/20261116.376.1",
+          "platform": "linux",
+          "architecture": "x64",
+          "browserContext": "exact original harness launch/context options and defaults",
+          "graphicsBackendObservation": "not independently measured by all terminal reports; no native GPU claim"
+        },
+        "originalProducer": {
+          "repository": "QSOLKCB/VANILLAJS",
+          "run": 45392966240,
+          "attempt": 1,
+          "sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+          "tree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+          "event": "push",
+          "branch": "main",
+          "mergedPR": 158
+        },
+        "originalArtifact": {
+          "id": 14918928336,
+          "digest": "sha256:fe639c6c6a4a2dd93599453a9d14626f2c576a26f0a4b7c649b7ca6d7cdb7334"
+        },
+        "originalReport": {
+          "path": "browser-artifacts/sense-001-acceptance.json",
+          "sha256": "0e8ac2c5e40cfd462dc94c90fd5e5ac7cf98d53d53f8f642d5df6d91434df337"
+        },
+        "artifactRetention": "qsol.vanillajs.owner-preserved-artifact.v1",
+        "inputContract": "COMPLETE_PACKAGE_V1",
+        "performance": "ARCHIVAL; no current timings, native GPU claim or fresh browser PASS",
+        "limitations": [
+          "Original execution predates present protection policy; no retroactive protection or independent review claim.",
+          "Owner admission concerns unchanged functional input in the original pinned execution domain, not execution on the current runner.",
+          "Original timings, screenshots and resource observations remain archival; no new browser cycles or native GPU performance claim.",
+          "Current complete package bytes must match the original manifest, including generated namespaces, styles, assets and service worker.",
+          "Build transformation effects are compared through every actual verified packaged output byte; no changed-file exclusion is used.",
+          "Separately named preserved-artifact admission binds exact original ZIP and sealed original nonexpired API metadata; expiry or later 404 of the remote artifact does not create a new execution. Unpinned or missing bytes remain unqualified.",
+          "Declared current workflow and scope-action bytes are separately pinned after inspecting unchanged Node/Playwright/runner/browser invocation settings; a target declaration change invalidates this admission. The current runner image itself is not a new browser observation."
+        ]
+      }
+    },
+    {
+      "workflow": ".github/workflows/tactics-lab.yml",
+      "job": "browser",
+      "result": {
+        "schema": "qsol.vanillajs.historical-workload-decision.v1",
+        "status": "REUSED",
+        "execute": false,
+        "reused": true,
+        "archival": false,
+        "required": true,
+        "scopeSatisfied": true,
+        "executed": false,
+        "cycles": 0,
+        "humanReview": false,
+        "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain",
+        "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+        "environmentScope": "HISTORICAL_PINNED",
+        "environment": {
+          "node": "v22.23.5",
+          "chromium": "156.0.8078.4",
+          "playwright": "1.64.0",
+          "runnerImage": "ubuntu-24.04/20261116.376.1",
+          "platform": "linux",
+          "architecture": "x64",
+          "browserContext": "exact original harness launch/context options and defaults",
+          "graphicsBackendObservation": "not independently measured by all terminal reports; no native GPU claim"
+        },
+        "originalProducer": {
+          "repository": "QSOLKCB/VANILLAJS",
+          "run": 45392967030,
+          "attempt": 1,
+          "sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+          "tree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+          "event": "push",
+          "branch": "main",
+          "mergedPR": 158
+        },
+        "originalArtifact": {
+          "id": 14918684174,
+          "digest": "sha256:2417a5a896c3c226139b075e38f64d1e7683819e5f884c3a6347a9445e454d29"
+        },
+        "originalReport": {
+          "path": "browser-artifacts/tactics-001-acceptance.json",
+          "sha256": "767bba19ef350e1e255e4340e3a9720fa903e7a06c88aceb9c8f736e9c81e5ff"
+        },
+        "artifactRetention": "qsol.vanillajs.owner-preserved-artifact.v1",
+        "inputContract": "COMPLETE_PACKAGE_V1",
+        "performance": "ARCHIVAL; no current timings, native GPU claim or fresh browser PASS",
+        "limitations": [
+          "Original execution predates present protection policy; no retroactive protection or independent review claim.",
+          "Owner admission concerns unchanged functional input in the original pinned execution domain, not execution on the current runner.",
+          "Original timings, screenshots and resource observations remain archival; no new browser cycles or native GPU performance claim.",
+          "Current complete package bytes must match the original manifest, including generated namespaces, styles, assets and service worker.",
+          "Build transformation effects are compared through every actual verified packaged output byte; no changed-file exclusion is used.",
+          "Separately named preserved-artifact admission binds exact original ZIP and sealed original nonexpired API metadata; expiry or later 404 of the remote artifact does not create a new execution. Unpinned or missing bytes remain unqualified.",
+          "Declared current workflow and scope-action bytes are separately pinned after inspecting unchanged Node/Playwright/runner/browser invocation settings; a target declaration change invalidates this admission. The current runner image itself is not a new browser observation."
+        ]
+      }
+    },
+    {
+      "workflow": ".github/workflows/trajectory-001.yml",
+      "job": "acceptance",
+      "result": {
+        "schema": "qsol.vanillajs.historical-workload-decision.v1",
+        "status": "REUSED",
+        "execute": false,
+        "reused": true,
+        "archival": false,
+        "required": true,
+        "scopeSatisfied": true,
+        "executed": false,
+        "cycles": 0,
+        "humanReview": false,
+        "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain",
+        "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+        "environmentScope": "HISTORICAL_PINNED",
+        "environment": {
+          "node": "v22.23.5",
+          "chromium": "156.0.8078.4",
+          "playwright": "1.64.0",
+          "runnerImage": "ubuntu-24.04/20261116.376.1",
+          "platform": "linux",
+          "architecture": "x64",
+          "browserContext": "exact original harness launch/context options and defaults",
+          "graphicsBackendObservation": "not independently measured by all terminal reports; no native GPU claim"
+        },
+        "originalProducer": {
+          "repository": "QSOLKCB/VANILLAJS",
+          "run": 45392966617,
+          "attempt": 1,
+          "sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+          "tree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+          "event": "push",
+          "branch": "main",
+          "mergedPR": 158
+        },
+        "originalArtifact": {
+          "id": 14919352408,
+          "digest": "sha256:c266f0c9b8bad21abb9373324951d2d883a5b86cc63d913222ca3bf9efa8c722"
+        },
+        "originalReport": {
+          "path": "browser-artifacts/trajectory-001.json",
+          "sha256": "36a16fe7465ab7a6b12ddc807c98c77cf0561332d0cc85c75fa3c9d895fe8867"
+        },
+        "artifactRetention": "qsol.vanillajs.owner-preserved-artifact.v1",
+        "inputContract": "COMPLETE_PACKAGE_V1",
+        "performance": "ARCHIVAL; no current timings, native GPU claim or fresh browser PASS",
+        "limitations": [
+          "Original execution predates present protection policy; no retroactive protection or independent review claim.",
+          "Owner admission concerns unchanged functional input in the original pinned execution domain, not execution on the current runner.",
+          "Original timings, screenshots and resource observations remain archival; no new browser cycles or native GPU performance claim.",
+          "Current complete package bytes must match the original manifest, including generated namespaces, styles, assets and service worker.",
+          "Build transformation effects are compared through every actual verified packaged output byte; no changed-file exclusion is used.",
+          "Separately named preserved-artifact admission binds exact original ZIP and sealed original nonexpired API metadata; expiry or later 404 of the remote artifact does not create a new execution. Unpinned or missing bytes remain unqualified.",
+          "Declared current workflow and scope-action bytes are separately pinned after inspecting unchanged Node/Playwright/runner/browser invocation settings; a target declaration change invalidates this admission. The current runner image itself is not a new browser observation."
+        ]
+      }
+    },
+    {
+      "workflow": ".github/workflows/world-vis.yml",
+      "job": "browser",
+      "result": {
+        "schema": "qsol.vanillajs.historical-workload-decision.v1",
+        "status": "REUSED",
+        "execute": false,
+        "reused": true,
+        "archival": false,
+        "required": true,
+        "scopeSatisfied": true,
+        "executed": false,
+        "cycles": 0,
+        "humanReview": false,
+        "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain",
+        "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+        "environmentScope": "HISTORICAL_PINNED",
+        "environment": {
+          "node": "v22.23.5",
+          "chromium": "156.0.8078.4",
+          "playwright": "1.64.0",
+          "runnerImage": "ubuntu-24.04/20261116.376.1",
+          "platform": "linux",
+          "architecture": "x64",
+          "browserContext": "exact original harness launch/context options and defaults",
+          "graphicsBackendObservation": "not independently measured by all terminal reports; no native GPU claim"
+        },
+        "originalProducer": {
+          "repository": "QSOLKCB/VANILLAJS",
+          "run": 45392966401,
+          "attempt": 1,
+          "sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+          "tree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+          "event": "push",
+          "branch": "main",
+          "mergedPR": 158
+        },
+        "originalArtifact": {
+          "id": 14920086237,
+          "digest": "sha256:4273795d543cf390950bbd1bf37dac882ced581f5ea5927fa243f4cf9a6e8892"
+        },
+        "originalReport": {
+          "path": "browser-artifacts/world-vis-001-acceptance.json",
+          "sha256": "2b5ddcb27fd2688b69e84490028773297532467460eed861a54aad88b7cbd201"
+        },
+        "artifactRetention": "qsol.vanillajs.owner-preserved-artifact.v1",
+        "inputContract": "COMPLETE_PACKAGE_V1",
+        "performance": "ARCHIVAL; no current timings, native GPU claim or fresh browser PASS",
+        "limitations": [
+          "Original execution predates present protection policy; no retroactive protection or independent review claim.",
+          "Owner admission concerns unchanged functional input in the original pinned execution domain, not execution on the current runner.",
+          "Original timings, screenshots and resource observations remain archival; no new browser cycles or native GPU performance claim.",
+          "Current complete package bytes must match the original manifest, including generated namespaces, styles, assets and service worker.",
+          "Build transformation effects are compared through every actual verified packaged output byte; no changed-file exclusion is used.",
+          "Separately named preserved-artifact admission binds exact original ZIP and sealed original nonexpired API metadata; expiry or later 404 of the remote artifact does not create a new execution. Unpinned or missing bytes remain unqualified.",
+          "Declared current workflow and scope-action bytes are separately pinned after inspecting unchanged Node/Playwright/runner/browser invocation settings; a target declaration change invalidates this admission. The current runner image itself is not a new browser observation."
+        ]
+      }
+    },
+    {
+      "workflow": ".github/workflows/blit-001.yml",
+      "job": "blit-001",
+      "result": {
+        "schema": "qsol.vanillajs.historical-workload-decision.v1",
+        "status": "REUSED",
+        "execute": false,
+        "reused": true,
+        "archival": false,
+        "required": true,
+        "scopeSatisfied": true,
+        "executed": false,
+        "cycles": 0,
+        "humanReview": false,
+        "reason": "Owner-admitted unchanged closed package subset and host inputs in the original execution domain",
+        "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+        "environmentScope": "HISTORICAL_PINNED",
+        "environment": {
+          "node": "v22.23.5",
+          "chromium": "156.0.8078.4",
+          "playwright": "1.64.0",
+          "runnerImage": "ubuntu-24.04/20261116.376.1",
+          "platform": "linux",
+          "architecture": "x64",
+          "browserContext": "exact original harness flags; serviceWorkers block; no offline registration or global manifest requests",
+          "graphicsBackendObservation": "original declared Canvas2D or ANGLE SwiftShader, not native GPU qualification"
+        },
+        "originalProducer": {
+          "repository": "QSOLKCB/VANILLAJS",
+          "run": 45068806122,
+          "attempt": 1,
+          "sha": "e1bbcab0e67ebd1739d7a306f0b3fc01850dda10",
+          "tree": "ee9f7e103ff43aeea67a29f77033ec94ac087c5c",
+          "runHeadSHA": "82410676f611d007441b555ea828b38430ce4aa3",
+          "integratedSHA": "9d95d74b355ec17add32db0b55f0f71130f9c004",
+          "integratedTree": "ee9f7e103ff43aeea67a29f77033ec94ac087c5c",
+          "event": "pull_request",
+          "branch": "feat/copper-001-raster-conductor",
+          "mergedPR": 155
+        },
+        "originalArtifact": {
+          "id": 14772213516,
+          "digest": "sha256:7ded2e4259d115b0a937db8d8a4a79dc7d3b0720620307210b537c135612e65d"
+        },
+        "originalReport": {
+          "path": "blit-browser.json",
+          "sha256": "e5085460f3b2b46078d1ab1c77088262a159aeb4968f313f6301afa7a38bd3ae"
+        },
+        "artifactRetention": "qsol.vanillajs.owner-preserved-artifact.v1",
+        "inputContract": "PINNED_CLOSED_PACKAGE_SUBSET_V1",
+        "performance": "ARCHIVAL; no current timings, native GPU claim or fresh browser PASS",
+        "limitations": [
+          "Explicit owner admission of a historical PR execution; never ordinary main receipt authority or independent human approval.",
+          "Authenticated PR155 integration has the identical full Git tree to the original synthetic tested merge; source commit identities remain distinct.",
+          "Runtime roots are copied unchanged by original build; current packaged bytes and closed dependencies checked independently. Workers blocked, no manifest reads.",
+          "Original timings and pixels remain archival; reuse applies only in declared original runtime domain; zero new browser execution."
+        ]
+      }
+    },
+    {
+      "workflow": ".github/workflows/copper-001.yml",
+      "job": "copper-001",
+      "result": {
+        "schema": "qsol.vanillajs.historical-workload-decision.v1",
+        "status": "REUSED",
+        "execute": false,
+        "reused": true,
+        "archival": false,
+        "required": true,
+        "scopeSatisfied": true,
+        "executed": false,
+        "cycles": 0,
+        "humanReview": false,
+        "reason": "Owner-admitted unchanged closed package subset and host inputs in the original execution domain",
+        "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+        "environmentScope": "HISTORICAL_PINNED",
+        "environment": {
+          "node": "v22.23.5",
+          "chromium": "156.0.8078.4",
+          "playwright": "1.64.0",
+          "runnerImage": "ubuntu-24.04/20261116.376.1",
+          "platform": "linux",
+          "architecture": "x64",
+          "browserContext": "exact original harness flags; serviceWorkers block; no offline registration or global manifest requests",
+          "graphicsBackendObservation": "original declared Canvas2D or ANGLE SwiftShader, not native GPU qualification"
+        },
+        "originalProducer": {
+          "repository": "QSOLKCB/VANILLAJS",
+          "run": 45068806272,
+          "attempt": 1,
+          "sha": "e1bbcab0e67ebd1739d7a306f0b3fc01850dda10",
+          "tree": "ee9f7e103ff43aeea67a29f77033ec94ac087c5c",
+          "runHeadSHA": "82410676f611d007441b555ea828b38430ce4aa3",
+          "integratedSHA": "9d95d74b355ec17add32db0b55f0f71130f9c004",
+          "integratedTree": "ee9f7e103ff43aeea67a29f77033ec94ac087c5c",
+          "event": "pull_request",
+          "branch": "feat/copper-001-raster-conductor",
+          "mergedPR": 155
+        },
+        "originalArtifact": {
+          "id": 14772656853,
+          "digest": "sha256:9fc66ddcadc21bf3ff4c1559d74e36f4a7a9cf5487740618c8442aea69cca752"
+        },
+        "originalReport": {
+          "path": "copper-browser.json",
+          "sha256": "5b8e45fc4cafcbb3a9ee93cf1cf4cef47ace63476eeca743f7072591a3991082"
+        },
+        "artifactRetention": "qsol.vanillajs.owner-preserved-artifact.v1",
+        "inputContract": "PINNED_CLOSED_PACKAGE_SUBSET_V1",
+        "performance": "ARCHIVAL; no current timings, native GPU claim or fresh browser PASS",
+        "limitations": [
+          "Explicit owner admission of a historical PR execution; never ordinary main receipt authority or independent human approval.",
+          "Authenticated PR155 integration has the identical full Git tree to the original synthetic tested merge; source commit identities remain distinct.",
+          "Runtime roots are copied unchanged by original build; current packaged bytes and closed dependencies checked independently. Workers blocked, no manifest reads.",
+          "Original timings and pixels remain archival; reuse applies only in declared original runtime domain; zero new browser execution."
+        ]
+      }
+    },
+    {
+      "workflow": ".github/workflows/fx-pipe-001.yml",
+      "job": "fx-pipe-001",
+      "result": {
+        "schema": "qsol.vanillajs.historical-workload-decision.v1",
+        "status": "REUSED",
+        "execute": false,
+        "reused": true,
+        "archival": false,
+        "required": true,
+        "scopeSatisfied": true,
+        "executed": false,
+        "cycles": 0,
+        "humanReview": false,
+        "reason": "Owner-admitted unchanged closed package subset and host inputs in the original execution domain",
+        "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+        "environmentScope": "HISTORICAL_PINNED",
+        "environment": {
+          "node": "v22.23.5",
+          "chromium": "156.0.8078.4",
+          "playwright": "1.64.0",
+          "runnerImage": "ubuntu-24.04/20261116.376.1",
+          "platform": "linux",
+          "architecture": "x64",
+          "browserContext": "exact original harness flags; serviceWorkers block; no offline registration or global manifest requests",
+          "graphicsBackendObservation": "original declared Canvas2D or ANGLE SwiftShader, not native GPU qualification"
+        },
+        "originalProducer": {
+          "repository": "QSOLKCB/VANILLAJS",
+          "run": 45068806399,
+          "attempt": 1,
+          "sha": "e1bbcab0e67ebd1739d7a306f0b3fc01850dda10",
+          "tree": "ee9f7e103ff43aeea67a29f77033ec94ac087c5c",
+          "runHeadSHA": "82410676f611d007441b555ea828b38430ce4aa3",
+          "integratedSHA": "9d95d74b355ec17add32db0b55f0f71130f9c004",
+          "integratedTree": "ee9f7e103ff43aeea67a29f77033ec94ac087c5c",
+          "event": "pull_request",
+          "branch": "feat/copper-001-raster-conductor",
+          "mergedPR": 155
+        },
+        "originalArtifact": {
+          "id": 14772362726,
+          "digest": "sha256:3ee333341bab69045f57812b64df2d0e37e48feb9000d9e3e619a747196328a9"
+        },
+        "originalReport": {
+          "path": "fx-pipe-evidence/fx-pipe-001.json",
+          "sha256": "0c35058acbcfdd42a6700f1c45e1773b4ede434daf1f276aa640f5f4e1a2e88e"
+        },
+        "artifactRetention": "qsol.vanillajs.owner-preserved-artifact.v1",
+        "inputContract": "PINNED_CLOSED_PACKAGE_SUBSET_V1",
+        "performance": "ARCHIVAL; no current timings, native GPU claim or fresh browser PASS",
+        "limitations": [
+          "Explicit owner admission of a historical PR execution; never ordinary main receipt authority or independent human approval.",
+          "Authenticated PR155 integration has the identical full Git tree to the original synthetic tested merge; source commit identities remain distinct.",
+          "Runtime roots are copied unchanged by original build; current packaged bytes and closed dependencies checked independently. Workers blocked, no manifest reads.",
+          "Original timings and pixels remain archival; reuse applies only in declared original runtime domain; zero new browser execution."
+        ]
+      }
+    }
+  ]
+}

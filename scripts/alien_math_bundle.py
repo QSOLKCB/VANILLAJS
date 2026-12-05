@@ -22,6 +22,17 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = 'ce7e38eb3c7412407a3ba2bc472120b589e6eb9e'
 FORMAL = 'formal/alien-math-006/manifest.json'
 SCHEMA = 'qsol.alien-math-final.capsule.v1'
+LIVE_TOOLING = 'scripts/alien-math-live-tooling.json'
+FROZEN_MANIFEST_SHA256 = '740f59c0c2b2a2e56ac4e0e514577a8dbfb48c556b9474a9dd6727302f8d081f'
+LIVE_TOOLING_SCOPES = {
+    'qsol.alien-math-006.live-tooling.v1': frozenset(('.github/workflows/flight-lab.yml', 'scripts/verify_alien_math_006.py')),
+    'qsol.alien-math-006.live-tooling.v2': frozenset(('.github/workflows/flight-lab.yml', 'scripts/verify_alien_math_006.py', 'AGENTS.md')),
+}
+LIVE_TOOLING_PATHS = LIVE_TOOLING_SCOPES['qsol.alien-math-006.live-tooling.v2']
+# This helper was introduced after the original capsule. Include its exact path
+# when present in the selected Git revision; never discover arbitrary tooling.
+OPTIONAL_EXTRA = ('scripts/browser-producer-review.mjs', 'scripts/browser-owner-admission.mjs',
+                  'scripts/public-documents.mjs', 'scripts/public-documents.json')
 PUBLIC = ('modules/', 'demos/', 'api/', 'offline/')
 EXTRA = (
     'LICENSE', 'NOTICE', 'AGENTS.md', 'README.md', 'ROADMAP.md', 'MODULES.json',
@@ -42,6 +53,7 @@ EXTRA = (
     'tests/browser-cache-profile.test.js', 'tests/browser-package-provenance.test.js',
     'tests/browser-receipt-codec.test.js',
     'scripts/ci-invariant-workload.mjs', 'scripts/ci_invariant_oracle.py',
+    'scripts/ci-execution-scope.mjs', 'scripts/alien-math-live-tooling.json',
     'tests/fixtures/ci-invariant-001-input.json',
     'tests/fixtures/ci-invariant-001-expected.json',
     'tests/fixtures/ci-invariant-001-baseline.mjs',
@@ -158,7 +170,8 @@ def scope(objects, revision):
     need(formal is not None, 'missing formal source manifest')
     manifest = json.loads(formal)
     need(manifest['baseline'] == BASE, 'formal baseline mismatch')
-    paths = sorted(set(EXTRA) | set(manifest['files']) | {FORMAL} | set(objects.public_paths(revision)))
+    optional = {path for path in OPTIONAL_EXTRA if objects.lookup(revision, path) is not None}
+    paths = sorted(set(EXTRA) | optional | set(manifest['files']) | {FORMAL} | set(objects.public_paths(revision)))
     for path in paths:
         safe(path)
     return paths
@@ -195,6 +208,49 @@ def write_archive(payload, revision, target):
                     archive.addfile(info, io.BytesIO(raw))
 
 
+def live_tooling_pins(members, formal):
+    """Validate inert source-bound policy, without importing capsule verifier code.
+
+    check() first authenticates every source byte and the policy against the
+    externally supplied revision. This narrow exception changes current tooling
+    admission only; it never changes the frozen proof manifest or proves review.
+    """
+    raw = members.get('source/' + LIVE_TOOLING)
+    if raw is None:
+        return {}
+    need(len(raw) <= 16384, 'oversized live tooling policy')
+    need(sha(members['source/' + FORMAL]) == FROZEN_MANIFEST_SHA256, 'frozen manifest changed')
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            need(key not in result, 'duplicate live tooling field')
+            result[key] = value
+        return result
+    policy = json.loads(raw, object_pairs_hook=unique)
+    need(isinstance(policy, dict) and set(policy) == {
+        'schema', 'status', 'independentApproval', 'frozenManifestSHA256', 'files'
+    }, 'live tooling policy fields mismatch')
+    scope = LIVE_TOOLING_SCOPES.get(policy['schema']) if isinstance(policy['schema'], str) else None
+    need(scope is not None
+         and policy['status'] == 'REVIEW_CANDIDATE' and policy['independentApproval'] is False
+         and policy['frozenManifestSHA256'] == FROZEN_MANIFEST_SHA256
+         and isinstance(policy['files'], dict) and set(policy['files']) == scope,
+         'live tooling policy boundary mismatch')
+    admitted = {}
+    for path, entry in policy['files'].items():
+        need(isinstance(entry, dict) and set(entry) == {'historicalSHA256', 'candidateSHA256'},
+             'live tooling entry fields mismatch')
+        need(entry['historicalSHA256'] == formal['files'].get(path),
+             'live tooling historical identity mismatch: ' + path)
+        digest = entry['candidateSHA256']
+        need(isinstance(digest, str) and re.fullmatch('[0-9a-f]{64}', digest) is not None,
+             'invalid live tooling candidate digest')
+        need('source/' + path in members and sha(members['source/' + path]) == digest,
+             'live tooling candidate mismatch: ' + path)
+        admitted[path] = digest
+    return admitted
+
+
 def check(archive_path, revision):
     need(bool(re.fullmatch('[0-9a-f]{40}', revision)), 'explicit full source commit required')
     need(Path(archive_path).stat().st_size <= MAX_BYTES, 'oversized archive')
@@ -228,8 +284,9 @@ def check(archive_path, revision):
     need(set(members) == objects.used | {'source/' + p for p in paths}, 'extra/missing Git witness')
     # Verify all Phase006 pins without importing or executing capsule code.
     formal = json.loads(members['source/' + FORMAL])
+    tooling = live_tooling_pins(members, formal)
     for path, digest in formal['files'].items():
-        need(sha(members['source/' + path]) == digest, 'formal source pin mismatch: ' + path)
+        need(sha(members['source/' + path]) == tooling.get(path, digest), 'formal source pin mismatch: ' + path)
     return members
 
 

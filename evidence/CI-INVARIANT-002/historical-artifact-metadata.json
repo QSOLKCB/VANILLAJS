@@ -1,0 +1,165 @@
+{
+  "total_count": 8,
+  "artifacts": [
+    {
+      "id": 14920241074,
+      "node_id": "MDg6QXJ0aWZhY3QxNDkyMDI0MTA3NA==",
+      "name": "lab-endurance-visual-45392966405-1",
+      "size_in_bytes": 491264,
+      "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/14920241074",
+      "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/14920241074/zip",
+      "expired": false,
+      "digest": "sha256:c45ddac184da7e5ba331a96a5bbfcb3fc575be9d246d5cca05716fc66a6c9c8c",
+      "created_at": "2026-11-24T12:24:12Z",
+      "updated_at": "2026-11-24T12:24:12Z",
+      "expires_at": "2026-12-08T12:24:11Z",
+      "workflow_run": {
+        "id": 45392966405,
+        "repository_id": 1442976859,
+        "head_repository_id": 1442976859,
+        "head_branch": "main",
+        "head_sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff"
+      }
+    },
+    {
+      "id": 14920186201,
+      "node_id": "MDg6QXJ0aWZhY3QxNDkyMDE4NjIwMQ==",
+      "name": "lab-endurance-main-visual-45392966405-1",
+      "size_in_bytes": 2207,
+      "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/14920186201",
+      "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/14920186201/zip",
+      "expired": false,
+      "digest": "sha256:24918adc1e7d9a78d45307d969cc0144ed79f964da3e85f8b42b35510fb704ae",
+      "created_at": "2026-11-24T12:24:10Z",
+      "updated_at": "2026-11-24T12:24:10Z",
+      "expires_at": "2027-02-22T12:23:01Z",
+      "workflow_run": {
+        "id": 45392966405,
+        "repository_id": 1442976859,
+        "head_repository_id": 1442976859,
+        "head_branch": "main",
+        "head_sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff"
+      }
+    },
+    {
+      "id": 14919748776,
+      "node_id": "MDg6QXJ0aWZhY3QxNDkxOTc0ODc3Ng==",
+      "name": "lab-endurance-main-racing-45392966405-1",
+      "size_in_bytes": 2255,
+      "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/14919748776",
+      "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/14919748776/zip",
+      "expired": false,
+      "digest": "sha256:27e5b27ccba91d65a1a6ece75294be095d78cf51510ea06129d6bb9fb6c73251",
+      "created_at": "2026-11-24T12:33:22Z",
+      "updated_at": "2026-11-24T12:33:22Z",
+      "expires_at": "2027-02-22T12:23:01Z",
+      "workflow_run": {
+        "id": 45392966405,
+        "repository_id": 1442976859,
+        "head_repository_id": 1442976859,
+        "head_branch": "main",
+        "head_sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff"
+      }
+    },
+    {
+      "id": 14919193418,
+      "node_id": "MDg6QXJ0aWZhY3QxNDkxOTE5MzQxOA==",
+      "name": "lab-endurance-combat-45392966405-1",
+      "size_in_bytes": 883628,
+      "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/14919193418",
+      "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/14919193418/zip",
+      "expired": false,
+      "digest": "sha256:b832314119f405d18439d9880ca5a9acd3a0ec883b6405ad132af17ae5b5acbc",
+      "created_at": "2026-11-24T12:24:16Z",
+      "updated_at": "2026-11-24T12:24:16Z",
+      "expires_at": "2026-12-08T12:24:15Z",
+      "workflow_run": {
+        "id": 45392966405,
+        "repository_id": 1442976859,
+        "head_repository_id": 1442976859,
+        "head_branch": "main",
+        "head_sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff"
+      }
+    },
+    {
+      "id": 14919074682,
+      "node_id": "MDg6QXJ0aWZhY3QxNDkxOTA3NDY4Mg==",
+      "name": "lab-endurance-racing-45392966405-1",
+      "size_in_bytes": 1132939,
+      "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/14919074682",
+      "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/14919074682/zip",
+      "expired": false,
+      "digest": "sha256:4f308798c7a74e83c5885644e3ac1dcd96076be7838a0794ee4424fd04a3c332",
+      "created_at": "2026-11-24T12:33:23Z",
+      "updated_at": "2026-11-24T12:33:23Z",
+      "expires_at": "2026-12-08T12:33:22Z",
+      "workflow_run": {
+        "id": 45392966405,
+        "repository_id": 1442976859,
+        "head_repository_id": 1442976859,
+        "head_branch": "main",
+        "head_sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff"
+      }
+    },
+    {
+      "id": 14918849075,
+      "node_id": "MDg6QXJ0aWZhY3QxNDkxODg0OTA3NQ==",
+      "name": "lab-endurance-creator-45392966405-1",
+      "size_in_bytes": 415059,
+      "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/14918849075",
+      "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/14918849075/zip",
+      "expired": false,
+      "digest": "sha256:ee48b1d65c45f4db4d8d299f132edbbf738c89206d8dba7e57151d92fe092fa6",
+      "created_at": "2026-11-24T12:23:52Z",
+      "updated_at": "2026-11-24T12:23:52Z",
+      "expires_at": "2026-12-08T12:23:51Z",
+      "workflow_run": {
+        "id": 45392966405,
+        "repository_id": 1442976859,
+        "head_repository_id": 1442976859,
+        "head_branch": "main",
+        "head_sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff"
+      }
+    },
+    {
+      "id": 14918684281,
+      "node_id": "MDg6QXJ0aWZhY3QxNDkxODY4NDI4MQ==",
+      "name": "lab-endurance-main-combat-45392966405-1",
+      "size_in_bytes": 2182,
+      "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/14918684281",
+      "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/14918684281/zip",
+      "expired": false,
+      "digest": "sha256:ce66c335c46f94bfae0846dfb4d6d0e32b3a6866955cb7b1dec5e69a488d0050",
+      "created_at": "2026-11-24T12:24:15Z",
+      "updated_at": "2026-11-24T12:24:15Z",
+      "expires_at": "2027-02-22T12:23:01Z",
+      "workflow_run": {
+        "id": 45392966405,
+        "repository_id": 1442976859,
+        "head_repository_id": 1442976859,
+        "head_branch": "main",
+        "head_sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff"
+      }
+    },
+    {
+      "id": 14918524755,
+      "node_id": "MDg6QXJ0aWZhY3QxNDkxODUyNDc1NQ==",
+      "name": "lab-endurance-main-creator-45392966405-1",
+      "size_in_bytes": 2245,
+      "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/14918524755",
+      "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/14918524755/zip",
+      "expired": false,
+      "digest": "sha256:0ff775388eb478bfb952bc6196511d7ac61491d014eb2bd1d0bff8e6bb4223c5",
+      "created_at": "2026-11-24T12:23:51Z",
+      "updated_at": "2026-11-24T12:23:51Z",
+      "expires_at": "2027-02-22T12:23:01Z",
+      "workflow_run": {
+        "id": 45392966405,
+        "repository_id": 1442976859,
+        "head_repository_id": 1442976859,
+        "head_branch": "main",
+        "head_sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff"
+      }
+    }
+  ]
+}

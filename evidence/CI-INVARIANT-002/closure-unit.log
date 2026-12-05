@@ -1,0 +1,221 @@
+bun test v1.4.5 (a7733435c)
+
+tests/cockpit-missiles.test.js:
+(pass) lock is physical boresight, rejects wrong heading and beyond bound [1.66ms]
+(pass) launch alternates wing mounts; ammo and cooldown are bounded, launch does not change pose [2.14ms]
+(pass) homing projectile hits the target via actual swept sphere [2.45ms]
+(pass) split tick runs and repeated identical inputs produce identical full receipts [2.18ms]
+(pass) different target location misses physically and missiles expire after finite lifetime [4.57ms]
+(pass) invalid launch cannot spend ammo or mutate state [0.29ms]
+(pass) no runtime clocks, no browser, no mutable rendered geometry or foreign pointers [0.16ms]
+
+tests/trajectory.test.js:
+(pass) visible physical boresight acquires lock; occlusion rejects with no shot [2.28ms]
+(pass) moving target uses swept actor contact and reports classification without damage [4.38ms]
+(pass) wall wins collision when it lies ahead of actor; same-time classification safe [0.94ms]
+(pass) split-step equality, replay and source immutability [2.51ms]
+(pass) negative controls reject bad IDs, accessor records, count and malformed data [0.40ms]
+
+tests/creator-interop.test.js:
+(pass) strict native scene, SENSE occlusion and tactical adapter are real engine authorities [2.57ms]
+(pass) optional tactical sidecar remains optional at the creator boundary [0.51ms]
+(pass) reproducible offline SHA256 package and exact import round trip [1.93ms]
+(pass) bad asset hashes, version, malformed package and executable data reject atomically [1.23ms]
+(pass) duplicate IDs and invalid tactical occupancy cannot cross authoring boundary [0.30ms]
+(pass) real CAD-003 tower geometry becomes a distinct portable indexed asset [1.81ms]
+(pass) exact 256 KiB serialized package boundary never appends unbudgeted bytes [0.78ms]
+
+tests/racing-lab.test.js:
+(pass) all five racing presets initialize and reject invalid state and timestep [0.46ms]
+(pass) identical tick inputs generate identical Float64 sessions without ambient randomness [30.79ms]
+(pass) retro tour counts passed distance and impacts, with boost and road shoulder friction [0.15ms]
+(pass) ordered circuit gates count three complete laps [0.12ms]
+(pass) derby impacts can disable rivals without unbounded negative health [0.08ms]
+(pass) derby ram advantage permits the four-knockout objective without symmetric self-destruction [0.06ms]
+(pass) car football awards a goal only inside the mouth [0.08ms]
+(pass) stunt circuit has elevated ramps, two real gaps, controlled descent and respawn [0.11ms]
+(pass) RACING-002 scenic tour commits explicit left/right forks and preserves route identity [0.28ms]
+(pass) RACING-002 palette always advances for all eight three-fork histories [0.36ms]
+(pass) RACING-002 nitro retains accumulated speed and bleeds off when released [0.09ms]
+(pass) RACING-002 coastal sprint has finite winding centreline and a reachable finish [0.13ms]
+(pass) RACING-002 sprint finish requires a forward on-road crossing, not later re-entry [0.15ms]
+(pass) RACING-002 swept sprint contacts detect fast passes with separated end positions [0.16ms]
+(pass) RACING-002 rival contact cooldown expires and under-deck cars cannot land upward [0.12ms]
+(pass) low-poly geometry remains finite, non-empty and bounded for each mode [14.06ms]
+(pass) browser entrypoint and CSS expose each mode and core safety controls [0.55ms]
+(pass) homepage gives Racing and FPS distinct links and keeps both visible in narrow navigation [0.24ms]
+(pass) retro traffic sweep detects tunnelling, lane clearance, and side approaches [0.11ms]
+(pass) retro rear-end collision blocks progress throughout immunity cooldown [0.13ms]
+(pass) retro high-speed sweep prevents complete crossing in a single large accepted tick [0.04ms]
+(pass) retro clean lane passes without damage or unnecessary braking [0.07ms]
+(pass) retro approaching faster rival remains behind player after contact [0.05ms]
+(pass) authored Scenic Tour rivals collide in world-space rather than local lane offsets [0.87ms]
+(pass) owner crash tape preserves Classic; selected profiles replay the actual input history [9.83ms]
+(pass) difficulty changes damage only; bumper, cooldown expiry and clear-lane nitro remain physical [23.79ms]
+(pass) authored touring receipts bind the track and preserve its fork decisions [28.88ms]
+
+tests/sensing-mission.test.js:
+(pass) world is original, bounded, and begins with independent visible guard diagnostics [1.76ms]
+(pass) each accepted command advances exactly one turn; blocked moves remain atomic [5.17ms]
+(pass) crouch changes physical eye height and guard sight, but does not teleport a player [0.77ms]
+(pass) an original tactical route reaches intel and extraction without any camera intervention [18.39ms]
+(pass) guard turn-facing can detect a waiting agent; terminal state rejects further moves [0.87ms]
+(pass) invalid commands reject before mutation; no executable objects admitted [0.17ms]
+
+tests/sensing.test.js:
+(pass) physical wall occludes a target without obscuring the other [0.22ms]
+(pass) closed wall surfaces, inside observer and coincident blocker ties [0.26ms]
+(pass) range inclusive, field-of-view boundary inclusive, out-of-cone separate [0.25ms]
+(pass) targets sort by distance then stable ASCII ID; results detached and frozen [0.19ms]
+(pass) static world owns copies; external edits cannot rewrite perception [0.15ms]
+(pass) reject missing, accessor, duplicate, sparse and nonfinite input before reading getters [0.43ms]
+(pass) bounded 64 targets and 256 blockers, reject larger arrays [2.52ms]
+(pass) seeded independent slab oracle agrees with indexed and serial nearest blockers [26.52ms]
+
+tests/cockpit-rig.test.js:
+(pass) all four camera modes are visual-only and leave a six-axis body unchanged [0.69ms]
+(pass) camera head look moves reticle only; physical gun rays are exactly unchanged [0.40ms]
+(pass) wing gun rays physically converge at configured target range [0.44ms]
+(pass) real ray/sphere intersection accepts aimed target and rejects distant miss [0.24ms]
+(pass) camera projection maps direct boresight and rejects targets behind viewer [0.12ms]
+(pass) telemetry derives from actual pose, not fabricated HUD states [0.11ms]
+(pass) same rig accepts native vehicle3d state without replacing its physics [0.90ms]
+(pass) malformed inputs fail closed, without executing getters [0.25ms]
+
+tests/blit.test.js:
+(pass) physical bit packing, copied words, palette RGBA and exact declared limits [0.41ms]
+(pass) bounds and malformed admission do not modify published words [0.82ms]
+(pass) all 256 three-input Boolean minterms match independent pixel oracle [21.12ms]
+(pass) 0xCA cookie-cut mask crosses 16-bit word boundaries without opaque pixels [0.20ms]
+(pass) self-overlap, aligned/unaligned shifts and clipping preserve an independent snapshot [0.78ms]
+(pass) fill/line/clear endpoints and no unintentional neighbouring damage [0.09ms]
+(pass) seeded overlapping geometry, palette conversion and memory outputs reproduce [1.36ms]
+
+tests/dreamline.test.js:
+(pass) 240 roots, 6720 actual edges, finite projection and separate CRT support [0.39ms]
+(pass) real 60 Hz coastal take has cornering and wheel travel, indexed at 30 fps [862.77ms]
+(pass) bounded data-only edits, stereo render and terminal silence [379.20ms]
+(pass) direct silent seek and terminal transport do not wrap [0.33ms]
+
+tests/cad-profile.test.js:
+(pass) profile presets preserve exact CAD-001 authored geometry, three primitives [12.35ms]
+(pass) pure ring edits snap real dimensions, preserve untouched rings and originals [4.75ms]
+(pass) ring insertion/removal, facet edits and canonical finite bounds [3.14ms]
+(pass) reject authored rings collapsing at OBJ six-decimal Y precision before generation [5.02ms]
+(pass) positive ring radii must survive OBJ rounding, while authored tips remain valid [3.65ms]
+(pass) recover edit-friendly rings from existing CAD-001 and CAD-002 project meshes [129.89ms]
+(pass) short supported CAD-001 meshes recover with mathematically bounded UV quantisation [101.46ms]
+(pass) mismatched, copied/non-CAD and malformed meshes cannot impersonate a native profile [4.04ms]
+(pass) 2D preview transforms are reversible and do not change authoritative mesh [3.83ms]
+(pass) immutable CAD profile variants retain old asset/scene and survive project save/reload [21.35ms]
+(pass) seeded geometry round-trip for bounded profile sketches [803.66ms]
+
+tests/material-grid.test.js:
+(pass) gravity, impermeable walls, closed edges and two-particle density exchange [0.62ms]
+(pass) all 256 two-by-two worlds match an independent labelled reference at two seeds/ticks [4.82ms]
+(pass) paint clips a disk, accounts for replacements, and rejects invalid edits atomically [0.26ms]
+(pass) maximum size bounds typed storage and conserves each material during dense flow [52.15ms]
+(pass) snapshots strictly admit complete v1 state and resume at the accepted tick [32.04ms]
+(pass) real chamber, tick-addressed edits and fixed clock agree at 30, 60 and 144 presentations/s [20.76ms]
+
+tests/airframe.test.js:
+(pass) airframe produces finite lift and genuine gravitational acceleration over 6DOF [0.63ms]
+(pass) flight at stall angle lowers lift coefficient and increases drag [0.09ms]
+(pass) pitch, yaw and roll inputs change body-space rotational state, never fake camera state [0.14ms]
+(pass) repeatable fixed-tick inputs produce identical complete physical state [4.75ms]
+(pass) zero dt is a no-op; low or reverse airflow does not create spurious lift [0.14ms]
+(pass) invalid input/config/dt rejects before physical body mutation [0.26ms]
+(pass) input and parameters are owned; controls do not change the model during sampling [0.09ms]
+
+tests/tactics.test.js:
+(pass) data-only bounded scenario and independent SENSE-001 parity [2.89ms]
+(pass) physical cover requires real SENSE occlusion (not turning away) [2.24ms]
+(pass) invisible suppression rejects an entire queued multi-unit turn atomically [1.26ms]
+(pass) visible contacts can be suppressed; no damage or kill state is invented [1.65ms]
+(pass) route, blockers, occupancy and ordered action budgets cannot mutate rejected turns [0.30ms]
+(pass) bounded A* movement is exactly one cardinal tile; turn order deterministic [0.60ms]
+(pass) planner never moves into an occupied relay or unreachable goal [0.84ms]
+(pass) Quiet Relay mission timeout is a demo-only policy, never core turn state [0.68ms]
+(pass) deterministic seed is applied only to equal-range visible AI tie-breaks [0.42ms]
+(pass) two independently created worlds replay 32 turns byte-identically [1025.76ms]
+(pass) malicious/sparse input, coordinate budgets and blockers reject before state [0.53ms]
+
+tests/chip-audio.test.js:
+(pass) four Paula channels are hard-panned 0/3 left and 1/2 right [4.38ms]
+(pass) six-bit volume 0..64 is linear and voices own copied 8-bit PCM [0.14ms]
+(pass) ADSR actually gates and releases from attained level, before or after full attack [0.41ms]
+(pass) source sample period and non-looping playback enforce bounded alias and silence [0.07ms]
+(pass) split versus full ranges give exact PCM under both filter and stereo profile [1.04ms]
+(pass) int8 waveforms and noise are repeatable but distinct across seeds [0.13ms]
+(pass) WAV is exactly 48 kHz 2-channel 16-bit PCM with verified data layout [0.33ms]
+(pass) event admission fails closed for overlap, invalid PCM, type confusion and bounds [0.28ms]
+(pass) score metadata is safe and does not expose private mutable PCM [0.14ms]
+
+tests/cad-forge.test.js:
+(pass) original rectangle and four industrial presets form closed positive solids [2.73ms]
+(pass) true geometric edge chamfer reduces volume with independent analytic rectangle reference [1.11ms]
+(pass) strict XZ convexity, winding, positive volume and bevel budget fail closed [0.27ms]
+(pass) reject a self-intersecting pentagram despite locally positive turns [0.41ms]
+(pass) JSON/OBJ boundary, source provenance and native XYZ/RGB are deterministic [6.01ms]
+(pass) topology inspection reports independent open, reversed and degenerate geometry [0.51ms]
+(pass) game-world meshes use the strict existing Asset Foundry and export intact [4.26ms]
+(pass) strict inert custom polygon parser refuses scripts, giant strings and hidden data [0.20ms]
+(pass) original six-piece industrial compound fits bounds and topology budget [1.74ms]
+(pass) seeded 144 varied convex footprints preserve Euler, native/OBJ volume parity [123.33ms]
+
+tests/replay-audit.test.js:
+(pass) actual FPS authoritative damage and independent replay receipt [7.70ms]
+(pass) verified imported six-tick command tape is exportable with byte identity and rate parity [8.79ms]
+(pass) real guided contact and full terminal-tape gate [2.91ms]
+(pass) real vehicle and integer engines produce distinct correct authority modes [40.88ms]
+(pass) real 30/60/144 Hz interleaved tick/sample schedules preserve authoritative results [71.00ms]
+(pass) sampling callbacks are read-only and rendering failure cannot forge a parity PASS [26.80ms]
+(pass) stale, forged, truncated and altered receipts never pass [3.77ms]
+(pass) reject invalid late commands, executable inputs, sparse tape and cross-model data [0.83ms]
+
+tests/replay-transport.test.js:
+(pass) owned multi-chunk receipt crosses the wire and is independently executable and exportable [11.11ms]
+(pass) the receiver pins the build before allocation and enforces one bounded header [0.35ms]
+(pass) truncation, gaps, repeats, oversize packets and malformed UTF-8 never admit a receipt [0.30ms]
+(pass) valid transport metadata cannot confer replay authority or override an inner build [13.04ms]
+(pass) disconnect and excess input invalidate a verification already in flight [20.50ms]
+(pass) manual pairing codes admit one host-candidate data channel and the expected role [0.28ms]
+
+tests/copper.test.js:
+(pass) bounds, owner handle, and retained RGBA [0.54ms]
+(pass) scanline commands: repeated palette writes, persistence and scroll agree with independent reference [0.39ms]
+(pass) negative, positive, wrapped, and extreme scroll offsets agree with oracle [0.75ms]
+(pass) malformed programs, indices and foreign handles fail before display mutation [0.48ms]
+(pass) accepted program copies source palette and commands, preventing external mutation [0.10ms]
+(pass) real BLIT-001 bitplane index output feeds COPPER without source or gameplay mutation [0.30ms]
+(pass) maximum command budget, alpha channel and transparent palette entry [0.81ms]
+
+tests/world-vis.test.js:
+(pass) one authoritative world, conservative multi-camera culling and full-source parity [2.00ms]
+(pass) LOD chooses only far original whole triangles and does not corrupt high geometry [0.48ms]
+(pass) opaque identity order and translucent back-to-front order stable on ties [0.25ms]
+(pass) retainer retains handles, evicts unused meshes, rebinds after context loss [0.84ms]
+(pass) preflight budget refuses oversubscribed visibility without cache eviction [0.71ms]
+(pass) invalid sources/option data fail before budget GPU actions [0.73ms]
+(pass) seeded conservative oracle: if any corner of AABB lies strictly inside all six planes, do not cull [9.22ms]
+(pass) real HORIZON static sources and road sampling are unchanged by multiple view plans [60.82ms]
+
+tests/projection25d.test.js:
+(pass) projection is pure, owned, affine, and round-trips on ground [0.44ms]
+(pass) visual height does not change collision footprint or ground coordinates [0.38ms]
+(pass) stable sorting regardless input order and separate shadows [0.51ms]
+(pass) admission rejects accessors, invalid points, sparse arrays and duplicate IDs [0.40ms]
+
+tests/cad-geometry.test.js:
+(pass) column, cone and urn are bounded closed revolutions with correct face budgets [2.46ms]
+(pass) side triangles wind outward, bottom cap down and top cap up in +Y-up system [0.24ms]
+(pass) generated OBJ fits the existing strict parser, no foreign source or asset runtime [6.07ms]
+(pass) packed Float32 XYZ/RGB is exact to one Float32 conversion and does not modify source [0.70ms]
+(pass) generated assets pass the existing editor, placements, geometry budget and project IO [3.81ms]
+(pass) lathe cap zero radius and minimum facets never emit degenerate triangles [0.12ms]
+(pass) veto invalid coordinates, dense/accessor traps and excessive mesh complexity [0.54ms]
+(pass) seeded 120 parameter combinations retain strict finite budgets and OBJ parity [80.84ms]
+
+ 174 pass
+ 0 fail
+Ran 174 tests across 21 files. [4.33s]

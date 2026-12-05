@@ -1,0 +1,382 @@
+TAP version 13
+# Subtest: authority metadata probe reads both workflows with zero browser cycles and no receipt admission
+ok 1 - authority metadata probe reads both workflows with zero browser cycles and no receipt admission
+  ---
+  duration_ms: 4.093934
+  type: 'test'
+  ...
+# Subtest: authority rejects disabled ruleset
+ok 2 - authority rejects disabled ruleset
+  ---
+  duration_ms: 0.587131
+  type: 'test'
+  ...
+# Subtest: authority rejects bypass actor
+ok 3 - authority rejects bypass actor
+  ---
+  duration_ms: 1.230201
+  type: 'test'
+  ...
+# Subtest: authority rejects wrong branch
+ok 4 - authority rejects wrong branch
+  ---
+  duration_ms: 0.584421
+  type: 'test'
+  ...
+# Subtest: authority rejects excluded branch
+ok 5 - authority rejects excluded branch
+  ---
+  duration_ms: 0.51456
+  type: 'test'
+  ...
+# Subtest: authority rejects no approval
+ok 6 - authority rejects no approval
+  ---
+  duration_ms: 0.836461
+  type: 'test'
+  ...
+# Subtest: authority rejects stale approval retained
+ok 7 - authority rejects stale approval retained
+  ---
+  duration_ms: 0.713141
+  type: 'test'
+  ...
+# Subtest: authority rejects force pushes allowed
+ok 8 - authority rejects force pushes allowed
+  ---
+  duration_ms: 0.722931
+  type: 'test'
+  ...
+# Subtest: authority rejects deletion allowed
+ok 9 - authority rejects deletion allowed
+  ---
+  duration_ms: 0.946231
+  type: 'test'
+  ...
+# Subtest: actual read-only bypass omission qualifies visible controls without claiming complete policy access
+ok 10 - actual read-only bypass omission qualifies visible controls without claiming complete policy access
+  ---
+  duration_ms: 0.906871
+  type: 'test'
+  ...
+# Subtest: owner-controlled probe admits zero-approval protected PR policy without calling review or permission endpoints
+ok 11 - owner-controlled probe admits zero-approval protected PR policy without calling review or permission endpoints
+  ---
+  duration_ms: 1.207381
+  type: 'test'
+  ...
+# Subtest: owner-controlled probe records stronger live approval setting without falsely claiming it removed a merge requirement
+ok 12 - owner-controlled probe records stronger live approval setting without falsely claiming it removed a merge requirement
+  ---
+  duration_ms: 1.020591
+  type: 'test'
+  ...
+# Subtest: owner-controlled provenance still rejects missing merged PR and source identity
+ok 13 - owner-controlled provenance still rejects missing merged PR and source identity
+  ---
+  duration_ms: 1.372501
+  type: 'test'
+  ...
+# Subtest: review endpoint denial is an access failure, while readable empty reviews are not admission
+ok 14 - review endpoint denial is an access failure, while readable empty reviews are not admission
+  ---
+  duration_ms: 0.508401
+  type: 'test'
+  ...
+# Subtest: effective rules must independently contain the required controls
+ok 15 - effective rules must independently contain the required controls
+  ---
+  duration_ms: 0.439381
+  type: 'test'
+  ...
+# Subtest: inaccessible rules endpoint is recorded as inaccessible rather than no protection
+ok 16 - inaccessible rules endpoint is recorded as inaccessible rather than no protection
+  ---
+  duration_ms: 0.43808
+  type: 'test'
+  ...
+# Subtest: missing workflow evidence fails qualification
+ok 17 - missing workflow evidence fails qualification
+  ---
+  duration_ms: 0.42597
+  type: 'test'
+  ...
+# Subtest: explicit main full-run breaks empty or expired history bootstrap without qualifying metadata
+ok 18 - explicit main full-run breaks empty or expired history bootstrap without qualifying metadata
+  ---
+  duration_ms: 1.413222
+  type: 'test'
+  ...
+# Subtest: manual full-run can recover one missing workflow while preserving the other metadata observation
+ok 19 - manual full-run can recover one missing workflow while preserving the other metadata observation
+  ---
+  duration_ms: 0.703291
+  type: 'test'
+  ...
+# Subtest: owner automatic empty or expired history permits only pinned-copy evaluation with zero browser cycles
+ok 20 - owner automatic empty or expired history permits only pinned-copy evaluation with zero browser cycles
+  ---
+  duration_ms: 1.416151
+  type: 'test'
+  ...
+# Subtest: owner preserved-copy evaluation permits automatic main but rejects wrong branches, events and credential domains
+ok 21 - owner preserved-copy evaluation permits automatic main but rejects wrong branches, events and credential domains
+  ---
+  duration_ms: 3.583944
+  type: 'test'
+  ...
+# Subtest: owner preserved-copy evaluation rejects inaccessible endpoints, malformed expired rows and wrong producers
+ok 22 - owner preserved-copy evaluation rejects inaccessible endpoints, malformed expired rows and wrong producers
+  ---
+  duration_ms: 3.448383
+  type: 'test'
+  ...
+# Subtest: empty history cannot authorize PR, push, other branch, local credentials or implicit full-run
+ok 23 - empty history cannot authorize PR, push, other branch, local credentials or implicit full-run
+  ---
+  duration_ms: 1.732802
+  type: 'test'
+  ...
+# Subtest: manual authorization cannot hide inaccessible or malformed mandatory metadata and policy
+ok 24 - manual authorization cannot hide inaccessible or malformed mandatory metadata and policy
+  ---
+  duration_ms: 1.575232
+  type: 'test'
+  ...
+# Subtest: manual bootstrap applies only to absent history, never unexpired forged or unreadable candidates
+ok 25 - manual bootstrap applies only to absent history, never unexpired forged or unreadable candidates
+  ---
+  duration_ms: 1.259651
+  type: 'test'
+  ...
+# Subtest: artifact metadata rejects expired
+ok 26 - artifact metadata rejects expired
+  ---
+  duration_ms: 0.323501
+  type: 'test'
+  ...
+# Subtest: artifact metadata rejects past expiry
+ok 27 - artifact metadata rejects past expiry
+  ---
+  duration_ms: 0.56804
+  type: 'test'
+  ...
+# Subtest: artifact metadata rejects missing digest
+ok 28 - artifact metadata rejects missing digest
+  ---
+  duration_ms: 0.28893
+  type: 'test'
+  ...
+# Subtest: artifact metadata rejects forged digest format
+ok 29 - artifact metadata rejects forged digest format
+  ---
+  duration_ms: 0.278231
+  type: 'test'
+  ...
+# Subtest: artifact metadata rejects wrong producer
+ok 30 - artifact metadata rejects wrong producer
+  ---
+  duration_ms: 0.3211
+  type: 'test'
+  ...
+# Subtest: artifact metadata rejects wrong branch
+ok 31 - artifact metadata rejects wrong branch
+  ---
+  duration_ms: 0.290771
+  type: 'test'
+  ...
+# Subtest: direct artifact metadata mismatch rejects a listing-only identity
+ok 32 - direct artifact metadata mismatch rejects a listing-only identity
+  ---
+  duration_ms: 0.33109
+  type: 'test'
+  ...
+# Subtest: PR-produced runs cannot qualify metadata authority
+ok 33 - PR-produced runs cannot qualify metadata authority
+  ---
+  duration_ms: 0.29929
+  type: 'test'
+  ...
+# Subtest: merged PR must bind exact producer and destination repository
+ok 34 - merged PR must bind exact producer and destination repository
+  ---
+  duration_ms: 0.634941
+  type: 'test'
+  ...
+# Subtest: wrong commit object cannot supply a producer tree
+ok 35 - wrong commit object cannot supply a producer tree
+  ---
+  duration_ms: 0.32584
+  type: 'test'
+  ...
+# Subtest: truncated recursive tree fails qualification
+ok 36 - truncated recursive tree fails qualification
+  ---
+  duration_ms: 0.325291
+  type: 'test'
+  ...
+# Subtest: continues to older candidate after newest metadata fails
+ok 37 - continues to older candidate after newest metadata fails
+  ---
+  duration_ms: 0.38046
+  type: 'test'
+  ...
+# Subtest: run scan bound rejects oversized results
+ok 38 - run scan bound rejects oversized results
+  ---
+  duration_ms: 0.27853
+  type: 'test'
+  ...
+# Subtest: local gh observations never qualify the Actions token
+ok 39 - local gh observations never qualify the Actions token
+  ---
+  duration_ms: 0.428651
+  type: 'test'
+  ...
+# Subtest: workflow token label without actual Actions context fails
+ok 40 - workflow token label without actual Actions context fails
+  ---
+  duration_ms: 0.45524
+  type: 'test'
+  ...
+# Subtest: API failures preserve endpoint inventory without secret text
+ok 41 - API failures preserve endpoint inventory without secret text
+  ---
+  duration_ms: 0.27265
+  type: 'test'
+  ...
+# Subtest: read-only gh adapter rejects endpoints outside repository before subprocess
+ok 42 - read-only gh adapter rejects endpoints outside repository before subprocess
+  ---
+  duration_ms: 0.181861
+  type: 'test'
+  ...
+# Subtest: ruleset helper rejects missing controls without throwing
+ok 43 - ruleset helper rejects missing controls without throwing
+  ---
+  duration_ms: 0.05032
+  type: 'test'
+  ...
+# Subtest: total live endpoint requests are bounded when artifact reads repeatedly fail
+ok 44 - total live endpoint requests are bounded when artifact reads repeatedly fail
+  ---
+  duration_ms: 4.071624
+  type: 'test'
+  ...
+# Subtest: flight-lab: CPU/archive/package checks survive unavailable authority; browsers remain gated
+ok 45 - flight-lab: CPU/archive/package checks survive unavailable authority; browsers remain gated
+  ---
+  duration_ms: 2.697712
+  type: 'test'
+  ...
+# Subtest: lab-endurance: CPU/archive/package checks survive unavailable authority; browsers remain gated
+ok 46 - lab-endurance: CPU/archive/package checks survive unavailable authority; browsers remain gated
+  ---
+  duration_ms: 0.56858
+  type: 'test'
+  ...
+# Subtest: workflow mutation is rejected: implicit success suppresses CPU work
+ok 47 - workflow mutation is rejected: implicit success suppresses CPU work
+  ---
+  duration_ms: 1.053861
+  type: 'test'
+  ...
+# Subtest: workflow mutation is rejected: CPU checks are conditional on authority
+ok 48 - workflow mutation is rejected: CPU checks are conditional on authority
+  ---
+  duration_ms: 0.561201
+  type: 'test'
+  ...
+# Subtest: workflow mutation is rejected: browser tooling precedes the authority gate
+ok 49 - workflow mutation is rejected: browser tooling precedes the authority gate
+  ---
+  duration_ms: 0.457491
+  type: 'test'
+  ...
+# Subtest: workflow mutation is rejected: browser tooling ignores gate failure
+ok 50 - workflow mutation is rejected: browser tooling ignores gate failure
+  ---
+  duration_ms: 0.93916
+  type: 'test'
+  ...
+# Subtest: workflow mutation is rejected: authority gate is allowed to fail green
+ok 51 - workflow mutation is rejected: authority gate is allowed to fail green
+  ---
+  duration_ms: 0.330711
+  type: 'test'
+  ...
+# Subtest: workflow mutation is rejected: Chromium workers ignore preparation failure
+ok 52 - workflow mutation is rejected: Chromium workers ignore preparation failure
+  ---
+  duration_ms: 0.555301
+  type: 'test'
+  ...
+# Subtest: workflow mutation is rejected: manual-full qualification loses main boundary
+ok 53 - workflow mutation is rejected: manual-full qualification loses main boundary
+  ---
+  duration_ms: 0.48984
+  type: 'test'
+  ...
+# Subtest: workflow mutation is rejected: manual-full qualification loses explicit owner input
+ok 54 - workflow mutation is rejected: manual-full qualification loses explicit owner input
+  ---
+  duration_ms: 0.483051
+  type: 'test'
+  ...
+# Subtest: workflow mutation is rejected: pinned-only gate lets failed admission reach tooling
+ok 55 - workflow mutation is rejected: pinned-only gate lets failed admission reach tooling
+  ---
+  duration_ms: 0.61412
+  type: 'test'
+  ...
+# Subtest: workflow mutation is rejected: pinned-only job output is disconnected
+ok 56 - workflow mutation is rejected: pinned-only job output is disconnected
+  ---
+  duration_ms: 0.352381
+  type: 'test'
+  ...
+# Subtest: preserved-copy-only output never grants provisioning and explicit manual execution disables this restriction
+ok 57 - preserved-copy-only output never grants provisioning and explicit manual execution disables this restriction
+  ---
+  duration_ms: 0.11618
+  type: 'test'
+  ...
+# Subtest: flight-lab: pinned-only admission failure stops before a provisioning sentinel
+ok 58 - flight-lab: pinned-only admission failure stops before a provisioning sentinel
+  ---
+  duration_ms: 23.797794
+  type: 'test'
+  ...
+# Subtest: lab-endurance: pinned-only admission failure stops before a provisioning sentinel
+ok 59 - lab-endurance: pinned-only admission failure stops before a provisioning sentinel
+  ---
+  duration_ms: 13.789475
+  type: 'test'
+  ...
+# Subtest: flight-lab: actual gate shell fails closed for each nonsuccess result
+ok 60 - flight-lab: actual gate shell fails closed for each nonsuccess result
+  ---
+  duration_ms: 22.954683
+  type: 'test'
+  ...
+# Subtest: lab-endurance: actual gate shell fails closed for each nonsuccess result
+ok 61 - lab-endurance: actual gate shell fails closed for each nonsuccess result
+  ---
+  duration_ms: 21.921393
+  type: 'test'
+  ...
+# Subtest: Flight final result gate rejects skipped preparation instead of manufacturing a successful browser result
+ok 62 - Flight final result gate rejects skipped preparation instead of manufacturing a successful browser result
+  ---
+  duration_ms: 17.136128
+  type: 'test'
+  ...
+1..62
+# tests 62
+# suites 0
+# pass 62
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 156.155832

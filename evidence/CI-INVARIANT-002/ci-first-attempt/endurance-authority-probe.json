@@ -1,0 +1,137 @@
+{
+  "kind": "qsol.vanillajs.ci-authority-probe.v1",
+  "repository": "QSOLKCB/VANILLAJS",
+  "status": "EXECUTED",
+  "mode": "workflow-token",
+  "observedAt": "2026-12-05T05:52:23.178Z",
+  "ok": false,
+  "workflowTokenQualified": false,
+  "bounds": {
+    "runsPerWorkflow": 30,
+    "artifactsPerRun": 100,
+    "endpointRequests": 128
+  },
+  "browser": {
+    "status": "NOT RUN",
+    "cycles": 0
+  },
+  "receiptAdmission": false,
+  "limitations": [
+    "Metadata access is not artifact-byte verification, receipt admission or independent approval.",
+    "Current policy observation does not establish protection at historical execution time.",
+    "Local gh authentication cannot establish Actions workflow-token permissions."
+  ],
+  "authority": {
+    "ok": false,
+    "reason": "ruleset 28804290 is not a complete active no-bypass branch policy",
+    "policyDigest": null,
+    "ruleset": 28804290,
+    "requiredPolicyObserved": false
+  },
+  "endpoints": [
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/branches/main",
+      "status": "READABLE"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/rules/branches/main",
+      "status": "READABLE"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/branches/main/protection",
+      "status": "INACCESSIBLE",
+      "httpStatus": 403,
+      "reason": "GitHub 403 repos/QSOLKCB/VANILLAJS/branches/main/protection"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/rulesets/28804290",
+      "status": "READABLE"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/workflows/flight-lab.yml/runs?branch=main&status=success&per_page=30",
+      "status": "READABLE"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/runs/45392966295/artifacts?per_page=100",
+      "status": "READABLE"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/artifacts/14921160562",
+      "status": "READABLE"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/commits/3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff/pulls?per_page=100",
+      "status": "READABLE"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/git/commits/3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+      "status": "READABLE"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/git/trees/9544dfaf1eb59508136a1fc1c553e65f99d034f2?recursive=1",
+      "status": "READABLE"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/workflows/lab-endurance.yml/runs?branch=main&status=success&per_page=30",
+      "status": "READABLE"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/runs/45392966405/artifacts?per_page=100",
+      "status": "READABLE"
+    },
+    {
+      "path": "repos/QSOLKCB/VANILLAJS/actions/artifacts/14920241074",
+      "status": "READABLE"
+    }
+  ],
+  "workflows": [
+    {
+      "workflow": "flight-lab.yml",
+      "status": "METADATA READABLE",
+      "candidate": {
+        "run": 45392966295,
+        "attempt": 1,
+        "event": "push",
+        "commit": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+        "tree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+        "mergedPR": 158,
+        "mergedAt": "2026-11-24T12:22:58Z",
+        "artifact": {
+          "id": 14921160562,
+          "name": "flight-shard-1-horizon-race",
+          "digest": "sha256:87a52491fc0f969ab6da8b111608866d115722983ef62a7ee9ae1ab6a40228ba",
+          "size": 1699361,
+          "createdAt": "2026-11-24T12:35:48Z",
+          "expiresAt": "2026-12-08T12:35:48Z"
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "workflow": "lab-endurance.yml",
+      "status": "METADATA READABLE",
+      "candidate": {
+        "run": 45392966405,
+        "attempt": 1,
+        "event": "push",
+        "commit": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+        "tree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+        "mergedPR": 158,
+        "mergedAt": "2026-11-24T12:22:58Z",
+        "artifact": {
+          "id": 14920241074,
+          "name": "lab-endurance-visual-45392966405-1",
+          "digest": "sha256:c45ddac184da7e5ba331a96a5bbfcb3fc575be9d246d5cca05716fc66a6c9c8c",
+          "size": 491264,
+          "createdAt": "2026-11-24T12:24:12Z",
+          "expiresAt": "2026-12-08T12:24:11Z"
+        }
+      },
+      "diagnostics": []
+    }
+  ],
+  "issues": [
+    "ruleset 28804290 is not a complete active no-bypass branch policy",
+    "active no-bypass reviewed-main ruleset and effective branch rules not established"
+  ]
+}

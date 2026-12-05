@@ -1,0 +1,29 @@
+15 |   }return files;
+16 | }
+17 | const files=(await Promise.all(['modules','experiments','demos','api','scripts','tests'].map(d=>walk(resolve(root,d))))).flat().filter(f=>f.endsWith('.js'));
+18 | for(const path of files){
+19 |   const result=spawnSync(process.execPath,['--check',path],{encoding:'utf8'});
+20 |   assert.equal(result.status,0,result.stderr);
+              ^
+AssertionError: 1 | // SPDX-License-Identifier: Apache-2.0
+2 | import {startupFailure} from './startup-status.js';
+3 | const roots=[...document.querySelectorAll('header,.creator-guide,main')];
+                    ^
+ReferenceError: document is not defined
+      at /home/trent/VANILLAJS/demos/editor/start.js:3:17
+
+Bun v1.4.5 (Linux x64)
+
+
+1 !== 0
+
+ generatedMessage: false,
+     actual: 1,
+   expected: 0,
+   operator: "strictEqual",
+       diff: "simple",
+       code: "ERR_ASSERTION"
+
+      at /home/trent/VANILLAJS/scripts/check.js:20:10
+
+Bun v1.4.5 (Linux x64)

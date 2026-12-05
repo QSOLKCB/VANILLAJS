@@ -1,0 +1,56 @@
+{
+  "policy": "HISTORICAL-EVIDENCE-ADMISSION-001",
+  "integrity": "EXECUTED",
+  "admission": "NOT RUN",
+  "browserCycles": 0,
+  "producerCommit": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+  "producerTree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+  "limitations": [
+    "No reviewed admission decision exists.",
+    "Execution predates current branch review policy.",
+    "Whole-package identity does not establish per-group dependency independence.",
+    "Historical environment identity is preserved; current environment equivalence is unqualified."
+  ],
+  "artifacts": [
+    {
+      "artifact": 14920241074,
+      "sha256": "c45ddac184da7e5ba331a96a5bbfcb3fc575be9d246d5cca05716fc66a6c9c8c",
+      "status": "ARCHIVAL"
+    },
+    {
+      "artifact": 14920186201,
+      "sha256": "24918adc1e7d9a78d45307d969cc0144ed79f964da3e85f8b42b35510fb704ae",
+      "status": "ARCHIVAL"
+    },
+    {
+      "artifact": 14919748776,
+      "sha256": "27e5b27ccba91d65a1a6ece75294be095d78cf51510ea06129d6bb9fb6c73251",
+      "status": "ARCHIVAL"
+    },
+    {
+      "artifact": 14919193418,
+      "sha256": "b832314119f405d18439d9880ca5a9acd3a0ec883b6405ad132af17ae5b5acbc",
+      "status": "ARCHIVAL"
+    },
+    {
+      "artifact": 14919074682,
+      "sha256": "4f308798c7a74e83c5885644e3ac1dcd96076be7838a0794ee4424fd04a3c332",
+      "status": "ARCHIVAL"
+    },
+    {
+      "artifact": 14918849075,
+      "sha256": "ee48b1d65c45f4db4d8d299f132edbbf738c89206d8dba7e57151d92fe092fa6",
+      "status": "ARCHIVAL"
+    },
+    {
+      "artifact": 14918684281,
+      "sha256": "ce66c335c46f94bfae0846dfb4d6d0e32b3a6866955cb7b1dec5e69a488d0050",
+      "status": "ARCHIVAL"
+    },
+    {
+      "artifact": 14918524755,
+      "sha256": "0ff775388eb478bfb952bc6196511d7ac61491d014eb2bd1d0bff8e6bb4223c5",
+      "status": "ARCHIVAL"
+    }
+  ]
+}

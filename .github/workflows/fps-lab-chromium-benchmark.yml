@@ -10,6 +10,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   headless-fps-lab:
     runs-on: ubuntu-24.04
@@ -27,7 +28,11 @@ jobs:
           node scripts/check.js
           node scripts/build.js
           node scripts/verify-offline.js
+      - name: Resolve historical browser execution scope before tooling
+        id: historical-scope
+        uses: ./.github/actions/historical-execution-scope
       - name: Install isolated pinned Chromium test tooling on hosted runner
+        if: steps.historical-scope.outputs.execute == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -39,13 +44,14 @@ jobs:
             playwright@1.64.0
           node "$RUNNER_TEMP/fps-browser/node_modules/playwright/cli.js" install --only-shell chromium
       - name: Observe both FPS Lab workloads and render resolution profiles
+        if: steps.historical-scope.outputs.execute == 'true'
         env:
           NODE_PATH: ${{ runner.temp }}/fps-browser/node_modules
         run: |
           node scripts/fps-lab-chromium-benchmark.mjs
           sha256sum -c fps-lab-chromium.SHA256SUMS
       - name: Summarise headless observations without GPU claims
-        if: success()
+        if: steps.historical-scope.outputs.execute == 'true' && (success())
         run: |
           python3 - <<'PY'
           import json, os

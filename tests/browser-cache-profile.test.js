@@ -47,6 +47,18 @@ test('live profile rejects invented fields, changed frozen identity, unsafe path
   const changedQualificationBytes=JSON.stringify(changedQualification);
   assert.throws(()=>applyLiveProfile(changedQualificationBytes,{...live,basePolicySHA256:hash(changedQualificationBytes)}),/frozen qualification/);
 });
+test('live contract extensions add obligations without replacing frozen requirements',()=>{
+  const base=JSON.parse(baseBytes),prefix=Object.keys(base.contracts)[0],
+    extended={...live,contracts:{[prefix]:['docs/new-contract.md'],'modules/new/':['tests/new.test.js']}},
+    policy=applyLiveProfile(baseBytes,extended);
+  assert.deepEqual(policy.contracts[prefix],[...base.contracts[prefix],'docs/new-contract.md']);
+  assert.deepEqual(policy.contracts['modules/new/'],['tests/new.test.js']);
+  const archived={...live};delete archived.contracts;
+  assert.deepEqual(applyLiveProfile(baseBytes,archived).contracts,base.contracts);
+  for(const contracts of [null,[],{'../escape/':['test.js']},{'modules/new':['test.js']},
+    {'modules/new/':[]},{'modules/new/':['../escape.js']},{'modules/new/':['same.js','same.js']}])
+    assert.throws(()=>applyLiveProfile(baseBytes,{...live,contracts}));
+});
 test('one-run live qualification still requires an exact authenticated source and environment match',()=>{
   const qualification=applyLiveProfile(baseBytes,live).qualification;
   const profile={fingerprint:hash('reviewed package and browser environment'),issues:[]},authority={ok:true};
@@ -121,4 +133,57 @@ test('only exact audited sources seed generated runtime copies',()=>{
   inheritVerifiedCopyAudits(inputs);assert.equal(policy.auditedRuntime[path],undefined);
   source[path]=source[original];policy.auditedRuntime[original]=hash('stale approved source');
   inheritVerifiedCopyAudits(inputs);assert.equal(policy.auditedRuntime[path],undefined);
+});
+
+test('copy-specific opaque reviews survive a verified namespace rename, not changed resources or new code',()=>{
+  const original='demos/editor/resource.js',asset='demos/editor/data.json',
+    oldPrefix='demos/editor/runtime-'+('a'.repeat(64))+'/',
+    prefix='demos/editor/runtime-'+('b'.repeat(64))+'/',
+    code="fetch('./data.json');",digest=hash(code),prior=oldPrefix+original,target=prefix+original;
+  function fixture(){
+    return {policy:{auditedRuntime:{[original]:digest,[prior]:digest},opaqueRuntime:{[prior]:{
+      sha256:digest,roots:[oldPrefix+asset,'modules/math/index.js'],
+      reason:'Reviewed copied fetch uses its namespace-local JSON; math stays an explicit original root.'}}},
+      files:[{path:target},{path:prefix+asset}],sources:{[original]:code,[target]:code,[prefix+asset]:'{}'},
+      packageProvenance:{packages:[{lab:'editor',version:'b'.repeat(64)}]}};
+  }
+  const f=fixture();inheritVerifiedCopyAudits(f);
+  assert.deepEqual(f.policy.opaqueRuntime[target].roots,[prefix+asset,'modules/math/index.js']);
+  assert.equal(f.policy.auditedRuntime[target],digest);
+  // The old review and original source retain their identities; this is not a
+  // fresh review or a generated new execution witness.
+  assert.deepEqual(f.policy.opaqueRuntime[prior].roots,[oldPrefix+asset,'modules/math/index.js']);
+  for(const mutate of [
+    x=>x.sources[target]+="import(name);",
+    x=>x.sources[original]+="import(name);",
+    x=>x.policy.auditedRuntime[prior]=hash('different review'),
+    x=>x.packageProvenance.packages[0].version='c'.repeat(64),
+    x=>x.files=x.files.filter(r=>r.path!==target)
+  ]){
+    const changed=fixture();mutate(changed);inheritVerifiedCopyAudits(changed);
+    assert.equal(changed.policy.opaqueRuntime[target],undefined,String(mutate));
+  }
+  const unknown=prefix+'demos/editor/new.js';f.files.push({path:unknown});f.sources[unknown]='import(name);';
+  inheritVerifiedCopyAudits(f);assert.equal(f.policy.auditedRuntime[unknown],undefined);
+});
+
+test('relocated opaque resource roots remain dependencies and missing or newly added assets cannot qualify',()=>{
+  const source='modules/example/index.js',asset='modules/example/data.json',
+    prior='demos/editor/runtime-'+('a'.repeat(64))+'/',prefix='demos/editor/runtime-'+('b'.repeat(64))+'/',
+    code="fetch('./data.json');",digest=hash(code),sources={[source]:code,[prefix+source]:code,[prefix+asset]:'{}'},
+    policy={suites:{editor:{roots:[prefix],consumes:['editor'],serviceWorker:false}},contracts:{},
+      auditedRuntime:{[source]:digest,[prior+source]:digest},opaqueRuntime:{[prior+source]:{
+        sha256:digest,roots:[prior+asset],reason:'Reviewed copied resource uses only its namespace-local JSON.'}}};
+  const inputs={policy,sources,files:Object.entries(sources).map(([path,s])=>({path,sha256:hash(s)})),
+    packageProvenance:{packages:[{lab:'editor',version:'b'.repeat(64)}]}};
+  inheritVerifiedCopyAudits(inputs);
+  const profile=()=>closures({...inputs,environment:{fixture:true}}).editor;
+  const before=profile();assert.deepEqual(before.issues,[]);
+  sources[prefix+asset]='{"changed":true}';inputs.files.find(f=>f.path===prefix+asset).sha256=hash(sources[prefix+asset]);
+  assert.notEqual(profile().fingerprint,before.fingerprint);
+  inputs.files=inputs.files.filter(f=>f.path!==prefix+asset);
+  assert.ok(profile().issues.includes('missing runtime: '+prefix+asset));
+  const added=prefix+'demos/editor/new.js';sources[added]='import(name);';inputs.files.push({path:added,sha256:hash(sources[added])});
+  const after=profile();assert.ok(after.issues.includes('unreviewed executable closure: '+added));
+  assert.equal(decide({profile:after,authority:{ok:true},executions:[{run:1,fingerprint:after.fingerprint}],qualification:1}).reuse,false);
 });

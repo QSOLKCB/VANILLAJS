@@ -1,0 +1,387 @@
+﻿2026-12-05T06:04:42.2058906Z Current runner version: '2.338.2'
+2026-12-05T06:04:42.2082949Z ##[group]Runner Image Provisioner
+2026-12-05T06:04:42.2083869Z Hosted Compute Agent
+2026-12-05T06:04:42.2084522Z Version: 20261111.635
+2026-12-05T06:04:42.2085438Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-05T06:04:42.2086199Z Build Date: 2026-11-11T01:49:01Z
+2026-12-05T06:04:42.2086941Z Worker ID: {e935b1ea-bee1-4c82-8c41-bc7046479cb5}
+2026-12-05T06:04:42.2087725Z Region: northcentralus
+2026-12-05T06:04:42.2088361Z Cloud: Azure
+2026-12-05T06:04:42.2088951Z ##[endgroup]
+2026-12-05T06:04:42.2090439Z ##[group]Operating System
+2026-12-05T06:04:42.2091059Z Ubuntu
+2026-12-05T06:04:42.2091686Z 24.04.5
+2026-12-05T06:04:42.2092268Z LTS
+2026-12-05T06:04:42.2092820Z ##[endgroup]
+2026-12-05T06:04:42.2093381Z ##[group]Runner Image
+2026-12-05T06:04:42.2093967Z Image: ubuntu-24.04
+2026-12-05T06:04:42.2094881Z Version: 20261129.29.1
+2026-12-05T06:04:42.2096389Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-05T06:04:42.2098072Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-05T06:04:42.2099041Z ##[endgroup]
+2026-12-05T06:04:42.2100344Z ##[group]GITHUB_TOKEN Permissions
+2026-12-05T06:04:42.2102209Z Actions: read
+2026-12-05T06:04:42.2102925Z Contents: read
+2026-12-05T06:04:42.2103491Z Metadata: read
+2026-12-05T06:04:42.2104073Z ##[endgroup]
+2026-12-05T06:04:42.2106460Z Secret source: Actions
+2026-12-05T06:04:42.2107509Z Cache mode: write
+2026-12-05T06:04:42.2108234Z Prepare workflow directory
+2026-12-05T06:04:42.2453135Z Prepare all required actions
+2026-12-05T06:04:42.2521404Z Getting action download info
+2026-12-05T06:04:42.4816435Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-05T06:04:42.6335369Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-05T06:04:42.7300281Z Download action repository 'actions/cache@9255dc7a253b0ccc959486e2bca901246202afeb' (SHA:9255dc7a253b0ccc959486e2bca901246202afeb)
+2026-12-05T06:04:42.9129210Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-05T06:04:43.1560413Z Complete job name: 1000 cycles / racing labs
+2026-12-05T06:04:43.2616362Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-05T06:04:43.2618134Z with:
+2026-12-05T06:04:43.2618960Z   repository: QSOLKCB/VANILLAJS
+2026-12-05T06:04:43.2628159Z   token: ***
+2026-12-05T06:04:43.2629012Z   ssh-strict: true
+2026-12-05T06:04:43.2629854Z   ssh-user: git
+2026-12-05T06:04:43.2630718Z   persist-credentials: true
+2026-12-05T06:04:43.2631677Z   clean: true
+2026-12-05T06:04:43.2632915Z   sparse-checkout-cone-mode: true
+2026-12-05T06:04:43.2634857Z   fetch-depth: 1
+2026-12-05T06:04:43.2636042Z   fetch-tags: false
+2026-12-05T06:04:43.2636929Z   show-progress: true
+2026-12-05T06:04:43.2637804Z   lfs: false
+2026-12-05T06:04:43.2638606Z   submodules: false
+2026-12-05T06:04:43.2639486Z   set-safe-directory: true
+2026-12-05T06:04:43.2640639Z   allow-unsafe-pr-checkout: false
+2026-12-05T06:04:43.2642090Z ##[endgroup]
+2026-12-05T06:04:43.6251876Z Syncing repository: QSOLKCB/VANILLAJS
+2026-12-05T06:04:43.6253353Z ##[group]Getting Git version info
+2026-12-05T06:04:43.6253973Z Working directory is '/home/runner/work/VANILLAJS/VANILLAJS'
+2026-12-05T06:04:43.6254889Z [command]/usr/bin/git version
+2026-12-05T06:04:43.6327625Z git version 2.56.1
+2026-12-05T06:04:43.6348193Z ##[endgroup]
+2026-12-05T06:04:43.6362329Z Temporarily overriding HOME='/home/runner/work/_temp/df1c3eb1-67c6-40f8-879e-d4a3938bb913' before making global git config changes
+2026-12-05T06:04:43.6367752Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T06:04:43.6368626Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/VANILLAJS/VANILLAJS
+2026-12-05T06:04:43.6415718Z Deleting the contents of '/home/runner/work/VANILLAJS/VANILLAJS'
+2026-12-05T06:04:43.6420947Z ##[group]Initializing the repository
+2026-12-05T06:04:43.6426038Z [command]/usr/bin/git init /home/runner/work/VANILLAJS/VANILLAJS
+2026-12-05T06:04:43.6558020Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-05T06:04:43.6559154Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-05T06:04:43.6559983Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-05T06:04:43.6560658Z hint: call:
+2026-12-05T06:04:43.6561092Z hint:
+2026-12-05T06:04:43.6561640Z hint: 	git config --global init.defaultBranch <name>
+2026-12-05T06:04:43.6562225Z hint:
+2026-12-05T06:04:43.6562783Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-05T06:04:43.6563598Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-05T06:04:43.6564271Z hint:
+2026-12-05T06:04:43.6564982Z hint: 	git branch -m <name>
+2026-12-05T06:04:43.6565490Z hint:
+2026-12-05T06:04:43.6566128Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-05T06:04:43.6568016Z Initialized empty Git repository in /home/runner/work/VANILLAJS/VANILLAJS/.git/
+2026-12-05T06:04:43.6579642Z [command]/usr/bin/git remote add origin https://github.com/QSOLKCB/VANILLAJS
+2026-12-05T06:04:43.6626843Z ##[endgroup]
+2026-12-05T06:04:43.6627600Z ##[group]Disabling automatic garbage collection
+2026-12-05T06:04:43.6630375Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-05T06:04:43.6668915Z ##[endgroup]
+2026-12-05T06:04:43.6669654Z ##[group]Setting up auth
+2026-12-05T06:04:43.6670293Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T06:04:43.6703488Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T06:04:43.7064362Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T06:04:43.7097620Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T06:04:43.7323521Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T06:04:43.7355335Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T06:04:43.7580680Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-05T06:04:43.7644989Z ##[endgroup]
+2026-12-05T06:04:43.7645815Z ##[group]Fetching the repository
+2026-12-05T06:04:43.7656247Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +10bf7ad638ba306719bd4b9533c47bf8ccbe4dbc:refs/remotes/pull/159/merge
+2026-12-05T06:04:44.7756862Z From https://github.com/QSOLKCB/VANILLAJS
+2026-12-05T06:04:44.7758619Z  * [new ref]         10bf7ad638ba306719bd4b9533c47bf8ccbe4dbc -> pull/159/merge
+2026-12-05T06:04:44.7762723Z ##[endgroup]
+2026-12-05T06:04:44.7763863Z ##[group]Determining the checkout info
+2026-12-05T06:04:44.7777522Z ##[endgroup]
+2026-12-05T06:04:44.7781286Z [command]/usr/bin/git sparse-checkout disable
+2026-12-05T06:04:44.7846444Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-05T06:04:44.7877710Z ##[group]Checking out the ref
+2026-12-05T06:04:44.7882257Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/159/merge
+2026-12-05T06:04:45.0873671Z Note: switching to 'refs/remotes/pull/159/merge'.
+2026-12-05T06:04:45.0874247Z 
+2026-12-05T06:04:45.0874794Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-05T06:04:45.0875612Z changes and commit them, and you can discard any commits you make in this
+2026-12-05T06:04:45.0876454Z state without impacting any branches by switching back to a branch.
+2026-12-05T06:04:45.0876786Z 
+2026-12-05T06:04:45.0877045Z If you want to create a new branch to retain commits you create, you may
+2026-12-05T06:04:45.0877557Z do so (now or later) by using -c with the switch command. Example:
+2026-12-05T06:04:45.0877857Z 
+2026-12-05T06:04:45.0878040Z   git switch -c <new-branch-name>
+2026-12-05T06:04:45.0878265Z 
+2026-12-05T06:04:45.0878398Z Or undo this operation with:
+2026-12-05T06:04:45.0878588Z 
+2026-12-05T06:04:45.0878698Z   git switch -
+2026-12-05T06:04:45.0878866Z 
+2026-12-05T06:04:45.0879111Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-05T06:04:45.0879452Z 
+2026-12-05T06:04:45.0879834Z HEAD is now at 10bf7ad Merge dcb53c8fd7d5821987f62e4cfd905a0e4aba0b7f into 3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff
+2026-12-05T06:04:45.0910924Z ##[endgroup]
+2026-12-05T06:04:45.0964451Z [command]/usr/bin/git log -1 --format=%H
+2026-12-05T06:04:45.0991136Z 10bf7ad638ba306719bd4b9533c47bf8ccbe4dbc
+2026-12-05T06:04:45.1292934Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+2026-12-05T06:04:45.1293412Z with:
+2026-12-05T06:04:45.1293680Z   node-version: 22
+2026-12-05T06:04:45.1293963Z   always-auth: false
+2026-12-05T06:04:45.1294230Z   check-latest: false
+2026-12-05T06:04:45.1296913Z   token: ***
+2026-12-05T06:04:45.1297178Z ##[endgroup]
+2026-12-05T06:04:45.2792477Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-05T06:04:45.2796632Z (node:2305) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T06:04:45.2797612Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T06:04:45.2800114Z ##[group]Environment details
+2026-12-05T06:04:45.6696881Z node: v22.23.5
+2026-12-05T06:04:45.6697222Z npm: 10.9.9
+2026-12-05T06:04:45.6697657Z yarn: 1.22.22
+2026-12-05T06:04:45.6698696Z ##[endgroup]
+2026-12-05T06:04:45.6838193Z ##[group]Run node --test tests/lab-endurance-plan.test.js tests/lab-endurance-cache.test.js
+2026-12-05T06:04:45.6838931Z [36;1mnode --test tests/lab-endurance-plan.test.js tests/lab-endurance-cache.test.js[0m
+2026-12-05T06:04:45.6895253Z shell: /usr/bin/bash -e {0}
+2026-12-05T06:04:45.6895538Z ##[endgroup]
+2026-12-05T06:04:45.7461226Z TAP version 13
+2026-12-05T06:04:45.8278620Z # Subtest: endurance reuses an immutable complete main execution tied to a merged PR
+2026-12-05T06:04:45.8285339Z ok 1 - endurance reuses an immutable complete main execution tied to a merged PR
+2026-12-05T06:04:45.8286192Z   ---
+2026-12-05T06:04:45.8286613Z   duration_ms: 5.74772
+2026-12-05T06:04:45.8287087Z   type: 'test'
+2026-12-05T06:04:45.8287500Z   ...
+2026-12-05T06:04:45.8288535Z # Subtest: merged endurance producer without exact independently approved PR head stays unqualified
+2026-12-05T06:04:45.8290272Z ok 2 - merged endurance producer without exact independently approved PR head stays unqualified
+2026-12-05T06:04:45.8295574Z   ---
+2026-12-05T06:04:45.8296711Z   duration_ms: 4.341393
+2026-12-05T06:04:45.8297494Z   type: 'test'
+2026-12-05T06:04:45.8298048Z   ...
+2026-12-05T06:04:45.8299117Z # Subtest: partial progress, missing labs/probes and forged execution metadata cannot qualify
+2026-12-05T06:04:45.8300575Z ok 3 - partial progress, missing labs/probes and forged execution metadata cannot qualify
+2026-12-05T06:04:45.8301562Z   ---
+2026-12-05T06:04:45.8302087Z   duration_ms: 17.027718
+2026-12-05T06:04:45.8302654Z   type: 'test'
+2026-12-05T06:04:45.8303159Z   ...
+2026-12-05T06:04:45.8304234Z # Subtest: any source, environment, lab inventory, seed or cycle-count difference invalidates reuse
+2026-12-05T06:04:45.8305923Z ok 4 - any source, environment, lab inventory, seed or cycle-count difference invalidates reuse
+2026-12-05T06:04:45.8306700Z   ---
+2026-12-05T06:04:45.8307060Z   duration_ms: 4.300005
+2026-12-05T06:04:45.8307449Z   type: 'test'
+2026-12-05T06:04:45.8307792Z   ...
+2026-12-05T06:04:45.8308974Z # Subtest: PR runs, wrong workflows, failed runs and direct pushes without a merged PR are rejected
+2026-12-05T06:04:45.8310124Z ok 5 - PR runs, wrong workflows, failed runs and direct pushes without a merged PR are rejected
+2026-12-05T06:04:45.8310655Z   ---
+2026-12-05T06:04:45.8310883Z   duration_ms: 3.465331
+2026-12-05T06:04:45.8311116Z   type: 'test'
+2026-12-05T06:04:45.8311316Z   ...
+2026-12-05T06:04:45.8311816Z # Subtest: missing, expired, foreign, corrupt and wrong-attempt artifacts fail closed without reuse
+2026-12-05T06:04:45.8312571Z ok 6 - missing, expired, foreign, corrupt and wrong-attempt artifacts fail closed without reuse
+2026-12-05T06:04:45.8313016Z   ---
+2026-12-05T06:04:45.8313221Z   duration_ms: 5.358535
+2026-12-05T06:04:45.8313448Z   type: 'test'
+2026-12-05T06:04:45.8313644Z   ...
+2026-12-05T06:04:45.8314067Z # Subtest: manual full-run and unauthenticated runs never consult cached evidence
+2026-12-05T06:04:45.8314924Z ok 7 - manual full-run and unauthenticated runs never consult cached evidence
+2026-12-05T06:04:45.8315334Z   ---
+2026-12-05T06:04:45.8315540Z   duration_ms: 0.471367
+2026-12-05T06:04:45.8315765Z   type: 'test'
+2026-12-05T06:04:45.8315964Z   ...
+2026-12-05T06:04:45.8595521Z # Subtest: package profile rejects stale manifests and hashes every packaged byte and harness
+2026-12-05T06:04:45.8596858Z ok 8 - package profile rejects stale manifests and hashes every packaged byte and harness
+2026-12-05T06:04:45.8597483Z   ---
+2026-12-05T06:04:45.8597713Z   duration_ms: 35.993997
+2026-12-05T06:04:45.8597978Z   type: 'test'
+2026-12-05T06:04:45.8598191Z   ...
+2026-12-05T06:04:45.8866476Z # Subtest: the pinned harness inventory covers every local import and workflow retains mandatory gates
+2026-12-05T06:04:45.8875448Z ok 9 - the pinned harness inventory covers every local import and workflow retains mandatory gates
+2026-12-05T06:04:45.8876420Z   ---
+2026-12-05T06:04:45.8876825Z   duration_ms: 18.343809
+2026-12-05T06:04:45.8877288Z   type: 'test'
+2026-12-05T06:04:45.8877702Z   ...
+2026-12-05T06:04:45.8878967Z # Subtest: v1 endurance receipts remain archival and cannot acquire v2 review authority
+2026-12-05T06:04:45.8880330Z ok 10 - v1 endurance receipts remain archival and cannot acquire v2 review authority
+2026-12-05T06:04:45.8881122Z   ---
+2026-12-05T06:04:45.8881493Z   duration_ms: 1.394977
+2026-12-05T06:04:45.8881909Z   type: 'test'
+2026-12-05T06:04:45.8882262Z   ...
+2026-12-05T06:04:45.8883002Z # Subtest: v2 endurance receipt requires unchanged current review policy
+2026-12-05T06:04:45.8884106Z ok 11 - v2 endurance receipt requires unchanged current review policy
+2026-12-05T06:04:45.8884983Z   ---
+2026-12-05T06:04:45.8885340Z   duration_ms: 3.272211
+2026-12-05T06:04:45.8885753Z   type: 'test'
+2026-12-05T06:04:45.8886105Z   ...
+2026-12-05T06:04:45.8887041Z # Subtest: unavailable effective policy source rejects endurance reuse before artifact downloads
+2026-12-05T06:04:45.8888493Z ok 12 - unavailable effective policy source rejects endurance reuse before artifact downloads
+2026-12-05T06:04:45.8889368Z   ---
+2026-12-05T06:04:45.8889732Z   duration_ms: 0.692269
+2026-12-05T06:04:45.8890141Z   type: 'test'
+2026-12-05T06:04:45.8890494Z   ...
+2026-12-05T06:04:45.9034187Z # Subtest: four named browser groups cover eight distinct packaged labs
+2026-12-05T06:04:45.9036034Z ok 13 - four named browser groups cover eight distinct packaged labs
+2026-12-05T06:04:45.9036690Z   ---
+2026-12-05T06:04:45.9037065Z   duration_ms: 1.436835
+2026-12-05T06:04:45.9037481Z   type: 'test'
+2026-12-05T06:04:45.9037914Z   ...
+2026-12-05T06:04:45.9038600Z # Subtest: CI defaults to exactly 1000 executed cycles per selected lab
+2026-12-05T06:04:45.9039610Z ok 14 - CI defaults to exactly 1000 executed cycles per selected lab
+2026-12-05T06:04:45.9040233Z   ---
+2026-12-05T06:04:45.9040576Z   duration_ms: 0.592192
+2026-12-05T06:04:45.9041004Z   type: 'test'
+2026-12-05T06:04:45.9041344Z   ...
+2026-12-05T06:04:45.9042210Z # Subtest: unknown groups, duplicate options, shell-like values and invalid counts fail closed
+2026-12-05T06:04:45.9043864Z ok 15 - unknown groups, duplicate options, shell-like values and invalid counts fail closed
+2026-12-05T06:04:45.9044878Z   ---
+2026-12-05T06:04:45.9045262Z   duration_ms: 0.579669
+2026-12-05T06:04:45.9045681Z   type: 'test'
+2026-12-05T06:04:45.9046035Z   ...
+2026-12-05T06:04:45.9046832Z # Subtest: iteration seeds are stable and intentionally vary across repetition index
+2026-12-05T06:04:45.9047962Z ok 16 - iteration seeds are stable and intentionally vary across repetition index
+2026-12-05T06:04:45.9048678Z   ---
+2026-12-05T06:04:45.9049013Z   duration_ms: 1.690788
+2026-12-05T06:04:45.9049411Z   type: 'test'
+2026-12-05T06:04:45.9049745Z   ...
+2026-12-05T06:04:45.9050053Z 1..16
+2026-12-05T06:04:45.9050365Z # tests 16
+2026-12-05T06:04:45.9050686Z # suites 0
+2026-12-05T06:04:45.9051006Z # pass 16
+2026-12-05T06:04:45.9051336Z # fail 0
+2026-12-05T06:04:45.9051661Z # cancelled 0
+2026-12-05T06:04:45.9052005Z # skipped 0
+2026-12-05T06:04:45.9052336Z # todo 0
+2026-12-05T06:04:45.9052729Z # duration_ms 176.078455
+2026-12-05T06:04:45.9153437Z ##[group]Run node scripts/check.js
+2026-12-05T06:04:45.9153785Z [36;1mnode scripts/check.js[0m
+2026-12-05T06:04:45.9154038Z [36;1mnode scripts/build.js[0m
+2026-12-05T06:04:45.9154306Z [36;1mnode scripts/verify-offline.js[0m
+2026-12-05T06:04:45.9197785Z shell: /usr/bin/bash -e {0}
+2026-12-05T06:04:45.9198050Z ##[endgroup]
+2026-12-05T06:05:00.8909222Z Verified VOIDWARD source pin, 27 donor files and 9 native dependencies.
+2026-12-05T06:05:00.8958111Z Verified SubHunt release pins and 9 adapted/retained files.
+2026-12-05T06:05:00.8978651Z Verified SOCCERWEB v3.1.1 pin, 11 source records and 4 adapted/retained targets.
+2026-12-05T06:05:00.9023599Z Verified Outruin pin, 8 source records and 15 pursuit adaptations/original files.
+2026-12-05T06:05:00.9077056Z Verified Spooky v0.1.0 pin, 8 source records and 10 Skyguard adaptations/original files.
+2026-12-05T06:05:01.8995976Z Verified Demoscene source/asset closure and full-minute PCM/WAV receipt; fresh command parity (archive uses a different runtime).
+2026-12-05T06:05:01.9798758Z Checked 605 JavaScript files, 87 module contracts and 2 research experiments.
+2026-12-05T06:05:02.3193780Z Documentation audit: 909 local links, 167 source imports, unchanged historical archives, published baseline references and 13 workflows passed.
+2026-12-05T06:05:03.3354094Z Packaged 1113 files into dist/; SHA-256 manifest written.
+2026-12-05T06:05:03.5826902Z {"kind":"qsol.vanillajs.offline-package.v1","verified":1113,"bytes":8651598,"workerSha256":"3e98a7442715ddc4ac02a8294bcc036fc5b68d8cc227f1c0c976906a534ca2ef"}
+2026-12-05T06:05:03.5949703Z ##[group]Run echo "PLAYWRIGHT_BROWSERS_PATH=$RUNNER_TEMP/flight-browser/browsers" >> "$GITHUB_ENV"
+2026-12-05T06:05:03.5950430Z [36;1mecho "PLAYWRIGHT_BROWSERS_PATH=$RUNNER_TEMP/flight-browser/browsers" >> "$GITHUB_ENV"[0m
+2026-12-05T06:05:03.5991536Z shell: /usr/bin/bash -e {0}
+2026-12-05T06:05:03.5991794Z ##[endgroup]
+2026-12-05T06:05:03.6164873Z ##[group]Run actions/cache@9255dc7a253b0ccc959486e2bca901246202afeb
+2026-12-05T06:05:03.6165294Z with:
+2026-12-05T06:05:03.6165540Z   path: /home/runner/work/_temp/flight-browser
+2026-12-05T06:05:03.6166029Z   key: flight-browser-Linux-X64-ubuntu24.04-node22-playwright1.64.0-only-shell-v1
+2026-12-05T06:05:03.6166499Z   enableCrossOsArchive: false
+2026-12-05T06:05:03.6166770Z   fail-on-cache-miss: false
+2026-12-05T06:05:03.6167004Z   lookup-only: false
+2026-12-05T06:05:03.6167212Z   save-always: false
+2026-12-05T06:05:03.6167414Z env:
+2026-12-05T06:05:03.6167740Z   PLAYWRIGHT_BROWSERS_PATH: /home/runner/work/_temp/flight-browser/browsers
+2026-12-05T06:05:03.6168124Z ##[endgroup]
+2026-12-05T06:05:03.8662744Z Cache not found for input keys: flight-browser-Linux-X64-ubuntu24.04-node22-playwright1.64.0-only-shell-v1
+2026-12-05T06:05:03.8808612Z ##[group]Run set -euo pipefail
+2026-12-05T06:05:03.8808952Z [36;1mset -euo pipefail[0m
+2026-12-05T06:05:03.8809261Z [36;1mPLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install \[0m
+2026-12-05T06:05:03.8809653Z [36;1m  --prefix "$RUNNER_TEMP/flight-browser" \[0m
+2026-12-05T06:05:03.8810294Z [36;1m  --ignore-scripts --no-save --package-lock=false --no-audit --no-fund \[0m
+2026-12-05T06:05:03.8810717Z [36;1m  playwright@1.64.0[0m
+2026-12-05T06:05:03.8811185Z [36;1mnode "$RUNNER_TEMP/flight-browser/node_modules/playwright/cli.js" install --only-shell chromium[0m
+2026-12-05T06:05:03.8852482Z shell: /usr/bin/bash -e {0}
+2026-12-05T06:05:03.8852781Z env:
+2026-12-05T06:05:03.8853117Z   PLAYWRIGHT_BROWSERS_PATH: /home/runner/work/_temp/flight-browser/browsers
+2026-12-05T06:05:03.8853525Z ##[endgroup]
+2026-12-05T06:05:05.7240467Z 
+2026-12-05T06:05:05.7241243Z added 2 packages in 2s
+2026-12-05T06:05:06.3143329Z Downloading Chrome Headless Shell 156.0.8078.4 (playwright chromium-headless-shell v1248) from https://cdn.playwright.dev/builds/cft/156.0.8078.4/linux64/chrome-headless-shell-linux64.zip
+2026-12-05T06:05:06.7789002Z |                                                                                |   0% of 120 MiB
+2026-12-05T06:05:06.9409896Z |■■■■■■■■                                                                        |  10% of 120 MiB
+2026-12-05T06:05:07.0247849Z |■■■■■■■■■■■■■■■■                                                                |  20% of 120 MiB
+2026-12-05T06:05:07.1009868Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 120 MiB
+2026-12-05T06:05:07.1548906Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 120 MiB
+2026-12-05T06:05:07.2200906Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 120 MiB
+2026-12-05T06:05:07.2958838Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 120 MiB
+2026-12-05T06:05:07.3924795Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 120 MiB
+2026-12-05T06:05:07.4783158Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 120 MiB
+2026-12-05T06:05:07.5568874Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 120 MiB
+2026-12-05T06:05:07.6305662Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 120 MiB
+2026-12-05T06:05:09.5002103Z Chrome Headless Shell 156.0.8078.4 (playwright chromium-headless-shell v1248) downloaded to /home/runner/work/_temp/flight-browser/browsers/chromium_headless_shell-1248
+2026-12-05T06:05:09.5006950Z Downloading FFmpeg (playwright ffmpeg v1013) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1013/ffmpeg-linux.zip
+2026-12-05T06:05:09.8706103Z |                                                                                |   0% of 2.2 MiB
+2026-12-05T06:05:09.8759661Z |■■■■■■■■                                                                        |  10% of 2.2 MiB
+2026-12-05T06:05:09.8778484Z |■■■■■■■■■■■■■■■■                                                                |  20% of 2.2 MiB
+2026-12-05T06:05:09.8799593Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.2 MiB
+2026-12-05T06:05:09.8813188Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.2 MiB
+2026-12-05T06:05:09.8834944Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.2 MiB
+2026-12-05T06:05:09.8845930Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.2 MiB
+2026-12-05T06:05:09.8859865Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.2 MiB
+2026-12-05T06:05:09.8872276Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.2 MiB
+2026-12-05T06:05:09.8884813Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.2 MiB
+2026-12-05T06:05:09.8892777Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.2 MiB
+2026-12-05T06:05:09.9492932Z FFmpeg (playwright ffmpeg v1013) downloaded to /home/runner/work/_temp/flight-browser/browsers/ffmpeg-1013
+2026-12-05T06:05:09.9717317Z ##[group]Run node scripts/flight-browser-preflight.mjs
+2026-12-05T06:05:09.9717778Z [36;1mnode scripts/flight-browser-preflight.mjs[0m
+2026-12-05T06:05:09.9759865Z shell: /usr/bin/bash -e {0}
+2026-12-05T06:05:09.9760119Z env:
+2026-12-05T06:05:09.9760446Z   PLAYWRIGHT_BROWSERS_PATH: /home/runner/work/_temp/flight-browser/browsers
+2026-12-05T06:05:09.9760860Z ##[endgroup]
+2026-12-05T06:05:10.5053561Z PASS: pinned Playwright 1.64.0 headless Chromium 156.0.8078.4 launches from cached/isolated tooling; full browser suite still required.
+2026-12-05T06:05:10.5530283Z ##[group]Run node scripts/lab-endurance-cache.mjs \
+2026-12-05T06:05:10.5530712Z [36;1mnode scripts/lab-endurance-cache.mjs \[0m
+2026-12-05T06:05:10.5531128Z [36;1m  "--group=racing" --iterations=1000 "--seed=$LAB_ENDURANCE_SEED"[0m
+2026-12-05T06:05:10.5572027Z shell: /usr/bin/bash -e {0}
+2026-12-05T06:05:10.5572294Z env:
+2026-12-05T06:05:10.5572615Z   PLAYWRIGHT_BROWSERS_PATH: /home/runner/work/_temp/flight-browser/browsers
+2026-12-05T06:05:10.5573097Z   NODE_PATH: /home/runner/work/_temp/flight-browser/node_modules
+2026-12-05T06:05:10.5573438Z   LAB_ENDURANCE_SEED: 7337
+2026-12-05T06:05:10.5573678Z   LAB_ENDURANCE_FORCE_FULL: false
+2026-12-05T06:05:10.5576578Z   GITHUB_TOKEN: ***
+2026-12-05T06:05:10.5576804Z ##[endgroup]
+2026-12-05T06:05:18.8263494Z ENDURANCE RECEIPT REJECTED: 45392966405: ARCHIVAL v1 receipt lacks reviewed-policy binding; separate admission required
+2026-12-05T06:05:18.8276295Z Endurance racing: NOT RUN; 0 new cycles. no complete authenticated main execution matches every input. Reviewed historical admission or explicit manual main full-run authorization is outstanding.
+2026-12-05T06:05:18.8278641Z Error: Unfulfilled endurance obligation: no automatic historical execution on missing evidence
+2026-12-05T06:05:18.8279822Z     at main (file:///home/runner/work/VANILLAJS/VANILLAJS/scripts/lab-endurance-cache.mjs:176:11)
+2026-12-05T06:05:18.8375122Z ##[error]Process completed with exit code 1.
+2026-12-05T06:05:18.8460466Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-05T06:05:18.8461008Z with:
+2026-12-05T06:05:18.8461440Z   name: lab-endurance-racing-47487020514-1
+2026-12-05T06:05:18.8461851Z   path: browser-artifacts/lab-endurance/
+2026-12-05T06:05:18.8462221Z   if-no-files-found: warn
+2026-12-05T06:05:18.8462657Z   retention-days: 14
+2026-12-05T06:05:18.8463005Z   compression-level: 6
+2026-12-05T06:05:18.8463357Z   overwrite: false
+2026-12-05T06:05:18.8463671Z   include-hidden-files: false
+2026-12-05T06:05:18.8463983Z env:
+2026-12-05T06:05:18.8464460Z   PLAYWRIGHT_BROWSERS_PATH: /home/runner/work/_temp/flight-browser/browsers
+2026-12-05T06:05:18.8465238Z ##[endgroup]
+2026-12-05T06:05:19.0279383Z (node:6858) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T06:05:19.0280189Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T06:05:19.0310740Z With the provided path, there will be 1 file uploaded
+2026-12-05T06:05:19.0316245Z Artifact name is valid!
+2026-12-05T06:05:19.0316815Z Root directory input is valid!
+2026-12-05T06:05:19.2663744Z Beginning upload of artifact content to blob storage
+2026-12-05T06:05:19.2856164Z (node:6858) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-05T06:05:19.3877095Z Uploaded bytes 351
+2026-12-05T06:05:19.4250639Z Finished uploading artifact content to blob storage!
+2026-12-05T06:05:19.4252433Z SHA256 digest of uploaded artifact zip is 2d0095197abcf590267b4c562059b3c5c6523e9fa1857dbdfd463030a146aad4
+2026-12-05T06:05:19.4253769Z Finalizing artifact upload
+2026-12-05T06:05:19.7339552Z Artifact lab-endurance-racing-47487020514-1.zip successfully finalized. Artifact ID 15918509614
+2026-12-05T06:05:19.7341424Z Artifact lab-endurance-racing-47487020514-1 has been successfully uploaded! Final size is 351 bytes. Artifact ID is 15918509614
+2026-12-05T06:05:19.7345772Z Artifact download URL: https://github.com/QSOLKCB/VANILLAJS/actions/runs/47487020514/artifacts/15918509614
+2026-12-05T06:05:19.7588274Z Post job cleanup.
+2026-12-05T06:05:19.8499562Z [command]/usr/bin/git version
+2026-12-05T06:05:19.8539621Z git version 2.56.1
+2026-12-05T06:05:19.8577331Z Temporarily overriding HOME='/home/runner/work/_temp/23a02022-d276-4c89-bc9f-23c0294ab926' before making global git config changes
+2026-12-05T06:05:19.8578917Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T06:05:19.8583091Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/VANILLAJS/VANILLAJS
+2026-12-05T06:05:19.8621350Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T06:05:19.8655956Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T06:05:19.8894131Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T06:05:19.8921721Z http.https://github.com/.extraheader
+2026-12-05T06:05:19.8933210Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-05T06:05:19.8967206Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T06:05:19.9202379Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T06:05:19.9237186Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T06:05:19.9621634Z Cleaning up orphan processes
+2026-12-05T06:05:20.0283689Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

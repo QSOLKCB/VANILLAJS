@@ -1,0 +1,1741 @@
+{
+  "status": "REUSED",
+  "executed": false,
+  "cycles": 0,
+  "environmentScope": "HISTORICAL_PINNED",
+  "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+  "humanReview": false,
+  "domain": "qsol.vanillajs.endurance.functional-blocked-worker.v1",
+  "projectionFingerprint": "19c4574e826364a7069c0d5d32f4c090f81b231deb9ddd3d29cafb4a1c8874a4",
+  "originalProjection": {
+    "schema": 2,
+    "domain": "qsol.vanillajs.endurance.functional-blocked-worker.v1",
+    "plan": {
+      "group": "combat",
+      "labs": [
+        "block-arena",
+        "weapon-feel"
+      ],
+      "iterations": 1000,
+      "seed": 7337
+    },
+    "packageManifestSHA256": "2237c78ae9fe73df2f352c20341543acae2f7a75900c76ffe70d31783243d998",
+    "manifestObservation": {
+      "schema": 1,
+      "responseStatus": 200,
+      "jsonFilesArray": true,
+      "serviceWorkerPresent": true,
+      "registration": "blocked-by-harness",
+      "registerSHA256": "9d17c57a7c03a5b05c36556b712c8f5b2990a6cae4e358d217e378405eb24db9"
+    },
+    "runtime": [
+      {
+        "path": "api/audio/effects.js",
+        "sha256": "fc026d3cb208e3a915ad06c6bffae73f267c1ce7d5748ef5a6205b4df594fc5b"
+      },
+      {
+        "path": "demos/block-arena-lab/app.js",
+        "sha256": "357e46e8c100df4fc134cc707b13e478534e68cc2313a85616cccfd6c1ebd7a6"
+      },
+      {
+        "path": "demos/block-arena-lab/audio.js",
+        "sha256": "43f237ed17072b89bf9a39b59190a8dba8a8a7efb7241fe26c2d3eab4b9fe24b"
+      },
+      {
+        "path": "demos/block-arena-lab/bots.js",
+        "sha256": "1ef501aa60e091a8dbbd12712150967bf5afa2255b30eab5de85b055053b32d0"
+      },
+      {
+        "path": "demos/block-arena-lab/identity.js",
+        "sha256": "46158252c4a55190f6e771367ce2e7a11d9d45b9717e5355a56570b390d74ff4"
+      },
+      {
+        "path": "demos/block-arena-lab/index.html",
+        "sha256": "2ebcd68cbed423a3ed62432d3e9312776d5018f9f7ca0b6bacdea6149c44f444"
+      },
+      {
+        "path": "demos/block-arena-lab/packs.js",
+        "sha256": "389a65af9e0c810f73e5e2093c2eaad5235b71ff0e2da6bc3475c76adb5abfc4"
+      },
+      {
+        "path": "demos/block-arena-lab/render.js",
+        "sha256": "06accdd3919000032cf298f53a7f83b17978c335cc8b9a4f4eb7abbae52206b2"
+      },
+      {
+        "path": "demos/block-arena-lab/replay.js",
+        "sha256": "955428a7f9f881f72ea16361544c94a383fb7467a79a1aa4fbafe4e5b37eb11f"
+      },
+      {
+        "path": "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/api/audio/effects.js",
+        "sha256": "fc026d3cb208e3a915ad06c6bffae73f267c1ce7d5748ef5a6205b4df594fc5b"
+      },
+      {
+        "path": "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/app.js",
+        "sha256": "357e46e8c100df4fc134cc707b13e478534e68cc2313a85616cccfd6c1ebd7a6"
+      },
+      {
+        "path": "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/audio.js",
+        "sha256": "43f237ed17072b89bf9a39b59190a8dba8a8a7efb7241fe26c2d3eab4b9fe24b"
+      },
+      {
+        "path": "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/bots.js",
+        "sha256": "1ef501aa60e091a8dbbd12712150967bf5afa2255b30eab5de85b055053b32d0"
+      },
+      {
+        "path": "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/identity.js",
+        "sha256": "46158252c4a55190f6e771367ce2e7a11d9d45b9717e5355a56570b390d74ff4"
+      },
+      {
+        "path": "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/packs.js",
+        "sha256": "389a65af9e0c810f73e5e2093c2eaad5235b71ff0e2da6bc3475c76adb5abfc4"
+      },
+      {
+        "path": "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/render.js",
+        "sha256": "06accdd3919000032cf298f53a7f83b17978c335cc8b9a4f4eb7abbae52206b2"
+      },
+      {
+        "path": "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/replay.js",
+        "sha256": "955428a7f9f881f72ea16361544c94a383fb7467a79a1aa4fbafe4e5b37eb11f"
+      },
+      {
+        "path": "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/start.js",
+        "sha256": "6cd98a1ff3e24dfe7cd6a238fdae051f214f53042738185bfdd859d0c38fa9ff"
+      },
+      {
+        "path": "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/world.js",
+        "sha256": "71ed050ce56ded0130e4d71efa8d540e448029950f1f2abf85cf3bb55748c3ce"
+      },
+      {
+        "path": "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/audio2d/index.js",
+        "sha256": "838c90cc71d2ffb89a205eb47d280721bd36e3bfd8b3f7467f31668359d50034"
+      },
+      {
+        "path": "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/character/index.js",
+        "sha256": "19cd1846a626d306f291aa3aaffa6ec6fbc2159e3cb4386f68ad2dc814aa1fc8"
+      },
+      {
+        "path": "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/collision/index.js",
+        "sha256": "99c0f4bc106d4162fc5bea057a7108d7cf52526279b2a8ad4e4f27c1f0e6f5c1"
+      },
+      {
+        "path": "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/combat3d/index.js",
+        "sha256": "635ab98c2d654330c0d329c2f2cdbbab57ffde0b027d38cf554ccc10d1dc1c50"
+      },
+      {
+        "path": "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/geometry/index.js",
+        "sha256": "186c7e4a930deece17a7b6f739f796ab75b0e0381631364ce6f7928a0544c8e2"
+      },
+      {
+        "path": "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/input/index.js",
+        "sha256": "e157c0eaee89ea240fa0abe43ca24d02620c917f3188f75dcc4d765392eca025"
+      },
+      {
+        "path": "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/math/index.js",
+        "sha256": "4f4ebf0786b97342c11004b8830a535890b16693458a0436edb1fc581a411da7"
+      },
+      {
+        "path": "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/mod-fps/index.js",
+        "sha256": "34b353dca680b68f44969be58b997585b0473e564d4ef215d5908fd3244e600a"
+      },
+      {
+        "path": "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/mod-sdk/index.js",
+        "sha256": "1b8e11d442d77365e4ec79ace6736855dcb8b7946edabbf0123168f790f52b64"
+      },
+      {
+        "path": "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/navigation/index.js",
+        "sha256": "d565333fcc9ffa024ba261697f520fd34ef95ecb7e31d9d614b4dd9ec3f4a5ed"
+      },
+      {
+        "path": "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/projectiles/index.js",
+        "sha256": "9d1c045345593b9babebeb89999d99205a148361166c744d9f17c46ef2f0a0c1"
+      },
+      {
+        "path": "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/render-webgl/index.js",
+        "sha256": "b23b2c427d3bf8b29c991e3cf676bcda13bdffa9dae88bbb9f0f4594088aba2d"
+      },
+      {
+        "path": "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/time/index.js",
+        "sha256": "de94c0bc04e6a269504c5742455ce114f824c2c0d9d59a2fd94555df5d9bb4a2"
+      },
+      {
+        "path": "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/weapons/index.js",
+        "sha256": "13dc690282c0f14518d1c0bcc1130d1aabe383bad1354de228c7cea36f206839"
+      },
+      {
+        "path": "demos/block-arena-lab/start.js",
+        "sha256": "6cd98a1ff3e24dfe7cd6a238fdae051f214f53042738185bfdd859d0c38fa9ff"
+      },
+      {
+        "path": "demos/block-arena-lab/style.css",
+        "sha256": "13e47774ce0f0d9b9bbfbb7fe7846fc2ed26ae3aee177554080c1bb7e19a9604"
+      },
+      {
+        "path": "demos/block-arena-lab/world.js",
+        "sha256": "71ed050ce56ded0130e4d71efa8d540e448029950f1f2abf85cf3bb55748c3ce"
+      },
+      {
+        "path": "demos/weapon-feel-lab/app.js",
+        "sha256": "67a0478959956ec49404669082f7e6ebc2bf4b08b4ab217cbb9905680ba87b87"
+      },
+      {
+        "path": "demos/weapon-feel-lab/index.html",
+        "sha256": "5fe085408e80d57b34ba49e130020f8da205423230cf30fd2d5d6ef50af83140"
+      },
+      {
+        "path": "demos/weapon-feel-lab/profiles.js",
+        "sha256": "b187d6b2389d32f6ccc87b4f9658f849d29171ff82a5342072ef4ce5df5eb86e"
+      },
+      {
+        "path": "demos/weapon-feel-lab/render.js",
+        "sha256": "f264eeddc378f4e1b812df1a81963ed23b83158de545b5d8ff29062ba6cce3ab"
+      },
+      {
+        "path": "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/api/audio/effects.js",
+        "sha256": "fc026d3cb208e3a915ad06c6bffae73f267c1ce7d5748ef5a6205b4df594fc5b"
+      },
+      {
+        "path": "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/demos/weapon-feel-lab/app.js",
+        "sha256": "67a0478959956ec49404669082f7e6ebc2bf4b08b4ab217cbb9905680ba87b87"
+      },
+      {
+        "path": "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/demos/weapon-feel-lab/profiles.js",
+        "sha256": "b187d6b2389d32f6ccc87b4f9658f849d29171ff82a5342072ef4ce5df5eb86e"
+      },
+      {
+        "path": "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/demos/weapon-feel-lab/render.js",
+        "sha256": "f264eeddc378f4e1b812df1a81963ed23b83158de545b5d8ff29062ba6cce3ab"
+      },
+      {
+        "path": "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/demos/weapon-feel-lab/start.js",
+        "sha256": "e4e78857acb6994c946da1e22668690316adc08eba2a6831dd4abe235b33651c"
+      },
+      {
+        "path": "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/demos/weapon-feel-lab/world.js",
+        "sha256": "9f17beea5d682d99081ce7df4a57d9ce7f9d4c4b328ce45814cee63e57de8da8"
+      },
+      {
+        "path": "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/audio2d/index.js",
+        "sha256": "838c90cc71d2ffb89a205eb47d280721bd36e3bfd8b3f7467f31668359d50034"
+      },
+      {
+        "path": "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/character/index.js",
+        "sha256": "19cd1846a626d306f291aa3aaffa6ec6fbc2159e3cb4386f68ad2dc814aa1fc8"
+      },
+      {
+        "path": "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/collision/index.js",
+        "sha256": "99c0f4bc106d4162fc5bea057a7108d7cf52526279b2a8ad4e4f27c1f0e6f5c1"
+      },
+      {
+        "path": "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/combat3d/index.js",
+        "sha256": "635ab98c2d654330c0d329c2f2cdbbab57ffde0b027d38cf554ccc10d1dc1c50"
+      },
+      {
+        "path": "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/input/index.js",
+        "sha256": "e157c0eaee89ea240fa0abe43ca24d02620c917f3188f75dcc4d765392eca025"
+      },
+      {
+        "path": "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/math/index.js",
+        "sha256": "4f4ebf0786b97342c11004b8830a535890b16693458a0436edb1fc581a411da7"
+      },
+      {
+        "path": "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/projectiles/index.js",
+        "sha256": "9d1c045345593b9babebeb89999d99205a148361166c744d9f17c46ef2f0a0c1"
+      },
+      {
+        "path": "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/render-webgl/index.js",
+        "sha256": "b23b2c427d3bf8b29c991e3cf676bcda13bdffa9dae88bbb9f0f4594088aba2d"
+      },
+      {
+        "path": "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/time/index.js",
+        "sha256": "de94c0bc04e6a269504c5742455ce114f824c2c0d9d59a2fd94555df5d9bb4a2"
+      },
+      {
+        "path": "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/weapon-feel/index.js",
+        "sha256": "a0adcd145fe35ce085d4fba4e83e5e57c10de8d5bc6287f53e7c2d49afcbfb9f"
+      },
+      {
+        "path": "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/weapons/index.js",
+        "sha256": "13dc690282c0f14518d1c0bcc1130d1aabe383bad1354de228c7cea36f206839"
+      },
+      {
+        "path": "demos/weapon-feel-lab/start.js",
+        "sha256": "e4e78857acb6994c946da1e22668690316adc08eba2a6831dd4abe235b33651c"
+      },
+      {
+        "path": "demos/weapon-feel-lab/style.css",
+        "sha256": "4edf0fa0c286dce896051f9ada687131db51d4e1a2aeba3dc1a30097f236c546"
+      },
+      {
+        "path": "demos/weapon-feel-lab/world.js",
+        "sha256": "9f17beea5d682d99081ce7df4a57d9ce7f9d4c4b328ce45814cee63e57de8da8"
+      },
+      {
+        "path": "modules/audio2d/index.js",
+        "sha256": "838c90cc71d2ffb89a205eb47d280721bd36e3bfd8b3f7467f31668359d50034"
+      },
+      {
+        "path": "modules/character/index.js",
+        "sha256": "19cd1846a626d306f291aa3aaffa6ec6fbc2159e3cb4386f68ad2dc814aa1fc8"
+      },
+      {
+        "path": "modules/collision/index.js",
+        "sha256": "99c0f4bc106d4162fc5bea057a7108d7cf52526279b2a8ad4e4f27c1f0e6f5c1"
+      },
+      {
+        "path": "modules/combat3d/index.js",
+        "sha256": "635ab98c2d654330c0d329c2f2cdbbab57ffde0b027d38cf554ccc10d1dc1c50"
+      },
+      {
+        "path": "modules/geometry/index.js",
+        "sha256": "186c7e4a930deece17a7b6f739f796ab75b0e0381631364ce6f7928a0544c8e2"
+      },
+      {
+        "path": "modules/input/index.js",
+        "sha256": "e157c0eaee89ea240fa0abe43ca24d02620c917f3188f75dcc4d765392eca025"
+      },
+      {
+        "path": "modules/math/index.js",
+        "sha256": "4f4ebf0786b97342c11004b8830a535890b16693458a0436edb1fc581a411da7"
+      },
+      {
+        "path": "modules/mod-fps/index.js",
+        "sha256": "34b353dca680b68f44969be58b997585b0473e564d4ef215d5908fd3244e600a"
+      },
+      {
+        "path": "modules/mod-sdk/index.js",
+        "sha256": "1b8e11d442d77365e4ec79ace6736855dcb8b7946edabbf0123168f790f52b64"
+      },
+      {
+        "path": "modules/navigation/index.js",
+        "sha256": "d565333fcc9ffa024ba261697f520fd34ef95ecb7e31d9d614b4dd9ec3f4a5ed"
+      },
+      {
+        "path": "modules/projectiles/index.js",
+        "sha256": "9d1c045345593b9babebeb89999d99205a148361166c744d9f17c46ef2f0a0c1"
+      },
+      {
+        "path": "modules/render-webgl/index.js",
+        "sha256": "b23b2c427d3bf8b29c991e3cf676bcda13bdffa9dae88bbb9f0f4594088aba2d"
+      },
+      {
+        "path": "modules/time/index.js",
+        "sha256": "de94c0bc04e6a269504c5742455ce114f824c2c0d9d59a2fd94555df5d9bb4a2"
+      },
+      {
+        "path": "modules/weapon-feel/index.js",
+        "sha256": "a0adcd145fe35ce085d4fba4e83e5e57c10de8d5bc6287f53e7c2d49afcbfb9f"
+      },
+      {
+        "path": "modules/weapons/index.js",
+        "sha256": "13dc690282c0f14518d1c0bcc1130d1aabe383bad1354de228c7cea36f206839"
+      },
+      {
+        "path": "offline/register.js",
+        "sha256": "9d17c57a7c03a5b05c36556b712c8f5b2990a6cae4e358d217e378405eb24db9"
+      }
+    ],
+    "dependencyEdges": [
+      [
+        "api/audio/effects.js",
+        "modules/audio2d/index.js"
+      ],
+      [
+        "demos/block-arena-lab/app.js",
+        "demos/block-arena-lab/audio.js"
+      ],
+      [
+        "demos/block-arena-lab/app.js",
+        "demos/block-arena-lab/packs.js"
+      ],
+      [
+        "demos/block-arena-lab/app.js",
+        "demos/block-arena-lab/render.js"
+      ],
+      [
+        "demos/block-arena-lab/app.js",
+        "demos/block-arena-lab/replay.js"
+      ],
+      [
+        "demos/block-arena-lab/app.js",
+        "modules/input/index.js"
+      ],
+      [
+        "demos/block-arena-lab/app.js",
+        "modules/mod-fps/index.js"
+      ],
+      [
+        "demos/block-arena-lab/app.js",
+        "modules/time/index.js"
+      ],
+      [
+        "demos/block-arena-lab/audio.js",
+        "api/audio/effects.js"
+      ],
+      [
+        "demos/block-arena-lab/audio.js",
+        "modules/audio2d/index.js"
+      ],
+      [
+        "demos/block-arena-lab/bots.js",
+        "modules/character/index.js"
+      ],
+      [
+        "demos/block-arena-lab/bots.js",
+        "modules/collision/index.js"
+      ],
+      [
+        "demos/block-arena-lab/bots.js",
+        "modules/navigation/index.js"
+      ],
+      [
+        "demos/block-arena-lab/index.html",
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/start.js"
+      ],
+      [
+        "demos/block-arena-lab/index.html",
+        "demos/block-arena-lab/style.css"
+      ],
+      [
+        "demos/block-arena-lab/index.html",
+        "offline/register.js"
+      ],
+      [
+        "demos/block-arena-lab/packs.js",
+        "modules/mod-fps/index.js"
+      ],
+      [
+        "demos/block-arena-lab/render.js",
+        "modules/character/index.js"
+      ],
+      [
+        "demos/block-arena-lab/render.js",
+        "modules/geometry/index.js"
+      ],
+      [
+        "demos/block-arena-lab/render.js",
+        "modules/math/index.js"
+      ],
+      [
+        "demos/block-arena-lab/render.js",
+        "modules/render-webgl/index.js"
+      ],
+      [
+        "demos/block-arena-lab/replay.js",
+        "demos/block-arena-lab/identity.js"
+      ],
+      [
+        "demos/block-arena-lab/replay.js",
+        "demos/block-arena-lab/world.js"
+      ],
+      [
+        "demos/block-arena-lab/replay.js",
+        "modules/combat3d/index.js"
+      ],
+      [
+        "demos/block-arena-lab/replay.js",
+        "modules/mod-fps/index.js"
+      ],
+      [
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/api/audio/effects.js",
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/audio2d/index.js"
+      ],
+      [
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/app.js",
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/audio.js"
+      ],
+      [
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/app.js",
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/packs.js"
+      ],
+      [
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/app.js",
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/render.js"
+      ],
+      [
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/app.js",
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/replay.js"
+      ],
+      [
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/app.js",
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/input/index.js"
+      ],
+      [
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/app.js",
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/mod-fps/index.js"
+      ],
+      [
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/app.js",
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/time/index.js"
+      ],
+      [
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/audio.js",
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/api/audio/effects.js"
+      ],
+      [
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/audio.js",
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/audio2d/index.js"
+      ],
+      [
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/bots.js",
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/character/index.js"
+      ],
+      [
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/bots.js",
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/collision/index.js"
+      ],
+      [
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/bots.js",
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/navigation/index.js"
+      ],
+      [
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/packs.js",
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/mod-fps/index.js"
+      ],
+      [
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/render.js",
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/character/index.js"
+      ],
+      [
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/render.js",
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/geometry/index.js"
+      ],
+      [
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/render.js",
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/math/index.js"
+      ],
+      [
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/render.js",
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/render-webgl/index.js"
+      ],
+      [
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/replay.js",
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/identity.js"
+      ],
+      [
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/replay.js",
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/world.js"
+      ],
+      [
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/replay.js",
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/combat3d/index.js"
+      ],
+      [
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/replay.js",
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/mod-fps/index.js"
+      ],
+      [
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/start.js",
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/app.js"
+      ],
+      [
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/world.js",
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/bots.js"
+      ],
+      [
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/world.js",
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/character/index.js"
+      ],
+      [
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/world.js",
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/combat3d/index.js"
+      ],
+      [
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/world.js",
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/math/index.js"
+      ],
+      [
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/demos/block-arena-lab/world.js",
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/mod-fps/index.js"
+      ],
+      [
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/character/index.js",
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/collision/index.js"
+      ],
+      [
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/character/index.js",
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/math/index.js"
+      ],
+      [
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/collision/index.js",
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/math/index.js"
+      ],
+      [
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/combat3d/index.js",
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/collision/index.js"
+      ],
+      [
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/combat3d/index.js",
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/projectiles/index.js"
+      ],
+      [
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/combat3d/index.js",
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/weapons/index.js"
+      ],
+      [
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/geometry/index.js",
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/collision/index.js"
+      ],
+      [
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/input/index.js",
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/math/index.js"
+      ],
+      [
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/mod-fps/index.js",
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/combat3d/index.js"
+      ],
+      [
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/mod-fps/index.js",
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/mod-sdk/index.js"
+      ],
+      [
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/projectiles/index.js",
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/collision/index.js"
+      ],
+      [
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/projectiles/index.js",
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/math/index.js"
+      ],
+      [
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/render-webgl/index.js",
+        "demos/block-arena-lab/runtime-3d5c2d5dcee2ed85a3c0f2a5aaa2df06d7407d8bbb18de5fad93f8a303b623df/modules/math/index.js"
+      ],
+      [
+        "demos/block-arena-lab/start.js",
+        "demos/block-arena-lab/app.js"
+      ],
+      [
+        "demos/block-arena-lab/world.js",
+        "demos/block-arena-lab/bots.js"
+      ],
+      [
+        "demos/block-arena-lab/world.js",
+        "modules/character/index.js"
+      ],
+      [
+        "demos/block-arena-lab/world.js",
+        "modules/combat3d/index.js"
+      ],
+      [
+        "demos/block-arena-lab/world.js",
+        "modules/math/index.js"
+      ],
+      [
+        "demos/block-arena-lab/world.js",
+        "modules/mod-fps/index.js"
+      ],
+      [
+        "demos/weapon-feel-lab/app.js",
+        "api/audio/effects.js"
+      ],
+      [
+        "demos/weapon-feel-lab/app.js",
+        "demos/weapon-feel-lab/profiles.js"
+      ],
+      [
+        "demos/weapon-feel-lab/app.js",
+        "demos/weapon-feel-lab/render.js"
+      ],
+      [
+        "demos/weapon-feel-lab/app.js",
+        "demos/weapon-feel-lab/world.js"
+      ],
+      [
+        "demos/weapon-feel-lab/app.js",
+        "modules/audio2d/index.js"
+      ],
+      [
+        "demos/weapon-feel-lab/app.js",
+        "modules/input/index.js"
+      ],
+      [
+        "demos/weapon-feel-lab/app.js",
+        "modules/time/index.js"
+      ],
+      [
+        "demos/weapon-feel-lab/app.js",
+        "modules/weapon-feel/index.js"
+      ],
+      [
+        "demos/weapon-feel-lab/index.html",
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/demos/weapon-feel-lab/start.js"
+      ],
+      [
+        "demos/weapon-feel-lab/index.html",
+        "demos/weapon-feel-lab/style.css"
+      ],
+      [
+        "demos/weapon-feel-lab/index.html",
+        "offline/register.js"
+      ],
+      [
+        "demos/weapon-feel-lab/profiles.js",
+        "modules/weapon-feel/index.js"
+      ],
+      [
+        "demos/weapon-feel-lab/render.js",
+        "demos/weapon-feel-lab/world.js"
+      ],
+      [
+        "demos/weapon-feel-lab/render.js",
+        "modules/math/index.js"
+      ],
+      [
+        "demos/weapon-feel-lab/render.js",
+        "modules/render-webgl/index.js"
+      ],
+      [
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/api/audio/effects.js",
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/audio2d/index.js"
+      ],
+      [
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/demos/weapon-feel-lab/app.js",
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/api/audio/effects.js"
+      ],
+      [
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/demos/weapon-feel-lab/app.js",
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/demos/weapon-feel-lab/profiles.js"
+      ],
+      [
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/demos/weapon-feel-lab/app.js",
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/demos/weapon-feel-lab/render.js"
+      ],
+      [
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/demos/weapon-feel-lab/app.js",
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/demos/weapon-feel-lab/world.js"
+      ],
+      [
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/demos/weapon-feel-lab/app.js",
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/audio2d/index.js"
+      ],
+      [
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/demos/weapon-feel-lab/app.js",
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/input/index.js"
+      ],
+      [
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/demos/weapon-feel-lab/app.js",
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/time/index.js"
+      ],
+      [
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/demos/weapon-feel-lab/app.js",
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/weapon-feel/index.js"
+      ],
+      [
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/demos/weapon-feel-lab/profiles.js",
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/weapon-feel/index.js"
+      ],
+      [
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/demos/weapon-feel-lab/render.js",
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/demos/weapon-feel-lab/world.js"
+      ],
+      [
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/demos/weapon-feel-lab/render.js",
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/math/index.js"
+      ],
+      [
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/demos/weapon-feel-lab/render.js",
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/render-webgl/index.js"
+      ],
+      [
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/demos/weapon-feel-lab/start.js",
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/demos/weapon-feel-lab/app.js"
+      ],
+      [
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/demos/weapon-feel-lab/world.js",
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/character/index.js"
+      ],
+      [
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/demos/weapon-feel-lab/world.js",
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/collision/index.js"
+      ],
+      [
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/demos/weapon-feel-lab/world.js",
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/combat3d/index.js"
+      ],
+      [
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/demos/weapon-feel-lab/world.js",
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/math/index.js"
+      ],
+      [
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/demos/weapon-feel-lab/world.js",
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/weapon-feel/index.js"
+      ],
+      [
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/character/index.js",
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/collision/index.js"
+      ],
+      [
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/character/index.js",
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/math/index.js"
+      ],
+      [
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/collision/index.js",
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/math/index.js"
+      ],
+      [
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/combat3d/index.js",
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/collision/index.js"
+      ],
+      [
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/combat3d/index.js",
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/projectiles/index.js"
+      ],
+      [
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/combat3d/index.js",
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/weapons/index.js"
+      ],
+      [
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/input/index.js",
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/math/index.js"
+      ],
+      [
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/projectiles/index.js",
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/collision/index.js"
+      ],
+      [
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/projectiles/index.js",
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/math/index.js"
+      ],
+      [
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/render-webgl/index.js",
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/math/index.js"
+      ],
+      [
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/weapon-feel/index.js",
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/combat3d/index.js"
+      ],
+      [
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/weapon-feel/index.js",
+        "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/math/index.js"
+      ],
+      [
+        "demos/weapon-feel-lab/start.js",
+        "demos/weapon-feel-lab/app.js"
+      ],
+      [
+        "demos/weapon-feel-lab/world.js",
+        "modules/character/index.js"
+      ],
+      [
+        "demos/weapon-feel-lab/world.js",
+        "modules/collision/index.js"
+      ],
+      [
+        "demos/weapon-feel-lab/world.js",
+        "modules/combat3d/index.js"
+      ],
+      [
+        "demos/weapon-feel-lab/world.js",
+        "modules/math/index.js"
+      ],
+      [
+        "demos/weapon-feel-lab/world.js",
+        "modules/weapon-feel/index.js"
+      ],
+      [
+        "modules/character/index.js",
+        "modules/collision/index.js"
+      ],
+      [
+        "modules/character/index.js",
+        "modules/math/index.js"
+      ],
+      [
+        "modules/collision/index.js",
+        "modules/math/index.js"
+      ],
+      [
+        "modules/combat3d/index.js",
+        "modules/collision/index.js"
+      ],
+      [
+        "modules/combat3d/index.js",
+        "modules/projectiles/index.js"
+      ],
+      [
+        "modules/combat3d/index.js",
+        "modules/weapons/index.js"
+      ],
+      [
+        "modules/geometry/index.js",
+        "modules/collision/index.js"
+      ],
+      [
+        "modules/input/index.js",
+        "modules/math/index.js"
+      ],
+      [
+        "modules/mod-fps/index.js",
+        "modules/combat3d/index.js"
+      ],
+      [
+        "modules/mod-fps/index.js",
+        "modules/mod-sdk/index.js"
+      ],
+      [
+        "modules/projectiles/index.js",
+        "modules/collision/index.js"
+      ],
+      [
+        "modules/projectiles/index.js",
+        "modules/math/index.js"
+      ],
+      [
+        "modules/render-webgl/index.js",
+        "modules/math/index.js"
+      ],
+      [
+        "modules/weapon-feel/index.js",
+        "modules/combat3d/index.js"
+      ],
+      [
+        "modules/weapon-feel/index.js",
+        "modules/math/index.js"
+      ]
+    ],
+    "dependencyAudits": [
+      {
+        "path": "api/audio/effects.js",
+        "sha256": "fc026d3cb208e3a915ad06c6bffae73f267c1ce7d5748ef5a6205b4df594fc5b"
+      },
+      {
+        "path": "demos/block-arena-lab/app.js",
+        "sha256": "357e46e8c100df4fc134cc707b13e478534e68cc2313a85616cccfd6c1ebd7a6"
+      },
+      {
+        "path": "demos/block-arena-lab/audio.js",
+        "sha256": "43f237ed17072b89bf9a39b59190a8dba8a8a7efb7241fe26c2d3eab4b9fe24b"
+      },
+      {
+        "path": "demos/block-arena-lab/bots.js",
+        "sha256": "1ef501aa60e091a8dbbd12712150967bf5afa2255b30eab5de85b055053b32d0"
+      },
+      {
+        "path": "demos/block-arena-lab/identity.js",
+        "sha256": "46158252c4a55190f6e771367ce2e7a11d9d45b9717e5355a56570b390d74ff4"
+      },
+      {
+        "path": "demos/block-arena-lab/packs.js",
+        "sha256": "389a65af9e0c810f73e5e2093c2eaad5235b71ff0e2da6bc3475c76adb5abfc4"
+      },
+      {
+        "path": "demos/block-arena-lab/render.js",
+        "sha256": "06accdd3919000032cf298f53a7f83b17978c335cc8b9a4f4eb7abbae52206b2"
+      },
+      {
+        "path": "demos/block-arena-lab/replay.js",
+        "sha256": "955428a7f9f881f72ea16361544c94a383fb7467a79a1aa4fbafe4e5b37eb11f"
+      },
+      {
+        "path": "demos/block-arena-lab/start.js",
+        "sha256": "6cd98a1ff3e24dfe7cd6a238fdae051f214f53042738185bfdd859d0c38fa9ff"
+      },
+      {
+        "path": "demos/block-arena-lab/world.js",
+        "sha256": "71ed050ce56ded0130e4d71efa8d540e448029950f1f2abf85cf3bb55748c3ce"
+      },
+      {
+        "path": "demos/weapon-feel-lab/app.js",
+        "sha256": "67a0478959956ec49404669082f7e6ebc2bf4b08b4ab217cbb9905680ba87b87"
+      },
+      {
+        "path": "demos/weapon-feel-lab/profiles.js",
+        "sha256": "b187d6b2389d32f6ccc87b4f9658f849d29171ff82a5342072ef4ce5df5eb86e"
+      },
+      {
+        "path": "demos/weapon-feel-lab/render.js",
+        "sha256": "f264eeddc378f4e1b812df1a81963ed23b83158de545b5d8ff29062ba6cce3ab"
+      },
+      {
+        "path": "demos/weapon-feel-lab/start.js",
+        "sha256": "e4e78857acb6994c946da1e22668690316adc08eba2a6831dd4abe235b33651c"
+      },
+      {
+        "path": "demos/weapon-feel-lab/world.js",
+        "sha256": "9f17beea5d682d99081ce7df4a57d9ce7f9d4c4b328ce45814cee63e57de8da8"
+      },
+      {
+        "path": "modules/audio2d/index.js",
+        "sha256": "838c90cc71d2ffb89a205eb47d280721bd36e3bfd8b3f7467f31668359d50034"
+      },
+      {
+        "path": "modules/character/index.js",
+        "sha256": "19cd1846a626d306f291aa3aaffa6ec6fbc2159e3cb4386f68ad2dc814aa1fc8"
+      },
+      {
+        "path": "modules/collision/index.js",
+        "sha256": "99c0f4bc106d4162fc5bea057a7108d7cf52526279b2a8ad4e4f27c1f0e6f5c1"
+      },
+      {
+        "path": "modules/combat3d/index.js",
+        "sha256": "635ab98c2d654330c0d329c2f2cdbbab57ffde0b027d38cf554ccc10d1dc1c50"
+      },
+      {
+        "path": "modules/geometry/index.js",
+        "sha256": "186c7e4a930deece17a7b6f739f796ab75b0e0381631364ce6f7928a0544c8e2"
+      },
+      {
+        "path": "modules/input/index.js",
+        "sha256": "e157c0eaee89ea240fa0abe43ca24d02620c917f3188f75dcc4d765392eca025"
+      },
+      {
+        "path": "modules/math/index.js",
+        "sha256": "4f4ebf0786b97342c11004b8830a535890b16693458a0436edb1fc581a411da7"
+      },
+      {
+        "path": "modules/mod-fps/index.js",
+        "sha256": "34b353dca680b68f44969be58b997585b0473e564d4ef215d5908fd3244e600a"
+      },
+      {
+        "path": "modules/mod-sdk/index.js",
+        "sha256": "1b8e11d442d77365e4ec79ace6736855dcb8b7946edabbf0123168f790f52b64"
+      },
+      {
+        "path": "modules/navigation/index.js",
+        "sha256": "d565333fcc9ffa024ba261697f520fd34ef95ecb7e31d9d614b4dd9ec3f4a5ed"
+      },
+      {
+        "path": "modules/projectiles/index.js",
+        "sha256": "9d1c045345593b9babebeb89999d99205a148361166c744d9f17c46ef2f0a0c1"
+      },
+      {
+        "path": "modules/render-webgl/index.js",
+        "sha256": "b23b2c427d3bf8b29c991e3cf676bcda13bdffa9dae88bbb9f0f4594088aba2d"
+      },
+      {
+        "path": "modules/time/index.js",
+        "sha256": "de94c0bc04e6a269504c5742455ce114f824c2c0d9d59a2fd94555df5d9bb4a2"
+      },
+      {
+        "path": "modules/weapon-feel/index.js",
+        "sha256": "a0adcd145fe35ce085d4fba4e83e5e57c10de8d5bc6287f53e7c2d49afcbfb9f"
+      },
+      {
+        "path": "modules/weapons/index.js",
+        "sha256": "13dc690282c0f14518d1c0bcc1130d1aabe383bad1354de228c7cea36f206839"
+      },
+      {
+        "path": "offline/register.js",
+        "sha256": "9d17c57a7c03a5b05c36556b712c8f5b2990a6cae4e358d217e378405eb24db9"
+      }
+    ],
+    "sourceBindings": [
+      {
+        "path": "api/audio/effects.js",
+        "sha256": "fc026d3cb208e3a915ad06c6bffae73f267c1ce7d5748ef5a6205b4df594fc5b",
+        "gitBlob": "eafdb7147d16686c53d3e71aeb99cb44c189f834"
+      },
+      {
+        "path": "demos/block-arena-lab/app.js",
+        "sha256": "357e46e8c100df4fc134cc707b13e478534e68cc2313a85616cccfd6c1ebd7a6",
+        "gitBlob": "58cf84a165090c42cdf13e4d46385b8a0879e35b"
+      },
+      {
+        "path": "demos/block-arena-lab/audio.js",
+        "sha256": "43f237ed17072b89bf9a39b59190a8dba8a8a7efb7241fe26c2d3eab4b9fe24b",
+        "gitBlob": "7a7cb1c8ff9f6101bbaf95d8c46f0162589b647c"
+      },
+      {
+        "path": "demos/block-arena-lab/bots.js",
+        "sha256": "1ef501aa60e091a8dbbd12712150967bf5afa2255b30eab5de85b055053b32d0",
+        "gitBlob": "5e4e13169f435b47965729ef28d3f76965aeb04a"
+      },
+      {
+        "path": "demos/block-arena-lab/identity.js",
+        "sha256": "46158252c4a55190f6e771367ce2e7a11d9d45b9717e5355a56570b390d74ff4",
+        "gitBlob": "d9a1bc72a8a0c320c494c048bf137fe2c3e6b2c1"
+      },
+      {
+        "path": "demos/block-arena-lab/index.html",
+        "sha256": "2b6745141726098346b97d43dd179a636bacf33317d55b9972546a2543fb5a64",
+        "gitBlob": "6b96c4a1e5bd6da046a9d5a293c79b8934c3b49d"
+      },
+      {
+        "path": "demos/block-arena-lab/packs.js",
+        "sha256": "389a65af9e0c810f73e5e2093c2eaad5235b71ff0e2da6bc3475c76adb5abfc4",
+        "gitBlob": "e5f1d4a867ac1f5a0011aba30d4a19859ed9b123"
+      },
+      {
+        "path": "demos/block-arena-lab/render.js",
+        "sha256": "06accdd3919000032cf298f53a7f83b17978c335cc8b9a4f4eb7abbae52206b2",
+        "gitBlob": "342d7057d7fe8b91e412401d882c22459c5702f0"
+      },
+      {
+        "path": "demos/block-arena-lab/replay.js",
+        "sha256": "955428a7f9f881f72ea16361544c94a383fb7467a79a1aa4fbafe4e5b37eb11f",
+        "gitBlob": "d930902c883f0ff8f6a047cc61919fc24a263b02"
+      },
+      {
+        "path": "demos/block-arena-lab/start.js",
+        "sha256": "6cd98a1ff3e24dfe7cd6a238fdae051f214f53042738185bfdd859d0c38fa9ff",
+        "gitBlob": "34ffe7e736adfabcadc175d57c12a230d871c9f4"
+      },
+      {
+        "path": "demos/block-arena-lab/style.css",
+        "sha256": "13e47774ce0f0d9b9bbfbb7fe7846fc2ed26ae3aee177554080c1bb7e19a9604",
+        "gitBlob": "d2eef78799fa53f989adb357e6a5bf73632e72b3"
+      },
+      {
+        "path": "demos/block-arena-lab/world.js",
+        "sha256": "71ed050ce56ded0130e4d71efa8d540e448029950f1f2abf85cf3bb55748c3ce",
+        "gitBlob": "b8d7d9bcfa8d5fa49887c68ea6183e1a8cf006bd"
+      },
+      {
+        "path": "demos/weapon-feel-lab/app.js",
+        "sha256": "67a0478959956ec49404669082f7e6ebc2bf4b08b4ab217cbb9905680ba87b87",
+        "gitBlob": "3eab5c0f366464649467f958e08a0fadf4ba9430"
+      },
+      {
+        "path": "demos/weapon-feel-lab/index.html",
+        "sha256": "930bd83d94a0775b2ad76676f93a581771a39cbf64067b899aec308568a49ae0",
+        "gitBlob": "5f02a9fb8a927efb192528371a47515d84df49c2"
+      },
+      {
+        "path": "demos/weapon-feel-lab/profiles.js",
+        "sha256": "b187d6b2389d32f6ccc87b4f9658f849d29171ff82a5342072ef4ce5df5eb86e",
+        "gitBlob": "1d593153f866b7fe233dfbc6eb93553b162e4abb"
+      },
+      {
+        "path": "demos/weapon-feel-lab/render.js",
+        "sha256": "f264eeddc378f4e1b812df1a81963ed23b83158de545b5d8ff29062ba6cce3ab",
+        "gitBlob": "412d904bbe7e0002ad9aa861ed352503c81eab59"
+      },
+      {
+        "path": "demos/weapon-feel-lab/start.js",
+        "sha256": "e4e78857acb6994c946da1e22668690316adc08eba2a6831dd4abe235b33651c",
+        "gitBlob": "f76043d62ff8657d26ef64e3cd84461d8b9667bd"
+      },
+      {
+        "path": "demos/weapon-feel-lab/style.css",
+        "sha256": "4edf0fa0c286dce896051f9ada687131db51d4e1a2aeba3dc1a30097f236c546",
+        "gitBlob": "7aee11d5266265800eaf5f8aae96478debfd0e57"
+      },
+      {
+        "path": "demos/weapon-feel-lab/world.js",
+        "sha256": "9f17beea5d682d99081ce7df4a57d9ce7f9d4c4b328ce45814cee63e57de8da8",
+        "gitBlob": "d0ed82a684bac0ab2229f0a2dc9da4a84f11eac6"
+      },
+      {
+        "path": "modules/audio2d/index.js",
+        "sha256": "838c90cc71d2ffb89a205eb47d280721bd36e3bfd8b3f7467f31668359d50034",
+        "gitBlob": "0070317edcfdc63a314ebab0b29241f9cf315e36"
+      },
+      {
+        "path": "modules/character/index.js",
+        "sha256": "19cd1846a626d306f291aa3aaffa6ec6fbc2159e3cb4386f68ad2dc814aa1fc8",
+        "gitBlob": "79bb115fc36c1e06af20f79406a7088882a13efd"
+      },
+      {
+        "path": "modules/collision/index.js",
+        "sha256": "99c0f4bc106d4162fc5bea057a7108d7cf52526279b2a8ad4e4f27c1f0e6f5c1",
+        "gitBlob": "60975e1e1d5914f0610de2e3ed3cbb241ce7f571"
+      },
+      {
+        "path": "modules/combat3d/index.js",
+        "sha256": "635ab98c2d654330c0d329c2f2cdbbab57ffde0b027d38cf554ccc10d1dc1c50",
+        "gitBlob": "13fa418dad938fd189aef9a70dcf68f26fc7086b"
+      },
+      {
+        "path": "modules/geometry/index.js",
+        "sha256": "186c7e4a930deece17a7b6f739f796ab75b0e0381631364ce6f7928a0544c8e2",
+        "gitBlob": "921ec893482a37e2503886ef42af3cd0bb2baca4"
+      },
+      {
+        "path": "modules/input/index.js",
+        "sha256": "e157c0eaee89ea240fa0abe43ca24d02620c917f3188f75dcc4d765392eca025",
+        "gitBlob": "86ace0c541434c01a1ede954a8a2e67ad77f5a6f"
+      },
+      {
+        "path": "modules/math/index.js",
+        "sha256": "4f4ebf0786b97342c11004b8830a535890b16693458a0436edb1fc581a411da7",
+        "gitBlob": "45e5fc4d6c6daa472a89fa59c80e6fd70b2c1455"
+      },
+      {
+        "path": "modules/mod-fps/index.js",
+        "sha256": "34b353dca680b68f44969be58b997585b0473e564d4ef215d5908fd3244e600a",
+        "gitBlob": "5049797c84f2d8c648acf4e3ba673d2975878bff"
+      },
+      {
+        "path": "modules/mod-sdk/index.js",
+        "sha256": "1b8e11d442d77365e4ec79ace6736855dcb8b7946edabbf0123168f790f52b64",
+        "gitBlob": "cd56ce978a3c50e5041ae456cf8f7c5c14c0efba"
+      },
+      {
+        "path": "modules/navigation/index.js",
+        "sha256": "d565333fcc9ffa024ba261697f520fd34ef95ecb7e31d9d614b4dd9ec3f4a5ed",
+        "gitBlob": "a1eb1814db836b6a8c841d2d41552232e23fdf78"
+      },
+      {
+        "path": "modules/projectiles/index.js",
+        "sha256": "9d1c045345593b9babebeb89999d99205a148361166c744d9f17c46ef2f0a0c1",
+        "gitBlob": "7e54b12237e09472dfe3b03464cae833bcea818a"
+      },
+      {
+        "path": "modules/render-webgl/index.js",
+        "sha256": "b23b2c427d3bf8b29c991e3cf676bcda13bdffa9dae88bbb9f0f4594088aba2d",
+        "gitBlob": "2403972b13838359c1e2ab50a9bce7749eae149c"
+      },
+      {
+        "path": "modules/time/index.js",
+        "sha256": "de94c0bc04e6a269504c5742455ce114f824c2c0d9d59a2fd94555df5d9bb4a2",
+        "gitBlob": "60c1532aaaac36beceb3e81f1a935c59478976b2"
+      },
+      {
+        "path": "modules/weapon-feel/index.js",
+        "sha256": "a0adcd145fe35ce085d4fba4e83e5e57c10de8d5bc6287f53e7c2d49afcbfb9f",
+        "gitBlob": "5b6cc5b09f3a7a25eb670e15777c1077fb513acc"
+      },
+      {
+        "path": "modules/weapons/index.js",
+        "sha256": "13dc690282c0f14518d1c0bcc1130d1aabe383bad1354de228c7cea36f206839",
+        "gitBlob": "3ee3209189238797b9581c33d5f4db995216d3c4"
+      },
+      {
+        "path": "offline/register.js",
+        "sha256": "9d17c57a7c03a5b05c36556b712c8f5b2990a6cae4e358d217e378405eb24db9",
+        "gitBlob": "2c0af52db3d6450449fcb93dc077e7dbca114f0b"
+      }
+    ],
+    "buildBindings": [
+      {
+        "path": "scripts/build.js",
+        "sha256": "3fae55d7a6855cf9e5727c6566e35e62a4fa43c90b90a64456b1c6953d7f0d1f",
+        "gitBlob": "4c19f36761e5a0c640f35757bc85f2b2a3f8cf8d"
+      },
+      {
+        "path": "scripts/pursuit-package.mjs",
+        "sha256": "b43a8932d588e85ec3d15c3c00973f36a8ab7b9ae716cf68bd22409499669c25",
+        "gitBlob": "5852806b6d01cf267d5ad5b7f53db94bab0aa948"
+      },
+      {
+        "path": "scripts/browser-dependencies.mjs",
+        "sha256": "0d7b95f30017874304d58750a40ffc8de5d80610b34cd639ffd3c46fbc7219ab",
+        "gitBlob": "53062117809cee04aaafc90b434f2d76a16e5779"
+      },
+      {
+        "path": "scripts/browser-package-provenance.mjs",
+        "sha256": "ee70ac276b0c4d49692c87a8fa5f2a8ecddde92fe2783a6650e343602dbcf012",
+        "gitBlob": "c6a7e3cbe39b9ddf12cc58f170d55f8a67c34fc4"
+      },
+      {
+        "path": "scripts/game-maker-runtime.mjs",
+        "sha256": "e3f7b3e4413df3ce7e288b522eba91d3c6e96c882aa35ef971718557b98871ad",
+        "gitBlob": "3780c59187fc3cb73a06047395d7c7543c5feca3"
+      },
+      {
+        "path": "scripts/horizon-race-runtime.mjs",
+        "sha256": "e9f16c0bbff1e15ddeeaf30ccf1677ea14ab93512e2120c3179356438a583377",
+        "gitBlob": "d8d11ea5ae944e565127598c7830db50897c3ecc"
+      }
+    ],
+    "requirements": [
+      {
+        "path": "docs/MOD_SDK_001.md",
+        "sha256": "629d5709e4a5b18bc84fc94eb9deadf5964d462433cb4cba02db4682b4c20157",
+        "gitBlob": "d94055e097aa98dec6e6d1b3f9f2e63c8f0cb132"
+      },
+      {
+        "path": "docs/SUBHUNT_INTEGRATION.md",
+        "sha256": "1d3ca83b384781f7b4e1b23d12bebf7a92c36c5525024c977ed3cdedbcfb96d7",
+        "gitBlob": "907685c2a095f69b2fc6231d369f4639282e2b6a"
+      },
+      {
+        "path": "scripts/mod_sdk_001_oracle.py",
+        "sha256": "1dbbf59b04f2934634d6d09229cc396f113f11b48fd40a217815001bc3ce54b9",
+        "gitBlob": "53379919346e3f7ed33b8a199b56aa6eb18f4a58"
+      },
+      {
+        "path": "tests/audio-player.test.js",
+        "sha256": "9a8ce40f079000a57920f861d5930632ef3ea83acce73fd226fc6e2c2ab95728",
+        "gitBlob": "eec113e2c3ffcebacf432939a3d0119f7ea0738a"
+      },
+      {
+        "path": "tests/fixtures/mod-sdk-001-graph.json",
+        "sha256": "8e453e36c5443f1385e487251a898b3fc68043ea8e4facec0e577c05c6b7134f",
+        "gitBlob": "f9305ec7dbce8741ee5801b9806f21c4bb6e6218"
+      },
+      {
+        "path": "tests/mod-sdk.test.js",
+        "sha256": "c26e634e87cedd151d87f169022cf805b0c770e81515b8f5b37c581874cd89ce",
+        "gitBlob": "d519bd9767425b1c7e1c9f903a29f580c8a5a881"
+      }
+    ],
+    "catalogue": {
+      "schemaVersion": 1,
+      "modules": {
+        "math": {
+          "entry": "modules/math/index.js",
+          "depends": [],
+          "environment": "pure-js",
+          "status": "experimental",
+          "description": "Vectors, quaternions, matrices and seeded randomness"
+        },
+        "time": {
+          "entry": "modules/time/index.js",
+          "depends": [],
+          "environment": "pure-js",
+          "status": "experimental",
+          "description": "Fixed simulation ticks, interpolation and pause"
+        },
+        "collision": {
+          "entry": "modules/collision/index.js",
+          "depends": [
+            "math"
+          ],
+          "environment": "pure-js",
+          "status": "experimental",
+          "description": "Static and translating AABB sweeps, body sliding, finite shots and bounded kinematic contacts"
+        },
+        "input": {
+          "entry": "modules/input/index.js",
+          "depends": [
+            "math"
+          ],
+          "environment": "pure state with opt-in browser adapter",
+          "status": "experimental",
+          "description": "Action state, keyboard/mouse lifecycle and standard gamepad mapping"
+        },
+        "render-webgl": {
+          "entry": "modules/render-webgl/index.js",
+          "depends": [
+            "math"
+          ],
+          "environment": "browser-webgl1",
+          "status": "experimental",
+          "description": "Minimal coloured geometry, lines, points and camera rendering"
+        },
+        "projectiles": {
+          "entry": "modules/projectiles/index.js",
+          "depends": [
+            "math",
+            "collision"
+          ],
+          "environment": "pure-js",
+          "status": "experimental",
+          "description": "Bounded straight projectiles against static or translating targets, ordered impacts and lifetimes"
+        },
+        "character": {
+          "entry": "modules/character/index.js",
+          "depends": [
+            "math",
+            "collision"
+          ],
+          "environment": "pure-js",
+          "status": "experimental",
+          "description": "Grounded walking, crouching, jumping and static stairs or translating-platform riding"
+        },
+        "weapons": {
+          "entry": "modules/weapons/index.js",
+          "depends": [],
+          "environment": "pure-js",
+          "status": "experimental",
+          "description": "Simulation-time magazines, fire cadence and finite-reserve reloading"
+        },
+        "navigation": {
+          "entry": "modules/navigation/index.js",
+          "depends": [],
+          "environment": "pure-js",
+          "status": "experimental",
+          "description": "Immutable X/Z grids, bounded A*, group destinations and incremental shared flow fields"
+        },
+        "geometry": {
+          "entry": "modules/geometry/index.js",
+          "depends": [
+            "collision"
+          ],
+          "environment": "pure-js",
+          "status": "experimental",
+          "description": "Exact Float32 box batching, conservative ternary frustum classification and bounded static AABB indexing with reusable candidate collection"
+        },
+        "audio2d": {
+          "entry": "modules/audio2d/index.js",
+          "depends": [],
+          "environment": "pure-js",
+          "status": "experimental",
+          "description": "Four-lane, bounded, integer-sample procedural audio and 48kHz mono PCM16LE WAV output"
+        },
+        "mod-sdk": {
+          "entry": "modules/mod-sdk/index.js",
+          "depends": [],
+          "environment": "pure-js",
+          "status": "experimental",
+          "description": "Bounded data-only manifest registry, exact-version dependencies and transactional local lifecycle; no executable plugin loading"
+        },
+        "combat3d": {
+          "entry": "modules/combat3d/index.js",
+          "depends": [
+            "collision",
+            "projectiles",
+            "weapons"
+          ],
+          "environment": "pure-js",
+          "status": "experimental",
+          "demo": "demos/block-arena-lab/index.html",
+          "description": "Bounded Float64 3D hit regions, weapon timers, hitscan penetration, projectiles, splash occlusion and attributed damage/death/assist/respawn events"
+        },
+        "mod-fps": {
+          "entry": "modules/mod-fps/index.js",
+          "depends": [
+            "mod-sdk",
+            "combat3d"
+          ],
+          "environment": "pure-js",
+          "status": "experimental",
+          "demo": "demos/block-arena-lab/index.html",
+          "description": "Strict inert FPS arena packs, bounded blocks and stair ramps, supported spawns, weapons, bots and transactional admission"
+        },
+        "weapon-feel": {
+          "entry": "modules/weapon-feel/index.js",
+          "depends": [
+            "combat3d",
+            "math"
+          ],
+          "environment": "pure-js",
+          "status": "experimental",
+          "description": "Explicit look accumulation, ADS, trigger buffering, seeded accuracy and cosmetic weapon feedback over existing combat timers"
+        }
+      }
+    },
+    "harness": [
+      {
+        "path": "scripts/lab-endurance-plan.mjs",
+        "sha256": "27579628bfb188f53b7842196c7b7785f2bec27e853121dc18ff24cb625ff590",
+        "gitBlob": "509cef25312f706d4ec2e7d932b079039d6868a9"
+      },
+      {
+        "path": "scripts/lab-endurance.mjs",
+        "sha256": "2d526d34de59c44a1f25d78db70007969f4d5ddd27f3eb19ad8b3add5b9194d0",
+        "gitBlob": "a137589edf0ce1b669a015458d6a15b725f7cbb3"
+      }
+    ],
+    "environment": {
+      "arch": "x64",
+      "browserManifestSHA256": "2cfd419f71ac6475d81e1301fa86c34cf2a2a6bae2a0da4b5a2b18310216b6bf",
+      "chromium": "156.0.8078.4",
+      "imageVersion": "20261116.376.1",
+      "locale": "default",
+      "node": "v22.23.5",
+      "platform": "linux",
+      "playwright": "1.64.0",
+      "renderer": "headless-swiftshader",
+      "timezone": "system"
+    }
+  },
+  "reason": "Explicit owner admission: unchanged source observations in the original pinned endurance environment",
+  "limitations": [
+    "Original executions predate current owner admission and branch protection; no retroactive enforcement or independent human review is claimed.",
+    "Only bounded functional assertions are reused. Complete original reports, source attribution, package identities and elapsed observations remain unchanged.",
+    "Manifest projection applies only to exact pinned registration source and the original serviceWorkers:block harness. It does not establish equal timing, scheduling or memory cost.",
+    "The complete requested environment remains binding. Historical-domain inference is not a current browser or platform execution PASS.",
+    "Preserved original artifact digests authenticate local archival copies even after upstream retention ends; no unavailable remote artifact is newly admitted."
+  ],
+  "performance": "ARCHIVAL; no current timing, screenshot or current-platform PASS claim",
+  "artifact": 14918684281,
+  "artifactSHA256": "ce66c335c46f94bfae0846dfb4d6d0e32b3a6866955cb7b1dec5e69a488d0050",
+  "inputArchiveSHA256": "197b6b0d6179684d42b929e7eb16fffb931cb0918cd575b3a5cb5d35c301b797",
+  "originalReceiptIdentity": "8dbcc7a336670a9d63dbc386dab188252bf0f491fb12219fad031750c10f29b6",
+  "originalReportIdentity": "e8cfcb3b94f193d66dd43e6842105ed3545bfd605ffa4f86d1f0cecb49597202",
+  "producerTree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+  "producerURL": "https://github.com/QSOLKCB/VANILLAJS/actions/runs/45392966405",
+  "receipt": {
+    "kind": "qsol.vanillajs.lab-endurance-execution.v1",
+    "executed": true,
+    "repository": "QSOLKCB/VANILLAJS",
+    "ref": "refs/heads/main",
+    "event": "push",
+    "workflow": ".github/workflows/lab-endurance.yml",
+    "run": "45392966405",
+    "attempt": "1",
+    "sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+    "fingerprint": "472b1f092faf56194bf91dcd6ca4b50e1839ba3676c34c58576e5c5071660885",
+    "inputs": {
+      "schema": 1,
+      "plan": {
+        "group": "combat",
+        "labs": [
+          "block-arena",
+          "weapon-feel"
+        ],
+        "iterations": 1000,
+        "seed": 7337
+      },
+      "packageManifestSHA256": "2237c78ae9fe73df2f352c20341543acae2f7a75900c76ffe70d31783243d998",
+      "harness": [
+        {
+          "path": ".github/workflows/lab-endurance.yml",
+          "sha256": "14e80cddedbec38345d4fd2e791816a4dea77e50cf35c4ca1c6a576232bdb132",
+          "gitBlob": "69cb28cf3092957b990847e018909069a8652083"
+        },
+        {
+          "path": "scripts/browser-dependencies.mjs",
+          "sha256": "0d7b95f30017874304d58750a40ffc8de5d80610b34cd639ffd3c46fbc7219ab",
+          "gitBlob": "53062117809cee04aaafc90b434f2d76a16e5779"
+        },
+        {
+          "path": "scripts/browser-package-provenance.mjs",
+          "sha256": "ee70ac276b0c4d49692c87a8fa5f2a8ecddde92fe2783a6650e343602dbcf012",
+          "gitBlob": "c6a7e3cbe39b9ddf12cc58f170d55f8a67c34fc4"
+        },
+        {
+          "path": "scripts/browser-receipt-authority.mjs",
+          "sha256": "251b5195651200c73df2b94554a29fa0275ddaa8145483995905485c5cb6c8ab",
+          "gitBlob": "9a9788ae27db7eb04923d64bdd167525840bad25"
+        },
+        {
+          "path": "scripts/browser-receipt-codec.mjs",
+          "sha256": "b523f25afbd2f4b528df722e990f084253670af636dfa74dda492d5df5405ea6",
+          "gitBlob": "703ab54c2427a45d12cccd038eaa8297c2cc1f9e"
+        },
+        {
+          "path": "scripts/flight-browser-preflight.mjs",
+          "sha256": "da7a334287d00d839f237645d7cdf9e1297d0481a7bed1f7f6f3ba814e09988d",
+          "gitBlob": "045414bce2d64495ecfe92e81f2ebaeddd2aecad"
+        },
+        {
+          "path": "scripts/lab-endurance-cache.mjs",
+          "sha256": "954c847ef489bb2c12aec3ebbb57b3fda30cfa18177e3bbdde189f20c0346bc3",
+          "gitBlob": "85a071286d4f7e94c631179c4874a193f745b663"
+        },
+        {
+          "path": "scripts/lab-endurance-plan.mjs",
+          "sha256": "27579628bfb188f53b7842196c7b7785f2bec27e853121dc18ff24cb625ff590",
+          "gitBlob": "509cef25312f706d4ec2e7d932b079039d6868a9"
+        },
+        {
+          "path": "scripts/lab-endurance.mjs",
+          "sha256": "2d526d34de59c44a1f25d78db70007969f4d5ddd27f3eb19ad8b3add5b9194d0",
+          "gitBlob": "a137589edf0ce1b669a015458d6a15b725f7cbb3"
+        },
+        {
+          "path": "scripts/pursuit-package.mjs",
+          "sha256": "b43a8932d588e85ec3d15c3c00973f36a8ab7b9ae716cf68bd22409499669c25",
+          "gitBlob": "5852806b6d01cf267d5ad5b7f53db94bab0aa948"
+        }
+      ],
+      "environment": {
+        "node": "v22.23.5",
+        "platform": "linux",
+        "arch": "x64",
+        "imageVersion": "20261116.376.1",
+        "playwright": "1.64.0",
+        "chromium": "156.0.8078.4",
+        "browserManifestSHA256": "2cfd419f71ac6475d81e1301fa86c34cf2a2a6bae2a0da4b5a2b18310216b6bf",
+        "renderer": "headless-swiftshader",
+        "locale": "default",
+        "timezone": "system"
+      }
+    },
+    "report": {
+      "kind": "qsol.vanillajs.lab-endurance.v1",
+      "group": "combat",
+      "sourceSHA": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+      "packageManifestSHA256": "2237c78ae9fe73df2f352c20341543acae2f7a75900c76ffe70d31783243d998",
+      "seed": 7337,
+      "requiredCyclesPerLab": 1000,
+      "browser": "headless Chromium / software SwiftShader (not physical GPU)",
+      "status": "PASS",
+      "labs": [
+        {
+          "lab": "block-arena",
+          "required": 1000,
+          "completed": 1000,
+          "status": "PASS",
+          "sample": [
+            {
+              "index": 0,
+              "seed": 538957330,
+              "tag": "skirmish/0"
+            },
+            {
+              "index": 1,
+              "seed": 3546816256,
+              "tag": "skirmish/0"
+            },
+            {
+              "index": 2,
+              "seed": 2260092338,
+              "tag": "skirmish/0"
+            }
+          ],
+          "last": [
+            {
+              "index": 992,
+              "seed": 2672702364,
+              "tag": "skirmish/0"
+            },
+            {
+              "index": 993,
+              "seed": 2611744070,
+              "tag": "skirmish/0"
+            },
+            {
+              "index": 994,
+              "seed": 3884359377,
+              "tag": "skirmish/0"
+            },
+            {
+              "index": 995,
+              "seed": 2018506119,
+              "tag": "skirmish/0"
+            },
+            {
+              "index": 996,
+              "seed": 3124129909,
+              "tag": "skirmish/0"
+            },
+            {
+              "index": 997,
+              "seed": 417795367,
+              "tag": "skirmish/0"
+            },
+            {
+              "index": 998,
+              "seed": 2933836210,
+              "tag": "skirmish/0"
+            },
+            {
+              "index": 999,
+              "seed": 1763814244,
+              "tag": "skirmish/0"
+            }
+          ],
+          "startup": {
+            "combatTicks": 4
+          },
+          "pixelProbes": [
+            {
+              "at": 1,
+              "width": 1102,
+              "height": 608,
+              "rgba": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "renderer": "webgl"
+            },
+            {
+              "at": 1000,
+              "width": 1102,
+              "height": 608,
+              "rgba": [
+                29,
+                56,
+                79,
+                255
+              ],
+              "renderer": "webgl"
+            }
+          ],
+          "screenshots": [
+            "/home/runner/work/VANILLAJS/VANILLAJS/browser-artifacts/lab-endurance/combat-block-arena-first.png",
+            "/home/runner/work/VANILLAJS/VANILLAJS/browser-artifacts/lab-endurance/combat-block-arena-last.png"
+          ],
+          "digestSHA256": "8810f3983b87ba240c8891a332a71dbb1f71a4747c7c55e39761abf9cc894405",
+          "elapsedMs": 22533
+        },
+        {
+          "lab": "weapon-feel",
+          "required": 1000,
+          "completed": 1000,
+          "status": "PASS",
+          "sample": [
+            {
+              "index": 0,
+              "seed": 538957330,
+              "tag": "weapon-feel/0"
+            },
+            {
+              "index": 1,
+              "seed": 3546816256,
+              "tag": "weapon-feel/0"
+            },
+            {
+              "index": 2,
+              "seed": 2260092338,
+              "tag": "weapon-feel/0"
+            }
+          ],
+          "last": [
+            {
+              "index": 992,
+              "seed": 2672702364,
+              "tag": "weapon-feel/0"
+            },
+            {
+              "index": 993,
+              "seed": 2611744070,
+              "tag": "weapon-feel/0"
+            },
+            {
+              "index": 994,
+              "seed": 3884359377,
+              "tag": "weapon-feel/0"
+            },
+            {
+              "index": 995,
+              "seed": 2018506119,
+              "tag": "weapon-feel/0"
+            },
+            {
+              "index": 996,
+              "seed": 3124129909,
+              "tag": "weapon-feel/0"
+            },
+            {
+              "index": 997,
+              "seed": 417795367,
+              "tag": "weapon-feel/0"
+            },
+            {
+              "index": 998,
+              "seed": 2933836210,
+              "tag": "weapon-feel/0"
+            },
+            {
+              "index": 999,
+              "seed": 1763814244,
+              "tag": "weapon-feel/0"
+            }
+          ],
+          "startup": {
+            "rangeTicks": 3
+          },
+          "pixelProbes": [
+            {
+              "at": 1,
+              "width": 1150,
+              "height": 540,
+              "rgba": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "renderer": "webgl"
+            },
+            {
+              "at": 1000,
+              "width": 1150,
+              "height": 540,
+              "rgba": [
+                30,
+                44,
+                52,
+                255
+              ],
+              "renderer": "webgl"
+            }
+          ],
+          "screenshots": [
+            "/home/runner/work/VANILLAJS/VANILLAJS/browser-artifacts/lab-endurance/combat-weapon-feel-first.png",
+            "/home/runner/work/VANILLAJS/VANILLAJS/browser-artifacts/lab-endurance/combat-weapon-feel-last.png"
+          ],
+          "digestSHA256": "3b0eac6293bf06fa4ee75b3c0ba0b0b2fca2460580c0e594de10d62bccaa0d86",
+          "elapsedMs": 12817
+        }
+      ],
+      "chromium": "156.0.8078.4"
+    }
+  }
+}

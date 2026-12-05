@@ -1,0 +1,17 @@
+bun test v1.4.5 (a7733435c)
+
+tests/integer-math.test.js:
+(pass) integer arithmetic rejects fractions, unsafe values, wraparound and zero divisors [1.35ms]
+(pass) scaled ratios, signed truncation and large intermediate products are exact [0.16ms]
+(pass) 10000 products agree with an independent magnitude/remainder oracle [8.01ms]
+(pass) integer square root brackets the exact scaled radicand [0.19ms]
+
+evidence/Q16-FORMAL-002/frozen-inputs/tests/integer-math.test.js:
+(pass) integer arithmetic rejects fractions, unsafe values, wraparound and zero divisors [0.10ms]
+(pass) scaled ratios, signed truncation and large intermediate products are exact [0.04ms]
+(pass) 10000 products agree with an independent magnitude/remainder oracle [7.56ms]
+(pass) integer square root brackets the exact scaled radicand [0.07ms]
+
+ 8 pass
+ 0 fail
+Ran 8 tests across 2 files. [38.00ms]

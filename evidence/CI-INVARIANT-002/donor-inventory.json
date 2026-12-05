@@ -1,0 +1,306 @@
+[
+  {
+    "name": "VANILLAJS",
+    "path": "/home/trent/VANILLAJS",
+    "head": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+    "tree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+    "objectFormat": "sha1",
+    "status": "",
+    "licenses": [
+      "LICENSE",
+      "NOTICE"
+    ],
+    "rootLicense": [
+      "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n  ",
+      "VANILLAJS \u2014 Flight Lab, Interaction Lab, FPS Lab, RTS Lab, OMI Lab, The Brass Engine and The Clockwork Vault\nCopyright 2026 QSOL\u2013IMC / Trent Slade and contribut"
+    ]
+  },
+  {
+    "name": "FPSJS",
+    "path": "/home/trent/FPSJS",
+    "head": "f0cc54bb5b9df01b3a65ea1c90f3cbedb43050e12c1107b0c112890bff8862e7",
+    "tree": "7c4f84b6f368af0b7de52ef162b44dcf80e48c688f9b94c069898da8277bea00",
+    "objectFormat": "sha256",
+    "status": "",
+    "licenses": [
+      "LICENSE",
+      "NOTICE"
+    ],
+    "rootLicense": [
+      "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n  ",
+      "FPSJS \u2014 The First-Person Foundry\nQSOL-IMC\n\nLicensed under the Apache License, Version 2.0 (see LICENSE).\n\nVANILLAJS v3.5.0 public modules are vendored unmodifie"
+    ]
+  },
+  {
+    "name": "NS",
+    "path": "/home/trent/NS",
+    "head": "66206230bc8504dc57808468adac6f1b5ffd39b4",
+    "tree": "8d4e40fe285d77f67c3eeffd7d3019734cfdff6b",
+    "objectFormat": "sha1",
+    "status": "",
+    "licenses": [
+      "LICENSES.md",
+      "LICENSE",
+      "NOTICE"
+    ],
+    "rootLicense": [
+      "# Licensing Map\n\nCopyright 2026 Trent Slade / QSOL-IMC.\n\nThis repository uses an explicit scope-based licensing model.\n\n## Apache-2.0 scope\n\nThe root `LICENSE` ",
+      "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n  ",
+      "QSOL NS\nCopyright 2026 Trent Slade / QSOL-IMC\n\nThis product includes software and machine-readable project infrastructure licensed under the Apache License, Ver"
+    ]
+  },
+  {
+    "name": "YANG-MILLS",
+    "path": "/home/trent/YANG-MILLS",
+    "head": "998501be9b886a477424fb77b45a68c396aabde8",
+    "tree": "baa052be42c94d1fd6a2b9e84e576b26d332a5b1",
+    "objectFormat": "sha1",
+    "status": "",
+    "licenses": [
+      "LICENSE"
+    ],
+    "rootLicense": [
+      "Mozilla Public License Version 2.0\n==================================\n\n1. Definitions\n--------------\n\n1.1. \"Contributor\"\n    means each individual or legal enti"
+    ]
+  },
+  {
+    "name": "OPT",
+    "path": "/home/trent/OPT",
+    "head": "071fedcae596f7254bbd47bbd1c55e168c5fcfd3",
+    "tree": "dbea3b449b5d1f8785182813bb1410c1f83e00ca",
+    "objectFormat": "sha1",
+    "status": "",
+    "licenses": [
+      "LICENSE"
+    ],
+    "rootLicense": [
+      "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n  "
+    ]
+  },
+  {
+    "name": "Games2",
+    "path": "/home/trent/Games2",
+    "head": "d14e1510f932ac481d14dce8ed1e7f0d5be3b41c",
+    "tree": "d77b302b0020527c03b37211788c907c9de316ae",
+    "objectFormat": "sha1",
+    "status": "",
+    "licenses": [
+      "LICENSE"
+    ],
+    "rootLicense": [
+      "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n  "
+    ]
+  },
+  {
+    "name": "OFFLINE-GAMES",
+    "path": "/home/trent/OFFLINE-GAMES",
+    "head": "2ccc87108316327ff19b622d62952114d555aee7",
+    "tree": "e3544b662557b9178989aeb1570866b515a21469",
+    "objectFormat": "sha1",
+    "status": "",
+    "licenses": [
+      "LICENSE",
+      "NOTICE"
+    ],
+    "rootLicense": [
+      "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n  ",
+      "OFFLINE GAMES \u2014 a QSOL\u2013IMC project\nCopyright 2026 QSOL\u2013IMC / Trent Slade and contributors.\nLicensed under the Apache License, Version 2.0. See LICENSE.\n\nThe gam"
+    ]
+  },
+  {
+    "name": "ARCADE",
+    "path": "/home/trent/ARCADE",
+    "head": "f29b780734a50171d55ae2f770930db8a487b31c",
+    "tree": "db3d9c2bb11f587df8ad0204edcd486192cc8007",
+    "objectFormat": "sha1",
+    "status": "",
+    "licenses": [
+      "LICENSE",
+      "NOTICE"
+    ],
+    "rootLicense": [
+      "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n  ",
+      "ARCADE \u2014 a QSOL\u2013IMC project\nCopyright 2026 QSOL\u2013IMC contributors\n\nOriginal browser implementations, artwork and synthesized audio are licensed\nunder Apache-2.0."
+    ]
+  },
+  {
+    "name": "GAMES",
+    "path": "/home/trent/GAMES",
+    "head": "7e0a9019d07b491cffc9b698fa51acdb843c49cc",
+    "tree": "ee98908aa0bcf428249f45dafae7bea8153ae9ec",
+    "objectFormat": "sha1",
+    "status": "",
+    "licenses": [
+      "LICENSE"
+    ],
+    "rootLicense": [
+      "MIT License\n\nCopyright (c) 2026 QSOL-IMC / Quantum-Sourced Optimization-Logic Integrated Meme Company\n\nPermission is hereby granted, free of charge, to any pers"
+    ]
+  },
+  {
+    "name": "QwakeTF",
+    "path": "/home/trent/QwakeTF",
+    "head": "3852d20c9744350b883e38560f492a5683f2e492",
+    "tree": "4ec11e31ea523480ce0497d6339eca7d753daaf5",
+    "objectFormat": "sha1",
+    "status": "",
+    "licenses": [
+      "LICENSE"
+    ],
+    "rootLicense": [
+      "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n  "
+    ]
+  },
+  {
+    "name": "Ski-Shooter",
+    "path": "/home/trent/Ski-Shooter",
+    "head": "cb384f8e2e806604fde93140d7a4c41563d6165b",
+    "tree": "73d23aa742406d2a6c9b33fde2eddfe806cc5887",
+    "objectFormat": "sha1",
+    "status": "",
+    "licenses": [
+      "LICENSE",
+      "NOTICE"
+    ],
+    "rootLicense": [
+      "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n  ",
+      "Ski-Shooter \u2014 UPDRAFT\nCopyright 2026 QSOL\u2013IMC / Trent Slade and contributors.\nOriginal code is distributed under Apache-2.0.\n\nSelected unmodified VANILLAJS modu"
+    ]
+  },
+  {
+    "name": "AFTER-ZERO",
+    "path": "/home/trent/AFTER-ZERO",
+    "head": "406a45927b819f7383f71649d261de675552ca9c",
+    "tree": "148bc80e3a2d21436824518a628ec5af1325479c",
+    "objectFormat": "sha1",
+    "status": "",
+    "licenses": [
+      "LICENSE"
+    ],
+    "rootLicense": [
+      "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n  "
+    ]
+  },
+  {
+    "name": "CorpoWars3d",
+    "path": "/home/trent/CorpoWars3d",
+    "head": "5701949e4ef7047b715db808b777450c3bf49d53",
+    "tree": "a84c988ac8cf0ebb05367808dcc4f8a928602664",
+    "objectFormat": "sha1",
+    "status": "",
+    "licenses": [
+      "LICENSE",
+      "NOTICE"
+    ],
+    "rootLicense": [
+      "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n  ",
+      "CorpoWars3d\nCopyright 2026 QSOL-IMC / Trent Slade and contributors.\nDistributed under the Apache License, Version 2.0; see LICENSE.\n\nCorpoWars3d is an original "
+    ]
+  },
+  {
+    "name": "CorpoWars",
+    "path": "/home/trent/CorpoWars",
+    "head": "289ba406e56fbc983b27613005bc12fedfeb6752",
+    "tree": "d5c6b88e15db727f2df05def0d1b9de84c735f67",
+    "objectFormat": "sha1",
+    "status": "",
+    "licenses": [
+      "LICENSE",
+      "NOTICE"
+    ],
+    "rootLicense": [
+      "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n  ",
+      "CorpoWars\nCopyright 2026 QSOL-IMC / Trent Slade and contributors.\n\nOriginal JavaScript source, shaders, procedural geometry, map layout, interface,\nfictional se"
+    ]
+  },
+  {
+    "name": "Bullet-Time",
+    "path": "/home/trent/Bullet-Time",
+    "head": "03d4af42107124b581e3404b2396f53cdca52016",
+    "tree": "2353d810eceaba7403e713fdf7aaa35721491a93",
+    "objectFormat": "sha1",
+    "status": "",
+    "licenses": [
+      "LICENSE",
+      "NOTICE"
+    ],
+    "rootLicense": [
+      "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n  ",
+      "BULLET TIME\nCopyright 2026 QSOLKCB contributors. Licensed under the Apache License, Version 2.0.\n\nThis game is original work. It is not affiliated with, and con"
+    ]
+  },
+  {
+    "name": "Quickscoper",
+    "path": "/home/trent/Quickscoper",
+    "head": "8da5569b1ee7565d9ae5fb0588847d262c896648",
+    "tree": "1b18dbb887546fc4e05c6156dcc4b3c978d8d8e9",
+    "objectFormat": "sha1",
+    "status": "",
+    "licenses": [
+      "LICENSE"
+    ],
+    "rootLicense": [
+      "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n  "
+    ]
+  },
+  {
+    "name": "Outruin",
+    "path": "/home/trent/Outruin",
+    "head": "c9a0839fa1f8329f3eee4c7fd8637ae78cbad8c7",
+    "tree": "83b1859bf93e8c1ed9a80be35a19ebe9e12eb278",
+    "objectFormat": "sha1",
+    "status": "",
+    "licenses": [
+      "LICENSE",
+      "NOTICE"
+    ],
+    "rootLicense": [
+      "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n  ",
+      "OUTRUIN \u2014 Copyright 2026 QSOL-IMC / Trent Slade and contributors.\nOriginal code and creative content are offered under Apache-2.0.\n\nVANILLAJS modules/math, modu"
+    ]
+  },
+  {
+    "name": "E8-Pinball",
+    "path": "/home/trent/E8-Pinball",
+    "head": "64f79fe1aeba84170be273785086c644c21f5bab",
+    "tree": "fcf617dc1e5fdce82884cb74033c37704e9cd4b3",
+    "objectFormat": "sha1",
+    "status": "",
+    "licenses": [
+      "LICENSE",
+      "NOTICE"
+    ],
+    "rootLicense": [
+      "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n  ",
+      "E8 PINBALL \u2014 The Lost Arcade Collection\nCopyright 2026 QSOL-IMC and contributors\n\nE8 PINBALL incorporates Apache-2.0 software from QSOLKCB/Games2 (Orbital\nPinba"
+    ]
+  },
+  {
+    "name": "Circuit-Overdrive",
+    "path": "/home/trent/Circuit-Overdrive",
+    "head": "5e569e7c66dfccf96039d83df70ea580d32e7f5d",
+    "tree": "49e924f51ee869bc36dfcb146f5d3ab96f3ddc7c",
+    "objectFormat": "sha1",
+    "status": "",
+    "licenses": [
+      "LICENSE"
+    ],
+    "rootLicense": [
+      "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n  "
+    ]
+  },
+  {
+    "name": "Vehicular-Warfare",
+    "path": "/home/trent/Vehicular-Warfare",
+    "head": "1c1085ba2edae2e78cb77f67794c1e110da3e08c",
+    "tree": "e23e43093520c61c30eda1a6730ac0b38e93fd3a",
+    "objectFormat": "sha1",
+    "status": "",
+    "licenses": [
+      "LICENSE"
+    ],
+    "rootLicense": [
+      "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n  "
+    ]
+  }
+]

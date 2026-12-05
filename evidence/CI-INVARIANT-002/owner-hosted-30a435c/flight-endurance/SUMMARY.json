@@ -1,0 +1,307 @@
+{
+  "schema": "qsol.vanillajs.owner-hosted-flight-endurance-observation.v1",
+  "observedAt": "2026-12-05T07:22:08.488671+00:00",
+  "classification": "ACTUAL_HOSTED_STATIC_QUALIFICATION_AND_HISTORICAL_REUSE",
+  "repository": "QSOLKCB/VANILLAJS",
+  "pullRequest": 159,
+  "candidate": {
+    "sha": "30a435cfb66c30dc2dd1b160ce215c0a4294a998",
+    "tree": "4c594275a20729eddf6c11e01ad1b6d9f108d744"
+  },
+  "actualCheckout": {
+    "sha": "5dbfdcaa55d386e5d111d70128a266f237f27983",
+    "tree": "4c594275a20729eddf6c11e01ad1b6d9f108d744",
+    "parents": [
+      "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+      "30a435cfb66c30dc2dd1b160ce215c0a4294a998"
+    ]
+  },
+  "runs": {
+    "flight": {
+      "id": 47493256550,
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    "endurance": {
+      "id": 47493256500,
+      "attempt": 1,
+      "conclusion": "success"
+    }
+  },
+  "actualWorkflowTokenProbes": [
+    {
+      "workflow": "flight",
+      "artifact": 15921203440,
+      "artifactSHA256": "425c7833178de488e73dac3198834237da3c72d0212289feeedf5cc6e7531bed",
+      "mode": "workflow-token",
+      "workflowTokenQualified": true,
+      "configuredApprovalCount": 0,
+      "preservedEvidenceEvaluationAuthorized": false,
+      "manualExecutionAuthorized": false,
+      "policyDigest": "d1d03bfd09968f5a81a3e124aed53ee897b09f60dfa314ec51bff14aef1b1733",
+      "unavailableEndpoints": [
+        {
+          "path": "repos/QSOLKCB/VANILLAJS/branches/main/protection",
+          "status": "INACCESSIBLE",
+          "httpStatus": 403,
+          "reason": "GitHub 403 repos/QSOLKCB/VANILLAJS/branches/main/protection"
+        }
+      ],
+      "trustLimitations": [
+        "Current policy observation does not establish historical enforcement.",
+        "Owner-controlled provenance is not independent human review; historical admission requires its own exact pinned decision.",
+        "Workflow-token ruleset responses do not expose bypass actors; no empty-bypass claim is made."
+      ]
+    },
+    {
+      "workflow": "endurance",
+      "artifact": 15921227304,
+      "artifactSHA256": "e712ecc59e285d6ecf6df79467d5d6d385f6b73c9023687b7aa108087d596a6e",
+      "mode": "workflow-token",
+      "workflowTokenQualified": true,
+      "configuredApprovalCount": 0,
+      "preservedEvidenceEvaluationAuthorized": false,
+      "manualExecutionAuthorized": false,
+      "policyDigest": "d1d03bfd09968f5a81a3e124aed53ee897b09f60dfa314ec51bff14aef1b1733",
+      "unavailableEndpoints": [
+        {
+          "path": "repos/QSOLKCB/VANILLAJS/branches/main/protection",
+          "status": "INACCESSIBLE",
+          "httpStatus": 403,
+          "reason": "GitHub 403 repos/QSOLKCB/VANILLAJS/branches/main/protection"
+        }
+      ],
+      "trustLimitations": [
+        "Current policy observation does not establish historical enforcement.",
+        "Owner-controlled provenance is not independent human review; historical admission requires its own exact pinned decision.",
+        "Workflow-token ruleset responses do not expose bypass actors; no empty-bypass claim is made."
+      ]
+    }
+  ],
+  "flight": {
+    "status": "REUSED",
+    "suites": 7,
+    "originalChecks": 52,
+    "newChecks": 0,
+    "newCycles": 0,
+    "currentActiveUnitTests": {
+      "executed": 1630,
+      "passed": 1630,
+      "failed": 0,
+      "runtime": "Node compatibility inventory; Bun migration not claimed"
+    },
+    "packageFiles": 1107,
+    "packageManifestSHA256": "2237c78ae9fe73df2f352c20341543acae2f7a75900c76ffe70d31783243d998",
+    "newCheckReports": 0,
+    "newExecutionReceipts": 0
+  },
+  "endurance": {
+    "status": "REUSED",
+    "groups": [
+      {
+        "group": "racing",
+        "artifact": 15921452046,
+        "artifactSHA256": "871e838a094de6da7a47768de47732b87c4b15581a89a85c387c745b01174a43",
+        "status": "REUSED",
+        "newCycles": 0,
+        "labs": [
+          "horizon",
+          "racing"
+        ],
+        "originalIterationsPerLab": 1000,
+        "originalProducer": {
+          "run": "45392966405",
+          "attempt": "1",
+          "sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+          "ref": "refs/heads/main",
+          "event": "push"
+        },
+        "originalProducerTree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+        "performance": "ARCHIVAL; no current timing, screenshot or current-platform PASS claim"
+      },
+      {
+        "group": "combat",
+        "artifact": 15921466996,
+        "artifactSHA256": "17d76be3e05cd61a24ef252d68e56b942d31cde24845ce3c0d1fed89b5152042",
+        "status": "REUSED",
+        "newCycles": 0,
+        "labs": [
+          "block-arena",
+          "weapon-feel"
+        ],
+        "originalIterationsPerLab": 1000,
+        "originalProducer": {
+          "run": "45392966405",
+          "attempt": "1",
+          "sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+          "ref": "refs/heads/main",
+          "event": "push"
+        },
+        "originalProducerTree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+        "performance": "ARCHIVAL; no current timing, screenshot or current-platform PASS claim"
+      },
+      {
+        "group": "creator",
+        "artifact": 15921910745,
+        "artifactSHA256": "23b7ba3a6fcffd3618d74215c85b0998ee77920554fb2525d4d50a17ee60d92f",
+        "status": "REUSED",
+        "newCycles": 0,
+        "labs": [
+          "sprite-foundry",
+          "game-maker"
+        ],
+        "originalIterationsPerLab": 1000,
+        "originalProducer": {
+          "run": "45392966405",
+          "attempt": "1",
+          "sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+          "ref": "refs/heads/main",
+          "event": "push"
+        },
+        "originalProducerTree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+        "performance": "ARCHIVAL; no current timing, screenshot or current-platform PASS claim"
+      },
+      {
+        "group": "visual",
+        "artifact": 15921677154,
+        "artifactSHA256": "872c7902c03982c0984a3a1411878075a47b303aa48aaf0de854acf77e6d8a72",
+        "status": "REUSED",
+        "newCycles": 0,
+        "labs": [
+          "narrative-foundry",
+          "demoscene"
+        ],
+        "originalIterationsPerLab": 1000,
+        "originalProducer": {
+          "run": "45392966405",
+          "attempt": "1",
+          "sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+          "ref": "refs/heads/main",
+          "event": "push"
+        },
+        "originalProducerTree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+        "performance": "ARCHIVAL; no current timing, screenshot or current-platform PASS claim"
+      }
+    ],
+    "labs": 8,
+    "newCycles": 0,
+    "newExecutionReceipts": 0
+  },
+  "observedSkippedProvisioning": {
+    "flight": [
+      {
+        "job": "prepare",
+        "step": "Run ./.github/actions/flight-tooling",
+        "conclusion": "skipped"
+      }
+    ],
+    "endurance": [
+      {
+        "job": "1000 cycles / visual labs",
+        "step": "Configure isolated pinned Chromium",
+        "conclusion": "skipped"
+      },
+      {
+        "job": "1000 cycles / visual labs",
+        "step": "Restore existing pinned headless browser cache",
+        "conclusion": "skipped"
+      },
+      {
+        "job": "1000 cycles / visual labs",
+        "step": "Install Playwright 1.64.0 outside repo on cache miss (no apt)",
+        "conclusion": "skipped"
+      },
+      {
+        "job": "1000 cycles / visual labs",
+        "step": "Prove the exact pinned Playwright / Chromium shell launches",
+        "conclusion": "skipped"
+      },
+      {
+        "job": "1000 cycles / visual labs",
+        "step": "Reuse exact main evidence or run 1000 browser cycles per lab",
+        "conclusion": "skipped"
+      },
+      {
+        "job": "1000 cycles / racing labs",
+        "step": "Configure isolated pinned Chromium",
+        "conclusion": "skipped"
+      },
+      {
+        "job": "1000 cycles / racing labs",
+        "step": "Restore existing pinned headless browser cache",
+        "conclusion": "skipped"
+      },
+      {
+        "job": "1000 cycles / racing labs",
+        "step": "Install Playwright 1.64.0 outside repo on cache miss (no apt)",
+        "conclusion": "skipped"
+      },
+      {
+        "job": "1000 cycles / racing labs",
+        "step": "Prove the exact pinned Playwright / Chromium shell launches",
+        "conclusion": "skipped"
+      },
+      {
+        "job": "1000 cycles / racing labs",
+        "step": "Reuse exact main evidence or run 1000 browser cycles per lab",
+        "conclusion": "skipped"
+      },
+      {
+        "job": "1000 cycles / creator labs",
+        "step": "Configure isolated pinned Chromium",
+        "conclusion": "skipped"
+      },
+      {
+        "job": "1000 cycles / creator labs",
+        "step": "Restore existing pinned headless browser cache",
+        "conclusion": "skipped"
+      },
+      {
+        "job": "1000 cycles / creator labs",
+        "step": "Install Playwright 1.64.0 outside repo on cache miss (no apt)",
+        "conclusion": "skipped"
+      },
+      {
+        "job": "1000 cycles / creator labs",
+        "step": "Prove the exact pinned Playwright / Chromium shell launches",
+        "conclusion": "skipped"
+      },
+      {
+        "job": "1000 cycles / creator labs",
+        "step": "Reuse exact main evidence or run 1000 browser cycles per lab",
+        "conclusion": "skipped"
+      },
+      {
+        "job": "1000 cycles / combat labs",
+        "step": "Configure isolated pinned Chromium",
+        "conclusion": "skipped"
+      },
+      {
+        "job": "1000 cycles / combat labs",
+        "step": "Restore existing pinned headless browser cache",
+        "conclusion": "skipped"
+      },
+      {
+        "job": "1000 cycles / combat labs",
+        "step": "Install Playwright 1.64.0 outside repo on cache miss (no apt)",
+        "conclusion": "skipped"
+      },
+      {
+        "job": "1000 cycles / combat labs",
+        "step": "Prove the exact pinned Playwright / Chromium shell launches",
+        "conclusion": "skipped"
+      },
+      {
+        "job": "1000 cycles / combat labs",
+        "step": "Reuse exact main evidence or run 1000 browser cycles per lab",
+        "conclusion": "skipped"
+      }
+    ]
+  },
+  "limitations": [
+    "Original browser evidence remains attributed to its original execution and runtime; no current browser or GPU performance is claimed.",
+    "Actual Actions token qualification is established by the preserved probe artifacts, distinct from earlier local-credential checks.",
+    "The preserved-copy-only fallback branch was not exercised: both live workflow probes fully qualified.",
+    "This observation covers Flight and Endurance only; standalone workflow outcomes are collected separately."
+  ]
+}

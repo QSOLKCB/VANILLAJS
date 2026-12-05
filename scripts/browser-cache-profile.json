@@ -111,7 +111,12 @@
     "scripts/browser-shards.mjs",
     ".github/actions/flight-inputs/action.yml",
     ".github/actions/flight-tooling/action.yml",
-    "tests/browser-shards.test.js"
+    "tests/browser-shards.test.js",
+    "scripts/ci-execution-scope.mjs",
+    "scripts/browser-producer-review.mjs",
+    "scripts/browser-owner-admission.mjs",
+    "scripts/read-flight-owner-archive.py",
+    "scripts/owner-evidence-admissions.json"
   ],
   "auditedHarnesses": {
     "scripts/browser-tutorial.js": "c57104e045f7e84b49e396084659d01a36ea78567424a5d73d081a7976309173",
@@ -124,7 +129,7 @@
     "scripts/browser-pursuit.js": "59ba490ce9166bfae96576956d20e7bcbcb71002ddabc26eec598bbe5260db5e",
     "scripts/pursuit-upgrade-check.mjs": "970f53fd35c8424abf9cb54b71bfdd57685844a7779a2a9a589198278718456f",
     "scripts/browser-football.js": "93960ace45c37af6f96a6d63bcf785650be6b8d4ec9539f4a3d07ef8804a5bdf",
-    "scripts/browser-subhunt.js": "4cd4e1fa3f67236d185fb87fc09c9be2f9bb95fdd28c6dfbbbc5256ffcfbae4b",
+    "scripts/browser-subhunt.js": "47c55c6c76eb4bc07fbb1f94569e45e8393ba363c07beedcb27822f7382c267f",
     "scripts/browser-soundtrack.js": "f6a3f7cbd331cd4300be5f7dbb756b4b2a05c4b1b32f301ba15fa6b89f3a24c2",
     "scripts/browser-optional-labs.js": "97ba478227378c8c4d0652c6eb9bb523f8a33ea680cc58e3068c19b7d2697ca0",
     "scripts/browser-donor-labs.js": "f2d09b5be5082df40beefb18ca03ba88c83d28afdb35fcb7909cd05602145665",
@@ -133,7 +138,7 @@
     "scripts/browser-machine.js": "ca3fcb175f0c41525226fc45f920724354cdef428d92ee5d422cf697fc12a106",
     "scripts/browser-omi.js": "cf2042c1eea7b273908cf19c37783b630d58d1483f3d5b5343534d9ab23ec9fd",
     "scripts/omi-oracle.js": "c18dbd54d18295d03ec4681885d6e165feee4b8ef8136b935e4c425cbce1928c",
-    "scripts/browser-demoscene.js": "cd012aacbdb71df29c12a13d9766e22294d210706a39c41a5cef95b6d0f631b9",
+    "scripts/browser-demoscene.js": "40709dd67e0c91fdbabb902180df9eabef7444040b36bb27b9d7edac14cfe46a",
     "scripts/editor-startup-check.mjs": "0d52da51d68b0ef6dca5f5258f1f248ff6c826139e4f3b752be039b501253a36",
     "scripts/demoscene-upgrade-check.mjs": "c86f63584ceab1867e8a0c4ab1b162da4729c8f8792f361e4a84de9fe8fe5f09",
     "scripts/demoscene-package.mjs": "dfb305399080e70c059727fb088849dc1c68a2ca26788d7ca067d75b0f8ed5c3",
@@ -143,7 +148,7 @@
     "scripts/fps-upgrade-check.mjs": "829d6408944ac25d03db13ff8b17c6eb9e6e28b9ca635c3b5f88a874e529473b",
     "scripts/browser-arcade-combat.js": "14cdca2f7861f7c3f679da0e018e71732a9c6c075c6d39f15419a1f0c0003da6",
     "scripts/arcade-upgrade-check.mjs": "15f891011d95a20e31bea3a798c9de9bef141ac482d1fae964b2d77dbd5f2a28",
-    "scripts/browser-voidward.js": "9559487074cb862f3445d87eb91e46e5a762649208680ebb187b12995e950cfd",
+    "scripts/browser-voidward.js": "a96f63b6a5ef8407dc668fe84c2f9e0a35e7bd098f4d132e6ec699901fcdbe60",
     "tests/voidward-save-fixtures.js": "d79c082ebfe196a5e6d1b73d59f8fec8c44113f57b8005296928d24f7e57b4a7",
     "scripts/browser-4x.js": "267596c99dfa5f7c2f82bff1533848900f923824ec92e42e17ae6e3fefba312a",
     "scripts/browser-2d.js": "e63c4e84fc8f360fff5af349daceed6b44946d0fa697d6122aed69937eca423b",
@@ -168,12 +173,12 @@
     "scripts/browser-narrative.js": "7d227c83a8c9ee9fa04ce3d90a7689c7b55280ee5f60453d7644c66ed60f7678",
     "scripts/browser-scene-composition.js": "46953c11642b5859fde0c83aadc23911f72e70cefa114beab64c2d533a2503fd",
     "scripts/browser-game-maker.js": "ebe852066e959ede9f43f22f78fad4bcca85df4aa35b09e9c0cae3c747afa5e8",
-    "scripts/browser-game-maker-api.js": "aa83bdc9d6c3d3d54ac1be56a9cb0af8f1e07d1e122acc06e0152b12b6e32386",
+    "scripts/browser-game-maker-api.js": "e5a0cee5a4ecb79cc65f53b7086acc7ed47153859b811e06ceb462d7a4a3a2dd",
     "scripts/game-maker-runtime.mjs": "e3f7b3e4413df3ce7e288b522eba91d3c6e96c882aa35ef971718557b98871ad",
     "scripts/browser-render-lit.js": "d4292d9946ab8c10f7c296e577e69cdd4f09f991ae90ccf9fd39ebca4fcbe61f",
     "scripts/browser-horizon.js": "81d1457f61fc7352c630c760cae4f6268b533f2762274104318428f59ce926d9",
-    "scripts/browser-horizon-drive.js": "5468250e5abd699b490ac5897f87673aa1d8aa6c4ec0bc6c84ea1443ff5ff030",
-    "scripts/browser-horizon-race.js": "dd0cf0018cbbb6df4884dbf5843642cc283b6fa81abadb1853717ffa804bfdc3",
+    "scripts/browser-horizon-drive.js": "9dc1a0b37b506f3b734f02629c7bf20a2b5916c508bf429caef352675351740f",
+    "scripts/browser-horizon-race.js": "60db0792dbab49a30d9901b498cf5dd275adafa958aab2496e220c46dc58fe15",
     "scripts/browser-horizon-export.js": "50a106446a0abd31ae2dc0a4ca39f32c13a20160bbc7604440b26545c7c0e093",
     "scripts/browser-home.js": "ec19098bebd6e443c15b8bdcaf3d7665db6a70a7f6ef67945eed1d6b02f8ce54",
     "scripts/browser-dreamline.js": "3eba28e6df754cfc05401c854782bf29d60d8bc3d9acd8a25f147a43abc30e60"
@@ -308,7 +313,7 @@
     "demos/demoscene-lab/world.js": "cc91f03ae03ff22848bc937790c3897c2c9dccdab66d8e2177fd2ccba95043b2",
     "demos/editor/4x-panel.js": "263645cdb5c3f7c551c9244338a8a96ced1439bd269788a57cd0ef17c4586b12",
     "demos/editor/4x-workflow.js": "2b18178cd2f5edd36cc807ea67aaabf2ebeb9cf313f6c1f69aad7a24bed9aea7",
-    "demos/editor/app.js": "b844764e4bd426b5de9ad2ed614eaf4209ccc0810b9b3e27e332e09f66dd260d",
+    "demos/editor/app.js": "437817eaa0f6331faf4658b0df05c08a64c4446edf5b66033534c0469bd53891",
     "demos/editor/asset-foundry.js": "0e027213bfcc67574e29b9d1845eaedaaa287f98dbbb58dc6bd8e9d8d92e7293",
     "demos/editor/authoring-math.js": "391556f69e812482268ab47fdbe6011252e5241f8bc18f6ba1537d2dc8c03483",
     "demos/editor/components.js": "06909dee76b29c0fd64cbb894306ebacf2dbe18c871acde8cad84448c5e8f6f1",
@@ -369,11 +374,11 @@
     "demos/pursuit-lab/runtime-69bd2d40e0774b129f5528b94f6069a53f262f444275da5002631d2b63212309/modules/time/index.js": "de94c0bc04e6a269504c5742455ce114f824c2c0d9d59a2fd94555df5d9bb4a2",
     "demos/quantum-game-lab/app.js": "1af630ce0d1ab2aed9b1f54ce63358c89e116328ac3ca9fa3da779948e433714",
     "demos/quantum-game-lab/experiment.js": "ef22a4c6390edd9c203647a727ffa40fa92c0853bd08aac668fcec804c507a47",
-    "demos/racing-lab/app.js": "2e4ac96261b1e39ccba8d332d5927ca3736f9a3ca88d8805ca569d693aff1d15",
+    "demos/racing-lab/app.js": "6d3605641a84307e4418e7a3c08ea253e9f2d486a9546379c221603d826f3bd5",
     "demos/racing-lab/geometry.js": "4c92c210b34624d336861c157bcaf1641a94597234705a1414e6408a49cbd2a1",
     "demos/racing-lab/track-editor.js": "033b344a41158c298a8338e2d4dbd8b8652e2f52bb5da6ea2e5757327b652f9f",
     "demos/racing-lab/track.js": "e81fdb79e3378273c1623daea58fbfb538d6d9da71a8a214ec4bf2eaa1c765f2",
-    "demos/racing-lab/world.js": "b1c483d46eb3ff1f60dc44e99e9121d8b209a85eb314eecdc5d87dc8fa2ba259",
+    "demos/racing-lab/world.js": "d1294f343b6a939230831732b43331a6b3262724b15e86db18c12bd8ea979e75",
     "demos/rts-lab/app.js": "768c9f97629b0df69f34b9ed68308afec527ba72bec7097158293d059409038c",
     "demos/rts-lab/flow-worlds.js": "d5ba9f2181cd8ba1d9236679b3f0b747f9674bedc3386f94c4530e0e910350ef",
     "demos/rts-lab/traffic.js": "da4c065c1a24e3135f1b802de21182e419b0764798ed48b471c09805ce43bc00",
@@ -531,7 +536,7 @@
     "demos/game-maker-lab/export.js": "6d93eca0c8198f36af981fb7d67e0e134ade0a3ef133bb3c1bc8a4cfa12bb0b5",
     "demos/game-maker-lab/game.js": "f8dac11c3903d90cfe51c0002ceb6cb5ecfe10a0023db862163992fd5b542827",
     "demos/game-maker-lab/player.js": "52a8acd71d30d0664b006180c0722267059df9e4822c1ac22544aff5904f80e0",
-    "demos/game-maker-lab/portable-runtime.js": "a2b4c57c86df202a9f041d2b2ecdc7d1e6b63fe677514fdcd15f1a91c1fc5c3b",
+    "demos/game-maker-lab/portable-runtime.js": "9d03ac3c9c7535851cd23eb7834e639b9c7d228edd9803a05722e9e627e375e7",
     "demos/game-maker-lab/portable.js": "29e489a336a56ab0f996b5a82765a16b861f445d5550495fb9335ddc2dbf3384",
     "demos/game-maker-lab/start.js": "b6ed9deb9344498b86a1e1f0aad273720e9d4943e4ac6e50d9e62cd529437b38",
     "demos/game-maker-lab/starter.js": "7a2fbae57726aacfb356f8eb376e30c9fa8599787c1eaf0fabfd9d8bcdd03c6c",
@@ -575,7 +580,7 @@
     "demos/horizon-lab/race-model.js": "643021efe9879910f010e227998a50f66eeafa3cddfcc74f537faba43b5729bd",
     "demos/horizon-lab/race-player.js": "fc3179cd2af0b13184467c287481e636b4ef73eaf3499da7e8debe60dd90102d",
     "demos/horizon-lab/race-project.js": "cadb20c8c77b1747f1cc29633f113027ceb6625bb6f6bf0bdd74d61f9fa3b26c",
-    "demos/horizon-lab/race-runtime.js": "9d0f68ead580df924548f79e07c91ef2de2d7e25e1302db171e481a84bb09499",
+    "demos/horizon-lab/race-runtime.js": "e554d0f44503a2e8d5de72ae9b2922445b9ba1b4f2e782d44e6d3155de2bbf99",
     "demos/horizon-lab/race-shell.js": "2fbf9aef70f7fc5fd5b7ba540fb72a31f78fdf42fe1052898d4c8b3f6cfa3a59",
     "demos/horizon-lab/race-start.js": "30f8cbd27a368d524867100d7c2d8e10181c5fd0765ca1dc84ab169bb45f0335",
     "demos/horizon-lab/race-view.js": "e2a4d2a54ce6e56d26025f7cd7affa5ab0859c2b169976c729b950475fbcd219",
@@ -707,7 +712,7 @@
     "demos/horizon-lab/race-contact.js": "f8c3ecfa3aadaf54c754c7e89462e0a791387bf72cd01b6adc1891966a74a75f",
     "demos/horizon-lab/race-visibility.js": "bef81ba881613286927547ba3a73b70f5bc7d2322948ba7082b8a6700ce86148",
     "demos/horizon-lab/race-road-details.js": "8b5a54a09c9e0cdf0c5163861b921b91fdcdfd2007ae0e1b2ec30dcc01b296ee",
-    "demos/horizon-lab/race-file.js": "5a9e6b4158d978a379fd55dfabdd11288a55e747d9d212590189ce73e57a6ead",
+    "demos/horizon-lab/race-file.js": "476560ecac64a4d0736f59cb908a99b753a17e1b4751229fc946c0b7e80841fb",
     "demos/horizon-lab/race-file-source.js": "2a1e8a35606f85b6e61a796cf7df6b89017dd8ce8f57a2ca20e7f95ecec26350",
     "demos/horizon-lab/race-launch.js": "b60bc6545af935d5ff8d8393c73d57263114ebdf5cb38a1639538bdee7c1ceab",
     "demos/horizon-lab/runtime-291a5c3f2ea2268aaf1f8295693cb189c81b9fb320ac5f97650101b8d8e706c4/api/package/zip.js": "4c0c3ec13a1c4b628198c1001ecfbbd9825216d13f6aba7ff8fa52d6077589f3",
@@ -745,7 +750,56 @@
     "demos/horizon-lab/runtime-291a5c3f2ea2268aaf1f8295693cb189c81b9fb320ac5f97650101b8d8e706c4/modules/terrain/index.js": "500756acf093f44e2e6c7e993a4b8f3f6f720abaf32db99fe0189d9b65fdc186",
     "demos/horizon-lab/runtime-291a5c3f2ea2268aaf1f8295693cb189c81b9fb320ac5f97650101b8d8e706c4/modules/time/index.js": "de94c0bc04e6a269504c5742455ce114f824c2c0d9d59a2fd94555df5d9bb4a2",
     "demos/horizon-lab/runtime-291a5c3f2ea2268aaf1f8295693cb189c81b9fb320ac5f97650101b8d8e706c4/modules/vehicle-audio/index.js": "fae1d9d8a9c68cffc02deb5233baf66e8ce94085d813c6e71111f8c456e0b283",
-    "demos/horizon-lab/runtime-291a5c3f2ea2268aaf1f8295693cb189c81b9fb320ac5f97650101b8d8e706c4/modules/vehicle3d/index.js": "60e0bc1e11d44773af302ab8e76e8076aacd7b324461d2ea1f08ea86297797ad"
+    "demos/horizon-lab/runtime-291a5c3f2ea2268aaf1f8295693cb189c81b9fb320ac5f97650101b8d8e706c4/modules/vehicle3d/index.js": "60e0bc1e11d44773af302ab8e76e8076aacd7b324461d2ea1f08ea86297797ad",
+    "api/replay/peer.js": "44f6e892b25432aad183303d4561c3951cd6bd603326b37a0d38d1546b6e9ac6",
+    "api/replay/wire.js": "f49ca84a4af80b376faf3d719fbd45fae93edf3a225249a42916101c7143c33c",
+    "demos/blit-lab/main.js": "62e8559be9cea2a6a3ba4c6cb8d44a81389504711574a7bb4709e11ceb18887a",
+    "demos/chip-audio-lab/start.js": "bb4c75210607ff8bcb4c16eb1c38d79a5eb9803d3ab1e99052984c9c550b1ff7",
+    "demos/cockpit-physics-lab/app.js": "e5cfa9d8f01c464e46768fe61ba2bef7fe977c6c221d5ef5e49df008d4faf492",
+    "demos/cockpit-physics-lab/missiles.js": "7334a3a88fda8aefaad13d2d18ca97b8e09ee10fe710fcd34888fe5ad72b4afe",
+    "demos/copper-lab/main.js": "29023d2318ded51a7d4935395932b7fcce390696484473ffe93d436ac38f7acc",
+    "demos/creator-interop-lab/app.js": "d647b115fb0a8de73d9662a82dd7cfbb44d8756b0719a768eda8aacca3d56a8b",
+    "demos/dreamline/app.js": "3183eb95d28a5b16fedb14c3751e5160a0289b44fa6a7b5cb3003f9b49bd0264",
+    "demos/dreamline/film.js": "c12ab6077a59114a8877c2bb5d2950137694fa61bb8eba447e55c9c043222047",
+    "demos/dreamline/geometry.js": "6331ceb10b7dec8d4ef6fa53007fc32e6cf443cca902375bc3fe03c2961ee477",
+    "demos/dreamline/horizon.js": "ec6373fb65d1c9e56220458ac52a52379fa48c6e1c28baaa85f1f48c9f38b490",
+    "demos/dreamline/music.js": "475f65709e127b2506414cc6ce8663f080564138d1e362193309c01b7ae198a0",
+    "demos/dreamline/production.js": "97b624f350cf0674188b33ab3faef66cfa067158f16fe31a8fddd9d4e98e9959",
+    "demos/dreamline/raster.js": "3331971e322ae60594f818561ae7e5b7b80b7bdeb9be66238e3bb57ebb637950",
+    "demos/dreamline/transport.js": "a9322a25b6de88a1be7deab3a5784e5480f75f15bab8c6904b289a6aa990eb20",
+    "demos/editor/cad-profile-workshop.js": "82b9fcdbab6e58e230c57d17a431aef226bee356a57076a416a26f20a1602649",
+    "demos/editor/geometry-forge.js": "04f9c33607fcdd410b20717452cb69395ba7789088f341740be2f360da8f9497",
+    "demos/material-lab/app.js": "d6b0eb5391c7cd01480e133396d865ab49a092c40dc1fe3e0744836ce6727657",
+    "demos/material-lab/chambers.js": "7fba8409c71311212e4b4628fd1589d8743bb9a03d7528931cf70989f4091a91",
+    "demos/material-lab/view.js": "1e7721ba4d86abe3909a280872656d3078434934a0ef6347b39ef06923b91987",
+    "demos/projection25d-lab/start.js": "f685cf8469b28e2eb28958898a9ea8b32786cddc8f6512ec5985ad0852a30bfc",
+    "demos/racing-lab/run.js": "e07201b223c7baa16ffbb9217fdf9bdc2609d1e79350fa93744fd82170d8637d",
+    "demos/replay-audit-lab/app.js": "d76fa5c6d86ed23a7007da68dc4948ff73e8c56ad18da00dd5c003c1509582af",
+    "demos/replay-audit-lab/scenarios.js": "c635f2a4d83c7e030c2188b41b7edd6852cc4ec2fa63addbc5cf8ed352e9c456",
+    "demos/replay-link-lab/app.js": "c07568f11518a75f2138c73a465542b76d5e8f2b170213fbefcac145f049878b",
+    "demos/sensing-lab/app.js": "b423eed2bd14d0ee9fc1c6fdd578bd93406853350e4b90c45e3ff940ced0b1aa",
+    "demos/sensing-lab/mission.js": "076d70ec613111ad3aae54371588ecc7a1af5cea2a4565d949a2752e5ef79a82",
+    "demos/tactics-lab/app.js": "5e0e31edbc6335a847bba71c73c7776f9b40f551889996cf13df3c24e6f3a52f",
+    "demos/tactics-lab/scenario.js": "6ed5db9a1822037f916edfe457ff440af2cd914dc69a8cfd6cf24c70667d793b",
+    "demos/trajectory-lab/app.js": "77b529d53719ae4295b20d59bb4063ec9612d3d3bed3424553276d7e29f4e9e4",
+    "demos/world-vis-lab/app.js": "312b6c42866b1510331f7b22c7c04f4516b3e0ef0ffdf831fcd352b080913805",
+    "demos/world-vis-lab/world.js": "0a34b4165428028486433135a81eb3df9c9955a2a6d2f4de28e13de7f343d546",
+    "modules/airframe/index.js": "b89efaa15be033de2261fe8cb9285151b200113e9e9df7ce2ad39ce221bd81d9",
+    "modules/blit/index.js": "8d9b6f335af47022b318ee9643bbdc5641571ef384e2a499dfd5d8ebba7f71fd",
+    "modules/cad-geometry/index.js": "c6ebb1b365e1181ed868ee48a0b06d34521af13bb84d5b199ef45528a10fb919",
+    "modules/chip-audio/index.js": "7602c958dc91953e043cf11dd52c7b6e0274abba8e01841e6a30947be5ed6385",
+    "modules/cockpit-rig/index.js": "f82c9e39bb63ca924bedd11bc9b2407cccf6965ec2b83b506a560dc5149dfe50",
+    "modules/copper/index.js": "3a0986e6377f334c9042ef25603fb390ad35452af82ee1423016801465a08131",
+    "modules/creator-interop/index.js": "472abec525cb292a89fc3dad41f649ca039c6600b8f1fe78d06434bd4905bea8",
+    "modules/material-grid/index.js": "493fa9cedafcc476cb00f82a03fa69a9b0b909c7876bfea1c17b61394d14556d",
+    "modules/projection25d/index.js": "92ed66b8eb9e7a2d3159bfddbc5bed29a1a58ff506eca37982faa1bd1abcbd87",
+    "modules/replay-audit/index.js": "8f3fa6840d76c21d99f1f34ad6a7279acdef851175eec672ce777a2a415a9bda",
+    "modules/sensing/index.js": "4c239932e75e6f67e547a104735e1a3b6f72cfe6accd1f8891e1d901fb92aa81",
+    "modules/tactics/index.js": "28c24ea5bddd407f50ffbf335c18a7c3b80457d93d3517b79862a16fab50a438",
+    "modules/trajectory/index.js": "4473e04e6463dbf068c2e66b7841e7d938376df5e36be2f751c0b3ad58a5e202",
+    "modules/world-vis/index.js": "bcc25a4cda72b4743c0d5a9a741b2bc3428a66eb6d783ae059e7f6fceccb9cd5",
+    "modules/fx-pipe/index.js": "60b399acaf5a11978a2234d98aa6b081f1aaadf64b5e23b31a8da928ce9ffa29",
+    "modules/render-packing/index.js": "c42239a5be626feb53f11243dddaa034821daaa7ca667741495420dca8558733"
   },
   "opaqueHarness": {
     "scripts/browser-creator.js": {
@@ -788,7 +842,7 @@
       "reason": "Local upgrade server combines the bound historical audio fixture and worker template with current package bytes; browser fetch only compares same-origin cached source."
     },
     "scripts/browser-demoscene.js": {
-      "sha256": "cd012aacbdb71df29c12a13d9766e22294d210706a39c41a5cef95b6d0f631b9",
+      "sha256": "40709dd67e0c91fdbabb902180df9eabef7444040b36bb27b9d7edac14cfe46a",
       "roots": [],
       "reason": "The temporary local server serves a map built by the bound portable-demo exporter; requests reject external origins."
     },
@@ -832,7 +886,7 @@
       "reason": "Local upgrade server combines the bound historical audio fixture and worker template with current package bytes; browser fetch only compares same-origin cached source."
     },
     "scripts/browser-voidward.js": {
-      "sha256": "9559487074cb862f3445d87eb91e46e5a762649208680ebb187b12995e950cfd",
+      "sha256": "a96f63b6a5ef8407dc668fe84c2f9e0a35e7bd098f4d132e6ec699901fcdbe60",
       "roots": [
         "demos/4x-game-lab/voidward/js/render.js",
         "demos/4x-game-lab/voidward/js/core.js",
@@ -1079,7 +1133,7 @@
       "reason": "The source-owned five-lab map and explicit HORIZON entry table select the canonical race index, compatible race alias, driving and scenery pages. A loopback server combines the bound worker template with explicit SHA-256 synthetic old-cache fixtures; URL construction stays under /VANILLAJS/ and browser fetch reads cached source text only for equality assertions. No fetched bytes or imported project data become executable instructions."
     },
     "scripts/browser-game-maker-api.js": {
-      "sha256": "aa83bdc9d6c3d3d54ac1be56a9cb0af8f1e07d1e122acc06e0152b12b6e32386",
+      "sha256": "e5a0cee5a4ecb79cc65f53b7086acc7ed47153859b811e06ceb462d7a4a3a2dd",
       "roots": [
         "api/game-maker/index.js",
         "modules/sprite2d/index.js",
@@ -1133,7 +1187,7 @@
       "reason": "The loopback server serves only entries extracted from the actual UI-downloaded ZIP under fixed /creator/exports/sunward/. Every manifest member is hash checked, race data is strictly admitted and the generated runtime is source-checked. A deliberate project.json corruption tests worker installation rejection. Runtime data cannot select executable instructions or arbitrary URLs. Fresh disconnected file contexts load the source index and extracted UI ZIP from the filesystem and exercise camera, drive, pause, authoring and restart."
     },
     "scripts/browser-horizon-race.js": {
-      "sha256": "dd0cf0018cbbb6df4884dbf5843642cc283b6fa81abadb1853717ffa804bfdc3",
+      "sha256": "60db0792dbab49a30d9901b498cf5dd275adafa958aab2496e220c46dc58fe15",
       "roots": [
         "demos/horizon-lab/race-view.js",
         "demos/horizon-lab/race-project.js",
@@ -1821,5 +1875,79 @@
       ],
       "reason": "The two trusted entry templates supply the packaged native startup and optional worker on HTTP. File launch reads only the generated, source-checked sibling archive and installs its document-owned module URLs."
     }
+  },
+  "contracts": {
+    "modules/airframe/": [
+      "docs/COCKPIT_PHYSICS_001.md",
+      "tests/airframe.test.js"
+    ],
+    "modules/blit/": [
+      "docs/BLIT_001.md",
+      "tests/blit.test.js"
+    ],
+    "modules/cad-geometry/": [
+      "docs/CAD_001.md",
+      "docs/CAD_002.md",
+      "docs/CAD_003.md",
+      "tests/cad-geometry.test.js",
+      "tests/cad-profile.test.js",
+      "tests/cad-forge.test.js"
+    ],
+    "modules/chip-audio/": [
+      "docs/CHIP_AUDIO_API.md",
+      "tests/chip-audio.test.js"
+    ],
+    "modules/cockpit-rig/": [
+      "docs/COCKPIT_PHYSICS_001.md",
+      "tests/cockpit-rig.test.js"
+    ],
+    "modules/copper/": [
+      "docs/COPPER_001.md",
+      "tests/copper.test.js"
+    ],
+    "modules/creator-interop/": [
+      "docs/CREATOR_INTEROP_001.md",
+      "tests/creator-interop.test.js"
+    ],
+    "modules/material-grid/": [
+      "docs/MATERIAL_001.md",
+      "tests/material-grid.test.js"
+    ],
+    "modules/projection25d/": [
+      "docs/PROJECTION25D_API.md",
+      "tests/projection25d.test.js"
+    ],
+    "modules/replay-audit/": [
+      "docs/REPLAY_AUDIT_001.md",
+      "tests/replay-audit.test.js"
+    ],
+    "modules/sensing/": [
+      "docs/SENSING_API.md",
+      "tests/sensing.test.js"
+    ],
+    "modules/tactics/": [
+      "docs/TACTICS_API.md",
+      "tests/tactics.test.js"
+    ],
+    "modules/trajectory/": [
+      "docs/TRAJECTORY_001.md",
+      "tests/trajectory.test.js"
+    ],
+    "modules/world-vis/": [
+      "docs/WORLD_VIS_001.md",
+      "tests/world-vis.test.js"
+    ],
+    "api/replay/": [
+      "docs/REPLAY_TRANSPORT_001.md",
+      "tests/replay-transport.test.js"
+    ],
+    "modules/fx-pipe/": [
+      "docs/FX_PIPE_001.md",
+      "tests/fx-pipe.test.js"
+    ],
+    "modules/render-packing/": [
+      "docs/RENDER_PACKING_001.md",
+      "tests/render-packing.test.js"
+    ]
   }
 }

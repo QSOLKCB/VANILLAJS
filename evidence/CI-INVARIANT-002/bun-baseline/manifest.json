@@ -1,0 +1,159 @@
+{
+  "format": "vanillajs.third-dimension.bun-audit.v1",
+  "status": "NOT QUALIFIED",
+  "base": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+  "baseTree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+  "domain": "Exploratory original-suite execution using Bun node:test compatibility; current CI worktree changed concurrently; not native bun:test migration evidence. No browsers.",
+  "runtime": {
+    "name": "Bun",
+    "version": "1.4.5",
+    "revision": "a7733435cf40429e3b35c36072769df2052b80f1",
+    "engine": "JavaScriptCore",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "binarySHA256": "f05d28a3862f4b84395c7fa32480b835dd47482e80b7e7a49a115227f0c06083"
+  },
+  "counts": {
+    "files": 195,
+    "executedTests": 1444,
+    "passing": 1439,
+    "failed": 5,
+    "skipped": 0,
+    "staticRegistrationSites": 1403,
+    "staticAssertionSites": 7442,
+    "executedAssertionCount": null
+  },
+  "files": [
+    {
+      "path": "archive-qualified.log",
+      "sha256": "93fbb53549c3ff8dbcaf5d6a3fcf2393eb96b8badf99cdd0542b869e97eae981",
+      "bytes": 8310
+    },
+    {
+      "path": "archive-qualified.xml",
+      "sha256": "8598ccbe20dd497c013281a97e224932f4e8fb0e1c79d28f3f3c4b80ec02ac72",
+      "bytes": 16759
+    },
+    {
+      "path": "baseline-source-inventory.json",
+      "sha256": "7ce58fe269d7f67d60907ee022b6394d973170f33a368e482f7b0a82d7545d07",
+      "bytes": 50445
+    },
+    {
+      "path": "baseline.log",
+      "sha256": "a8b1f4ca19663a54eeb55edc05483d128633b732bbc17d74c510b1b0e8a2bdd2",
+      "bytes": 147742
+    },
+    {
+      "path": "baseline.xml",
+      "sha256": "66d3f8ba22dbcd913f4df840771620e086ed0691453f6c9b8b63dff14b581866",
+      "bytes": 311624
+    },
+    {
+      "path": "bun-scenic.json",
+      "sha256": "8b5707a2b876ab5f03fabcdaee327f5dc87632780aa58e43925034b237c9cd50",
+      "bytes": 579280
+    },
+    {
+      "path": "capsule-closure-attempt.log",
+      "sha256": "7d3b7028dc528cae64afa3de01e2ff8ef81f05438339afde48f85baa4e4ffcc0",
+      "bytes": 13103
+    },
+    {
+      "path": "capsule-closure-attempt.xml",
+      "sha256": "f13f46f0247e0529a309614426eae935b69452ef2535bb6be773ab8e52568544",
+      "bytes": 27674
+    },
+    {
+      "path": "capsule-final-attempt.log",
+      "sha256": "84dc15e3e68cb15f9897c571e4a2dbf156355ef75d178835bd6f342ae53ce388",
+      "bytes": 13576
+    },
+    {
+      "path": "capsule-final-attempt.xml",
+      "sha256": "0ba42d1f255572270382a2b4906aae1459155b392ef1332e26526424d55cbe16",
+      "bytes": 28908
+    },
+    {
+      "path": "explicit-discovery.log",
+      "sha256": "14232f30d18a4bbc3ca6084a42bd5ccb745f05c7e06a725d854d7b210ab9613a",
+      "bytes": 455
+    },
+    {
+      "path": "explicit-discovery.xml",
+      "sha256": "d4583ca6a3cb6581d105e525e18d4d60bfbeebdb31fa68d9d8b3d7a26c2c769c",
+      "bytes": 1062
+    },
+    {
+      "path": "filter-discovery.log",
+      "sha256": "fe8b8a1e0a42b9b5df8e83b2e40989969ad6cedd2016494379260c670037b26e",
+      "bytes": 867
+    },
+    {
+      "path": "filter-discovery.xml",
+      "sha256": "370f78a6617f1112d02d822b674fe73ac516ae39e27fe77e0b5cac8335f9d728",
+      "bytes": 2199
+    },
+    {
+      "path": "inventory.json",
+      "sha256": "f6326543e8f1ed0217792fba575b357e75168da3ad348237cf2735cbaf061d4e",
+      "bytes": 823028
+    },
+    {
+      "path": "live-admission.log",
+      "sha256": "93945f37f470e99a0a1244cd6208d7491be3f1cc0261699c16774f7ac6a4b5a2",
+      "bytes": 1871
+    },
+    {
+      "path": "node-scenic.json",
+      "sha256": "bf528e175af39810effa4052d879c5c2ed8a8d3fb06781ea2e2f059e83d062a4",
+      "bytes": 579278
+    },
+    {
+      "path": "pipe-qualified.log",
+      "sha256": "9a2879364b6e179e78d2396c8ddfa37f9e714e276b0b90d9acda0198507127df",
+      "bytes": 9786
+    },
+    {
+      "path": "pipe-qualified.xml",
+      "sha256": "7b3c60f41f91720c9cc3a57d9042127d5c0535ddba5574b13878d0dec83c24a9",
+      "bytes": 7363
+    },
+    {
+      "path": "scenic-comparison.json",
+      "sha256": "664a9a6c464859d0a9f2e4ec7a19da36eb0f1cfbde2c0343c652c2650bdb32e3",
+      "bytes": 1039
+    },
+    {
+      "path": "targeted.log",
+      "sha256": "e5d2004fc0eff922efb23a3d9ee4b0d1a18f3b96fbe373fa837b0dae612112d6",
+      "bytes": 10539
+    },
+    {
+      "path": "targeted.xml",
+      "sha256": "0638c0ae4b371d3875898dcc0cba7032d84220201ce055db82b6eca558a66e9b",
+      "bytes": 17749
+    }
+  ],
+  "liveToolingAdmission": {
+    "status": "REVIEW_CANDIDATE",
+    "independentApproval": false,
+    "originalPythonTestsPassed": 5,
+    "newPythonTestsPassed": 4,
+    "frozenManifestSHA256": "740f59c0c2b2a2e56ac4e0e514577a8dbfb48c556b9474a9dd6727302f8d081f",
+    "policySHA256": "c5b2cba2ce70c1e993e20d644b9f2bf19bf5c75e878d457b20e49abd3d8de513",
+    "verifierSHA256": "bde80d71e2f73598e9b061f0d94e6dec256df2a908651c5b6ede4b927d9611e6"
+  },
+  "discovery": {
+    "originalBaseline": "Exact explicit ./tests/*.test.js; all195 file names equal baseline root active test inventory",
+    "explicitPathControl": {
+      "tests": 4,
+      "files": 1
+    },
+    "barePathFilterControl": {
+      "tests": 8,
+      "files": 2,
+      "extra": "evidence/Q16-FORMAL-002/frozen-inputs/tests/integer-math.test.js"
+    },
+    "requiredInvocation": "bun test --timeout 120000 ./tests/*.test.js"
+  }
+}

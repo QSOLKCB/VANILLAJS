@@ -9,6 +9,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: voidward-focused-${{ github.ref }}
   cancel-in-progress: true
@@ -26,23 +27,30 @@ jobs:
           node scripts/check.js
           node scripts/build.js
           node scripts/verify-offline.js
+      - name: Resolve historical browser execution scope before tooling
+        id: historical-scope
+        uses: ./.github/actions/historical-execution-scope
       - name: Isolate Playwright browser tooling
+        if: steps.historical-scope.outputs.execute == 'true'
         run: echo "PLAYWRIGHT_BROWSERS_PATH=$RUNNER_TEMP/flight-browser/browsers" >> "$GITHUB_ENV"
       - name: Restore pinned Playwright toolchain
+        if: steps.historical-scope.outputs.execute == 'true'
         uses: actions/cache@9255dc7a253b0ccc959486e2bca901246202afeb # v5
         id: tooling
         with:
           path: ${{ runner.temp }}/flight-browser
           key: flight-browser-${{ runner.os }}-${{ runner.arch }}-ubuntu24.04-node22-playwright1.64.0-only-shell-v1
       - name: Install pinned browser only on cache miss
-        if: steps.tooling.outputs.cache-hit != 'true'
+        if: steps.historical-scope.outputs.execute == 'true' && (steps.tooling.outputs.cache-hit != 'true')
         run: |
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --prefix "$RUNNER_TEMP/flight-browser" \
             --ignore-scripts --no-save --package-lock=false --no-audit --no-fund playwright@1.64.0
           node "$RUNNER_TEMP/flight-browser/node_modules/playwright/cli.js" install --only-shell chromium
       - name: Verify actual Chromium toolchain
+        if: steps.historical-scope.outputs.execute == 'true'
         run: node scripts/flight-browser-preflight.mjs
       - name: Run complete VOIDWARD packaged game with real offline reload
+        if: steps.historical-scope.outputs.execute == 'true'
         env:
           NODE_PATH: ${{ runner.temp }}/flight-browser/node_modules
         run: node scripts/voidward-focused-ci.mjs

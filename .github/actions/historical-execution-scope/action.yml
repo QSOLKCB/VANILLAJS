@@ -1,0 +1,50 @@
+name: Historical browser evidence scope
+description: Qualify owner-admitted evidence before browser tooling; preserve explicit main execution.
+outputs:
+  execute:
+    description: Whether the caller must execute the original browser steps
+    value: ${{ steps.scope.outputs.execute }}
+  status:
+    description: REUSED, ARCHIVAL, or NOT RUN; never an executed browser PASS
+    value: ${{ steps.scope.outputs.status }}
+runs:
+  using: composite
+  steps:
+    - name: Read exact historical source objects for evidence comparison
+      if: github.event_name != 'workflow_dispatch'
+      shell: bash
+      run: |
+        set -euo pipefail
+        producer=3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff
+        if ! git cat-file -e "$producer^{commit}" 2>/dev/null; then
+          git fetch --no-tags --depth=1 origin "$producer"
+        fi
+        case "$GITHUB_WORKFLOW_REF" in
+          */blit-001.yml@*|*/copper-001.yml@*|*/fx-pipe-001.yml@*)
+            for producer in e1bbcab0e67ebd1739d7a306f0b3fc01850dda10 9d95d74b355ec17add32db0b55f0f71130f9c004; do
+              if ! git cat-file -e "$producer^{commit}" 2>/dev/null; then
+                git fetch --no-tags --depth=1 origin "$producer"
+              fi
+            done
+            ;;
+        esac
+    - name: Classify and qualify the exact browser obligation
+      id: scope
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
+      run: |
+        set -euo pipefail
+        workflow="${GITHUB_WORKFLOW_REF#QSOLKCB/VANILLAJS/.github/workflows/}"
+        workflow="${workflow%%@*}"
+        node scripts/ci-historical-workload.mjs --workflow "$workflow" --job "$GITHUB_JOB" \
+          --registry scripts/ci-owner-workload-admissions.json \
+          --out "$RUNNER_TEMP/historical-scope/$GITHUB_JOB.json"
+    - name: Preserve scope decisions without claiming browser execution
+      if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      with:
+        name: historical-scope-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/historical-scope/${{ github.job }}.json
+        if-no-files-found: warn
+        retention-days: 90

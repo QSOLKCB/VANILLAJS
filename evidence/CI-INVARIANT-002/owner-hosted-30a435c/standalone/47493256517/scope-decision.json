@@ -1,0 +1,15 @@
+{
+  "schema": "qsol.vanillajs.historical-workload-decision.v1",
+  "status": "NOT RUN",
+  "execute": false,
+  "reused": false,
+  "archival": false,
+  "required": false,
+  "scopeSatisfied": true,
+  "executed": false,
+  "cycles": 0,
+  "humanReview": false,
+  "reason": "Observational raw timings cannot be promoted to current performance or a functional-suite PASS.",
+  "workflow": ".github/workflows/fps-lab-chromium-benchmark.yml",
+  "job": "headless-fps-lab"
+}

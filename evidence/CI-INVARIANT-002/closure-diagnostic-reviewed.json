@@ -1,0 +1,36 @@
+{
+  "kind": "CI-INVARIANT-002 closure diagnostic",
+  "browserExecution": "NOT RUN",
+  "authority": "NOT QUALIFIED by this diagnostic",
+  "reusableBrowserEvidence": false,
+  "profiles": {
+    "home": {
+      "issues": [],
+      "runtimeMembers": 1107
+    },
+    "render": {
+      "issues": [],
+      "runtimeMembers": 1107
+    },
+    "play": {
+      "issues": [],
+      "runtimeMembers": 1107
+    },
+    "worlds": {
+      "issues": [],
+      "runtimeMembers": 1107
+    },
+    "research": {
+      "issues": [],
+      "runtimeMembers": 1107
+    },
+    "donor": {
+      "issues": [],
+      "runtimeMembers": 1107
+    },
+    "editor": {
+      "issues": [],
+      "runtimeMembers": 1107
+    }
+  }
+}

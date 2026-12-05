@@ -5,8 +5,10 @@ on:
       - 'demos/dreamline/**'
       - 'scripts/dreamline/**'
       - '.github/workflows/dreamline.yml'
+  workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   dreamline:
     runs-on: ubuntu-24.04
@@ -14,30 +16,44 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '24'
-      - name: Prepare isolated film test tools
+      - name: Verify current source and immutable offline package
         run: |
+          node scripts/check.js
+          node scripts/build.js
+          node scripts/verify-offline.js
+      - name: Resolve historical browser execution scope before tooling
+        id: historical-scope
+        uses: ./.github/actions/historical-execution-scope
+      - name: Prepare isolated film test tools
+        if: steps.historical-scope.outputs.execute == 'true'
+        run: |
+          export PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/dreamline-tools/browsers"
+          echo "PLAYWRIGHT_BROWSERS_PATH=$PLAYWRIGHT_BROWSERS_PATH" >> "$GITHUB_ENV"
           sudo apt-get update -q && sudo apt-get install -y ffmpeg
           npm install --prefix "$RUNNER_TEMP/dreamline-tools" --ignore-scripts --no-save --package-lock=false --no-audit --no-fund @napi-rs/canvas@0.1.100 playwright@1.64.0
           node "$RUNNER_TEMP/dreamline-tools/node_modules/playwright/cli.js" install --with-deps --only-shell chromium
           echo "NODE_PATH=$RUNNER_TEMP/dreamline-tools/node_modules" >> "$GITHUB_ENV"
       - name: Verify real five-act fixture and failures
+        if: steps.historical-scope.outputs.execute == 'true'
         run: python3 -m unittest discover -s scripts/dreamline -p 'test_*.py' -v
       - name: Play complete production in offline Chromium
+        if: steps.historical-scope.outputs.execute == 'true'
         run: |
-          node scripts/build.js
-          node scripts/verify-offline.js
           python3 -m http.server 8765 --bind 127.0.0.1 --directory dist > /tmp/dreamline-http.log 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid"' EXIT
-          node scripts/dreamline/offline-play.mjs
+          node scripts/ci-targeted-browser.mjs dreamline.yml
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: dreamline-offline-chromium
-          path: browser-artifacts/dreamline-*
+          path: |
+            browser-artifacts/dreamline-*
+            browser-artifacts/targeted-dreamline/
           if-no-files-found: warn

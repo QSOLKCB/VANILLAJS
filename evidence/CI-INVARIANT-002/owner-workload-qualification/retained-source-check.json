@@ -1,0 +1,89 @@
+{
+  "scope": "Retained original metadata adapter regression. Authority is injected as a test fixture; live workflow-token authority is NOT tested. No browser execution.",
+  "results": [
+    {
+      "workflow": ".github/workflows/cad-forge.yml",
+      "result": "SOURCE_AND_RETAINED_EVIDENCE_CHECK_PASSED",
+      "simulatedDecision": "REUSED",
+      "cycles": 0
+    },
+    {
+      "workflow": ".github/workflows/cad-lab.yml",
+      "result": "SOURCE_AND_RETAINED_EVIDENCE_CHECK_PASSED",
+      "simulatedDecision": "REUSED",
+      "cycles": 0
+    },
+    {
+      "workflow": ".github/workflows/cad-profile.yml",
+      "result": "SOURCE_AND_RETAINED_EVIDENCE_CHECK_PASSED",
+      "simulatedDecision": "REUSED",
+      "cycles": 0
+    },
+    {
+      "workflow": ".github/workflows/cockpit-lab.yml",
+      "result": "SOURCE_AND_RETAINED_EVIDENCE_CHECK_PASSED",
+      "simulatedDecision": "REUSED",
+      "cycles": 0
+    },
+    {
+      "workflow": ".github/workflows/creator-interop-001.yml",
+      "result": "SOURCE_AND_RETAINED_EVIDENCE_CHECK_PASSED",
+      "simulatedDecision": "REUSED",
+      "cycles": 0
+    },
+    {
+      "workflow": ".github/workflows/gc-profile-001.yml",
+      "result": "SOURCE_AND_RETAINED_EVIDENCE_CHECK_PASSED",
+      "simulatedDecision": "ARCHIVAL",
+      "cycles": 0
+    },
+    {
+      "workflow": ".github/workflows/horizon-frame-comparison.yml",
+      "result": "SOURCE_AND_RETAINED_EVIDENCE_CHECK_PASSED",
+      "simulatedDecision": "ARCHIVAL",
+      "cycles": 0
+    },
+    {
+      "workflow": ".github/workflows/material-001.yml",
+      "result": "SOURCE_AND_RETAINED_EVIDENCE_CHECK_PASSED",
+      "simulatedDecision": "REUSED",
+      "cycles": 0
+    },
+    {
+      "workflow": ".github/workflows/replay-audit-001.yml",
+      "result": "SOURCE_AND_RETAINED_EVIDENCE_CHECK_PASSED",
+      "simulatedDecision": "REUSED",
+      "cycles": 0
+    },
+    {
+      "workflow": ".github/workflows/replay-transport-001.yml",
+      "result": "SOURCE_AND_RETAINED_EVIDENCE_CHECK_PASSED",
+      "simulatedDecision": "REUSED",
+      "cycles": 0
+    },
+    {
+      "workflow": ".github/workflows/sensing-lab.yml",
+      "result": "SOURCE_AND_RETAINED_EVIDENCE_CHECK_PASSED",
+      "simulatedDecision": "REUSED",
+      "cycles": 0
+    },
+    {
+      "workflow": ".github/workflows/tactics-lab.yml",
+      "result": "SOURCE_AND_RETAINED_EVIDENCE_CHECK_PASSED",
+      "simulatedDecision": "REUSED",
+      "cycles": 0
+    },
+    {
+      "workflow": ".github/workflows/trajectory-001.yml",
+      "result": "SOURCE_AND_RETAINED_EVIDENCE_CHECK_PASSED",
+      "simulatedDecision": "REUSED",
+      "cycles": 0
+    },
+    {
+      "workflow": ".github/workflows/world-vis.yml",
+      "result": "SOURCE_AND_RETAINED_EVIDENCE_CHECK_PASSED",
+      "simulatedDecision": "REUSED",
+      "cycles": 0
+    }
+  ]
+}

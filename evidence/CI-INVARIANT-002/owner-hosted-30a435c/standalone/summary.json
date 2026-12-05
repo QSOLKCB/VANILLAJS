@@ -1,0 +1,875 @@
+{
+  "schema": "qsol.vanillajs.hosted-standalone-scope-audit.v1",
+  "observedAt": "2026-12-05T07:21:34.405194+00:00",
+  "head": "30a435cfb66c30dc2dd1b160ce215c0a4294a998",
+  "tree": "4c594275a20729eddf6c11e01ad1b6d9f108d744",
+  "observedRepository": "QSOLKCB/VANILLAJS",
+  "pr": 159,
+  "status": "EXECUTED",
+  "operation": "Read-only hosted run/job/log/artifact scope audit",
+  "counts": {
+    "REUSED": 16,
+    "ARCHIVAL": 2,
+    "NOT RUN": 1
+  },
+  "hostedJobsSuccessful": 19,
+  "historicalBrowserCycles": 0,
+  "sourceEdits": false,
+  "dispatches": 0,
+  "reruns": 0,
+  "scopeArtifactsDigestVerified": 19,
+  "rows": [
+    {
+      "workflow": ".github/workflows/fx-pipe-001.yml",
+      "run": 47493256389,
+      "url": "https://github.com/QSOLKCB/VANILLAJS/actions/runs/47493256389",
+      "job": 145590542283,
+      "jobName": "fx-pipe-001",
+      "conclusion": "success",
+      "disposition": "REUSED",
+      "required": true,
+      "scopeSatisfied": true,
+      "browserCycles": 0,
+      "scopeArtifact": {
+        "id": 15921073799,
+        "name": "historical-scope-fx-pipe-001-47493256389-1",
+        "sha256": "265759db78303d5453d8797106181d7fe112f2f651e9bbb4e37f0edda580c4ec",
+        "path": "evidence/CI-INVARIANT-002/owner-hosted-30a435c/standalone/47493256389/15921073799.zip"
+      },
+      "scopeDecisionSHA256": "d6f4d06b9c6ce744d2ba0c3da0118cb76571af7316ce55a7ad4a74554d8adbef",
+      "browserAndToolingSteps": [
+        {
+          "name": "Install isolated pinned browser test tooling on GitHub-hosted runner",
+          "number": 7,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Verify actual packaged WebGL1 draw pixels",
+          "number": 8,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Summarize scope-limited evidence",
+          "number": 9,
+          "conclusion": "skipped"
+        }
+      ],
+      "logSHA256": "24d59a2fcb212de69822d4b0fcc51bf2536a868d8965c4194b139fbbd6a2e8ac",
+      "reason": "Owner-admitted unchanged closed package subset and host inputs in the original execution domain"
+    },
+    {
+      "workflow": ".github/workflows/tactics-lab.yml",
+      "run": 47493256397,
+      "url": "https://github.com/QSOLKCB/VANILLAJS/actions/runs/47493256397",
+      "job": 145590542433,
+      "jobName": "browser",
+      "conclusion": "success",
+      "disposition": "REUSED",
+      "required": true,
+      "scopeSatisfied": true,
+      "browserCycles": 0,
+      "scopeArtifact": {
+        "id": 15921103725,
+        "name": "historical-scope-browser-47493256397-1",
+        "sha256": "e1b8ed9b095ee7670805af33828f1464bf14736a5e98e047d333f53e25714838",
+        "path": "evidence/CI-INVARIANT-002/owner-hosted-30a435c/standalone/47493256397/15921103725.zip"
+      },
+      "scopeDecisionSHA256": "ab6809a4f27f58f9c106a57b06839e93a4a12e7b9e84fdf5dedd9ab57855662f",
+      "browserAndToolingSteps": [
+        {
+          "name": "Use isolated pinned Playwright browser root",
+          "number": 7,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Restore shared pinned hosted browser tooling",
+          "number": 8,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Install isolated pinned Playwright only on cache miss",
+          "number": 9,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Verify exact hosted browser toolchain",
+          "number": 10,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Execute actual squad orders and verify real occlusion in Chromium",
+          "number": 11,
+          "conclusion": "skipped"
+        }
+      ],
+      "logSHA256": "af424175fa2fed511a074b9fb634c8d8b4340237387d93c5d32d93bbffb63b10",
+      "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain"
+    },
+    {
+      "workflow": ".github/workflows/copper-001.yml",
+      "run": 47493256414,
+      "url": "https://github.com/QSOLKCB/VANILLAJS/actions/runs/47493256414",
+      "job": 145590542410,
+      "jobName": "copper-001",
+      "conclusion": "success",
+      "disposition": "REUSED",
+      "required": true,
+      "scopeSatisfied": true,
+      "browserCycles": 0,
+      "scopeArtifact": {
+        "id": 15921147774,
+        "name": "historical-scope-copper-001-47493256414-1",
+        "sha256": "5687860d86082d1209cd046c7e5d3ee3e61b6a63824578a5bc4dd1e7c78a95ec",
+        "path": "evidence/CI-INVARIANT-002/owner-hosted-30a435c/standalone/47493256414/15921147774.zip"
+      },
+      "scopeDecisionSHA256": "95cecd49518cbc2d044eb6ee63b8758f2be7ac7966f7b2f286ea8e25bb2afe8a",
+      "browserAndToolingSteps": [
+        {
+          "name": "Install isolated pinned hosted Chromium",
+          "number": 7,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Browser palette/scroll bypass and reset pixels",
+          "number": 8,
+          "conclusion": "skipped"
+        }
+      ],
+      "logSHA256": "31d34f74b9b90e2ced9c383fea1732da56c8206b5051fc504b7478e2904be90a",
+      "reason": "Owner-admitted unchanged closed package subset and host inputs in the original execution domain"
+    },
+    {
+      "workflow": ".github/workflows/replay-transport-001.yml",
+      "run": 47493256435,
+      "url": "https://github.com/QSOLKCB/VANILLAJS/actions/runs/47493256435",
+      "job": 145590542476,
+      "jobName": "acceptance",
+      "conclusion": "success",
+      "disposition": "REUSED",
+      "required": true,
+      "scopeSatisfied": true,
+      "browserCycles": 0,
+      "scopeArtifact": {
+        "id": 15920983949,
+        "name": "historical-scope-acceptance-47493256435-1",
+        "sha256": "3e8bbe8e1f9e123575abebccd13435aee796562d65dbf4285deb8ca6601e59d2",
+        "path": "evidence/CI-INVARIANT-002/owner-hosted-30a435c/standalone/47493256435/15920983949.zip"
+      },
+      "scopeDecisionSHA256": "3fe075fe65182930c93abbcf651827c3ae1758093c0fe61f0f50e3877fc09ae7",
+      "browserAndToolingSteps": [
+        {
+          "name": "Set isolated pinned Playwright browser root",
+          "number": 6,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Restore pinned browser toolchain",
+          "number": 7,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Install isolated pinned Chromium only on cache miss",
+          "number": 8,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Verify pinned actual Chromium runtime",
+          "number": 9,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Exchange verified receipts between two native Chromium peers",
+          "number": 10,
+          "conclusion": "skipped"
+        }
+      ],
+      "logSHA256": "b800e8ca09187fb1c1b9b98d0e99a7dbec8746b225db2567189963baba321b53",
+      "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain"
+    },
+    {
+      "workflow": ".github/workflows/world-vis.yml",
+      "run": 47493256479,
+      "url": "https://github.com/QSOLKCB/VANILLAJS/actions/runs/47493256479",
+      "job": 145590542960,
+      "jobName": "browser",
+      "conclusion": "success",
+      "disposition": "REUSED",
+      "required": true,
+      "scopeSatisfied": true,
+      "browserCycles": 0,
+      "scopeArtifact": {
+        "id": 15921326843,
+        "name": "historical-scope-browser-47493256479-1",
+        "sha256": "e67a3c479153bb33b5a8c2c9fe2227f065397009a3dbebe1f0a9103727843258",
+        "path": "evidence/CI-INVARIANT-002/owner-hosted-30a435c/standalone/47493256479/15921326843.zip"
+      },
+      "scopeDecisionSHA256": "044fb37090c81e12f00ff773471ad07558c3542b0880cd518ee23559f1cf9441",
+      "browserAndToolingSteps": [
+        {
+          "name": "Use isolated pinned Playwright browser root",
+          "number": 7,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Restore shared pinned hosted browser tooling",
+          "number": 8,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Install isolated pinned Playwright only on cache miss",
+          "number": 9,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Verify exact hosted browser toolchain",
+          "number": 10,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Verify HORIZON visible-tile pixel parity, resident LOD and camera recovery",
+          "number": 11,
+          "conclusion": "skipped"
+        }
+      ],
+      "logSHA256": "f714e9e2f90698ae95c014c1faf0c4829ad9785a5b61e162d8ad95d0ce606785",
+      "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain"
+    },
+    {
+      "workflow": ".github/workflows/horizon-frame-comparison.yml",
+      "run": 47493256490,
+      "url": "https://github.com/QSOLKCB/VANILLAJS/actions/runs/47493256490",
+      "job": 145590543834,
+      "jobName": "compare",
+      "conclusion": "success",
+      "disposition": "ARCHIVAL",
+      "required": false,
+      "scopeSatisfied": true,
+      "browserCycles": 0,
+      "scopeArtifact": {
+        "id": 15920939033,
+        "name": "historical-scope-compare-47493256490-1",
+        "sha256": "72018deaf8d0c56ad428879717e957805bf9d1216c6bdfabe6c2cbb966f5c2ab",
+        "path": "evidence/CI-INVARIANT-002/owner-hosted-30a435c/standalone/47493256490/15920939033.zip"
+      },
+      "scopeDecisionSHA256": "4bb8693523f595de7f8068a5c2f54d61598920b5539b8d8f7aec0ae3d680a304",
+      "browserAndToolingSteps": [
+        {
+          "name": "Configure hosted browser",
+          "number": 6,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Run actions/cache/restore@9255dc7a253b0ccc959486e2bca901246202afeb",
+          "number": 7,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Provision pinned software browser on hosted cache miss",
+          "number": 8,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Compare packaged renderers in SwiftShader",
+          "number": 9,
+          "conclusion": "skipped"
+        }
+      ],
+      "logSHA256": "e98a317760811a7bed7fae5fb69c32bc240fda9211c6930feacf4b23391ff94c",
+      "reason": "Preserved original measurement integrity and provenance verified; no current observation or functional PASS"
+    },
+    {
+      "workflow": ".github/workflows/sensing-lab.yml",
+      "run": 47493256494,
+      "url": "https://github.com/QSOLKCB/VANILLAJS/actions/runs/47493256494",
+      "job": 145590542575,
+      "jobName": "browser",
+      "conclusion": "success",
+      "disposition": "REUSED",
+      "required": true,
+      "scopeSatisfied": true,
+      "browserCycles": 0,
+      "scopeArtifact": {
+        "id": 15921212381,
+        "name": "historical-scope-browser-47493256494-1",
+        "sha256": "faffc66a58587744e7770aa373d94625f5312ed447d00d69d10e3cf72fc95f9c",
+        "path": "evidence/CI-INVARIANT-002/owner-hosted-30a435c/standalone/47493256494/15921212381.zip"
+      },
+      "scopeDecisionSHA256": "8d121994a6a2fd4e90edc2f98d4562f3114999f2f6dfd816f71d5de63e778230",
+      "browserAndToolingSteps": [
+        {
+          "name": "Use isolated pinned Playwright browser root",
+          "number": 7,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Restore shared pinned hosted browser tooling",
+          "number": 8,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Install isolated pinned Playwright only on cache miss",
+          "number": 9,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Verify exact hosted browser toolchain",
+          "number": 10,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Play genuine tactics turns and confirm camera-invariant occlusion",
+          "number": 11,
+          "conclusion": "skipped"
+        }
+      ],
+      "logSHA256": "c8d277641ffad3864ca9862cefdc7adb18f8f10006fbe0618d00bf8b0a843aeb",
+      "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain"
+    },
+    {
+      "workflow": ".github/workflows/cad-forge.yml",
+      "run": 47493256496,
+      "url": "https://github.com/QSOLKCB/VANILLAJS/actions/runs/47493256496",
+      "job": 145590543946,
+      "jobName": "browser",
+      "conclusion": "success",
+      "disposition": "REUSED",
+      "required": true,
+      "scopeSatisfied": true,
+      "browserCycles": 0,
+      "scopeArtifact": {
+        "id": 15920883141,
+        "name": "historical-scope-browser-47493256496-1",
+        "sha256": "206da9884a7374f20c3ec817bda5c0ad6f0a85db651ebcc826e8af1d7f83fc8c",
+        "path": "evidence/CI-INVARIANT-002/owner-hosted-30a435c/standalone/47493256496/15920883141.zip"
+      },
+      "scopeDecisionSHA256": "58db41ede9cdafc4767d0442e254cecd12e14f62fcb13362dcb99a3e3d8fd166",
+      "browserAndToolingSteps": [
+        {
+          "name": "Use isolated pinned Playwright browser root",
+          "number": 7,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Restore shared pinned hosted browser tooling",
+          "number": 8,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Install isolated pinned Playwright only on cache miss",
+          "number": 9,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Verify exact hosted browser toolchain",
+          "number": 10,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Verify CAD Forge extrusions, selected topology and saved compound in Chromium",
+          "number": 11,
+          "conclusion": "skipped"
+        }
+      ],
+      "logSHA256": "adfaa954dfefcdbbd7e6cbf340fc58f25dd96df9079ebdb52da4dd763879c280",
+      "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain"
+    },
+    {
+      "workflow": ".github/workflows/gc-profile-001.yml",
+      "run": 47493256506,
+      "url": "https://github.com/QSOLKCB/VANILLAJS/actions/runs/47493256506",
+      "job": 145590543030,
+      "jobName": "allocation-observatory",
+      "conclusion": "success",
+      "disposition": "ARCHIVAL",
+      "required": false,
+      "scopeSatisfied": true,
+      "browserCycles": 0,
+      "scopeArtifact": {
+        "id": 15921816582,
+        "name": "historical-scope-allocation-observatory-47493256506-1",
+        "sha256": "0e81c68b0b258b00c89bd6233416cfad8cd8514d52ac3d4a05736d2cc268a731",
+        "path": "evidence/CI-INVARIANT-002/owner-hosted-30a435c/standalone/47493256506/15921816582.zip"
+      },
+      "scopeDecisionSHA256": "91c5ed8db0f8ea75abd68df7115a57a40adb9428a47ece0540c07207ed222867",
+      "browserAndToolingSteps": [
+        {
+          "name": "Install pinned isolated Playwright on GitHub-hosted runner",
+          "number": 6,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Profile actual FPS gameplay and paired 64-512 visual boxes",
+          "number": 7,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Summarize observational evidence without native GPU claims",
+          "number": 8,
+          "conclusion": "skipped"
+        }
+      ],
+      "logSHA256": "a574a8f90ab69b72b9f4bcf3560207f121a1a65d004ab9d42895ae8375cb70c0",
+      "reason": "Preserved original measurement integrity and provenance verified; no current observation or functional PASS"
+    },
+    {
+      "workflow": ".github/workflows/fps-lab-chromium-benchmark.yml",
+      "run": 47493256517,
+      "url": "https://github.com/QSOLKCB/VANILLAJS/actions/runs/47493256517",
+      "job": 145590542493,
+      "jobName": "headless-fps-lab",
+      "conclusion": "success",
+      "disposition": "NOT RUN",
+      "required": false,
+      "scopeSatisfied": true,
+      "browserCycles": 0,
+      "scopeArtifact": {
+        "id": 15921841504,
+        "name": "historical-scope-headless-fps-lab-47493256517-1",
+        "sha256": "45409d7c61000ebc68c8f87a77add9e4c45c5c10eee76432c52a1911fffe0dd4",
+        "path": "evidence/CI-INVARIANT-002/owner-hosted-30a435c/standalone/47493256517/15921841504.zip"
+      },
+      "scopeDecisionSHA256": "6375f582529fc6be9b0dc18121a64d63a95ce0662d6cc3e0beec636cbd286f44",
+      "browserAndToolingSteps": [
+        {
+          "name": "Install isolated pinned Chromium test tooling on hosted runner",
+          "number": 6,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Observe both FPS Lab workloads and render resolution profiles",
+          "number": 7,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Summarise headless observations without GPU claims",
+          "number": 8,
+          "conclusion": "skipped"
+        }
+      ],
+      "logSHA256": "b6de08138a27067e504d12e22c0b86b1dc4d60fadc297fcfe806b90de9b94548",
+      "reason": "Observational raw timings cannot be promoted to current performance or a functional-suite PASS."
+    },
+    {
+      "workflow": ".github/workflows/voidward-focused.yml",
+      "run": 47493256519,
+      "url": "https://github.com/QSOLKCB/VANILLAJS/actions/runs/47493256519",
+      "job": 145590542728,
+      "jobName": "acceptance",
+      "conclusion": "success",
+      "disposition": "REUSED",
+      "required": true,
+      "scopeSatisfied": true,
+      "browserCycles": 0,
+      "scopeArtifact": {
+        "id": 15921422538,
+        "name": "historical-scope-acceptance-47493256519-1",
+        "sha256": "3cf9f8374c040941f0e756af5b0e5eaa55b487e72e85b63e270813b184cce62d",
+        "path": "evidence/CI-INVARIANT-002/owner-hosted-30a435c/standalone/47493256519/15921422538.zip"
+      },
+      "scopeDecisionSHA256": "e221a03789f61ba1ff2e5ca965d04f3ea79360a28aa48cb6f5f1c369b942f4f1",
+      "browserAndToolingSteps": [
+        {
+          "name": "Isolate Playwright browser tooling",
+          "number": 6,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Restore pinned Playwright toolchain",
+          "number": 7,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Install pinned browser only on cache miss",
+          "number": 8,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Verify actual Chromium toolchain",
+          "number": 9,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Run complete VOIDWARD packaged game with real offline reload",
+          "number": 10,
+          "conclusion": "skipped"
+        }
+      ],
+      "logSHA256": "c34b789fff5a7c8b34d136fafdbdf0e4e747e2c1f235b19cd576790920d7d45b",
+      "reason": "Owner-admitted Flight execution covers the identical shared VOIDWARD functional assertions; no new focused browser execution"
+    },
+    {
+      "workflow": ".github/workflows/cad-profile.yml",
+      "run": 47493256533,
+      "url": "https://github.com/QSOLKCB/VANILLAJS/actions/runs/47493256533",
+      "job": 145590544052,
+      "jobName": "browser",
+      "conclusion": "success",
+      "disposition": "REUSED",
+      "required": true,
+      "scopeSatisfied": true,
+      "browserCycles": 0,
+      "scopeArtifact": {
+        "id": 15920853299,
+        "name": "historical-scope-browser-47493256533-1",
+        "sha256": "866391cda88b283577de7390903025b40a6a196c70da00e905647e08025b6d92",
+        "path": "evidence/CI-INVARIANT-002/owner-hosted-30a435c/standalone/47493256533/15920853299.zip"
+      },
+      "scopeDecisionSHA256": "4aa32f0e2b8cec5cea6a0b9cc027b7cd99381c100b51984297183fca81bc6aaa",
+      "browserAndToolingSteps": [
+        {
+          "name": "Use isolated pinned Playwright browser root",
+          "number": 7,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Restore shared pinned hosted browser tooling",
+          "number": 8,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Install isolated pinned Playwright only on cache miss",
+          "number": 9,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Verify exact hosted browser toolchain",
+          "number": 10,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Edit snapped radial sketch, generate variant, restore project in Chromium",
+          "number": 11,
+          "conclusion": "skipped"
+        }
+      ],
+      "logSHA256": "7c41128d53b08e4ba7f4cc56a7ecab15448b66ddcdd8f00b5ca3ef2b711e336b",
+      "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain"
+    },
+    {
+      "workflow": ".github/workflows/replay-audit-001.yml",
+      "run": 47493256565,
+      "url": "https://github.com/QSOLKCB/VANILLAJS/actions/runs/47493256565",
+      "job": 145590543239,
+      "jobName": "acceptance",
+      "conclusion": "success",
+      "disposition": "REUSED",
+      "required": true,
+      "scopeSatisfied": true,
+      "browserCycles": 0,
+      "scopeArtifact": {
+        "id": 15920788445,
+        "name": "historical-scope-acceptance-47493256565-1",
+        "sha256": "7bb670e9810aaf4ff22c8c3fa090b995ef044a1f86f9617e223aed83c5f3e812",
+        "path": "evidence/CI-INVARIANT-002/owner-hosted-30a435c/standalone/47493256565/15920788445.zip"
+      },
+      "scopeDecisionSHA256": "1be542d19f95ca5ceb9f7679fd5e4b5260ab0020caf82f2d51ec067bc1020d55",
+      "browserAndToolingSteps": [
+        {
+          "name": "Set isolated pinned Playwright browser root",
+          "number": 7,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Restore pinned browser toolchain",
+          "number": 8,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Install isolated pinned Chromium only on cache miss",
+          "number": 9,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Verify pinned actual Chromium runtime",
+          "number": 10,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Exercise source-packaged Evidence Chamber",
+          "number": 11,
+          "conclusion": "skipped"
+        }
+      ],
+      "logSHA256": "2aad1237c01788cf53c248adffdb72cc6c66fba46827c973958117ff38e1ed17",
+      "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain"
+    },
+    {
+      "workflow": ".github/workflows/material-001.yml",
+      "run": 47493256573,
+      "url": "https://github.com/QSOLKCB/VANILLAJS/actions/runs/47493256573",
+      "job": 145590543782,
+      "jobName": "acceptance",
+      "conclusion": "success",
+      "disposition": "REUSED",
+      "required": true,
+      "scopeSatisfied": true,
+      "browserCycles": 0,
+      "scopeArtifact": {
+        "id": 15920708875,
+        "name": "historical-scope-acceptance-47493256573-1",
+        "sha256": "923e6b7e702bf066f9a8c39e902caf8dc9f3f98d046f8160e6c5373a72d0a014",
+        "path": "evidence/CI-INVARIANT-002/owner-hosted-30a435c/standalone/47493256573/15920708875.zip"
+      },
+      "scopeDecisionSHA256": "b2b4edcb3276265e401609b7c3e71d88e1805c1573845f43344f683ba835389f",
+      "browserAndToolingSteps": [
+        {
+          "name": "Select the isolated Chromium toolchain",
+          "number": 6,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Restore pinned browser tools",
+          "number": 7,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Install pinned tools on cache miss",
+          "number": 8,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Verify the pinned Chromium runtime",
+          "number": 9,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Paint, restore and run the chamber offline",
+          "number": 10,
+          "conclusion": "skipped"
+        }
+      ],
+      "logSHA256": "06110498c5dd8cc56316408c24e7709e90c6039a4320b10a27c71dfcdec9f84c",
+      "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain"
+    },
+    {
+      "workflow": ".github/workflows/creator-interop-001.yml",
+      "run": 47493256594,
+      "url": "https://github.com/QSOLKCB/VANILLAJS/actions/runs/47493256594",
+      "job": 145590543594,
+      "jobName": "acceptance",
+      "conclusion": "success",
+      "disposition": "REUSED",
+      "required": true,
+      "scopeSatisfied": true,
+      "browserCycles": 0,
+      "scopeArtifact": {
+        "id": 15921472458,
+        "name": "historical-scope-acceptance-47493256594-1",
+        "sha256": "69cbd40b6a914492f2d977f93c2f0c4985034d2824e191bf2819f662d40447d5",
+        "path": "evidence/CI-INVARIANT-002/owner-hosted-30a435c/standalone/47493256594/15921472458.zip"
+      },
+      "scopeDecisionSHA256": "2eeb3104cbe963f5147429e1bcb3d36cc283706a731e9d2f9f7fe00e3ba03c6d",
+      "browserAndToolingSteps": [
+        {
+          "name": "Use isolated pinned hosted Chromium",
+          "number": 6,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Restore verified browser tooling",
+          "number": 7,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Install isolated browser tooling on cache miss",
+          "number": 8,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Verify pinned Playwright and actual Chromium",
+          "number": 9,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Exercise packaged World Foundry authoring and import",
+          "number": 10,
+          "conclusion": "skipped"
+        }
+      ],
+      "logSHA256": "d1b525a6c1b1dce4135d491a35ef7f71d6a32841866d9cced1bb38022d08f9e3",
+      "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain"
+    },
+    {
+      "workflow": ".github/workflows/cockpit-lab.yml",
+      "run": 47493256600,
+      "url": "https://github.com/QSOLKCB/VANILLAJS/actions/runs/47493256600",
+      "job": 145590543757,
+      "jobName": "browser",
+      "conclusion": "success",
+      "disposition": "REUSED",
+      "required": true,
+      "scopeSatisfied": true,
+      "browserCycles": 0,
+      "scopeArtifact": {
+        "id": 15921461451,
+        "name": "historical-scope-browser-47493256600-1",
+        "sha256": "34be9e66683dcd7de8d63419fb69ce3594b488620dc44c14d2fc1f719e7a62c7",
+        "path": "evidence/CI-INVARIANT-002/owner-hosted-30a435c/standalone/47493256600/15921461451.zip"
+      },
+      "scopeDecisionSHA256": "16acf67fac15a3db4bd0e87674402ed1900359e920fe1f360fbe763f40d266b5",
+      "browserAndToolingSteps": [
+        {
+          "name": "Use isolated pinned Playwright browser root",
+          "number": 7,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Restore shared pinned hosted browser tooling",
+          "number": 8,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Install isolated pinned Playwright only on cache miss",
+          "number": 9,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Verify exact hosted browser toolchain",
+          "number": 10,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Test real prop fighter, space, car and calibrated gun sights",
+          "number": 11,
+          "conclusion": "skipped"
+        }
+      ],
+      "logSHA256": "ab6746d9e4926bd9e49e501b1bb022e92499728ca20f1e1f01bdd76b39e3cfa9",
+      "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain"
+    },
+    {
+      "workflow": ".github/workflows/trajectory-001.yml",
+      "run": 47493256656,
+      "url": "https://github.com/QSOLKCB/VANILLAJS/actions/runs/47493256656",
+      "job": 145590544159,
+      "jobName": "acceptance",
+      "conclusion": "success",
+      "disposition": "REUSED",
+      "required": true,
+      "scopeSatisfied": true,
+      "browserCycles": 0,
+      "scopeArtifact": {
+        "id": 15920853301,
+        "name": "historical-scope-acceptance-47493256656-1",
+        "sha256": "ff3e43346d330a35cf541a133f888322e644c4d4dc18c1dfe4c08dc5a0ae3a34",
+        "path": "evidence/CI-INVARIANT-002/owner-hosted-30a435c/standalone/47493256656/15920853301.zip"
+      },
+      "scopeDecisionSHA256": "21c3c5b66c92bbcf7ebc61bbce312becf4dd6384fe9851462ce0d3afeb9a9dac",
+      "browserAndToolingSteps": [
+        {
+          "name": "Use isolated pinned hosted Chromium",
+          "number": 6,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Restore verified browser tooling",
+          "number": 7,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Install isolated browser tooling on cache miss",
+          "number": 8,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Verify pinned Playwright and actual Chromium",
+          "number": 9,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Exercise actual packaged guidance lab",
+          "number": 10,
+          "conclusion": "skipped"
+        }
+      ],
+      "logSHA256": "2a7ca49dc0a1f1c866128acbd633d1ce367ee0ee75c566991d95013c5e84cd9b",
+      "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain"
+    },
+    {
+      "workflow": ".github/workflows/blit-001.yml",
+      "run": 47493256687,
+      "url": "https://github.com/QSOLKCB/VANILLAJS/actions/runs/47493256687",
+      "job": 145590543763,
+      "jobName": "blit-001",
+      "conclusion": "success",
+      "disposition": "REUSED",
+      "required": true,
+      "scopeSatisfied": true,
+      "browserCycles": 0,
+      "scopeArtifact": {
+        "id": 15921392466,
+        "name": "historical-scope-blit-001-47493256687-1",
+        "sha256": "d9ffc7cbe379e3e5d20639746ce02c32b20b9bd9e91b19a457eeeb72bdbac5ae",
+        "path": "evidence/CI-INVARIANT-002/owner-hosted-30a435c/standalone/47493256687/15921392466.zip"
+      },
+      "scopeDecisionSHA256": "c0d984368314f78a3668976e87aa899a89049f2b44680d85a709697ee8a7b494",
+      "browserAndToolingSteps": [
+        {
+          "name": "Install isolated pinned hosted browser tooling",
+          "number": 7,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Check actual Canvas2D pixels, mask, overlap and reset",
+          "number": 8,
+          "conclusion": "skipped"
+        }
+      ],
+      "logSHA256": "692428d2ef2497808d41fdea173ce106ab89967eb75c22874cb7d5e03b3416e2",
+      "reason": "Owner-admitted unchanged closed package subset and host inputs in the original execution domain"
+    },
+    {
+      "workflow": ".github/workflows/cad-lab.yml",
+      "run": 47493256793,
+      "url": "https://github.com/QSOLKCB/VANILLAJS/actions/runs/47493256793",
+      "job": 145590544239,
+      "jobName": "browser",
+      "conclusion": "success",
+      "disposition": "REUSED",
+      "required": true,
+      "scopeSatisfied": true,
+      "browserCycles": 0,
+      "scopeArtifact": {
+        "id": 15920763680,
+        "name": "historical-scope-browser-47493256793-1",
+        "sha256": "30dc3b66a7d956c3d8316c7c9c85a2071d9f020cda6ade686239248d95587749",
+        "path": "evidence/CI-INVARIANT-002/owner-hosted-30a435c/standalone/47493256793/15920763680.zip"
+      },
+      "scopeDecisionSHA256": "831687dcfbf64db6604f7de922a6abe817f9792e2e352be267ff0a433c09696f",
+      "browserAndToolingSteps": [
+        {
+          "name": "Use isolated pinned Playwright browser root",
+          "number": 7,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Restore shared pinned hosted browser tooling",
+          "number": 8,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Install isolated pinned Playwright only on cache miss",
+          "number": 9,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Verify exact hosted browser toolchain",
+          "number": 10,
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Generate and persist real parametric WebGL assets through Visual Editor",
+          "number": 11,
+          "conclusion": "skipped"
+        }
+      ],
+      "logSHA256": "97e72a1f32070eb7681b62c4b7f6e312e2b4842b2b4cf7bd79e467f5bcf48ac9",
+      "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain"
+    }
+  ],
+  "limits": [
+    "Job success verifies scope qualification and current CPU/source gates, not a fresh historical browser PASS.",
+    "Excluded Flight, Endurance and separately authorized ALIEN/Racing/Dreamline workloads are monitored independently.",
+    "Plugin job logs were decoded to UTF-8 text; no hosted log content was executed."
+  ]
+}

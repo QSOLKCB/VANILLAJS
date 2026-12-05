@@ -1,0 +1,46 @@
+bun test v1.4.5 (a7733435c)
+
+tests/lab-endurance-cache.test.js:
+(pass) endurance reuses an immutable complete main execution tied to a merged PR [4.17ms]
+(pass) owner-controlled producer does not require external human approval [0.43ms]
+(pass) partial progress, missing labs/probes and forged execution metadata cannot qualify [5.30ms]
+(pass) any source, environment, lab inventory, seed or cycle-count difference invalidates reuse [1.91ms]
+(pass) PR runs, wrong workflows, failed runs and direct pushes without a merged PR are rejected [1.50ms]
+(pass) missing, expired, foreign, corrupt and wrong-attempt artifacts fail closed without reuse [2.10ms]
+(pass) manual full-run and unauthenticated runs never consult cached evidence [0.21ms]
+(pass) package profile rejects stale manifests, unlisted files and symlinks before closure admission [2.10ms]
+(pass) functional reuse keeps original report and build provenance while unrelated manifest digests change [0.28ms]
+(pass) the pinned harness inventory covers every local import and workflow retains mandatory gates [9.29ms]
+(pass) v1 and v2 endurance receipts remain archival and cannot acquire v3 owner authority [0.47ms]
+(pass) v3 endurance receipt requires unchanged current owner authority policy [1.21ms]
+(pass) unavailable effective policy source rejects endurance reuse before artifact downloads [0.20ms]
+
+tests/lab-endurance-owner-admission.test.js:
+(pass) owner historical admission preserves complete original receipt and emits only zero-cycle inference [2.07ms]
+(pass) missing owner decision, forged report, wrong producer, failed run, foreign artifact and source changes reject historical admission [5.75ms]
+(pass) every requested browser/toolchain environment field remains binding for historical admission [3.38ms]
+(pass) historical admission derives relevant catalogue contracts from original source instead of copying the candidate [2.06ms]
+(pass) declared Endurance target rejects runtime, browser, operating-system and custom executable changes [1.36ms]
+(pass) historical and regular Endurance invocations cannot diverge in seeds, iterations, groups or module resolution [1.72ms]
+(pass) manual full-run override bypasses historical admission and never claims reuse or browser execution [16.04ms]
+
+tests/lab-endurance-identity.test.js:
+(pass) group identity binds transitive imports, styles and all selected lab assets [2.00ms]
+(pass) new selected-root assets, source and stylesheet changes invalidate the group [0.69ms]
+(pass) unknown imports, resources, namespaces and unqualified executable changes fail closed [0.92ms]
+(pass) generated namespace copies keep their own paths and original audited module identities [0.33ms]
+(pass) opaque executable exceptions bind exact bytes and explicit dependencies [0.22ms]
+(pass) manifest projection requires exact registration source and valid bounded worker-bearing input [0.27ms]
+(pass) independent evaluation of exact register source confirms unrelated manifest rows cannot alter its DOM observation [3.20ms]
+(pass) original runner bytes enforce blocked workers and unchanged observation semantics [0.35ms]
+(pass) fingerprint preserves complete environment identity and original manifest attribution separately [0.27ms]
+
+tests/lab-endurance-plan.test.js:
+(pass) four named browser groups cover eight distinct packaged labs [0.06ms]
+(pass) CI defaults to exactly 1000 executed cycles per selected lab [0.08ms]
+(pass) unknown groups, duplicate options, shell-like values and invalid counts fail closed [0.15ms]
+(pass) iteration seeds are stable and intentionally vary across repetition index [0.41ms]
+
+ 33 pass
+ 0 fail
+Ran 33 tests across 4 files. [97.00ms]

@@ -1,0 +1,4 @@
+{"hostedWorkloadsExecuted": 3, "hostedWorkloadsPassed": 3, "localBrowsersExecuted": 0, "screenshots": 15}
+{"mission": "ALIEN", "status": "EXECUTED", "passed": true, "durationMs": 22659.350730000002, "archiveSHA256": "00c986bb0b4bbab866a7b0a66f49d01d46d063097774c817c2c34b9b69e98629"}
+{"mission": "Racing", "status": "EXECUTED", "passed": true, "durationMs": 95674.335211, "archiveSHA256": "461c1aae3d0dc5c61fc25a7ecb4bc1059c62bf6047e716afc86879a23a2b938c"}
+{"mission": "Dreamline", "status": "EXECUTED", "passed": true, "durationMs": 96867.177416, "archiveSHA256": "e1eacf5a81f1b8278161ef3128c2e53f8268d525405d8f16601a7940ce875ce8"}

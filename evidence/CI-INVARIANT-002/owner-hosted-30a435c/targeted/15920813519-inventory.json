@@ -1,0 +1,52 @@
+[
+  {
+    "path": "browser-artifacts/racing-arcade-impact.png",
+    "bytes": 219514,
+    "sha256": "2ae98c3f36ae213d92fab1cb50115703f1c0ffa049974faa40ded72cfe712f64"
+  },
+  {
+    "path": "browser-artifacts/racing-circuit.png",
+    "bytes": 479354,
+    "sha256": "dce90e39052adce23dbbb835338b204b0e9e952aadf885053ca70cb7deec430e"
+  },
+  {
+    "path": "browser-artifacts/racing-mobile.png",
+    "bytes": 360749,
+    "sha256": "0235aee7b7cb3183da0c8605b65ee83e53ed4dae127f9949162b5583d6e87a8c"
+  },
+  {
+    "path": "browser-artifacts/racing-retro.png",
+    "bytes": 673259,
+    "sha256": "ac7692a91af3794ab197a9da9cb2da28bbcffd86468fb66c2c0c4812954d2ecb"
+  },
+  {
+    "path": "browser-artifacts/racing-sprint.png",
+    "bytes": 471603,
+    "sha256": "b089551d68290ecb4302bc38dae27cfbabe447ee23d746abaaac4515b2c4f7eb"
+  },
+  {
+    "path": "browser-artifacts/racing-stunt.png",
+    "bytes": 461687,
+    "sha256": "201565d456207e86bd4f695ca16ecd28913dad43bec5bff88f8707c53373d2e8"
+  },
+  {
+    "path": "browser-artifacts/racing-tour.png",
+    "bytes": 513955,
+    "sha256": "9b3cbb02afc8a77f830c7b6d87ecc106b534a4438a6e6a642bdfc3fbb44cd47b"
+  },
+  {
+    "path": "browser-artifacts/racing-track-foundry.png",
+    "bytes": 611693,
+    "sha256": "e67a5baa61a5fa4920cdc7cfe5334b3bec9bcb587500b385f5e683b4addc30bb"
+  },
+  {
+    "path": "browser-artifacts/targeted-racing-lab/execution.json",
+    "bytes": 466278,
+    "sha256": "61415b01c9315a7caed458ba8737adedbafab0e54c10829e4682764abb1ac580"
+  },
+  {
+    "path": "dist/manifest.json",
+    "bytes": 214828,
+    "sha256": "2237c78ae9fe73df2f352c20341543acae2f7a75900c76ffe70d31783243d998"
+  }
+]

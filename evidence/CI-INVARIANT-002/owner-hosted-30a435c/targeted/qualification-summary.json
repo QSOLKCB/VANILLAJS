@@ -1,0 +1,286 @@
+{
+  "schema": "qsol.vanillajs.targeted-hosted-evidence-integrity.v1",
+  "observedAt": "2026-12-05T07:23:39.991813+00:00",
+  "qualification": "EXECUTED original owner-authorized hosted checks; independent local integrity checks only",
+  "candidateSHA": "30a435cfb66c30dc2dd1b160ce215c0a4294a998",
+  "candidateTree": "4c594275a20729eddf6c11e01ad1b6d9f108d744",
+  "executions": [
+    {
+      "mission": "ALIEN",
+      "workflow": "alien-math-freeze.yml",
+      "run": 47493256563,
+      "job": 145590543415,
+      "artifact": 15920859983,
+      "runURL": "https://github.com/QSOLKCB/VANILLAJS/actions/runs/47493256563",
+      "status": "EXECUTED",
+      "passed": true,
+      "newWorkloadExecutions": 1,
+      "durationMs": 22659.350730000002,
+      "source": {
+        "checkoutSHA": "5dbfdcaa55d386e5d111d70128a266f237f27983",
+        "checkoutTree": "4c594275a20729eddf6c11e01ad1b6d9f108d744",
+        "candidateSHA": "30a435cfb66c30dc2dd1b160ce215c0a4294a998",
+        "candidateTree": "4c594275a20729eddf6c11e01ad1b6d9f108d744",
+        "workflowSHA": "5dbfdcaa55d386e5d111d70128a266f237f27983",
+        "event": "pull_request",
+        "ref": "refs/pull/159/merge",
+        "run": "47493256563",
+        "attempt": "1"
+      },
+      "inputIdentity": "dd28e705d695b8b119527427013c0fa92217ac71518f846d2550048cc0f2510a",
+      "reportSHA256": "a3ee0d396702be653bc7c8e7d7317c9ed733da7c3727a1c04d63e31c536c279b",
+      "archiveSHA256": "00c986bb0b4bbab866a7b0a66f49d01d46d063097774c817c2c34b9b69e98629",
+      "apiDigest": "sha256:00c986bb0b4bbab866a7b0a66f49d01d46d063097774c817c2c34b9b69e98629",
+      "rawJobLogSHA256": "84ba44f346935388cd12e20a9db296c05b99a1f02a7fdfa3a1e83b76c83e3a45",
+      "hostInputFiles": 1097,
+      "packageFiles": 1107,
+      "environment": {
+        "node": "v22.23.5",
+        "platform": "linux",
+        "arch": "x64",
+        "kernel": "7.0.0-1020-azure",
+        "runner": {
+          "environment": "github-hosted",
+          "os": "Linux",
+          "arch": "X64",
+          "imageOS": "ubuntu24",
+          "imageVersion": "20261129.29.1"
+        },
+        "playwright": "1.64.0",
+        "chromium": "Google Chrome for Testing 156.0.8078.4",
+        "chromiumSHA256": "4fa61f0ba0b4f89b7bec242c32ca16d3bccf69dbfef0651924a9ba8fede5f9d6",
+        "browserManifestSHA256": "2cfd419f71ac6475d81e1301fa86c34cf2a2a6bae2a0da4b5a2b18310216b6bf",
+        "browserRevision": "1248",
+        "locale": "C.UTF-8",
+        "timezone": null,
+        "renderer": "Harness requests original mode; actual renderer observations retained in original outputs, no native GPU claim"
+      },
+      "toolFiles": 175,
+      "screenshots": [
+        {
+          "path": "brass-engine-mobile.png",
+          "bytes": 302197,
+          "sha256": "cb9a3f04d9a3434d7234da45028cbc310b14fe66165dfec4fd7aa418500f3a7c"
+        },
+        {
+          "path": "brass-engine.png",
+          "bytes": 550248,
+          "sha256": "173a220b95a7aee7f254aa5dc5d5390fcd8f9b2f4410b3d15dc76e4807e80b54"
+        }
+      ]
+    },
+    {
+      "mission": "Racing",
+      "workflow": "racing-lab.yml",
+      "run": 47493256509,
+      "job": 145590545282,
+      "artifact": 15920813519,
+      "runURL": "https://github.com/QSOLKCB/VANILLAJS/actions/runs/47493256509",
+      "status": "EXECUTED",
+      "passed": true,
+      "newWorkloadExecutions": 1,
+      "durationMs": 95674.335211,
+      "source": {
+        "checkoutSHA": "5dbfdcaa55d386e5d111d70128a266f237f27983",
+        "checkoutTree": "4c594275a20729eddf6c11e01ad1b6d9f108d744",
+        "candidateSHA": "30a435cfb66c30dc2dd1b160ce215c0a4294a998",
+        "candidateTree": "4c594275a20729eddf6c11e01ad1b6d9f108d744",
+        "workflowSHA": "5dbfdcaa55d386e5d111d70128a266f237f27983",
+        "event": "pull_request",
+        "ref": "refs/pull/159/merge",
+        "run": "47493256509",
+        "attempt": "1"
+      },
+      "inputIdentity": "48f1dc59dadd89c6ee3cefb24fee51be5fb4d3c6c1d083278a080a23c0ba36f4",
+      "reportSHA256": "61415b01c9315a7caed458ba8737adedbafab0e54c10829e4682764abb1ac580",
+      "archiveSHA256": "461c1aae3d0dc5c61fc25a7ecb4bc1059c62bf6047e716afc86879a23a2b938c",
+      "apiDigest": "sha256:461c1aae3d0dc5c61fc25a7ecb4bc1059c62bf6047e716afc86879a23a2b938c",
+      "rawJobLogSHA256": "d8a9326a02a17e0e4615952877e7c7191b9bcfa20624bb9ee0b6e1ab2ef7ee96",
+      "hostInputFiles": 1097,
+      "packageFiles": 1107,
+      "environment": {
+        "node": "v22.23.5",
+        "platform": "linux",
+        "arch": "x64",
+        "kernel": "7.0.0-1020-azure",
+        "runner": {
+          "environment": "github-hosted",
+          "os": "Linux",
+          "arch": "X64",
+          "imageOS": "ubuntu24",
+          "imageVersion": "20261129.29.1"
+        },
+        "playwright": "1.64.0",
+        "chromium": "Google Chrome for Testing 156.0.8078.4",
+        "chromiumSHA256": "4fa61f0ba0b4f89b7bec242c32ca16d3bccf69dbfef0651924a9ba8fede5f9d6",
+        "browserManifestSHA256": "2cfd419f71ac6475d81e1301fa86c34cf2a2a6bae2a0da4b5a2b18310216b6bf",
+        "browserRevision": "1248",
+        "locale": "C.UTF-8",
+        "timezone": null,
+        "renderer": "Harness requests original mode; actual renderer observations retained in original outputs, no native GPU claim"
+      },
+      "toolFiles": 175,
+      "screenshots": [
+        {
+          "path": "browser-artifacts/racing-arcade-impact.png",
+          "bytes": 219514,
+          "sha256": "2ae98c3f36ae213d92fab1cb50115703f1c0ffa049974faa40ded72cfe712f64"
+        },
+        {
+          "path": "browser-artifacts/racing-circuit.png",
+          "bytes": 479354,
+          "sha256": "dce90e39052adce23dbbb835338b204b0e9e952aadf885053ca70cb7deec430e"
+        },
+        {
+          "path": "browser-artifacts/racing-mobile.png",
+          "bytes": 360749,
+          "sha256": "0235aee7b7cb3183da0c8605b65ee83e53ed4dae127f9949162b5583d6e87a8c"
+        },
+        {
+          "path": "browser-artifacts/racing-retro.png",
+          "bytes": 673259,
+          "sha256": "ac7692a91af3794ab197a9da9cb2da28bbcffd86468fb66c2c0c4812954d2ecb"
+        },
+        {
+          "path": "browser-artifacts/racing-sprint.png",
+          "bytes": 471603,
+          "sha256": "b089551d68290ecb4302bc38dae27cfbabe447ee23d746abaaac4515b2c4f7eb"
+        },
+        {
+          "path": "browser-artifacts/racing-stunt.png",
+          "bytes": 461687,
+          "sha256": "201565d456207e86bd4f695ca16ecd28913dad43bec5bff88f8707c53373d2e8"
+        },
+        {
+          "path": "browser-artifacts/racing-tour.png",
+          "bytes": 513955,
+          "sha256": "9b3cbb02afc8a77f830c7b6d87ecc106b534a4438a6e6a642bdfc3fbb44cd47b"
+        },
+        {
+          "path": "browser-artifacts/racing-track-foundry.png",
+          "bytes": 611693,
+          "sha256": "e67a5baa61a5fa4920cdc7cfe5334b3bec9bcb587500b385f5e683b4addc30bb"
+        }
+      ]
+    },
+    {
+      "mission": "Dreamline",
+      "workflow": "dreamline.yml",
+      "run": 47493256432,
+      "job": 145590543663,
+      "artifact": 15921267595,
+      "runURL": "https://github.com/QSOLKCB/VANILLAJS/actions/runs/47493256432",
+      "status": "EXECUTED",
+      "passed": true,
+      "newWorkloadExecutions": 1,
+      "durationMs": 96867.177416,
+      "source": {
+        "checkoutSHA": "30a435cfb66c30dc2dd1b160ce215c0a4294a998",
+        "checkoutTree": "4c594275a20729eddf6c11e01ad1b6d9f108d744",
+        "candidateSHA": "30a435cfb66c30dc2dd1b160ce215c0a4294a998",
+        "candidateTree": "4c594275a20729eddf6c11e01ad1b6d9f108d744",
+        "workflowSHA": "5dbfdcaa55d386e5d111d70128a266f237f27983",
+        "event": "pull_request",
+        "ref": "refs/pull/159/merge",
+        "run": "47493256432",
+        "attempt": "1"
+      },
+      "inputIdentity": "f380b7e3cf07253cd93a852bd88e882f9bb8b7b2b4d8ef01d50b675c3035eb8c",
+      "reportSHA256": "0e4ca383ac6aa0f30a911fd3747ecda68a8c6085b2259251769704204af3fe6a",
+      "archiveSHA256": "e1eacf5a81f1b8278161ef3128c2e53f8268d525405d8f16601a7940ce875ce8",
+      "apiDigest": "sha256:e1eacf5a81f1b8278161ef3128c2e53f8268d525405d8f16601a7940ce875ce8",
+      "rawJobLogSHA256": "cef8221bf7ce76f997f05f4ff21f4f166f55fc59244e97e506f17edb6062329f",
+      "hostInputFiles": 1097,
+      "packageFiles": 1107,
+      "environment": {
+        "node": "v24.22.3",
+        "platform": "linux",
+        "arch": "x64",
+        "kernel": "7.0.0-1018-aws",
+        "runner": {
+          "environment": "github-hosted",
+          "os": "Linux",
+          "arch": "X64",
+          "imageOS": "ubuntu24",
+          "imageVersion": "20261129.29.1"
+        },
+        "playwright": "1.64.0",
+        "chromium": "Google Chrome for Testing 156.0.8078.4",
+        "chromiumSHA256": "4fa61f0ba0b4f89b7bec242c32ca16d3bccf69dbfef0651924a9ba8fede5f9d6",
+        "browserManifestSHA256": "2cfd419f71ac6475d81e1301fa86c34cf2a2a6bae2a0da4b5a2b18310216b6bf",
+        "browserRevision": "1248",
+        "locale": "C.UTF-8",
+        "timezone": null,
+        "renderer": "Harness requests original mode; actual renderer observations retained in original outputs, no native GPU claim"
+      },
+      "toolFiles": 175,
+      "screenshots": [
+        {
+          "path": "dreamline-22.png",
+          "bytes": 185703,
+          "sha256": "ff4247a9891e059ec4bd4049ccd0eec0ba7c43ebc2445e8ca24d539230c24de7"
+        },
+        {
+          "path": "dreamline-61.png",
+          "bytes": 328610,
+          "sha256": "cab25c8940c9edf87f3b1110d77ee5412a5e561000aa129e9fc63facf9a484df"
+        },
+        {
+          "path": "dreamline-40.png",
+          "bytes": 100240,
+          "sha256": "b30da6eb7efb12dd2e6f984d17c8174e26a9974b84dc2e77dff25ef33245708a"
+        },
+        {
+          "path": "dreamline-8.png",
+          "bytes": 269848,
+          "sha256": "cf21562cde71a626e88feb20cf3d8d542e8d2a8120473b534e3ed766940b288f"
+        },
+        {
+          "path": "dreamline-82.png",
+          "bytes": 244141,
+          "sha256": "65998e31bcb1ece5b45145dc8af9ba401080a63d018eefe498975a496e4e3c03"
+        }
+      ]
+    }
+  ],
+  "dreamlineOriginalReport": {
+    "browser": "156.0.8078.4",
+    "pcm": "82a2683b79ef7631876276acf3079eb8467356a8479ae92e79b592515dc5dab9",
+    "captures": [
+      {
+        "targetSeconds": 8,
+        "observedSample": 384768
+      },
+      {
+        "targetSeconds": 22,
+        "observedSample": 1056640
+      },
+      {
+        "targetSeconds": 40,
+        "observedSample": 1922943
+      },
+      {
+        "targetSeconds": 61,
+        "observedSample": 2928768
+      },
+      {
+        "targetSeconds": 82,
+        "observedSample": 3936000
+      }
+    ],
+    "terminalSample": 4320000,
+    "offline": true
+  },
+  "totals": {
+    "hostedWorkloadsExecuted": 3,
+    "hostedWorkloadsPassed": 3,
+    "localBrowsersExecuted": 0,
+    "screenshots": 15
+  },
+  "limitations": [
+    "These PR executions are not ordinary main-produced reuse receipts.",
+    "Durations are original harness wall times, not frame-time distributions or a performance improvement claim.",
+    "Hosted Linux execution does not establish native GPU qualification.",
+    "Dreamline intentional encoder-failure diagnostics, including EPIPE, remain intact in the original job log."
+  ]
+}

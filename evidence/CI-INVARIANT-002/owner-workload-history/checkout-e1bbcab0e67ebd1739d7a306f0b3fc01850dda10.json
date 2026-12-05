@@ -1,0 +1,40 @@
+{
+  "sha": "e1bbcab0e67ebd1739d7a306f0b3fc01850dda10",
+  "node_id": "C_kwDOVgIUW9oAKGUxYmJjYWIwZTY3ZWJkMTczOWQ3YTMwNmYwYjNmYzAxODUwZGRhMTA",
+  "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/git/commits/e1bbcab0e67ebd1739d7a306f0b3fc01850dda10",
+  "html_url": "https://github.com/QSOLKCB/VANILLAJS/commit/e1bbcab0e67ebd1739d7a306f0b3fc01850dda10",
+  "author": {
+    "name": "Trent Slade",
+    "email": "73952179+EmergentMonk@users.noreply.github.com",
+    "date": "2026-11-22T20:51:36Z"
+  },
+  "committer": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "2026-11-22T20:51:36Z"
+  },
+  "tree": {
+    "sha": "ee9f7e103ff43aeea67a29f77033ec94ac087c5c",
+    "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/git/trees/ee9f7e103ff43aeea67a29f77033ec94ac087c5c"
+  },
+  "message": "Merge 82410676f611d007441b555ea828b38430ce4aa3 into a80f2d83255ccd3db4b8e2756b33edae93f5e66f",
+  "parents": [
+    {
+      "sha": "a80f2d83255ccd3db4b8e2756b33edae93f5e66f",
+      "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/git/commits/a80f2d83255ccd3db4b8e2756b33edae93f5e66f",
+      "html_url": "https://github.com/QSOLKCB/VANILLAJS/commit/a80f2d83255ccd3db4b8e2756b33edae93f5e66f"
+    },
+    {
+      "sha": "82410676f611d007441b555ea828b38430ce4aa3",
+      "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/git/commits/82410676f611d007441b555ea828b38430ce4aa3",
+      "html_url": "https://github.com/QSOLKCB/VANILLAJS/commit/82410676f611d007441b555ea828b38430ce4aa3"
+    }
+  ],
+  "verification": {
+    "verified": true,
+    "reason": "valid",
+    "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrA1XYCRC1aQ7uu5UhlAAAYEsQAFAfeUfdV4vm6aWz1CXaXPYs\nSl9P3ZFqBX0TSpGnl6OXKjBNczchyQ0TN83hjwU2hf1vbIqbtZF0v5wTSjsg8Tsm\nJ7DAlzLztpGyE2nDUnFf3bCR3KH05Bp1MORGZWi/eJ3GrGeYl5fJepoo1RBacCEt\nl6lQHGQoqJ6NrPiJXbk5zaaG6cWFTf+kuhBJbTOa0I7v7Jm3LojhP3kiyg3FFn9U\nSo5tIImuaetI7dS8KJ3o/t9TfM8rS+66Ec8lIdQvYR4A3put5y600LLHOobV0VxL\nR9iREdDup7wc06B7aBbfJSOKtb3MNGpqJJIYuOpucbQ6zsZSyG2K0W+vq0cS7uku\nZB2JoVcITAl3UVdbVOKe8yDaQkNiUj1pyhSlZpBDltroAxXojadRQqc6pxv+TXro\n/jjLmPH/foPvb5uTjNpHa7x2mBXL/m4/4urhzQzH+2O1YbP41N78RTS8rF5j59zv\n2T5O6e+1uoVwLrNTGoQrjsl1ygjjVBwR67DjUtRTKN+YX9mrOYgrM/w8oFxcTQPh\nldcByWBjFF2ZTd8znPkzXUeeyOIeeGILxa+5A0nSVlIzOK7P6XBDg4rBEJBpfdF9\nYaf1aKAHiX3WUtBQ21fqfbeJQIdAZzcgrjqDDS/79uDseBIw9ZQJMEyTGyHV3HCT\nBYJ+Uu1PxQv871XbbI1g\n=3QKx\n-----END PGP SIGNATURE-----\n",
+    "payload": "tree ee9f7e103ff43aeea67a29f77033ec94ac087c5c\nparent a80f2d83255ccd3db4b8e2756b33edae93f5e66f\nparent 82410676f611d007441b555ea828b38430ce4aa3\nauthor Trent Slade <73952179+EmergentMonk@users.noreply.github.com> 1795380696 +0000\ncommitter GitHub <noreply@github.com> 1795380696 +0000\n\nMerge 82410676f611d007441b555ea828b38430ce4aa3 into a80f2d83255ccd3db4b8e2756b33edae93f5e66f\n",
+    "verified_at": "2026-11-22T20:51:37Z"
+  }
+}

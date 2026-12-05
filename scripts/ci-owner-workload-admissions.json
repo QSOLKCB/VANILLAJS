@@ -1,0 +1,1823 @@
+{
+  "schema": "qsol.vanillajs.owner-workload-admissions.v1",
+  "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+  "ownerDirective": "THIRD-DIMENSION-OWNER-CONTROLLED-2026-12-05",
+  "humanReview": false,
+  "description": "Separately named conditional owner admission. Original immutable reports remain unchanged; every invocation must re-establish complete package, host source, producer, artifact, execution and original environment bindings. PENDING rows grant no reuse.",
+  "entries": [
+    {
+      "workflow": ".github/workflows/alien-math-freeze.yml",
+      "job": "browser-race",
+      "classification": "ACTIVE_REGRESSION",
+      "harness": "scripts/alien-math-browser-regression.mjs",
+      "status": "PENDING",
+      "outstanding": "No browser-job artifact is uploaded. Capsule artifact belongs to a different job. No original complete package manifest or structured terminal report is retained here."
+    },
+    {
+      "workflow": ".github/workflows/blit-001.yml",
+      "job": "blit-001",
+      "classification": "ACTIVE_REGRESSION",
+      "harness": "scripts/blit-browser.mjs",
+      "status": "PENDING",
+      "outstanding": "Report seals selected JS sources only; workflow omits full package manifest and HTML/style/transitive inputs."
+    },
+    {
+      "workflow": ".github/workflows/cad-forge.yml",
+      "job": "browser",
+      "classification": "ACTIVE_REGRESSION",
+      "harness": "scripts/cad-forge-browser-smoke.mjs",
+      "status": "CONDITIONAL_OWNER_ADMISSION",
+      "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+      "ownerDirective": "THIRD-DIMENSION-OWNER-CONTROLLED-2026-12-05",
+      "environmentScope": "HISTORICAL_PINNED",
+      "producer": {
+        "repository": "QSOLKCB/VANILLAJS",
+        "run": 45392966533,
+        "attempt": 1,
+        "sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+        "tree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+        "event": "push",
+        "branch": "main",
+        "mergedPR": 158
+      },
+      "metadata": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/cad-forge.yml.json",
+        "sha256": "5a7b3144010a37ec139154041f07f57f3a4bf3631fe485d164fe0199917dd9d9"
+      },
+      "artifact": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/14919202872.zip",
+        "sha256": "59e9ad1c976edb48f27ae376b9798cd8e818c3f7b8b0346f55f4115511f0a4b4",
+        "id": 14919202872,
+        "name": "cad-forge-45392966533-1",
+        "retentionPolicy": "qsol.vanillajs.owner-preserved-artifact.v1",
+        "preservedAt": "2026-12-05T06:52:47Z"
+      },
+      "execution": {
+        "jobId": 138441212664,
+        "stepNumber": 10,
+        "stepName": "Verify CAD Forge extrusions, selected topology and saved compound in Chromium",
+        "log": {
+          "path": "evidence/CI-INVARIANT-002/owner-workload-history/138441212664.log.gz",
+          "sha256": "bed42f023c8b32b3ce21a6dea2140ddf27dedca1658e0723c8abed25822d62d7"
+        },
+        "originalWorkflowSHA256": "c1edac61cc37bf580d2e5a90a2b793ac60ccfb28c5f91fd7b6edea4534aa9371"
+      },
+      "report": {
+        "member": "browser-artifacts/cad-003-acceptance.json",
+        "sha256": "822d0c5291cae2436332ed34a525291d5a27ef16c7c5eea88c03f166fb6301a9",
+        "identity": "18f01b4adc03d41a7adf4e1fa6245f701ce1062a4bc1dcf52d2e7988a08fc472",
+        "sourceField": "testedMergeCheckout",
+        "manifestField": "packageSHA256",
+        "browserField": "chromium",
+        "checks": [
+          "native editor and Geometry Forge startup",
+          "closed topology and reference volume",
+          "original industrial tower with true bevel",
+          "non-authoritative Canvas2D preview",
+          "real WebGL scene mutation on Generate",
+          "selected mesh topology inspection",
+          "custom numeric convex polygon and second mesh",
+          "Apache-2.0 SHA-256 sources",
+          "project save/reopen",
+          "scene undo/redo",
+          "six-structure compound one-undo atomicity",
+          "compound project source provenance and reimport",
+          "concave and self-intersecting star input fail-closed",
+          "zero browser exceptions and external network"
+        ]
+      },
+      "packageManifestSHA256": "2237c78ae9fe73df2f352c20341543acae2f7a75900c76ffe70d31783243d998",
+      "environment": {
+        "node": "v22.23.5",
+        "chromium": "156.0.8078.4",
+        "playwright": "1.64.0",
+        "runnerImage": "ubuntu-24.04/20261116.376.1",
+        "platform": "linux",
+        "architecture": "x64",
+        "browserContext": "exact original harness launch/context options and defaults",
+        "graphicsBackendObservation": "not independently measured by all terminal reports; no native GPU claim"
+      },
+      "environmentLogMarkers": [
+        "node: v22.23.5",
+        "Image: ubuntu-24.04",
+        "Version: 20261116.376.1",
+        "PASS: pinned Playwright 1.64.0 headless Chromium 156.0.8078.4",
+        "node scripts/cad-forge-browser-smoke.mjs"
+      ],
+      "sourceBindings": [
+        {
+          "path": "docs/CAD_003.md",
+          "sha256": "ad1e0004de51620fed292e4f5d69a2387a49d15e5ea840f387dd7596ad94e678",
+          "gitBlob": "ca8b70ac38586d0842c3ee3cf805e927a2aec903"
+        },
+        {
+          "path": "scripts/cad-forge-browser-smoke.mjs",
+          "sha256": "2bb0b320045aacd698e6f45f7b0865c0236d2b6e7a4b658f78ba98b0e8cb498d",
+          "gitBlob": "cd6dd80690709ec4cf2613909ce2cd2e14bd2dd3"
+        },
+        {
+          "path": "tests/cad-forge.test.js",
+          "sha256": "c8a4e641405d235047ded8b828ab836752b73b28ba98de591ec4726ec19c6140",
+          "gitBlob": "45254795474a0a5b18eeb4854024b668b4a4bee3"
+        },
+        {
+          "path": "tests/cad-geometry.test.js",
+          "sha256": "2278b08240d10f2ee68fb233e78fc1fadde7212246252a7e44031f189c8e8e24",
+          "gitBlob": "ecac1381c051bc8e41ba84903ef61a69fdd97a8f"
+        },
+        {
+          "path": "tests/cad-profile.test.js",
+          "sha256": "24f570ea4b9d53c37a8e064bd1acbb72f2c9222ceccd25d7c9661ec696cd5914",
+          "gitBlob": "40142efba31744119a90e694c37bba4a3666b9b4"
+        }
+      ],
+      "limitations": [
+        "Original execution predates present protection policy; no retroactive protection or independent review claim.",
+        "Owner admission concerns unchanged functional input in the original pinned execution domain, not execution on the current runner.",
+        "Original timings, screenshots and resource observations remain archival; no new browser cycles or native GPU performance claim.",
+        "Current complete package bytes must match the original manifest, including generated namespaces, styles, assets and service worker.",
+        "Build transformation effects are compared through every actual verified packaged output byte; no changed-file exclusion is used.",
+        "Separately named preserved-artifact admission binds exact original ZIP and sealed original nonexpired API metadata; expiry or later 404 of the remote artifact does not create a new execution. Unpinned or missing bytes remain unqualified.",
+        "Declared current workflow and scope-action bytes are separately pinned after inspecting unchanged Node/Playwright/runner/browser invocation settings; a target declaration change invalidates this admission. The current runner image itself is not a new browser observation."
+      ],
+      "mergedPRMetadata": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/pr-158.json",
+        "sha256": "d52f51d9fc257f7ab7bb8c77f4fbe1671aa0f73655f81ba72dc29b6e9bf77a17"
+      },
+      "targetBindings": [
+        {
+          "path": ".github/workflows/cad-forge.yml",
+          "sha256": "d130c1e75f655e2a22edc59a24181db64bb0b9e3c91c987d2cbdfed8aaa885cc"
+        },
+        {
+          "path": ".github/actions/historical-execution-scope/action.yml",
+          "sha256": "8bc02d8fa0f9a1ab777c2f12c4090dc640a02ea693630d6faa636ad3d682c9f5"
+        }
+      ],
+      "allowedEnvironmentOverrides": {}
+    },
+    {
+      "workflow": ".github/workflows/cad-lab.yml",
+      "job": "browser",
+      "classification": "ACTIVE_REGRESSION",
+      "harness": "scripts/cad-browser-smoke.mjs",
+      "status": "CONDITIONAL_OWNER_ADMISSION",
+      "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+      "ownerDirective": "THIRD-DIMENSION-OWNER-CONTROLLED-2026-12-05",
+      "environmentScope": "HISTORICAL_PINNED",
+      "producer": {
+        "repository": "QSOLKCB/VANILLAJS",
+        "run": 45392966540,
+        "attempt": 1,
+        "sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+        "tree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+        "event": "push",
+        "branch": "main",
+        "mergedPR": 158
+      },
+      "metadata": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/cad-lab.yml.json",
+        "sha256": "514a89b0a5b85c35da8c29ee7b6777ffbcb0e56a0b42b2290d6c6c3bb74c1ea0"
+      },
+      "artifact": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/14918509827.zip",
+        "sha256": "f9136cd74a5828c934d4c5c14e71918eecbce21528662b9f2613e7bb9058ddb9",
+        "id": 14918509827,
+        "name": "cad-lab-45392966540-1",
+        "retentionPolicy": "qsol.vanillajs.owner-preserved-artifact.v1",
+        "preservedAt": "2026-12-05T06:52:47Z"
+      },
+      "execution": {
+        "jobId": 138441212597,
+        "stepNumber": 10,
+        "stepName": "Generate and persist real parametric WebGL assets through Visual Editor",
+        "log": {
+          "path": "evidence/CI-INVARIANT-002/owner-workload-history/138441212597.log.gz",
+          "sha256": "93749aa97a395ec11696c1f6c0533a4b5e2f678b924f25baccc8e99c03bcf700"
+        },
+        "originalWorkflowSHA256": "024fbc3fcfbefcce177d940bf82fe6c508b87920f67ea181b638a2a05aa01cd5"
+      },
+      "report": {
+        "member": "browser-artifacts/cad-001-acceptance.json",
+        "sha256": "1454d018c37391eab24413625af222f89dedb7db0a5ac4052c5e6a8457a64949",
+        "identity": "69a9f4b62a728389927e7ef142924319f901e83d5c898711332f6263d6a7cd09",
+        "sourceField": "source",
+        "manifestField": "manifestSHA256",
+        "browserField": "browser",
+        "checks": [
+          "source-packaged WebGL editor",
+          "generated parametric urn",
+          "native viewport pixels changed",
+          "strict mesh asset persisted",
+          "Apache-2.0 provenance",
+          "project download",
+          "undo/redo placement history",
+          "invalid geometry rejected",
+          "no JavaScript errors",
+          "no external network"
+        ]
+      },
+      "packageManifestSHA256": "2237c78ae9fe73df2f352c20341543acae2f7a75900c76ffe70d31783243d998",
+      "environment": {
+        "node": "v22.23.5",
+        "chromium": "156.0.8078.4",
+        "playwright": "1.64.0",
+        "runnerImage": "ubuntu-24.04/20261116.376.1",
+        "platform": "linux",
+        "architecture": "x64",
+        "browserContext": "exact original harness launch/context options and defaults",
+        "graphicsBackendObservation": "not independently measured by all terminal reports; no native GPU claim"
+      },
+      "environmentLogMarkers": [
+        "node: v22.23.5",
+        "Image: ubuntu-24.04",
+        "Version: 20261116.376.1",
+        "PASS: pinned Playwright 1.64.0 headless Chromium 156.0.8078.4",
+        "node scripts/cad-browser-smoke.mjs"
+      ],
+      "sourceBindings": [
+        {
+          "path": "docs/CAD_001.md",
+          "sha256": "2d9fa63e92568dfd76ef158b58854af93a836352c2f92d7615209dd2e4a0b82e",
+          "gitBlob": "c783b1bcfc4e5a68081d445c140b7c6d2c8f3e8b"
+        },
+        {
+          "path": "scripts/cad-browser-smoke.mjs",
+          "sha256": "cb0117bd73ff3d60b0bc647616b72b684ff398da79c4bc4dbb25939d6df00060",
+          "gitBlob": "1b15d93aab35198e5c20ba0ded7104068ea6cded"
+        },
+        {
+          "path": "tests/cad-geometry.test.js",
+          "sha256": "2278b08240d10f2ee68fb233e78fc1fadde7212246252a7e44031f189c8e8e24",
+          "gitBlob": "ecac1381c051bc8e41ba84903ef61a69fdd97a8f"
+        }
+      ],
+      "limitations": [
+        "Original execution predates present protection policy; no retroactive protection or independent review claim.",
+        "Owner admission concerns unchanged functional input in the original pinned execution domain, not execution on the current runner.",
+        "Original timings, screenshots and resource observations remain archival; no new browser cycles or native GPU performance claim.",
+        "Current complete package bytes must match the original manifest, including generated namespaces, styles, assets and service worker.",
+        "Build transformation effects are compared through every actual verified packaged output byte; no changed-file exclusion is used.",
+        "Separately named preserved-artifact admission binds exact original ZIP and sealed original nonexpired API metadata; expiry or later 404 of the remote artifact does not create a new execution. Unpinned or missing bytes remain unqualified.",
+        "Declared current workflow and scope-action bytes are separately pinned after inspecting unchanged Node/Playwright/runner/browser invocation settings; a target declaration change invalidates this admission. The current runner image itself is not a new browser observation."
+      ],
+      "mergedPRMetadata": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/pr-158.json",
+        "sha256": "d52f51d9fc257f7ab7bb8c77f4fbe1671aa0f73655f81ba72dc29b6e9bf77a17"
+      },
+      "targetBindings": [
+        {
+          "path": ".github/workflows/cad-lab.yml",
+          "sha256": "4c79b35adc8dd1906ba0fd733cf0639c97800a52ed5e87fc1c367ae0158b1b42"
+        },
+        {
+          "path": ".github/actions/historical-execution-scope/action.yml",
+          "sha256": "8bc02d8fa0f9a1ab777c2f12c4090dc640a02ea693630d6faa636ad3d682c9f5"
+        }
+      ],
+      "allowedEnvironmentOverrides": {}
+    },
+    {
+      "workflow": ".github/workflows/cad-profile.yml",
+      "job": "browser",
+      "classification": "ACTIVE_REGRESSION",
+      "harness": "scripts/cad-profile-browser-smoke.mjs",
+      "status": "CONDITIONAL_OWNER_ADMISSION",
+      "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+      "ownerDirective": "THIRD-DIMENSION-OWNER-CONTROLLED-2026-12-05",
+      "environmentScope": "HISTORICAL_PINNED",
+      "producer": {
+        "repository": "QSOLKCB/VANILLAJS",
+        "run": 45392966257,
+        "attempt": 1,
+        "sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+        "tree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+        "event": "push",
+        "branch": "main",
+        "mergedPR": 158
+      },
+      "metadata": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/cad-profile.yml.json",
+        "sha256": "59ec957c1bd39397e69f4bf0b5c6b73ccc22f42446b89eafc3833e1cfeff9682"
+      },
+      "artifact": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/14919297258.zip",
+        "sha256": "153c287e377761c2969ec5e79fa2122b945c75c5271abfb8c952539a2ad895d3",
+        "id": 14919297258,
+        "name": "cad-profile-45392966257-1",
+        "retentionPolicy": "qsol.vanillajs.owner-preserved-artifact.v1",
+        "preservedAt": "2026-12-05T06:52:47Z"
+      },
+      "execution": {
+        "jobId": 138441212020,
+        "stepNumber": 10,
+        "stepName": "Edit snapped radial sketch, generate variant, restore project in Chromium",
+        "log": {
+          "path": "evidence/CI-INVARIANT-002/owner-workload-history/138441212020.log.gz",
+          "sha256": "6575e355166a0cd02eff2d27c6ee6c643618d9972072100fd593610b9b7d7151"
+        },
+        "originalWorkflowSHA256": "c4fed69bdb1efd330afd340dc113ce8e0791ac0b17e9b5a44385eca9934ec75a"
+      },
+      "report": {
+        "member": "browser-artifacts/cad-002-acceptance.json",
+        "sha256": "8873e4f801ef1fa4e000691104b92307b3638f1a65a7f3279fd4680120477636",
+        "identity": "0ddf3e533adf512aaf8da4e0275e781c169054c083e01932c767acfe7c6771ba",
+        "sourceField": "head",
+        "manifestField": "manifestSHA256",
+        "browserField": "chromium",
+        "checks": [
+          "CAD-001 primitive recovery",
+          "preview zoom and pan presentation isolation",
+          "snapped radial numeric edits",
+          "real pointer handle drag",
+          "ring insert/remove",
+          "new immutable mesh variant",
+          "project asset and licence provenance",
+          "scene undo/redo",
+          "native project reopen and profile re-recovery",
+          "invalid crossing edit atomicity",
+          "no JavaScript errors",
+          "no external network"
+        ]
+      },
+      "packageManifestSHA256": "2237c78ae9fe73df2f352c20341543acae2f7a75900c76ffe70d31783243d998",
+      "environment": {
+        "node": "v22.23.5",
+        "chromium": "156.0.8078.4",
+        "playwright": "1.64.0",
+        "runnerImage": "ubuntu-24.04/20261116.376.1",
+        "platform": "linux",
+        "architecture": "x64",
+        "browserContext": "exact original harness launch/context options and defaults",
+        "graphicsBackendObservation": "not independently measured by all terminal reports; no native GPU claim"
+      },
+      "environmentLogMarkers": [
+        "node: v22.23.5",
+        "Image: ubuntu-24.04",
+        "Version: 20261116.376.1",
+        "PASS: pinned Playwright 1.64.0 headless Chromium 156.0.8078.4",
+        "node scripts/cad-profile-browser-smoke.mjs"
+      ],
+      "sourceBindings": [
+        {
+          "path": "docs/CAD_002.md",
+          "sha256": "2c1dd939f02eeee6192dca0dee1cfd555156bf9bda38b3d3f06f6afb10c6b06e",
+          "gitBlob": "56f419f03b24766dc27e9bc4b8b3a9e1bb4a8831"
+        },
+        {
+          "path": "scripts/cad-profile-browser-smoke.mjs",
+          "sha256": "067b36ef72b0b44d6c55af0c6e2bf12d32335754435eef3684a3f8566f598f29",
+          "gitBlob": "0056ca7fb4b55a48e38ce6d17789d4f7e7423f6a"
+        },
+        {
+          "path": "tests/cad-geometry.test.js",
+          "sha256": "2278b08240d10f2ee68fb233e78fc1fadde7212246252a7e44031f189c8e8e24",
+          "gitBlob": "ecac1381c051bc8e41ba84903ef61a69fdd97a8f"
+        },
+        {
+          "path": "tests/cad-profile.test.js",
+          "sha256": "24f570ea4b9d53c37a8e064bd1acbb72f2c9222ceccd25d7c9661ec696cd5914",
+          "gitBlob": "40142efba31744119a90e694c37bba4a3666b9b4"
+        }
+      ],
+      "limitations": [
+        "Original execution predates present protection policy; no retroactive protection or independent review claim.",
+        "Owner admission concerns unchanged functional input in the original pinned execution domain, not execution on the current runner.",
+        "Original timings, screenshots and resource observations remain archival; no new browser cycles or native GPU performance claim.",
+        "Current complete package bytes must match the original manifest, including generated namespaces, styles, assets and service worker.",
+        "Build transformation effects are compared through every actual verified packaged output byte; no changed-file exclusion is used.",
+        "Separately named preserved-artifact admission binds exact original ZIP and sealed original nonexpired API metadata; expiry or later 404 of the remote artifact does not create a new execution. Unpinned or missing bytes remain unqualified.",
+        "Declared current workflow and scope-action bytes are separately pinned after inspecting unchanged Node/Playwright/runner/browser invocation settings; a target declaration change invalidates this admission. The current runner image itself is not a new browser observation."
+      ],
+      "mergedPRMetadata": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/pr-158.json",
+        "sha256": "d52f51d9fc257f7ab7bb8c77f4fbe1671aa0f73655f81ba72dc29b6e9bf77a17"
+      },
+      "targetBindings": [
+        {
+          "path": ".github/workflows/cad-profile.yml",
+          "sha256": "375e3ba3664e335f42497b814b4f48a680ca66b812a42860ff1aaac696b7c582"
+        },
+        {
+          "path": ".github/actions/historical-execution-scope/action.yml",
+          "sha256": "8bc02d8fa0f9a1ab777c2f12c4090dc640a02ea693630d6faa636ad3d682c9f5"
+        }
+      ],
+      "allowedEnvironmentOverrides": {}
+    },
+    {
+      "workflow": ".github/workflows/cockpit-lab.yml",
+      "job": "browser",
+      "classification": "ACTIVE_REGRESSION",
+      "harness": "scripts/cockpit-browser-smoke.mjs",
+      "status": "CONDITIONAL_OWNER_ADMISSION",
+      "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+      "ownerDirective": "THIRD-DIMENSION-OWNER-CONTROLLED-2026-12-05",
+      "environmentScope": "HISTORICAL_PINNED",
+      "producer": {
+        "repository": "QSOLKCB/VANILLAJS",
+        "run": 45392966273,
+        "attempt": 1,
+        "sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+        "tree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+        "event": "push",
+        "branch": "main",
+        "mergedPR": 158
+      },
+      "metadata": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/cockpit-lab.yml.json",
+        "sha256": "99483e8e2cddec3610df80dbe23eec9511cafdec661dd3b0132226f68dfa8aa9"
+      },
+      "artifact": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/14919612222.zip",
+        "sha256": "9bdc03433d8fbfbc6a8d2ac4ab0f53cda06f768798b6478fc683bf45b81aaa55",
+        "id": 14919612222,
+        "name": "cockpit-lab-45392966273-1",
+        "retentionPolicy": "qsol.vanillajs.owner-preserved-artifact.v1",
+        "preservedAt": "2026-12-05T06:52:47Z"
+      },
+      "execution": {
+        "jobId": 138441212116,
+        "stepNumber": 10,
+        "stepName": "Test real prop fighter, space, car and calibrated gun sights",
+        "log": {
+          "path": "evidence/CI-INVARIANT-002/owner-workload-history/138441212116.log.gz",
+          "sha256": "919e203e0540c090959d9a87564d54ba47ec9dba2af5e247537e548e8b2e9ddf"
+        },
+        "originalWorkflowSHA256": "147ed571401d23b9db7463db560b191c4b2d855e0d462867bd04a14f7cb4b179"
+      },
+      "report": {
+        "member": "browser-artifacts/cockpit-smoke.json",
+        "sha256": "2431a9d5102b70575f5739d88375855f8472399e1c98b2e5250d8f866bf83713",
+        "identity": "13ab095886f952367b7583f5dde16764f8d3d4f8fe3382dfc46f621441a4d752",
+        "sourceField": "source",
+        "manifestField": "manifestSHA256",
+        "browserField": "browser",
+        "checks": [
+          "ready",
+          "physical sight convergence",
+          "near-plane parallax",
+          "airborne fixed ticks",
+          "real projectile ray input",
+          "physical missile launch, motion and impact",
+          "space missile launch",
+          "car missile lockout",
+          "view switching",
+          "space flight",
+          "vehicle3d movement",
+          "no browser exceptions"
+        ]
+      },
+      "packageManifestSHA256": "2237c78ae9fe73df2f352c20341543acae2f7a75900c76ffe70d31783243d998",
+      "environment": {
+        "node": "v22.23.5",
+        "chromium": "156.0.8078.4",
+        "playwright": "1.64.0",
+        "runnerImage": "ubuntu-24.04/20261116.376.1",
+        "platform": "linux",
+        "architecture": "x64",
+        "browserContext": "exact original harness launch/context options and defaults",
+        "graphicsBackendObservation": "not independently measured by all terminal reports; no native GPU claim"
+      },
+      "environmentLogMarkers": [
+        "node: v22.23.5",
+        "Image: ubuntu-24.04",
+        "Version: 20261116.376.1",
+        "PASS: pinned Playwright 1.64.0 headless Chromium 156.0.8078.4",
+        "node scripts/cockpit-browser-smoke.mjs"
+      ],
+      "sourceBindings": [
+        {
+          "path": "docs/COCKPIT_PHYSICS_001.md",
+          "sha256": "3b3889e30a3668adaf0a6028b8f70ea0b1540aadbc21f86ef8248a4074053b63",
+          "gitBlob": "1909e4e3e74513247c0859324ad8ec97e289b3bc"
+        },
+        {
+          "path": "scripts/cockpit-browser-smoke.mjs",
+          "sha256": "bfde0e5551fed5b903661dbadf05bbf3af8713afd9497daebfadf3ea3f19568b",
+          "gitBlob": "c59990f7cbc63a0e13c55f2d95ecf69d3f56fef7"
+        },
+        {
+          "path": "tests/airframe.test.js",
+          "sha256": "db1d1ea4d77e2f8b0dc3ddd83b70ee1a3fa62d616aa1a25cb234095edaab0f19",
+          "gitBlob": "9c28266f892baf33a5e91a25c34f3cf1b6b1fa5f"
+        },
+        {
+          "path": "tests/cockpit-rig.test.js",
+          "sha256": "a2d99923d1235efa14131084f8ba4a1c8f5021c23da9491890e6e5ea1276d08b",
+          "gitBlob": "7a5731375131ecd5bc1bd5838693e8ee6eeef642"
+        }
+      ],
+      "limitations": [
+        "Original execution predates present protection policy; no retroactive protection or independent review claim.",
+        "Owner admission concerns unchanged functional input in the original pinned execution domain, not execution on the current runner.",
+        "Original timings, screenshots and resource observations remain archival; no new browser cycles or native GPU performance claim.",
+        "Current complete package bytes must match the original manifest, including generated namespaces, styles, assets and service worker.",
+        "Build transformation effects are compared through every actual verified packaged output byte; no changed-file exclusion is used.",
+        "Separately named preserved-artifact admission binds exact original ZIP and sealed original nonexpired API metadata; expiry or later 404 of the remote artifact does not create a new execution. Unpinned or missing bytes remain unqualified.",
+        "Declared current workflow and scope-action bytes are separately pinned after inspecting unchanged Node/Playwright/runner/browser invocation settings; a target declaration change invalidates this admission. The current runner image itself is not a new browser observation."
+      ],
+      "mergedPRMetadata": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/pr-158.json",
+        "sha256": "d52f51d9fc257f7ab7bb8c77f4fbe1671aa0f73655f81ba72dc29b6e9bf77a17"
+      },
+      "targetBindings": [
+        {
+          "path": ".github/workflows/cockpit-lab.yml",
+          "sha256": "c652017d0201270b2bf834fe9e1c517632127bc7f38ff9c4863625bda5ec34e0"
+        },
+        {
+          "path": ".github/actions/historical-execution-scope/action.yml",
+          "sha256": "8bc02d8fa0f9a1ab777c2f12c4090dc640a02ea693630d6faa636ad3d682c9f5"
+        }
+      ],
+      "allowedEnvironmentOverrides": {}
+    },
+    {
+      "workflow": ".github/workflows/copper-001.yml",
+      "job": "copper-001",
+      "classification": "ACTIVE_REGRESSION",
+      "harness": "scripts/copper-browser.mjs",
+      "status": "PENDING",
+      "outstanding": "Report seals selected JS sources only; workflow omits full package manifest and HTML/style/transitive inputs."
+    },
+    {
+      "workflow": ".github/workflows/creator-interop-001.yml",
+      "job": "acceptance",
+      "classification": "ACTIVE_REGRESSION",
+      "harness": "scripts/creator-interop-browser-smoke.mjs",
+      "status": "CONDITIONAL_OWNER_ADMISSION",
+      "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+      "ownerDirective": "THIRD-DIMENSION-OWNER-CONTROLLED-2026-12-05",
+      "environmentScope": "HISTORICAL_PINNED",
+      "producer": {
+        "repository": "QSOLKCB/VANILLAJS",
+        "run": 45392966375,
+        "attempt": 1,
+        "sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+        "tree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+        "event": "push",
+        "branch": "main",
+        "mergedPR": 158
+      },
+      "metadata": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/creator-interop-001.yml.json",
+        "sha256": "55f90e58839f07caa48801fcbcd144d3a99805eb77a7fa5b37550e748ee5296b"
+      },
+      "artifact": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/14920460382.zip",
+        "sha256": "91a365afc2d1f5fdf57272d4b2f7540cccf3558103172f81818b5994f99c6a7f",
+        "id": 14920460382,
+        "name": "creator-interop-45392966375",
+        "retentionPolicy": "qsol.vanillajs.owner-preserved-artifact.v1",
+        "preservedAt": "2026-12-05T06:52:47Z"
+      },
+      "execution": {
+        "jobId": 138441212863,
+        "stepNumber": 9,
+        "stepName": "Exercise packaged World Foundry authoring and import",
+        "log": {
+          "path": "evidence/CI-INVARIANT-002/owner-workload-history/138441212863.log.gz",
+          "sha256": "40d0d0e07f3674bc323ab0eab6703c0ee59fdb3f971c670235cc1da178c8f8c9"
+        },
+        "originalWorkflowSHA256": "4464047d26e63968fbd3e39603e805a24a5c54574397eba0f751e141662eeabf"
+      },
+      "report": {
+        "member": "browser-artifacts/creator-interop-001.json",
+        "sha256": "75164ad14f7ac94539ddcb695de8e622bc857670a1cdec6ea37ffb55134101cd",
+        "identity": "6762e1712e93c9c11b8d710d80fe38565de24c870a183415c0055ad26fa4daf2",
+        "sourceField": "checkedSHA",
+        "manifestField": "manifestSHA256",
+        "browserField": null,
+        "checks": [
+          "packaged World Foundry",
+          "real edit changes physical zone and tactical cover together",
+          "new target placement",
+          "SHA256 sealed download",
+          "reset then reimport exact objects",
+          "tamper rejected atomically",
+          "non-tactical import remains editable without phantom cover",
+          "1m tactical cover aligns exactly with physical AABB",
+          "imported mesh selection",
+          "no-asset project disables mesh placement",
+          "zero network/runtime errors"
+        ]
+      },
+      "packageManifestSHA256": "2237c78ae9fe73df2f352c20341543acae2f7a75900c76ffe70d31783243d998",
+      "environment": {
+        "node": "v22.23.5",
+        "chromium": "156.0.8078.4",
+        "playwright": "1.64.0",
+        "runnerImage": "ubuntu-24.04/20261116.376.1",
+        "platform": "linux",
+        "architecture": "x64",
+        "browserContext": "exact original harness launch/context options and defaults",
+        "graphicsBackendObservation": "not independently measured by all terminal reports; no native GPU claim"
+      },
+      "environmentLogMarkers": [
+        "node: v22.23.5",
+        "Image: ubuntu-24.04",
+        "Version: 20261116.376.1",
+        "PASS: pinned Playwright 1.64.0 headless Chromium 156.0.8078.4",
+        "node scripts/creator-interop-browser-smoke.mjs"
+      ],
+      "sourceBindings": [
+        {
+          "path": "docs/CREATOR_INTEROP_001.md",
+          "sha256": "80258cbf1bf570712a6820bbd3c4e490e3614e3ea48fe301d777ea94b742fd58",
+          "gitBlob": "1333796308826722524a5b0254b9b6d96edb5e81"
+        },
+        {
+          "path": "scripts/creator-interop-browser-smoke.mjs",
+          "sha256": "634055fdc4cf4b2187c46cd88ec1acff8897da2a5098dc45932cf07e6a27b436",
+          "gitBlob": "496974b1611ddbe42b0dc2e97e3f3f05f3e4df8c"
+        },
+        {
+          "path": "tests/creator-interop.test.js",
+          "sha256": "94d06acb56c9cdab01881149e44ce92b6a4915bf080a72a1369c7e57c0d98708",
+          "gitBlob": "af4950c280f3e00a0b75725146c0ae0ed4918875"
+        },
+        {
+          "path": "tests/scene-graph.test.js",
+          "sha256": "2048bcca02a2c022a1478b4e8311cdcd7505d3115e119f1b84d6af127f039c99",
+          "gitBlob": "a9ef342e3b49d69c2946e922fb40982ef272b00d"
+        },
+        {
+          "path": "tests/sensing.test.js",
+          "sha256": "b69a6e3a174e807eb05767d1643c1ed5cebd336c4c4c1fbb498c2b9ea89d273a",
+          "gitBlob": "f9411ed61e8cd8106c98356683de963e53a136be"
+        },
+        {
+          "path": "tests/tactics.test.js",
+          "sha256": "731cd86a1355d22d6dcf19c9f65f8af17deeb129abb5b99a0c26b375a8cb3c2d",
+          "gitBlob": "e3b5774dc3f8645c238d715fb3991ea64cf96e71"
+        }
+      ],
+      "limitations": [
+        "Original execution predates present protection policy; no retroactive protection or independent review claim.",
+        "Owner admission concerns unchanged functional input in the original pinned execution domain, not execution on the current runner.",
+        "Original timings, screenshots and resource observations remain archival; no new browser cycles or native GPU performance claim.",
+        "Current complete package bytes must match the original manifest, including generated namespaces, styles, assets and service worker.",
+        "Build transformation effects are compared through every actual verified packaged output byte; no changed-file exclusion is used.",
+        "Separately named preserved-artifact admission binds exact original ZIP and sealed original nonexpired API metadata; expiry or later 404 of the remote artifact does not create a new execution. Unpinned or missing bytes remain unqualified.",
+        "Declared current workflow and scope-action bytes are separately pinned after inspecting unchanged Node/Playwright/runner/browser invocation settings; a target declaration change invalidates this admission. The current runner image itself is not a new browser observation."
+      ],
+      "mergedPRMetadata": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/pr-158.json",
+        "sha256": "d52f51d9fc257f7ab7bb8c77f4fbe1671aa0f73655f81ba72dc29b6e9bf77a17"
+      },
+      "targetBindings": [
+        {
+          "path": ".github/workflows/creator-interop-001.yml",
+          "sha256": "efa52d56260229b202497dedbf28e2a1cd1347081b8b412447067dc127026ae0"
+        },
+        {
+          "path": ".github/actions/historical-execution-scope/action.yml",
+          "sha256": "8bc02d8fa0f9a1ab777c2f12c4090dc640a02ea693630d6faa636ad3d682c9f5"
+        }
+      ],
+      "allowedEnvironmentOverrides": {}
+    },
+    {
+      "workflow": ".github/workflows/dreamline.yml",
+      "job": "dreamline",
+      "classification": "ACTIVE_REGRESSION",
+      "harness": "scripts/dreamline/offline-play.mjs",
+      "status": "PENDING",
+      "outstanding": "Terminal report lacks producer/package hash; workflow omits package manifest. Python film fixture checks are separate obligations."
+    },
+    {
+      "workflow": ".github/workflows/fps-lab-chromium-benchmark.yml",
+      "job": "headless-fps-lab",
+      "classification": "MEASUREMENT_PROGRAMME",
+      "harness": "scripts/fps-lab-chromium-benchmark.mjs",
+      "status": "PENDING",
+      "outstanding": "Observational raw timings cannot be promoted to current performance or a functional-suite PASS."
+    },
+    {
+      "workflow": ".github/workflows/fx-pipe-001.yml",
+      "job": "fx-pipe-001",
+      "classification": "ACTIVE_REGRESSION",
+      "harness": "scripts/fx-pipe-browser.mjs",
+      "status": "PENDING",
+      "outstanding": "Original authenticated artifact, complete report and execution-domain admission outstanding."
+    },
+    {
+      "workflow": ".github/workflows/gc-profile-001.yml",
+      "job": "allocation-observatory",
+      "classification": "MEASUREMENT_PROGRAMME",
+      "harness": "scripts/gc-profile-browser.mjs",
+      "status": "CONDITIONAL_ARCHIVAL_ADMISSION",
+      "ownerDirective": "THIRD-DIMENSION-OWNER-CONTROLLED-2026-12-05",
+      "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+      "metadata": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/gc-profile-001.yml.original-pr.json",
+        "sha256": "0dad0d24296745739a3a98ea6daf3da52a7242582e4e615327aab7b932c79db7"
+      },
+      "checkoutMetadata": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/checkout-c0036204e95b876e2e14ad6169ed501bb61012dd.json",
+        "sha256": "257f6a483b4a0a97b3ad231f8d64d4cbf59b57e834c114e64a642f87ac500cb6"
+      },
+      "artifact": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/14763209307.zip",
+        "sha256": "42c72957a3e3a3690ac3bcec5bfd69184ce29a0122292031af6decc3704ff59d",
+        "id": 14763209307,
+        "name": "gc-profile-001-45045601468-1",
+        "retentionPolicy": "qsol.vanillajs.owner-preserved-artifact.v1",
+        "preservedAt": "2026-12-05T06:52:47Z"
+      },
+      "producer": {
+        "repository": "QSOLKCB/VANILLAJS",
+        "run": 45045601468,
+        "attempt": 1,
+        "runHeadSHA": "aa9d0a2c6f69f5158781a140031ac3d8ffaf1646",
+        "sha": "c0036204e95b876e2e14ad6169ed501bb61012dd",
+        "tree": "cb098d88ce045b58dd1ce4c2a0fff66de8374158",
+        "event": "pull_request",
+        "branch": "feat/gc-profile-001-allocation-observatory"
+      },
+      "execution": {
+        "jobId": 137279408795,
+        "stepNumber": 6,
+        "stepName": "Profile actual FPS gameplay and paired 64-512 visual boxes",
+        "log": {
+          "path": "evidence/CI-INVARIANT-002/owner-workload-history/137279408795.log.gz",
+          "sha256": "3867f6014b9059db2f2b130aa575cfd5ddff4ec27f5d7455ce9dd4bb81956223"
+        }
+      },
+      "report": {
+        "member": "gc-profile-evidence/gc-profile-001.json",
+        "sourceField": "sourceHead",
+        "sha256": "5b947830e1c3e64d860242faff6bcee931aea8cfdbd3dca416e50d1980a1b638",
+        "identity": "1ea66be3465694fdb3a8722afb20b0e67569e82021db19d14d2cf58d4bbc81f3"
+      },
+      "limitations": [
+        "Original successful PR measurement is archival only; no current-source reuse or main-execution claim.",
+        "Actual synthetic merge checkout is distinct from API PR-head metadata.",
+        "Timings and raw distributions remain tied to original environment; no current native GPU claim.",
+        "Current research-tool validity and new performance claims retain their separate targeted qualification obligations.",
+        "Separately named preserved-artifact admission binds exact original ZIP and sealed original nonexpired API metadata; expiry or later 404 of the remote artifact does not create a new execution. Unpinned or missing bytes remain unqualified."
+      ]
+    },
+    {
+      "workflow": ".github/workflows/horizon-frame-comparison.yml",
+      "job": "compare",
+      "classification": "MEASUREMENT_PROGRAMME",
+      "harness": "scripts/compare-horizon-frames.mjs",
+      "status": "CONDITIONAL_ARCHIVAL_ADMISSION",
+      "ownerDirective": "THIRD-DIMENSION-OWNER-CONTROLLED-2026-12-05",
+      "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+      "metadata": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/horizon-frame-comparison.yml.original-pr.json",
+        "sha256": "99327af1a07cb2bc8ad6da56c6b23940a6972cc40e17d9bef613c468b4c9a45d"
+      },
+      "checkoutMetadata": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/checkout-0379fe6f84ebdc3f8456a020cdcc11c9812504e9.json",
+        "sha256": "7045fe35a326614a66e49b640d3c48e942e5e524264d6228a0c2ee0777b9d60c"
+      },
+      "artifact": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/14364314672.zip",
+        "sha256": "b75fc6cd602defa4bb2c24a0b2dbf8d21afdadf0fabd82ea3d5e82b33fddc22f",
+        "id": 14364314672,
+        "name": "horizon-frame-diagnostic-44166321400-1",
+        "retentionPolicy": "qsol.vanillajs.owner-preserved-artifact.v1",
+        "preservedAt": "2026-12-05T06:52:47Z"
+      },
+      "producer": {
+        "repository": "QSOLKCB/VANILLAJS",
+        "run": 44166321400,
+        "attempt": 1,
+        "runHeadSHA": "eb2daedc02ca6dfb577f7d95422217d32223a5ff",
+        "sha": "0379fe6f84ebdc3f8456a020cdcc11c9812504e9",
+        "tree": "8a5c18e07b3b18506526fcf9c62919e7876520d0",
+        "event": "pull_request",
+        "branch": "codex/horizon-gpu-comparison"
+      },
+      "execution": {
+        "jobId": 134333233415,
+        "stepNumber": 8,
+        "stepName": "Compare packaged renderers in SwiftShader",
+        "log": {
+          "path": "evidence/CI-INVARIANT-002/owner-workload-history/134333233415.log.gz",
+          "sha256": "2d40807551623891f6b8f968b2d3272d2bb329c239a004a5852d8a3fe984e860"
+        }
+      },
+      "report": {
+        "member": "comparison.json",
+        "sourceField": "candidate",
+        "sha256": "3e7a8c94e657431fef7969e8451aa3297901a32a449e1a3d9fc39631ee2a73ac",
+        "identity": "3927748833f977ad349e6389e5724ce9ad124edabc88909d406b9358ca029614"
+      },
+      "limitations": [
+        "Original successful PR measurement is archival only; no current-source reuse or main-execution claim.",
+        "Actual synthetic merge checkout is distinct from API PR-head metadata.",
+        "Timings and raw distributions remain tied to original environment; no current native GPU claim.",
+        "Current research-tool validity and new performance claims retain their separate targeted qualification obligations.",
+        "Separately named preserved-artifact admission binds exact original ZIP and sealed original nonexpired API metadata; expiry or later 404 of the remote artifact does not create a new execution. Unpinned or missing bytes remain unqualified."
+      ]
+    },
+    {
+      "workflow": ".github/workflows/material-001.yml",
+      "job": "acceptance",
+      "classification": "ACTIVE_REGRESSION",
+      "harness": "scripts/material-browser-smoke.mjs",
+      "status": "CONDITIONAL_OWNER_ADMISSION",
+      "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+      "ownerDirective": "THIRD-DIMENSION-OWNER-CONTROLLED-2026-12-05",
+      "environmentScope": "HISTORICAL_PINNED",
+      "producer": {
+        "repository": "QSOLKCB/VANILLAJS",
+        "run": 45392966383,
+        "attempt": 1,
+        "sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+        "tree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+        "event": "push",
+        "branch": "main",
+        "mergedPR": 158
+      },
+      "metadata": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/material-001.yml.json",
+        "sha256": "d4dd075ff00bfe080d87e90d2fce2d47fc8958a6b600104bc8263bb44356d6fe"
+      },
+      "artifact": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/14919167774.zip",
+        "sha256": "d7a80523b4b0830f3e966f3c40e8951d7f6d92babf8fc0c7e2ff285a4d4066f7",
+        "id": 14919167774,
+        "name": "material-001-45392966383-1",
+        "retentionPolicy": "qsol.vanillajs.owner-preserved-artifact.v1",
+        "preservedAt": "2026-12-05T06:52:47Z"
+      },
+      "execution": {
+        "jobId": 138441212914,
+        "stepNumber": 9,
+        "stepName": "Paint, restore and run the chamber offline",
+        "log": {
+          "path": "evidence/CI-INVARIANT-002/owner-workload-history/138441212914.log.gz",
+          "sha256": "93c5721dd5673c65859f7d8173aae54a42f8606d05e1a7fd9e1af3122f943837"
+        },
+        "originalWorkflowSHA256": "72681d35181de59d865200bc162ae3b406172b783fa2febbcb0dfb9d8343649d"
+      },
+      "report": {
+        "member": "browser-artifacts/material-001/acceptance.json",
+        "sha256": "9805a70e4d0b363bb8de6032e36d5cc64625e6cbf88f5991c644f646b813da41",
+        "identity": "754f355503d5e7dc6e61ad534b7879ffca5c8e17a6681c6e87ab2c012be2e8e1",
+        "sourceField": "source",
+        "manifestField": "manifestSha256",
+        "browserField": "chromium",
+        "checks": null
+      },
+      "packageManifestSHA256": "2237c78ae9fe73df2f352c20341543acae2f7a75900c76ffe70d31783243d998",
+      "environment": {
+        "node": "v22.23.5",
+        "chromium": "156.0.8078.4",
+        "playwright": "1.64.0",
+        "runnerImage": "ubuntu-24.04/20261116.376.1",
+        "platform": "linux",
+        "architecture": "x64",
+        "browserContext": "exact original harness launch/context options and defaults",
+        "graphicsBackendObservation": "not independently measured by all terminal reports; no native GPU claim"
+      },
+      "environmentLogMarkers": [
+        "node: v22.23.5",
+        "Image: ubuntu-24.04",
+        "Version: 20261116.376.1",
+        "PASS: pinned Playwright 1.64.0 headless Chromium 156.0.8078.4",
+        "node scripts/material-browser-smoke.mjs"
+      ],
+      "sourceBindings": [
+        {
+          "path": "demos/material-lab/chambers.js",
+          "sha256": "7fba8409c71311212e4b4628fd1589d8743bb9a03d7528931cf70989f4091a91",
+          "gitBlob": "a98c9d94a7f132a8c1c451b0ee5d13a04afb7e11"
+        },
+        {
+          "path": "docs/MATERIAL_001.md",
+          "sha256": "c790ae9a128d1db12cd1d7dc8fd39919fa341a0bcaa2448e0c10357b8adbc198",
+          "gitBlob": "62f7e211523210c58a97162ea01d0c5edbccff7f"
+        },
+        {
+          "path": "modules/integer-math/index.js",
+          "sha256": "4c0bb66780bf9e810efb1963c0238d9356814abf79c959dcd1734164de57905f",
+          "gitBlob": "d457b0154d9dfc8b50fd593b5e9dff75e1ea66b9"
+        },
+        {
+          "path": "modules/material-grid/index.js",
+          "sha256": "493fa9cedafcc476cb00f82a03fa69a9b0b909c7876bfea1c17b61394d14556d",
+          "gitBlob": "68807ddd1ab02476d1e1aaf47f2309801a980bf9"
+        },
+        {
+          "path": "scripts/material-browser-smoke.mjs",
+          "sha256": "c4b5e410bcdca6110e61003ddbb0f8da72560250bd5a19bea76308ce1e12dd48",
+          "gitBlob": "d56aad810f6ae9b621b2d74ce2038134e51a55c1"
+        },
+        {
+          "path": "tests/material-grid.test.js",
+          "sha256": "0bc18b366a35264006bab0a33a84b3fcb0980b4f80e1ee5dc42014b902faaa4f",
+          "gitBlob": "a2ad55208c13ce873e7a0180f32b0db538f641cb"
+        }
+      ],
+      "limitations": [
+        "Original execution predates present protection policy; no retroactive protection or independent review claim.",
+        "Owner admission concerns unchanged functional input in the original pinned execution domain, not execution on the current runner.",
+        "Original timings, screenshots and resource observations remain archival; no new browser cycles or native GPU performance claim.",
+        "Current complete package bytes must match the original manifest, including generated namespaces, styles, assets and service worker.",
+        "Build transformation effects are compared through every actual verified packaged output byte; no changed-file exclusion is used.",
+        "Separately named preserved-artifact admission binds exact original ZIP and sealed original nonexpired API metadata; expiry or later 404 of the remote artifact does not create a new execution. Unpinned or missing bytes remain unqualified.",
+        "Declared current workflow and scope-action bytes are separately pinned after inspecting unchanged Node/Playwright/runner/browser invocation settings; a target declaration change invalidates this admission. The current runner image itself is not a new browser observation."
+      ],
+      "mergedPRMetadata": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/pr-158.json",
+        "sha256": "d52f51d9fc257f7ab7bb8c77f4fbe1671aa0f73655f81ba72dc29b6e9bf77a17"
+      },
+      "targetBindings": [
+        {
+          "path": ".github/workflows/material-001.yml",
+          "sha256": "e64e1a8623dca7069feca8a418d34c959e1985cf518928400aaedabd987ac2f0"
+        },
+        {
+          "path": ".github/actions/historical-execution-scope/action.yml",
+          "sha256": "8bc02d8fa0f9a1ab777c2f12c4090dc640a02ea693630d6faa636ad3d682c9f5"
+        }
+      ],
+      "allowedEnvironmentOverrides": {}
+    },
+    {
+      "workflow": ".github/workflows/racing-lab.yml",
+      "job": "racing-browser",
+      "classification": "ACTIVE_REGRESSION",
+      "harness": "scripts/racing-smoke.mjs",
+      "status": "PENDING",
+      "outstanding": "Only terminal stdout marker and screenshots; no structured terminal report or Chromium observation. Preserve full authenticated successful execution log and establish original environment separately."
+    },
+    {
+      "workflow": ".github/workflows/replay-audit-001.yml",
+      "job": "acceptance",
+      "classification": "ACTIVE_REGRESSION",
+      "harness": "scripts/replay-audit-browser-smoke.mjs",
+      "status": "CONDITIONAL_OWNER_ADMISSION",
+      "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+      "ownerDirective": "THIRD-DIMENSION-OWNER-CONTROLLED-2026-12-05",
+      "environmentScope": "HISTORICAL_PINNED",
+      "producer": {
+        "repository": "QSOLKCB/VANILLAJS",
+        "run": 45392966269,
+        "attempt": 1,
+        "sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+        "tree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+        "event": "push",
+        "branch": "main",
+        "mergedPR": 158
+      },
+      "metadata": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/replay-audit-001.yml.json",
+        "sha256": "52bff09e3f0b81c37673b41eadc913cd857780514dd3da28ef67858a88fe6eb6"
+      },
+      "artifact": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/14919317302.zip",
+        "sha256": "e9cf7655c388f5274c521afad4ca126fbad3ddf626ac29982887165253ef99be",
+        "id": 14919317302,
+        "name": "replay-audit-45392966269",
+        "retentionPolicy": "qsol.vanillajs.owner-preserved-artifact.v1",
+        "preservedAt": "2026-12-05T06:52:47Z"
+      },
+      "execution": {
+        "jobId": 138441212240,
+        "stepNumber": 10,
+        "stepName": "Exercise source-packaged Evidence Chamber",
+        "log": {
+          "path": "evidence/CI-INVARIANT-002/owner-workload-history/138441212240.log.gz",
+          "sha256": "fc38a8e44131b89f9814d0ab6e311de977e7b0bfe04099de422153376b7ef29b"
+        },
+        "originalWorkflowSHA256": "2db2cb4524e7a187524164102cfa6c5e8837ec368af859f10fbf9619b04cc296"
+      },
+      "report": {
+        "member": "browser-artifacts/replay-audit-001.json",
+        "sha256": "3153dbbcde9ce4948694071a6fb36200594410e432ff68d3a252049ba671ca09",
+        "identity": "ebdf4fe1b038d748043441a634bd044a57a6b928c0fe0b41fb34b7a1b6c49903",
+        "sourceField": "checkout",
+        "manifestField": "manifestSha256",
+        "browserField": "chromium",
+        "checks": [
+          "actual FPS hits",
+          "real TRAJECTORY-001 actor impact",
+          "Vehicle3D and integer simulation",
+          "three interleaved 30/60/144 Hz Canvas sampling paths",
+          "selector driven real Canvas frames",
+          "non-fixture six-tick imported cadence parity",
+          "byte-identical verified import then re-export",
+          "full export/import verification",
+          "tamper fails closed",
+          "stale Compare discarded after model change",
+          "stale Compare discarded after Record and verified Import",
+          "stale rate selector discarded after model change",
+          "zero JS and network errors"
+        ]
+      },
+      "packageManifestSHA256": "2237c78ae9fe73df2f352c20341543acae2f7a75900c76ffe70d31783243d998",
+      "environment": {
+        "node": "v22.23.5",
+        "chromium": "156.0.8078.4",
+        "playwright": "1.64.0",
+        "runnerImage": "ubuntu-24.04/20261116.376.1",
+        "platform": "linux",
+        "architecture": "x64",
+        "browserContext": "exact original harness launch/context options and defaults",
+        "graphicsBackendObservation": "not independently measured by all terminal reports; no native GPU claim"
+      },
+      "environmentLogMarkers": [
+        "node: v22.23.5",
+        "Image: ubuntu-24.04",
+        "Version: 20261116.376.1",
+        "PASS: pinned Playwright 1.64.0 headless Chromium 156.0.8078.4",
+        "node scripts/replay-audit-browser-smoke.mjs"
+      ],
+      "sourceBindings": [
+        {
+          "path": "docs/REPLAY_AUDIT_001.md",
+          "sha256": "b8b51f31bc5d156cf7813cf7225609ece3ac296fbd0de96c510e22128ba889e2",
+          "gitBlob": "5f5e3f93f3107c4c1e07919dd871a03f4e4a3af9"
+        },
+        {
+          "path": "scripts/replay-audit-browser-smoke.mjs",
+          "sha256": "2c8f0a8f7a98c2339baf95cfad2535c90e495b58faf8197ef2388141d8a76508",
+          "gitBlob": "f0455c66c1fae4ea8d9086d67ccf2c1a1b37bd60"
+        },
+        {
+          "path": "tests/combat3d.test.js",
+          "sha256": "1e925ea98cac1157cb92b7d22591e0bd39ba8a09e520e8fffe195950d719e8e5",
+          "gitBlob": "cecd7b6d65ec30ef8d1c56d4b1226e321c16a849"
+        },
+        {
+          "path": "tests/integer-replay.test.js",
+          "sha256": "ffda5ad297d1c93dd24ee8929ed2ed326a6d6298060ddb22222480d2a6001b88",
+          "gitBlob": "f54bb9056e578239ef3476296a97f2db457e4b0e"
+        },
+        {
+          "path": "tests/replay-audit.test.js",
+          "sha256": "14344cf4ee4f4f24c0070722f50f304dee07afc8f0faff9b50d10729900fb5e8",
+          "gitBlob": "c6f44b3e8060c3669b26e982b7f5fb314f2ac98a"
+        },
+        {
+          "path": "tests/trajectory.test.js",
+          "sha256": "cdc8cef65531c101e5dd9fe490def6e7f85ebb2f256a0789c8be5d44fd9f1cac",
+          "gitBlob": "0d48bc1108642c1eae2ec6cd33591937a9cec96a"
+        },
+        {
+          "path": "tests/vehicle3d.test.js",
+          "sha256": "33c73110ba73c59dceaf84ad075f3e1c4dfbcfeec49b555a229bd437c8f31398",
+          "gitBlob": "f71566c0073f0c50fe5f1f398f61f52e0acbb937"
+        }
+      ],
+      "limitations": [
+        "Original execution predates present protection policy; no retroactive protection or independent review claim.",
+        "Owner admission concerns unchanged functional input in the original pinned execution domain, not execution on the current runner.",
+        "Original timings, screenshots and resource observations remain archival; no new browser cycles or native GPU performance claim.",
+        "Current complete package bytes must match the original manifest, including generated namespaces, styles, assets and service worker.",
+        "Build transformation effects are compared through every actual verified packaged output byte; no changed-file exclusion is used.",
+        "Separately named preserved-artifact admission binds exact original ZIP and sealed original nonexpired API metadata; expiry or later 404 of the remote artifact does not create a new execution. Unpinned or missing bytes remain unqualified.",
+        "Declared current workflow and scope-action bytes are separately pinned after inspecting unchanged Node/Playwright/runner/browser invocation settings; a target declaration change invalidates this admission. The current runner image itself is not a new browser observation."
+      ],
+      "mergedPRMetadata": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/pr-158.json",
+        "sha256": "d52f51d9fc257f7ab7bb8c77f4fbe1671aa0f73655f81ba72dc29b6e9bf77a17"
+      },
+      "targetBindings": [
+        {
+          "path": ".github/workflows/replay-audit-001.yml",
+          "sha256": "e4a0e208a27b1455bf4bf7303f818b6c27d8fe5f11fd26c01f1d36871e932541"
+        },
+        {
+          "path": ".github/actions/historical-execution-scope/action.yml",
+          "sha256": "8bc02d8fa0f9a1ab777c2f12c4090dc640a02ea693630d6faa636ad3d682c9f5"
+        }
+      ],
+      "allowedEnvironmentOverrides": {}
+    },
+    {
+      "workflow": ".github/workflows/replay-transport-001.yml",
+      "job": "acceptance",
+      "classification": "ACTIVE_REGRESSION",
+      "harness": "scripts/replay-transport-browser.mjs",
+      "status": "CONDITIONAL_OWNER_ADMISSION",
+      "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+      "ownerDirective": "THIRD-DIMENSION-OWNER-CONTROLLED-2026-12-05",
+      "environmentScope": "HISTORICAL_PINNED",
+      "producer": {
+        "repository": "QSOLKCB/VANILLAJS",
+        "run": 45392966464,
+        "attempt": 1,
+        "sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+        "tree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+        "event": "push",
+        "branch": "main",
+        "mergedPR": 158
+      },
+      "metadata": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/replay-transport-001.yml.json",
+        "sha256": "c33236eea3a740df0db5027edd7cc82f1253783c7779e907b9bf48ec117e5d88"
+      },
+      "artifact": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/14919342302.zip",
+        "sha256": "e74471277ca3aeeec49d8353feac8c9ced01473511141555dafe8b6c1e14c4db",
+        "id": 14919342302,
+        "name": "replay-transport-45392966464-1",
+        "retentionPolicy": "qsol.vanillajs.owner-preserved-artifact.v1",
+        "preservedAt": "2026-12-05T06:52:47Z"
+      },
+      "execution": {
+        "jobId": 138441213673,
+        "stepNumber": 9,
+        "stepName": "Exchange verified receipts between two native Chromium peers",
+        "log": {
+          "path": "evidence/CI-INVARIANT-002/owner-workload-history/138441213673.log.gz",
+          "sha256": "69f19bca76dde200c4c60b5eb5472ba24fd61af25eb990fa86f184cc81f08adf"
+        },
+        "originalWorkflowSHA256": "3202c03e9c68457fc9959666823b329b43d1d6bd325737849d51e0e716cb6a26"
+      },
+      "report": {
+        "member": "browser-artifacts/replay-transport-001/acceptance.json",
+        "sha256": "edd25b58c4bfc83845746c8f7552113d273640bbd6b62b16a08a0a0b0697ebd7",
+        "identity": "ccb97acdc8eff20c3dbd3d4eba31d097d9cc4fd145b43e6b900a2168656f65b7",
+        "sourceField": "source",
+        "manifestField": "manifestSha256",
+        "browserField": "chromium",
+        "checks": null
+      },
+      "packageManifestSHA256": "2237c78ae9fe73df2f352c20341543acae2f7a75900c76ffe70d31783243d998",
+      "environment": {
+        "node": "v22.23.5",
+        "chromium": "156.0.8078.4",
+        "playwright": "1.64.0",
+        "runnerImage": "ubuntu-24.04/20261116.376.1",
+        "platform": "linux",
+        "architecture": "x64",
+        "browserContext": "exact original harness launch/context options and defaults",
+        "graphicsBackendObservation": "not independently measured by all terminal reports; no native GPU claim"
+      },
+      "environmentLogMarkers": [
+        "node: v22.23.5",
+        "Image: ubuntu-24.04",
+        "Version: 20261116.376.1",
+        "PASS: pinned Playwright 1.64.0 headless Chromium 156.0.8078.4",
+        "node scripts/replay-transport-browser.mjs"
+      ],
+      "sourceBindings": [
+        {
+          "path": "api/replay/wire.js",
+          "sha256": "f49ca84a4af80b376faf3d719fbd45fae93edf3a225249a42916101c7143c33c",
+          "gitBlob": "634f3d0494e0527e6169e8120df6b8886e1be098"
+        },
+        {
+          "path": "demos/replay-audit-lab/scenarios.js",
+          "sha256": "c635f2a4d83c7e030c2188b41b7edd6852cc4ec2fa63addbc5cf8ed352e9c456",
+          "gitBlob": "1755b93505cbf31b215c677744d9d8c49a6e521f"
+        },
+        {
+          "path": "docs/REPLAY_TRANSPORT_001.md",
+          "sha256": "4950bf245c6f162a40e5d9bc9e75630a5cff82211c1ce22471bce31e5cca0a5e",
+          "gitBlob": "c254656a10bcf6d8dd66258de531646ba8018749"
+        },
+        {
+          "path": "modules/collision/index.js",
+          "sha256": "99c0f4bc106d4162fc5bea057a7108d7cf52526279b2a8ad4e4f27c1f0e6f5c1",
+          "gitBlob": "60975e1e1d5914f0610de2e3ed3cbb241ce7f571"
+        },
+        {
+          "path": "modules/combat3d/index.js",
+          "sha256": "635ab98c2d654330c0d329c2f2cdbbab57ffde0b027d38cf554ccc10d1dc1c50",
+          "gitBlob": "13fa418dad938fd189aef9a70dcf68f26fc7086b"
+        },
+        {
+          "path": "modules/geometry/index.js",
+          "sha256": "186c7e4a930deece17a7b6f739f796ab75b0e0381631364ce6f7928a0544c8e2",
+          "gitBlob": "921ec893482a37e2503886ef42af3cd0bb2baca4"
+        },
+        {
+          "path": "modules/integer-engine/index.js",
+          "sha256": "a9ad903146a18e234f03f564364bee17e90cd95f63872f3c63b7169ed3b5d78f",
+          "gitBlob": "583da7656e88174547a5099f32e76c55bea55460"
+        },
+        {
+          "path": "modules/integer-math/index.js",
+          "sha256": "4c0bb66780bf9e810efb1963c0238d9356814abf79c959dcd1734164de57905f",
+          "gitBlob": "d457b0154d9dfc8b50fd593b5e9dff75e1ea66b9"
+        },
+        {
+          "path": "modules/integer-physics/index.js",
+          "sha256": "039c7994f48148f1baa33a3b7e16fd5f911fc2e3e7624b4a4044d3c62fd12623",
+          "gitBlob": "033a85d5602e96c6316c7c954a67758127ba29cc"
+        },
+        {
+          "path": "modules/integer-replay/index.js",
+          "sha256": "3ecdc82603efe64476f795a8ec8b9b1c74269cfbf09c2e4c7ba8f72c517c622f",
+          "gitBlob": "1fa9fc9f2988614d05fe6c5c5b7947675de01f5b"
+        },
+        {
+          "path": "modules/lead-solver/index.js",
+          "sha256": "e0ed0b67ebbf972f4e1bcf900f24cf56048252bc853073ed0f89cc7328bb06c1",
+          "gitBlob": "a39427287fb93fbca08919e3b7df16f74a3c261c"
+        },
+        {
+          "path": "modules/math/index.js",
+          "sha256": "4f4ebf0786b97342c11004b8830a535890b16693458a0436edb1fc581a411da7",
+          "gitBlob": "45e5fc4d6c6daa472a89fa59c80e6fd70b2c1455"
+        },
+        {
+          "path": "modules/projectiles/index.js",
+          "sha256": "9d1c045345593b9babebeb89999d99205a148361166c744d9f17c46ef2f0a0c1",
+          "gitBlob": "7e54b12237e09472dfe3b03464cae833bcea818a"
+        },
+        {
+          "path": "modules/replay-audit/index.js",
+          "sha256": "8f3fa6840d76c21d99f1f34ad6a7279acdef851175eec672ce777a2a415a9bda",
+          "gitBlob": "343060bbe71401c3c7648f73e37ab174b5b5603b"
+        },
+        {
+          "path": "modules/sensing/index.js",
+          "sha256": "4c239932e75e6f67e547a104735e1a3b6f72cfe6accd1f8891e1d901fb92aa81",
+          "gitBlob": "da7f221447277a32e9f1eac55f61d9e855ccf76a"
+        },
+        {
+          "path": "modules/trajectory/index.js",
+          "sha256": "4473e04e6463dbf068c2e66b7841e7d938376df5e36be2f751c0b3ad58a5e202",
+          "gitBlob": "c4d77688b1f0d76e070c981f7e21588683043e8a"
+        },
+        {
+          "path": "modules/vehicle3d/index.js",
+          "sha256": "60e0bc1e11d44773af302ab8e76e8076aacd7b324461d2ea1f08ea86297797ad",
+          "gitBlob": "46a87297ae456b250dcb9d8c92906a64607a4897"
+        },
+        {
+          "path": "modules/weapons/index.js",
+          "sha256": "13dc690282c0f14518d1c0bcc1130d1aabe383bad1354de228c7cea36f206839",
+          "gitBlob": "3ee3209189238797b9581c33d5f4db995216d3c4"
+        },
+        {
+          "path": "scripts/replay-transport-browser.mjs",
+          "sha256": "0a2e0c899f243b2afd50dedaed15c6b5cbfbe5f0fa5fee0fc5ec81ddd2c72984",
+          "gitBlob": "f4c6d2af1e6870bacc802e3418a80b41b02ab77d"
+        },
+        {
+          "path": "tests/replay-audit.test.js",
+          "sha256": "14344cf4ee4f4f24c0070722f50f304dee07afc8f0faff9b50d10729900fb5e8",
+          "gitBlob": "c6f44b3e8060c3669b26e982b7f5fb314f2ac98a"
+        },
+        {
+          "path": "tests/replay-transport.test.js",
+          "sha256": "31d7b86c0fa24d073cfc53238c84e681e91a0a4d4c115db6dedb7b12dac82424",
+          "gitBlob": "11cd2a61ed012e15a0986e26456093b26d0bf7ec"
+        }
+      ],
+      "limitations": [
+        "Original execution predates present protection policy; no retroactive protection or independent review claim.",
+        "Owner admission concerns unchanged functional input in the original pinned execution domain, not execution on the current runner.",
+        "Original timings, screenshots and resource observations remain archival; no new browser cycles or native GPU performance claim.",
+        "Current complete package bytes must match the original manifest, including generated namespaces, styles, assets and service worker.",
+        "Build transformation effects are compared through every actual verified packaged output byte; no changed-file exclusion is used.",
+        "Separately named preserved-artifact admission binds exact original ZIP and sealed original nonexpired API metadata; expiry or later 404 of the remote artifact does not create a new execution. Unpinned or missing bytes remain unqualified.",
+        "Declared current workflow and scope-action bytes are separately pinned after inspecting unchanged Node/Playwright/runner/browser invocation settings; a target declaration change invalidates this admission. The current runner image itself is not a new browser observation."
+      ],
+      "mergedPRMetadata": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/pr-158.json",
+        "sha256": "d52f51d9fc257f7ab7bb8c77f4fbe1671aa0f73655f81ba72dc29b6e9bf77a17"
+      },
+      "targetBindings": [
+        {
+          "path": ".github/workflows/replay-transport-001.yml",
+          "sha256": "936535193de4b2b1f7052bbd9c4294cd85e392206f167066a061eed1bb1096d8"
+        },
+        {
+          "path": ".github/actions/historical-execution-scope/action.yml",
+          "sha256": "8bc02d8fa0f9a1ab777c2f12c4090dc640a02ea693630d6faa636ad3d682c9f5"
+        }
+      ],
+      "allowedEnvironmentOverrides": {}
+    },
+    {
+      "workflow": ".github/workflows/sensing-lab.yml",
+      "job": "browser",
+      "classification": "ACTIVE_REGRESSION",
+      "harness": "scripts/sensing-browser-smoke.mjs",
+      "status": "CONDITIONAL_OWNER_ADMISSION",
+      "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+      "ownerDirective": "THIRD-DIMENSION-OWNER-CONTROLLED-2026-12-05",
+      "environmentScope": "HISTORICAL_PINNED",
+      "producer": {
+        "repository": "QSOLKCB/VANILLAJS",
+        "run": 45392966240,
+        "attempt": 1,
+        "sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+        "tree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+        "event": "push",
+        "branch": "main",
+        "mergedPR": 158
+      },
+      "metadata": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/sensing-lab.yml.json",
+        "sha256": "48dc34bf2c184ea27045a4df70833f87278f949c53c03cb016a9c40fc5469ef6"
+      },
+      "artifact": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/14918928336.zip",
+        "sha256": "fe639c6c6a4a2dd93599453a9d14626f2c576a26f0a4b7c649b7ca6d7cdb7334",
+        "id": 14918928336,
+        "name": "sensing-lab-45392966240-1",
+        "retentionPolicy": "qsol.vanillajs.owner-preserved-artifact.v1",
+        "preservedAt": "2026-12-05T06:52:47Z"
+      },
+      "execution": {
+        "jobId": 138441211661,
+        "stepNumber": 10,
+        "stepName": "Play genuine tactics turns and confirm camera-invariant occlusion",
+        "log": {
+          "path": "evidence/CI-INVARIANT-002/owner-workload-history/138441211661.log.gz",
+          "sha256": "c3635d8b3706e029f19a1d4dfc67d25b27baad19b0417c2cc5e9854c14a7d554"
+        },
+        "originalWorkflowSHA256": "65ee36084e96e5fb93233fd66a5a421991cbb85c5df46a87176643fb8799022d"
+      },
+      "report": {
+        "member": "browser-artifacts/sense-001-acceptance.json",
+        "sha256": "0e8ac2c5e40cfd462dc94c90fd5e5ac7cf98d53d53f8f642d5df6d91434df337",
+        "identity": "ed670a7d19b2b075cbaa67ef956de1714cb0fe858f52870f4b6da8b3f52e88f4",
+        "sourceField": "source",
+        "manifestField": "manifestSHA256",
+        "browserField": "tool",
+        "checks": [
+          "source-packaged Canvas2D",
+          "original 3-guard map",
+          "three view invariance",
+          "actual keyboard turn",
+          "wait and movement",
+          "undo rollback",
+          "training route 38 real turns",
+          "manifest extraction",
+          "no browser errors"
+        ]
+      },
+      "packageManifestSHA256": "2237c78ae9fe73df2f352c20341543acae2f7a75900c76ffe70d31783243d998",
+      "environment": {
+        "node": "v22.23.5",
+        "chromium": "156.0.8078.4",
+        "playwright": "1.64.0",
+        "runnerImage": "ubuntu-24.04/20261116.376.1",
+        "platform": "linux",
+        "architecture": "x64",
+        "browserContext": "exact original harness launch/context options and defaults",
+        "graphicsBackendObservation": "not independently measured by all terminal reports; no native GPU claim"
+      },
+      "environmentLogMarkers": [
+        "node: v22.23.5",
+        "Image: ubuntu-24.04",
+        "Version: 20261116.376.1",
+        "PASS: pinned Playwright 1.64.0 headless Chromium 156.0.8078.4",
+        "node scripts/sensing-browser-smoke.mjs"
+      ],
+      "sourceBindings": [
+        {
+          "path": "docs/SENSING_API.md",
+          "sha256": "9c7c941b119b923ba0ad35663be74961889b3b03571001078e88b6cc1617a909",
+          "gitBlob": "ea331ab4e3e4408a0859934cda7be41229ac215f"
+        },
+        {
+          "path": "scripts/sensing-browser-smoke.mjs",
+          "sha256": "b55f07b2d99e6d1e38a5df2e9fa4ad046539a1af53f0f7df39d99e84ce704915",
+          "gitBlob": "9206aa451439ee4cac1c361a06e97b6291b614c3"
+        },
+        {
+          "path": "tests/sensing-mission.test.js",
+          "sha256": "559bdc69af30dc1c61f345d2eaa17857627bdc1b1798d5a8f906961cabcb6371",
+          "gitBlob": "1c3caddb5df5c70964e638b9ebbed79348474999"
+        },
+        {
+          "path": "tests/sensing.test.js",
+          "sha256": "b69a6e3a174e807eb05767d1643c1ed5cebd336c4c4c1fbb498c2b9ea89d273a",
+          "gitBlob": "f9411ed61e8cd8106c98356683de963e53a136be"
+        }
+      ],
+      "limitations": [
+        "Original execution predates present protection policy; no retroactive protection or independent review claim.",
+        "Owner admission concerns unchanged functional input in the original pinned execution domain, not execution on the current runner.",
+        "Original timings, screenshots and resource observations remain archival; no new browser cycles or native GPU performance claim.",
+        "Current complete package bytes must match the original manifest, including generated namespaces, styles, assets and service worker.",
+        "Build transformation effects are compared through every actual verified packaged output byte; no changed-file exclusion is used.",
+        "Separately named preserved-artifact admission binds exact original ZIP and sealed original nonexpired API metadata; expiry or later 404 of the remote artifact does not create a new execution. Unpinned or missing bytes remain unqualified.",
+        "Declared current workflow and scope-action bytes are separately pinned after inspecting unchanged Node/Playwright/runner/browser invocation settings; a target declaration change invalidates this admission. The current runner image itself is not a new browser observation."
+      ],
+      "mergedPRMetadata": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/pr-158.json",
+        "sha256": "d52f51d9fc257f7ab7bb8c77f4fbe1671aa0f73655f81ba72dc29b6e9bf77a17"
+      },
+      "targetBindings": [
+        {
+          "path": ".github/workflows/sensing-lab.yml",
+          "sha256": "099ded5a917e1b05ddff27901b16936b4f94d00fc11225b6c7585af4ee60de14"
+        },
+        {
+          "path": ".github/actions/historical-execution-scope/action.yml",
+          "sha256": "8bc02d8fa0f9a1ab777c2f12c4090dc640a02ea693630d6faa636ad3d682c9f5"
+        }
+      ],
+      "allowedEnvironmentOverrides": {}
+    },
+    {
+      "workflow": ".github/workflows/tactics-lab.yml",
+      "job": "browser",
+      "classification": "ACTIVE_REGRESSION",
+      "harness": "scripts/tactics-browser-smoke.mjs",
+      "status": "CONDITIONAL_OWNER_ADMISSION",
+      "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+      "ownerDirective": "THIRD-DIMENSION-OWNER-CONTROLLED-2026-12-05",
+      "environmentScope": "HISTORICAL_PINNED",
+      "producer": {
+        "repository": "QSOLKCB/VANILLAJS",
+        "run": 45392967030,
+        "attempt": 1,
+        "sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+        "tree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+        "event": "push",
+        "branch": "main",
+        "mergedPR": 158
+      },
+      "metadata": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/tactics-lab.yml.json",
+        "sha256": "fb32b41bfb2b648ad2a5d82341c7d8cb72fcee28e424e93f3f93612d9798d836"
+      },
+      "artifact": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/14918684174.zip",
+        "sha256": "2417a5a896c3c226139b075e38f64d1e7683819e5f884c3a6347a9445e454d29",
+        "id": 14918684174,
+        "name": "tactics-lab-45392967030-1",
+        "retentionPolicy": "qsol.vanillajs.owner-preserved-artifact.v1",
+        "preservedAt": "2026-12-05T06:52:47Z"
+      },
+      "execution": {
+        "jobId": 138441214684,
+        "stepNumber": 10,
+        "stepName": "Execute actual squad orders and verify real occlusion in Chromium",
+        "log": {
+          "path": "evidence/CI-INVARIANT-002/owner-workload-history/138441214684.log.gz",
+          "sha256": "fe01808eaf12d5f23a74cc272144389ba49f69109eba64038916b08d9d6f6e4a"
+        },
+        "originalWorkflowSHA256": "8b45ae916fc0405420dd5189f663ebfc95f3249394dcdb496e02698ba5942cd0"
+      },
+      "report": {
+        "member": "browser-artifacts/tactics-001-acceptance.json",
+        "sha256": "767bba19ef350e1e255e4340e3a9720fa903e7a06c88aceb9c8f736e9c81e5ff",
+        "identity": "9694fb79db78406e5eb23517dd11f4089992930b163377fe693e472ebb67e9a7",
+        "sourceField": "testedMergeCheckout",
+        "manifestField": "manifestSHA256",
+        "browserField": "chromium",
+        "checks": [
+          "original 3-versus-3 source-packaged tactical game",
+          "three-camera perception parity",
+          "invisible SENSE target suppress rejected atomically",
+          "real UI move follows cardinal navigation",
+          "opposing squad executes actual AI orders",
+          "accepted turn replay equality",
+          "undo original state and three-unit deterministic suggestions",
+          "reset preserves source visibility",
+          "zero JS/network errors"
+        ]
+      },
+      "packageManifestSHA256": "2237c78ae9fe73df2f352c20341543acae2f7a75900c76ffe70d31783243d998",
+      "environment": {
+        "node": "v22.23.5",
+        "chromium": "156.0.8078.4",
+        "playwright": "1.64.0",
+        "runnerImage": "ubuntu-24.04/20261116.376.1",
+        "platform": "linux",
+        "architecture": "x64",
+        "browserContext": "exact original harness launch/context options and defaults",
+        "graphicsBackendObservation": "not independently measured by all terminal reports; no native GPU claim"
+      },
+      "environmentLogMarkers": [
+        "node: v22.23.5",
+        "Image: ubuntu-24.04",
+        "Version: 20261116.376.1",
+        "PASS: pinned Playwright 1.64.0 headless Chromium 156.0.8078.4",
+        "node scripts/tactics-browser-smoke.mjs"
+      ],
+      "sourceBindings": [
+        {
+          "path": "docs/TACTICS_API.md",
+          "sha256": "3e8ad2a8bb552f27dd3b9c992693d93b5aadedd50a9461819751fa3ac1081b27",
+          "gitBlob": "b563d670b6958787e1258733315ecc09e68d795c"
+        },
+        {
+          "path": "scripts/tactics-browser-smoke.mjs",
+          "sha256": "dfec41a2a73b9a00ffb274498e450135611cfce528d4176c0ccccada42e5518d",
+          "gitBlob": "295f7466142e7d8ed2e664b8a6fe1d218fb4c8af"
+        },
+        {
+          "path": "tests/sensing-mission.test.js",
+          "sha256": "559bdc69af30dc1c61f345d2eaa17857627bdc1b1798d5a8f906961cabcb6371",
+          "gitBlob": "1c3caddb5df5c70964e638b9ebbed79348474999"
+        },
+        {
+          "path": "tests/sensing.test.js",
+          "sha256": "b69a6e3a174e807eb05767d1643c1ed5cebd336c4c4c1fbb498c2b9ea89d273a",
+          "gitBlob": "f9411ed61e8cd8106c98356683de963e53a136be"
+        },
+        {
+          "path": "tests/tactics.test.js",
+          "sha256": "731cd86a1355d22d6dcf19c9f65f8af17deeb129abb5b99a0c26b375a8cb3c2d",
+          "gitBlob": "e3b5774dc3f8645c238d715fb3991ea64cf96e71"
+        }
+      ],
+      "limitations": [
+        "Original execution predates present protection policy; no retroactive protection or independent review claim.",
+        "Owner admission concerns unchanged functional input in the original pinned execution domain, not execution on the current runner.",
+        "Original timings, screenshots and resource observations remain archival; no new browser cycles or native GPU performance claim.",
+        "Current complete package bytes must match the original manifest, including generated namespaces, styles, assets and service worker.",
+        "Build transformation effects are compared through every actual verified packaged output byte; no changed-file exclusion is used.",
+        "Separately named preserved-artifact admission binds exact original ZIP and sealed original nonexpired API metadata; expiry or later 404 of the remote artifact does not create a new execution. Unpinned or missing bytes remain unqualified.",
+        "Declared current workflow and scope-action bytes are separately pinned after inspecting unchanged Node/Playwright/runner/browser invocation settings; a target declaration change invalidates this admission. The current runner image itself is not a new browser observation."
+      ],
+      "mergedPRMetadata": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/pr-158.json",
+        "sha256": "d52f51d9fc257f7ab7bb8c77f4fbe1671aa0f73655f81ba72dc29b6e9bf77a17"
+      },
+      "targetBindings": [
+        {
+          "path": ".github/workflows/tactics-lab.yml",
+          "sha256": "86518af9ea2e3061bf258e05a8eaf4bc0fb51c1ebb6ad8a0fcf1cf084eb1f33a"
+        },
+        {
+          "path": ".github/actions/historical-execution-scope/action.yml",
+          "sha256": "8bc02d8fa0f9a1ab777c2f12c4090dc640a02ea693630d6faa636ad3d682c9f5"
+        }
+      ],
+      "allowedEnvironmentOverrides": {}
+    },
+    {
+      "workflow": ".github/workflows/trajectory-001.yml",
+      "job": "acceptance",
+      "classification": "ACTIVE_REGRESSION",
+      "harness": "scripts/trajectory-browser-smoke.mjs",
+      "status": "CONDITIONAL_OWNER_ADMISSION",
+      "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+      "ownerDirective": "THIRD-DIMENSION-OWNER-CONTROLLED-2026-12-05",
+      "environmentScope": "HISTORICAL_PINNED",
+      "producer": {
+        "repository": "QSOLKCB/VANILLAJS",
+        "run": 45392966617,
+        "attempt": 1,
+        "sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+        "tree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+        "event": "push",
+        "branch": "main",
+        "mergedPR": 158
+      },
+      "metadata": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/trajectory-001.yml.json",
+        "sha256": "4cee762c319287cc8b5dfcd1097c086f07e97c840180156f8ecfce385c16c5a3"
+      },
+      "artifact": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/14919352408.zip",
+        "sha256": "c266f0c9b8bad21abb9373324951d2d883a5b86cc63d913222ca3bf9efa8c722",
+        "id": 14919352408,
+        "name": "trajectory-45392966617",
+        "retentionPolicy": "qsol.vanillajs.owner-preserved-artifact.v1",
+        "preservedAt": "2026-12-05T06:52:47Z"
+      },
+      "execution": {
+        "jobId": 138441213547,
+        "stepNumber": 9,
+        "stepName": "Exercise actual packaged guidance lab",
+        "log": {
+          "path": "evidence/CI-INVARIANT-002/owner-workload-history/138441213547.log.gz",
+          "sha256": "104c0ad689cd8cca2cfe7211c2bd8b620c822a7768b9ce26ff50c7ec08e5d963"
+        },
+        "originalWorkflowSHA256": "798db2a267d7ffb2e8df09421cb7e78d43ae0b8b5d6934d68f4e53408d1678f4"
+      },
+      "report": {
+        "member": "browser-artifacts/trajectory-001.json",
+        "sha256": "36a16fe7465ab7a6b12ddc807c98c77cf0561332d0cc85c75fa3c9d895fe8867",
+        "identity": "ba50201b239f600c9276adf5a2418b4be756a2f7ffc5b956f36eab3c51a770ca",
+        "sourceField": "checkedSHA",
+        "manifestField": "manifestSHA256",
+        "browserField": null,
+        "checks": [
+          "packaged launch",
+          "real lock",
+          "fixed ticks",
+          "actor contact",
+          "reset",
+          "zero runtime/network errors"
+        ]
+      },
+      "packageManifestSHA256": "2237c78ae9fe73df2f352c20341543acae2f7a75900c76ffe70d31783243d998",
+      "environment": {
+        "node": "v22.23.5",
+        "chromium": "156.0.8078.4",
+        "playwright": "1.64.0",
+        "runnerImage": "ubuntu-24.04/20261116.376.1",
+        "platform": "linux",
+        "architecture": "x64",
+        "browserContext": "exact original harness launch/context options and defaults",
+        "graphicsBackendObservation": "not independently measured by all terminal reports; no native GPU claim"
+      },
+      "environmentLogMarkers": [
+        "node: v22.23.5",
+        "Image: ubuntu-24.04",
+        "Version: 20261116.376.1",
+        "PASS: pinned Playwright 1.64.0 headless Chromium 156.0.8078.4",
+        "node scripts/trajectory-browser-smoke.mjs"
+      ],
+      "sourceBindings": [
+        {
+          "path": "docs/TRAJECTORY_001.md",
+          "sha256": "a76c019e6b253e211679b41d08c73690b4b42c583884cd326ff9ac9dfdc046b5",
+          "gitBlob": "80fa9f9e6c72217a32fdcb2cfe90bcebb7b7cce0"
+        },
+        {
+          "path": "scripts/trajectory-browser-smoke.mjs",
+          "sha256": "9597d814905dcf734bfe0ac4a6b7d9fd0c8642f845c20f5b70d2e74ff97b342c",
+          "gitBlob": "eae7326623fe35d54dc42eac02dc3c11074df22d"
+        },
+        {
+          "path": "tests/cockpit-missiles.test.js",
+          "sha256": "0e33cd5939fd0c53171e1e8a01f343597b14b7907b83d93a7db48e1b4931c12e",
+          "gitBlob": "9ccf05cd4d16752c60aac247f65ffb92b17ecf82"
+        },
+        {
+          "path": "tests/lead-solver.test.js",
+          "sha256": "4297be90a92ab2836b2a7ac9086f1aa281a94d1efd72b90b8b39d49304326da7",
+          "gitBlob": "a3f88594c2dc32b5a1392eae72a77f24b068b788"
+        },
+        {
+          "path": "tests/trajectory.test.js",
+          "sha256": "cdc8cef65531c101e5dd9fe490def6e7f85ebb2f256a0789c8be5d44fd9f1cac",
+          "gitBlob": "0d48bc1108642c1eae2ec6cd33591937a9cec96a"
+        }
+      ],
+      "limitations": [
+        "Original execution predates present protection policy; no retroactive protection or independent review claim.",
+        "Owner admission concerns unchanged functional input in the original pinned execution domain, not execution on the current runner.",
+        "Original timings, screenshots and resource observations remain archival; no new browser cycles or native GPU performance claim.",
+        "Current complete package bytes must match the original manifest, including generated namespaces, styles, assets and service worker.",
+        "Build transformation effects are compared through every actual verified packaged output byte; no changed-file exclusion is used.",
+        "Separately named preserved-artifact admission binds exact original ZIP and sealed original nonexpired API metadata; expiry or later 404 of the remote artifact does not create a new execution. Unpinned or missing bytes remain unqualified.",
+        "Declared current workflow and scope-action bytes are separately pinned after inspecting unchanged Node/Playwright/runner/browser invocation settings; a target declaration change invalidates this admission. The current runner image itself is not a new browser observation."
+      ],
+      "mergedPRMetadata": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/pr-158.json",
+        "sha256": "d52f51d9fc257f7ab7bb8c77f4fbe1671aa0f73655f81ba72dc29b6e9bf77a17"
+      },
+      "targetBindings": [
+        {
+          "path": ".github/workflows/trajectory-001.yml",
+          "sha256": "97d73d74fe0d849f1d0bf268157590366a85f1a3fe80ac045365dda429c92e39"
+        },
+        {
+          "path": ".github/actions/historical-execution-scope/action.yml",
+          "sha256": "8bc02d8fa0f9a1ab777c2f12c4090dc640a02ea693630d6faa636ad3d682c9f5"
+        }
+      ],
+      "allowedEnvironmentOverrides": {}
+    },
+    {
+      "workflow": ".github/workflows/voidward-focused.yml",
+      "job": "acceptance",
+      "classification": "ACTIVE_REGRESSION",
+      "harness": "scripts/voidward-focused-ci.mjs",
+      "status": "PENDING",
+      "outstanding": "Progress and failure JSON also exist: accept only terminal status PASS with every planned check PASS and empty failure arrays."
+    },
+    {
+      "workflow": ".github/workflows/world-vis.yml",
+      "job": "browser",
+      "classification": "ACTIVE_REGRESSION",
+      "harness": "scripts/world-vis-browser-smoke.mjs",
+      "status": "CONDITIONAL_OWNER_ADMISSION",
+      "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+      "ownerDirective": "THIRD-DIMENSION-OWNER-CONTROLLED-2026-12-05",
+      "environmentScope": "HISTORICAL_PINNED",
+      "producer": {
+        "repository": "QSOLKCB/VANILLAJS",
+        "run": 45392966401,
+        "attempt": 1,
+        "sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+        "tree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+        "event": "push",
+        "branch": "main",
+        "mergedPR": 158
+      },
+      "metadata": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/world-vis.yml.json",
+        "sha256": "ef09e401e7dd90a07cdcbe9917a7bd0f6db7f2776219ff93a8d90ab0b24a3c11"
+      },
+      "artifact": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/14920086237.zip",
+        "sha256": "4273795d543cf390950bbd1bf37dac882ced581f5ea5927fa243f4cf9a6e8892",
+        "id": 14920086237,
+        "name": "world-vis-45392966401-1",
+        "retentionPolicy": "qsol.vanillajs.owner-preserved-artifact.v1",
+        "preservedAt": "2026-12-05T06:52:47Z"
+      },
+      "execution": {
+        "jobId": 138441213501,
+        "stepNumber": 10,
+        "stepName": "Verify HORIZON visible-tile pixel parity, resident LOD and camera recovery",
+        "log": {
+          "path": "evidence/CI-INVARIANT-002/owner-workload-history/138441213501.log.gz",
+          "sha256": "966e35819a111e2461a8be69e3e1b0eb9d4febab618bdbecb9360b20c2aadac4"
+        },
+        "originalWorkflowSHA256": "333e7a811d233d6950020bc24672e97b4628322a08864bce2dd3d60ac292f1f2"
+      },
+      "report": {
+        "member": "browser-artifacts/world-vis-001-acceptance.json",
+        "sha256": "2b5ddcb27fd2688b69e84490028773297532467460eed861a54aad88b7cbd201",
+        "identity": "3f3c076ca894c163c2a149ffa0163751901858fb5ea195d646d1426e641ac218",
+        "sourceField": "testedCheckout",
+        "manifestField": "manifestSHA256",
+        "browserField": "chromium",
+        "checks": [
+          "actual packaged HORIZON scenic geometry",
+          "three independent camera frusta",
+          "conservative culling/full-source pixel identity",
+          "still-camera buffer reuse",
+          "retained GPU mesh byte cap",
+          "explicit GPU reupload after cache reset",
+          "coarse LOD reduces original triangle submissions",
+          "camera switch leaves road unchanged",
+          "optional real WebGL context restore",
+          "no network/errors"
+        ]
+      },
+      "packageManifestSHA256": "2237c78ae9fe73df2f352c20341543acae2f7a75900c76ffe70d31783243d998",
+      "environment": {
+        "node": "v22.23.5",
+        "chromium": "156.0.8078.4",
+        "playwright": "1.64.0",
+        "runnerImage": "ubuntu-24.04/20261116.376.1",
+        "platform": "linux",
+        "architecture": "x64",
+        "browserContext": "exact original harness launch/context options and defaults",
+        "graphicsBackendObservation": "not independently measured by all terminal reports; no native GPU claim"
+      },
+      "environmentLogMarkers": [
+        "node: v22.23.5",
+        "Image: ubuntu-24.04",
+        "Version: 20261116.376.1",
+        "PASS: pinned Playwright 1.64.0 headless Chromium 156.0.8078.4",
+        "node scripts/world-vis-browser-smoke.mjs"
+      ],
+      "sourceBindings": [
+        {
+          "path": "docs/WORLD_VIS_001.md",
+          "sha256": "e82d5a2ac1148cde569a4a77eab3da202d4a82f51b4c076dedda7a990e37b5e5",
+          "gitBlob": "eef431b76a5e5ee026649fea805fc7ec6a6fc7df"
+        },
+        {
+          "path": "scripts/world-vis-browser-smoke.mjs",
+          "sha256": "6d3b0976e0eb80d8351d9fb70fc9357e4b92d29c225c23671de168da0b6a53ec",
+          "gitBlob": "14a8a257d57d112c9981b46b17edb72eca2e2062"
+        },
+        {
+          "path": "tests/geometry-layer2.test.js",
+          "sha256": "4f18a46740e24ad76c25a50cf1f1eeb0bfca5244d6841c8d781928ae4048e61a",
+          "gitBlob": "dde0455a95e0d57733e19989bf9aac2c7cf864f6"
+        },
+        {
+          "path": "tests/horizon-visibility.test.js",
+          "sha256": "4d48c78934d34f69fbd56b89b0ed7fe96aa598d022fc9386407eb5b743dd2a7f",
+          "gitBlob": "511aa7d7b62e32655b93e9f207656177e7e4db3a"
+        },
+        {
+          "path": "tests/render-lit.test.js",
+          "sha256": "746018807baee3b9d8e01225972968dbd294866e02069fc24a287966779c3a6d",
+          "gitBlob": "2fe5ba5107a48cfec4e596c80458ece6c5d1bc05"
+        },
+        {
+          "path": "tests/world-vis.test.js",
+          "sha256": "0a10149fe3ee30b8a6ee3a4a8aad798664b9e19f8e21704b9aebeb3dd28d6a52",
+          "gitBlob": "0c4e7a5837908bf8e030b0c4d1bc37066acaf2aa"
+        }
+      ],
+      "limitations": [
+        "Original execution predates present protection policy; no retroactive protection or independent review claim.",
+        "Owner admission concerns unchanged functional input in the original pinned execution domain, not execution on the current runner.",
+        "Original timings, screenshots and resource observations remain archival; no new browser cycles or native GPU performance claim.",
+        "Current complete package bytes must match the original manifest, including generated namespaces, styles, assets and service worker.",
+        "Build transformation effects are compared through every actual verified packaged output byte; no changed-file exclusion is used.",
+        "Separately named preserved-artifact admission binds exact original ZIP and sealed original nonexpired API metadata; expiry or later 404 of the remote artifact does not create a new execution. Unpinned or missing bytes remain unqualified.",
+        "Declared current workflow and scope-action bytes are separately pinned after inspecting unchanged Node/Playwright/runner/browser invocation settings; a target declaration change invalidates this admission. The current runner image itself is not a new browser observation."
+      ],
+      "mergedPRMetadata": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/pr-158.json",
+        "sha256": "d52f51d9fc257f7ab7bb8c77f4fbe1671aa0f73655f81ba72dc29b6e9bf77a17"
+      },
+      "targetBindings": [
+        {
+          "path": ".github/workflows/world-vis.yml",
+          "sha256": "dcb5a42fd5ac99270d4c48636956baf218f7b2dc471df8995ac6f3867ae08b22"
+        },
+        {
+          "path": ".github/actions/historical-execution-scope/action.yml",
+          "sha256": "8bc02d8fa0f9a1ab777c2f12c4090dc640a02ea693630d6faa636ad3d682c9f5"
+        }
+      ],
+      "allowedEnvironmentOverrides": {}
+    }
+  ]
+}

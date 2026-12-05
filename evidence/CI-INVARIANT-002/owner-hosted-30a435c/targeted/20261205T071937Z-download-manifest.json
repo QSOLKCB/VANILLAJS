@@ -1,0 +1,45 @@
+[
+  {
+    "path": "145590543415.log.gz",
+    "endpoint": "repos/QSOLKCB/VANILLAJS/actions/jobs/145590543415/logs",
+    "sha256": "370f77245595cc107e9df32c8b820b7d4ad00af1729ffa80647fdfae93be233a",
+    "originalLogSHA256": "84ba44f346935388cd12e20a9db296c05b99a1f02a7fdfa3a1e83b76c83e3a45",
+    "bytes": 7645
+  },
+  {
+    "path": "15921592037.zip",
+    "name": "historical-scope-browser-race-47493256563-1",
+    "endpoint": "repos/QSOLKCB/VANILLAJS/actions/artifacts/15921592037/zip",
+    "sha256": "29d97f87327c4c1e76af809d973236e329f4f397bd90e15300d11cbe23d513a9",
+    "apiDigest": "sha256:29d97f87327c4c1e76af809d973236e329f4f397bd90e15300d11cbe23d513a9",
+    "bytes": 1751,
+    "inventory": "15921592037-inventory.json"
+  },
+  {
+    "path": "15920859983.zip",
+    "name": "alien-browser-47493256563-1",
+    "endpoint": "repos/QSOLKCB/VANILLAJS/actions/artifacts/15920859983/zip",
+    "sha256": "00c986bb0b4bbab866a7b0a66f49d01d46d063097774c817c2c34b9b69e98629",
+    "apiDigest": "sha256:00c986bb0b4bbab866a7b0a66f49d01d46d063097774c817c2c34b9b69e98629",
+    "bytes": 947642,
+    "inventory": "15920859983-inventory.json"
+  },
+  {
+    "path": "15921017969.zip",
+    "name": "historical-scope-racing-browser-47493256509-1",
+    "endpoint": "repos/QSOLKCB/VANILLAJS/actions/artifacts/15921017969/zip",
+    "sha256": "dd90f02a57617d40bf59ebb871229d41f55fd10c59dc2e2fd50645b42ccc4165",
+    "apiDigest": "sha256:dd90f02a57617d40bf59ebb871229d41f55fd10c59dc2e2fd50645b42ccc4165",
+    "bytes": 1749,
+    "inventory": "15921017969-inventory.json"
+  },
+  {
+    "path": "15921726923.zip",
+    "name": "historical-scope-dreamline-47493256432-1",
+    "endpoint": "repos/QSOLKCB/VANILLAJS/actions/artifacts/15921726923/zip",
+    "sha256": "926a10569c88ba18928a9af4f85a467f4408051692abb016a452876e00a1f325",
+    "apiDigest": "sha256:926a10569c88ba18928a9af4f85a467f4408051692abb016a452876e00a1f325",
+    "bytes": 1736,
+    "inventory": "15921726923-inventory.json"
+  }
+]

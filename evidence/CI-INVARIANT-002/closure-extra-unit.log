@@ -1,0 +1,20 @@
+bun test v1.4.5 (a7733435c)
+
+tests/fx-pipe.test.js:
+(pass) FX pipe exports its versioned identity and starts empty with bounded retained storage [1.79ms]
+(pass) single triangle and two-triangle sprite preserve independent BigInt Q16 oracle bytes [0.77ms]
+(pass) rotation, nonuniform scale, shear and translation use one exact truncation [0.46ms]
+(pass) transform copies input and preserves accepted matrix on preflight rejection [0.20ms]
+(pass) preflight overflow, malformed inputs and a full buffer leave published bytes unchanged [0.26ms]
+(pass) full reset reuses the Float32 backing store and excludes stale tails [0.10ms]
+(pass) bounded seeded mixed-frame batches retain exact independent output bytes [21.27ms]
+
+tests/render-packing.test.js:
+(pass) box stream preserves every byte, shade and vertex order of independent historical geometry [5.81ms]
+(pass) reset reuses one bounded backing store and never exposes stale tails [0.34ms]
+(pass) invalid geometry, full stream and invalid capacities reject without partial writes [0.26ms]
+(pass) large capacity is fixed, a caller can preflight a full batch, and cold output starts empty [0.05ms]
+
+ 11 pass
+ 0 fail
+Ran 11 tests across 2 files. [53.00ms]

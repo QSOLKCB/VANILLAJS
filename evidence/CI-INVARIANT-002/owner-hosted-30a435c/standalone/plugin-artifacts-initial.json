@@ -1,0 +1,988 @@
+[
+  {
+    "status": "fulfilled",
+    "value": {
+      "run_id": 47493256687,
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "artifacts": []
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "run_id": 47493256496,
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "artifacts": [
+            {
+              "id": 15920883141,
+              "name": "historical-scope-browser-47493256496-1",
+              "size_in_bytes": 1602,
+              "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15920883141",
+              "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15920883141/zip",
+              "expired": false,
+              "created_at": "2026-12-05T07:17:40Z",
+              "expires_at": "2027-03-05T07:17:04Z",
+              "updated_at": "2026-12-05T07:17:40Z",
+              "digest": "sha256:206da9884a7374f20c3ec817bda5c0ad6f0a85db651ebcc826e8af1d7f83fc8c",
+              "workflow_run": {
+                "id": 47493256496,
+                "repository_id": 1442976859,
+                "head_repository_id": 1442976859,
+                "head_branch": "codex/ci-invariant-002",
+                "head_sha": "30a435cfb66c30dc2dd1b160ce215c0a4294a998"
+              }
+            },
+            {
+              "id": 15920813316,
+              "name": "cad-forge-47493256496-1",
+              "size_in_bytes": 47800,
+              "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15920813316",
+              "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15920813316/zip",
+              "expired": false,
+              "created_at": "2026-12-05T07:17:41Z",
+              "expires_at": "2026-12-19T07:17:40Z",
+              "updated_at": "2026-12-05T07:17:41Z",
+              "digest": "sha256:52babbaa852295d55658f8792ee5c5185649c790cd0944816b2029eb405cc079",
+              "workflow_run": {
+                "id": 47493256496,
+                "repository_id": 1442976859,
+                "head_repository_id": 1442976859,
+                "head_branch": "codex/ci-invariant-002",
+                "head_sha": "30a435cfb66c30dc2dd1b160ce215c0a4294a998"
+              }
+            }
+          ]
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "run_id": 47493256793,
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "artifacts": [
+            {
+              "id": 15920868237,
+              "name": "cad-lab-47493256793-1",
+              "size_in_bytes": 47800,
+              "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15920868237",
+              "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15920868237/zip",
+              "expired": false,
+              "created_at": "2026-12-05T07:17:36Z",
+              "expires_at": "2026-12-19T07:17:35Z",
+              "updated_at": "2026-12-05T07:17:36Z",
+              "digest": "sha256:7e09af9ddcf85faa5f5b05bc8773c3b4605e0d5afe005681a3cca8928c7e1966",
+              "workflow_run": {
+                "id": 47493256793,
+                "repository_id": 1442976859,
+                "head_repository_id": 1442976859,
+                "head_branch": "codex/ci-invariant-002",
+                "head_sha": "30a435cfb66c30dc2dd1b160ce215c0a4294a998"
+              }
+            },
+            {
+              "id": 15920763680,
+              "name": "historical-scope-browser-47493256793-1",
+              "size_in_bytes": 1602,
+              "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15920763680",
+              "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15920763680/zip",
+              "expired": false,
+              "created_at": "2026-12-05T07:17:35Z",
+              "expires_at": "2027-03-05T07:17:04Z",
+              "updated_at": "2026-12-05T07:17:35Z",
+              "digest": "sha256:30dc3b66a7d956c3d8316c7c9c85a2071d9f020cda6ade686239248d95587749",
+              "workflow_run": {
+                "id": 47493256793,
+                "repository_id": 1442976859,
+                "head_repository_id": 1442976859,
+                "head_branch": "codex/ci-invariant-002",
+                "head_sha": "30a435cfb66c30dc2dd1b160ce215c0a4294a998"
+              }
+            }
+          ]
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "run_id": 47493256533,
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "artifacts": [
+            {
+              "id": 15921057890,
+              "name": "cad-profile-47493256533-1",
+              "size_in_bytes": 47800,
+              "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15921057890",
+              "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15921057890/zip",
+              "expired": false,
+              "created_at": "2026-12-05T07:17:37Z",
+              "expires_at": "2026-12-19T07:17:36Z",
+              "updated_at": "2026-12-05T07:17:37Z",
+              "digest": "sha256:96f562382ff66da1257aac400bf3561503f908fac056fe4a4f8776bdf30afda7",
+              "workflow_run": {
+                "id": 47493256533,
+                "repository_id": 1442976859,
+                "head_repository_id": 1442976859,
+                "head_branch": "codex/ci-invariant-002",
+                "head_sha": "30a435cfb66c30dc2dd1b160ce215c0a4294a998"
+              }
+            },
+            {
+              "id": 15920853299,
+              "name": "historical-scope-browser-47493256533-1",
+              "size_in_bytes": 1608,
+              "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15920853299",
+              "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15920853299/zip",
+              "expired": false,
+              "created_at": "2026-12-05T07:17:36Z",
+              "expires_at": "2027-03-05T07:17:04Z",
+              "updated_at": "2026-12-05T07:17:36Z",
+              "digest": "sha256:866391cda88b283577de7390903025b40a6a196c70da00e905647e08025b6d92",
+              "workflow_run": {
+                "id": 47493256533,
+                "repository_id": 1442976859,
+                "head_repository_id": 1442976859,
+                "head_branch": "codex/ci-invariant-002",
+                "head_sha": "30a435cfb66c30dc2dd1b160ce215c0a4294a998"
+              }
+            }
+          ]
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "run_id": 47493256600,
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "artifacts": [
+            {
+              "id": 15921626189,
+              "name": "cockpit-lab-47493256600-1",
+              "size_in_bytes": 47800,
+              "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15921626189",
+              "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15921626189/zip",
+              "expired": false,
+              "created_at": "2026-12-05T07:17:33Z",
+              "expires_at": "2026-12-19T07:17:33Z",
+              "updated_at": "2026-12-05T07:17:33Z",
+              "digest": "sha256:2571ad6b5f5f401f41dc682faabbf3df2bd611195e953ee53e064a709d91159b",
+              "workflow_run": {
+                "id": 47493256600,
+                "repository_id": 1442976859,
+                "head_repository_id": 1442976859,
+                "head_branch": "codex/ci-invariant-002",
+                "head_sha": "30a435cfb66c30dc2dd1b160ce215c0a4294a998"
+              }
+            },
+            {
+              "id": 15921461451,
+              "name": "historical-scope-browser-47493256600-1",
+              "size_in_bytes": 1605,
+              "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15921461451",
+              "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15921461451/zip",
+              "expired": false,
+              "created_at": "2026-12-05T07:17:33Z",
+              "expires_at": "2027-03-05T07:17:04Z",
+              "updated_at": "2026-12-05T07:17:33Z",
+              "digest": "sha256:34be9e66683dcd7de8d63419fb69ce3594b488620dc44c14d2fc1f719e7a62c7",
+              "workflow_run": {
+                "id": 47493256600,
+                "repository_id": 1442976859,
+                "head_repository_id": 1442976859,
+                "head_branch": "codex/ci-invariant-002",
+                "head_sha": "30a435cfb66c30dc2dd1b160ce215c0a4294a998"
+              }
+            }
+          ]
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "run_id": 47493256414,
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "artifacts": []
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "run_id": 47493256594,
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "artifacts": [
+            {
+              "id": 15921606788,
+              "name": "creator-interop-47493256594",
+              "size_in_bytes": 47800,
+              "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15921606788",
+              "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15921606788/zip",
+              "expired": false,
+              "created_at": "2026-12-05T07:17:41Z",
+              "expires_at": "2027-03-05T07:17:04Z",
+              "updated_at": "2026-12-05T07:17:41Z",
+              "digest": "sha256:e5fde683f5a056983813c7ab87c88df3d472aa975ce43041ed88daf9113eb244",
+              "workflow_run": {
+                "id": 47493256594,
+                "repository_id": 1442976859,
+                "head_repository_id": 1442976859,
+                "head_branch": "codex/ci-invariant-002",
+                "head_sha": "30a435cfb66c30dc2dd1b160ce215c0a4294a998"
+              }
+            },
+            {
+              "id": 15921472458,
+              "name": "historical-scope-acceptance-47493256594-1",
+              "size_in_bytes": 1612,
+              "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15921472458",
+              "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15921472458/zip",
+              "expired": false,
+              "created_at": "2026-12-05T07:17:39Z",
+              "expires_at": "2027-03-05T07:17:04Z",
+              "updated_at": "2026-12-05T07:17:39Z",
+              "digest": "sha256:69cbd40b6a914492f2d977f93c2f0c4985034d2824e191bf2819f662d40447d5",
+              "workflow_run": {
+                "id": 47493256594,
+                "repository_id": 1442976859,
+                "head_repository_id": 1442976859,
+                "head_branch": "codex/ci-invariant-002",
+                "head_sha": "30a435cfb66c30dc2dd1b160ce215c0a4294a998"
+              }
+            }
+          ]
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "run_id": 47493256517,
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "artifacts": [
+            {
+              "id": 15921841504,
+              "name": "historical-scope-headless-fps-lab-47493256517-1",
+              "size_in_bytes": 424,
+              "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15921841504",
+              "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15921841504/zip",
+              "expired": false,
+              "created_at": "2026-12-05T07:17:36Z",
+              "expires_at": "2027-03-05T07:17:04Z",
+              "updated_at": "2026-12-05T07:17:36Z",
+              "digest": "sha256:45409d7c61000ebc68c8f87a77add9e4c45c5c10eee76432c52a1911fffe0dd4",
+              "workflow_run": {
+                "id": 47493256517,
+                "repository_id": 1442976859,
+                "head_repository_id": 1442976859,
+                "head_branch": "codex/ci-invariant-002",
+                "head_sha": "30a435cfb66c30dc2dd1b160ce215c0a4294a998"
+              }
+            },
+            {
+              "id": 15921048841,
+              "name": "fps-lab-chromium-47493256517-1",
+              "size_in_bytes": 47800,
+              "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15921048841",
+              "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15921048841/zip",
+              "expired": false,
+              "created_at": "2026-12-05T07:17:37Z",
+              "expires_at": "2026-12-19T07:17:36Z",
+              "updated_at": "2026-12-05T07:17:37Z",
+              "digest": "sha256:e5fde683f5a056983813c7ab87c88df3d472aa975ce43041ed88daf9113eb244",
+              "workflow_run": {
+                "id": 47493256517,
+                "repository_id": 1442976859,
+                "head_repository_id": 1442976859,
+                "head_branch": "codex/ci-invariant-002",
+                "head_sha": "30a435cfb66c30dc2dd1b160ce215c0a4294a998"
+              }
+            }
+          ]
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "run_id": 47493256389,
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "artifacts": [
+            {
+              "id": 15921801673,
+              "name": "fx-pipe-001-47493256389-1",
+              "size_in_bytes": 48738,
+              "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15921801673",
+              "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15921801673/zip",
+              "expired": false,
+              "created_at": "2026-12-05T07:17:36Z",
+              "expires_at": "2026-12-19T07:17:35Z",
+              "updated_at": "2026-12-05T07:17:36Z",
+              "digest": "sha256:bbee810d31de03337544991229b88f2450bcdcd1035b41b97e6b78d4b0be2524",
+              "workflow_run": {
+                "id": 47493256389,
+                "repository_id": 1442976859,
+                "head_repository_id": 1442976859,
+                "head_branch": "codex/ci-invariant-002",
+                "head_sha": "30a435cfb66c30dc2dd1b160ce215c0a4294a998"
+              }
+            },
+            {
+              "id": 15921073799,
+              "name": "historical-scope-fx-pipe-001-47493256389-1",
+              "size_in_bytes": 1536,
+              "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15921073799",
+              "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15921073799/zip",
+              "expired": false,
+              "created_at": "2026-12-05T07:17:35Z",
+              "expires_at": "2027-03-05T07:17:04Z",
+              "updated_at": "2026-12-05T07:17:35Z",
+              "digest": "sha256:265759db78303d5453d8797106181d7fe112f2f651e9bbb4e37f0edda580c4ec",
+              "workflow_run": {
+                "id": 47493256389,
+                "repository_id": 1442976859,
+                "head_repository_id": 1442976859,
+                "head_branch": "codex/ci-invariant-002",
+                "head_sha": "30a435cfb66c30dc2dd1b160ce215c0a4294a998"
+              }
+            }
+          ]
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "run_id": 47493256506,
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "artifacts": [
+            {
+              "id": 15921816582,
+              "name": "historical-scope-allocation-observatory-47493256506-1",
+              "size_in_bytes": 1188,
+              "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15921816582",
+              "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15921816582/zip",
+              "expired": false,
+              "created_at": "2026-12-05T07:17:32Z",
+              "expires_at": "2027-03-05T07:17:04Z",
+              "updated_at": "2026-12-05T07:17:32Z",
+              "digest": "sha256:0e81c68b0b258b00c89bd6233416cfad8cd8514d52ac3d4a05736d2cc268a731",
+              "workflow_run": {
+                "id": 47493256506,
+                "repository_id": 1442976859,
+                "head_repository_id": 1442976859,
+                "head_branch": "codex/ci-invariant-002",
+                "head_sha": "30a435cfb66c30dc2dd1b160ce215c0a4294a998"
+              }
+            },
+            {
+              "id": 15921163534,
+              "name": "gc-profile-001-47493256506-1",
+              "size_in_bytes": 47800,
+              "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15921163534",
+              "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15921163534/zip",
+              "expired": false,
+              "created_at": "2026-12-05T07:17:33Z",
+              "expires_at": "2026-12-19T07:17:32Z",
+              "updated_at": "2026-12-05T07:17:33Z",
+              "digest": "sha256:7e09af9ddcf85faa5f5b05bc8773c3b4605e0d5afe005681a3cca8928c7e1966",
+              "workflow_run": {
+                "id": 47493256506,
+                "repository_id": 1442976859,
+                "head_repository_id": 1442976859,
+                "head_branch": "codex/ci-invariant-002",
+                "head_sha": "30a435cfb66c30dc2dd1b160ce215c0a4294a998"
+              }
+            }
+          ]
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "run_id": 47493256490,
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "artifacts": [
+            {
+              "id": 15920939033,
+              "name": "historical-scope-compare-47493256490-1",
+              "size_in_bytes": 1153,
+              "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15920939033",
+              "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15920939033/zip",
+              "expired": false,
+              "created_at": "2026-12-05T07:17:26Z",
+              "expires_at": "2027-03-05T07:17:04Z",
+              "updated_at": "2026-12-05T07:17:26Z",
+              "digest": "sha256:72018deaf8d0c56ad428879717e957805bf9d1216c6bdfabe6c2cbb966f5c2ab",
+              "workflow_run": {
+                "id": 47493256490,
+                "repository_id": 1442976859,
+                "head_repository_id": 1442976859,
+                "head_branch": "codex/ci-invariant-002",
+                "head_sha": "30a435cfb66c30dc2dd1b160ce215c0a4294a998"
+              }
+            }
+          ]
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "run_id": 47493256573,
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "artifacts": [
+            {
+              "id": 15921027814,
+              "name": "material-001-47493256573-1",
+              "size_in_bytes": 47800,
+              "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15921027814",
+              "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15921027814/zip",
+              "expired": false,
+              "created_at": "2026-12-05T07:17:21Z",
+              "expires_at": "2027-03-05T07:17:04Z",
+              "updated_at": "2026-12-05T07:17:21Z",
+              "digest": "sha256:a5ef4e7b89c8416c0b52cef3e57e33b366c4840e7412375383a9de008baf89ee",
+              "workflow_run": {
+                "id": 47493256573,
+                "repository_id": 1442976859,
+                "head_repository_id": 1442976859,
+                "head_branch": "codex/ci-invariant-002",
+                "head_sha": "30a435cfb66c30dc2dd1b160ce215c0a4294a998"
+              }
+            },
+            {
+              "id": 15920708875,
+              "name": "historical-scope-acceptance-47493256573-1",
+              "size_in_bytes": 1613,
+              "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15920708875",
+              "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15920708875/zip",
+              "expired": false,
+              "created_at": "2026-12-05T07:17:20Z",
+              "expires_at": "2027-03-05T07:17:04Z",
+              "updated_at": "2026-12-05T07:17:20Z",
+              "digest": "sha256:923e6b7e702bf066f9a8c39e902caf8dc9f3f98d046f8160e6c5373a72d0a014",
+              "workflow_run": {
+                "id": 47493256573,
+                "repository_id": 1442976859,
+                "head_repository_id": 1442976859,
+                "head_branch": "codex/ci-invariant-002",
+                "head_sha": "30a435cfb66c30dc2dd1b160ce215c0a4294a998"
+              }
+            }
+          ]
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "run_id": 47493256565,
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "artifacts": [
+            {
+              "id": 15920932903,
+              "name": "replay-audit-47493256565",
+              "size_in_bytes": 48966,
+              "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15920932903",
+              "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15920932903/zip",
+              "expired": false,
+              "created_at": "2026-12-05T07:17:31Z",
+              "expires_at": "2027-03-05T07:17:04Z",
+              "updated_at": "2026-12-05T07:17:31Z",
+              "digest": "sha256:99a3dbff0cbd2702c4944de7f11312a1f1049399a945dfa8133ea31da790cc7a",
+              "workflow_run": {
+                "id": 47493256565,
+                "repository_id": 1442976859,
+                "head_repository_id": 1442976859,
+                "head_branch": "codex/ci-invariant-002",
+                "head_sha": "30a435cfb66c30dc2dd1b160ce215c0a4294a998"
+              }
+            },
+            {
+              "id": 15920788445,
+              "name": "historical-scope-acceptance-47493256565-1",
+              "size_in_bytes": 1610,
+              "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15920788445",
+              "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15920788445/zip",
+              "expired": false,
+              "created_at": "2026-12-05T07:17:30Z",
+              "expires_at": "2027-03-05T07:17:04Z",
+              "updated_at": "2026-12-05T07:17:30Z",
+              "digest": "sha256:7bb670e9810aaf4ff22c8c3fa090b995ef044a1f86f9617e223aed83c5f3e812",
+              "workflow_run": {
+                "id": 47493256565,
+                "repository_id": 1442976859,
+                "head_repository_id": 1442976859,
+                "head_branch": "codex/ci-invariant-002",
+                "head_sha": "30a435cfb66c30dc2dd1b160ce215c0a4294a998"
+              }
+            }
+          ]
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "run_id": 47493256435,
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "artifacts": [
+            {
+              "id": 15921273133,
+              "name": "replay-transport-47493256435-1",
+              "size_in_bytes": 47800,
+              "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15921273133",
+              "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15921273133/zip",
+              "expired": false,
+              "created_at": "2026-12-05T07:17:30Z",
+              "expires_at": "2027-03-05T07:17:04Z",
+              "updated_at": "2026-12-05T07:17:30Z",
+              "digest": "sha256:a90e5dd09bed7bad83a109e2d85f5900c949edbc009965c8203cf7105c312477",
+              "workflow_run": {
+                "id": 47493256435,
+                "repository_id": 1442976859,
+                "head_repository_id": 1442976859,
+                "head_branch": "codex/ci-invariant-002",
+                "head_sha": "30a435cfb66c30dc2dd1b160ce215c0a4294a998"
+              }
+            },
+            {
+              "id": 15920983949,
+              "name": "historical-scope-acceptance-47493256435-1",
+              "size_in_bytes": 1615,
+              "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15920983949",
+              "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15920983949/zip",
+              "expired": false,
+              "created_at": "2026-12-05T07:17:28Z",
+              "expires_at": "2027-03-05T07:17:04Z",
+              "updated_at": "2026-12-05T07:17:28Z",
+              "digest": "sha256:3e8bbe8e1f9e123575abebccd13435aee796562d65dbf4285deb8ca6601e59d2",
+              "workflow_run": {
+                "id": 47493256435,
+                "repository_id": 1442976859,
+                "head_repository_id": 1442976859,
+                "head_branch": "codex/ci-invariant-002",
+                "head_sha": "30a435cfb66c30dc2dd1b160ce215c0a4294a998"
+              }
+            }
+          ]
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "run_id": 47493256494,
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "artifacts": [
+            {
+              "id": 15921626206,
+              "name": "sensing-lab-47493256494-1",
+              "size_in_bytes": 47800,
+              "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15921626206",
+              "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15921626206/zip",
+              "expired": false,
+              "created_at": "2026-12-05T07:17:41Z",
+              "expires_at": "2026-12-19T07:17:39Z",
+              "updated_at": "2026-12-05T07:17:41Z",
+              "digest": "sha256:e5fde683f5a056983813c7ab87c88df3d472aa975ce43041ed88daf9113eb244",
+              "workflow_run": {
+                "id": 47493256494,
+                "repository_id": 1442976859,
+                "head_repository_id": 1442976859,
+                "head_branch": "codex/ci-invariant-002",
+                "head_sha": "30a435cfb66c30dc2dd1b160ce215c0a4294a998"
+              }
+            },
+            {
+              "id": 15921212381,
+              "name": "historical-scope-browser-47493256494-1",
+              "size_in_bytes": 1606,
+              "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15921212381",
+              "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15921212381/zip",
+              "expired": false,
+              "created_at": "2026-12-05T07:17:39Z",
+              "expires_at": "2027-03-05T07:17:04Z",
+              "updated_at": "2026-12-05T07:17:39Z",
+              "digest": "sha256:faffc66a58587744e7770aa373d94625f5312ed447d00d69d10e3cf72fc95f9c",
+              "workflow_run": {
+                "id": 47493256494,
+                "repository_id": 1442976859,
+                "head_repository_id": 1442976859,
+                "head_branch": "codex/ci-invariant-002",
+                "head_sha": "30a435cfb66c30dc2dd1b160ce215c0a4294a998"
+              }
+            }
+          ]
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "run_id": 47493256397,
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "artifacts": [
+            {
+              "id": 15921910672,
+              "name": "tactics-lab-47493256397-1",
+              "size_in_bytes": 47800,
+              "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15921910672",
+              "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15921910672/zip",
+              "expired": false,
+              "created_at": "2026-12-05T07:17:35Z",
+              "expires_at": "2026-12-19T07:17:34Z",
+              "updated_at": "2026-12-05T07:17:35Z",
+              "digest": "sha256:2571ad6b5f5f401f41dc682faabbf3df2bd611195e953ee53e064a709d91159b",
+              "workflow_run": {
+                "id": 47493256397,
+                "repository_id": 1442976859,
+                "head_repository_id": 1442976859,
+                "head_branch": "codex/ci-invariant-002",
+                "head_sha": "30a435cfb66c30dc2dd1b160ce215c0a4294a998"
+              }
+            },
+            {
+              "id": 15921103725,
+              "name": "historical-scope-browser-47493256397-1",
+              "size_in_bytes": 1605,
+              "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15921103725",
+              "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15921103725/zip",
+              "expired": false,
+              "created_at": "2026-12-05T07:17:34Z",
+              "expires_at": "2027-03-05T07:17:04Z",
+              "updated_at": "2026-12-05T07:17:34Z",
+              "digest": "sha256:e1b8ed9b095ee7670805af33828f1464bf14736a5e98e047d333f53e25714838",
+              "workflow_run": {
+                "id": 47493256397,
+                "repository_id": 1442976859,
+                "head_repository_id": 1442976859,
+                "head_branch": "codex/ci-invariant-002",
+                "head_sha": "30a435cfb66c30dc2dd1b160ce215c0a4294a998"
+              }
+            }
+          ]
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "run_id": 47493256656,
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "artifacts": [
+            {
+              "id": 15920853301,
+              "name": "historical-scope-acceptance-47493256656-1",
+              "size_in_bytes": 1609,
+              "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15920853301",
+              "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15920853301/zip",
+              "expired": false,
+              "created_at": "2026-12-05T07:17:37Z",
+              "expires_at": "2027-03-05T07:17:04Z",
+              "updated_at": "2026-12-05T07:17:37Z",
+              "digest": "sha256:ff3e43346d330a35cf541a133f888322e644c4d4dc18c1dfe4c08dc5a0ae3a34",
+              "workflow_run": {
+                "id": 47493256656,
+                "repository_id": 1442976859,
+                "head_repository_id": 1442976859,
+                "head_branch": "codex/ci-invariant-002",
+                "head_sha": "30a435cfb66c30dc2dd1b160ce215c0a4294a998"
+              }
+            },
+            {
+              "id": 15920773412,
+              "name": "trajectory-47493256656",
+              "size_in_bytes": 47800,
+              "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15920773412",
+              "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15920773412/zip",
+              "expired": false,
+              "created_at": "2026-12-05T07:17:38Z",
+              "expires_at": "2027-03-05T07:17:04Z",
+              "updated_at": "2026-12-05T07:17:38Z",
+              "digest": "sha256:96f562382ff66da1257aac400bf3561503f908fac056fe4a4f8776bdf30afda7",
+              "workflow_run": {
+                "id": 47493256656,
+                "repository_id": 1442976859,
+                "head_repository_id": 1442976859,
+                "head_branch": "codex/ci-invariant-002",
+                "head_sha": "30a435cfb66c30dc2dd1b160ce215c0a4294a998"
+              }
+            }
+          ]
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "run_id": 47493256519,
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "artifacts": [
+            {
+              "id": 15921811557,
+              "name": "voidward-focused-47493256519",
+              "size_in_bytes": 47800,
+              "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15921811557",
+              "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15921811557/zip",
+              "expired": false,
+              "created_at": "2026-12-05T07:17:43Z",
+              "expires_at": "2027-03-05T07:17:04Z",
+              "updated_at": "2026-12-05T07:17:43Z",
+              "digest": "sha256:52babbaa852295d55658f8792ee5c5185649c790cd0944816b2029eb405cc079",
+              "workflow_run": {
+                "id": 47493256519,
+                "repository_id": 1442976859,
+                "head_repository_id": 1442976859,
+                "head_branch": "codex/ci-invariant-002",
+                "head_sha": "30a435cfb66c30dc2dd1b160ce215c0a4294a998"
+              }
+            },
+            {
+              "id": 15921422538,
+              "name": "historical-scope-acceptance-47493256519-1",
+              "size_in_bytes": 7310,
+              "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15921422538",
+              "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15921422538/zip",
+              "expired": false,
+              "created_at": "2026-12-05T07:17:42Z",
+              "expires_at": "2027-03-05T07:17:04Z",
+              "updated_at": "2026-12-05T07:17:42Z",
+              "digest": "sha256:3cf9f8374c040941f0e756af5b0e5eaa55b487e72e85b63e270813b184cce62d",
+              "workflow_run": {
+                "id": 47493256519,
+                "repository_id": 1442976859,
+                "head_repository_id": 1442976859,
+                "head_branch": "codex/ci-invariant-002",
+                "head_sha": "30a435cfb66c30dc2dd1b160ce215c0a4294a998"
+              }
+            }
+          ]
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "run_id": 47493256479,
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "artifacts": [
+            {
+              "id": 15921326843,
+              "name": "historical-scope-browser-47493256479-1",
+              "size_in_bytes": 1607,
+              "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15921326843",
+              "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15921326843/zip",
+              "expired": false,
+              "created_at": "2026-12-05T07:17:39Z",
+              "expires_at": "2027-03-05T07:17:04Z",
+              "updated_at": "2026-12-05T07:17:39Z",
+              "digest": "sha256:e67a3c479153bb33b5a8c2c9fe2227f065397009a3dbebe1f0a9103727843258",
+              "workflow_run": {
+                "id": 47493256479,
+                "repository_id": 1442976859,
+                "head_repository_id": 1442976859,
+                "head_branch": "codex/ci-invariant-002",
+                "head_sha": "30a435cfb66c30dc2dd1b160ce215c0a4294a998"
+              }
+            },
+            {
+              "id": 15920728793,
+              "name": "world-vis-47493256479-1",
+              "size_in_bytes": 47800,
+              "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15920728793",
+              "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/15920728793/zip",
+              "expired": false,
+              "created_at": "2026-12-05T07:17:40Z",
+              "expires_at": "2026-12-19T07:17:39Z",
+              "updated_at": "2026-12-05T07:17:40Z",
+              "digest": "sha256:e5fde683f5a056983813c7ab87c88df3d472aa975ce43041ed88daf9113eb244",
+              "workflow_run": {
+                "id": 47493256479,
+                "repository_id": 1442976859,
+                "head_repository_id": 1442976859,
+                "head_branch": "codex/ci-invariant-002",
+                "head_sha": "30a435cfb66c30dc2dd1b160ce215c0a4294a998"
+              }
+            }
+          ]
+        },
+        "isError": false
+      }
+    }
+  }
+]

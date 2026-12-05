@@ -1,0 +1,122 @@
+bun test v1.4.5 (a7733435c)
+
+tests/ci-execution-scope.test.js:
+(pass) missing evidence records NOT RUN; only explicit main manual full-run authorizes history [1.11ms]
+(pass) browser subprocess environment excludes authority credentials without mutating parent [0.17ms]
+
+tests/lab-endurance-cache.test.js:
+(pass) endurance reuses an immutable complete main execution tied to a merged PR [2.19ms]
+(pass) partial progress, missing labs/probes and forged execution metadata cannot qualify [4.94ms]
+(pass) any source, environment, lab inventory, seed or cycle-count difference invalidates reuse [1.66ms]
+(pass) PR runs, wrong workflows, failed runs and direct pushes without a merged PR are rejected [1.29ms]
+(pass) missing, expired, foreign, corrupt and wrong-attempt artifacts fail closed without reuse [1.75ms]
+(pass) manual full-run and unauthenticated runs never consult cached evidence [0.19ms]
+(pass) package profile rejects stale manifests and hashes every packaged byte and harness [3.10ms]
+(pass) the pinned harness inventory covers every local import and workflow retains mandatory gates [5.66ms]
+(pass) v1 endurance receipts remain archival and cannot acquire v2 review authority [0.25ms]
+(pass) v2 endurance receipt requires unchanged current review policy [0.85ms]
+(pass) unavailable effective policy source rejects endurance reuse before artifact downloads [1.66ms]
+
+tests/ci-authority-probe.test.js:
+(pass) authority metadata probe reads both workflows with zero browser cycles and no receipt admission [1.37ms]
+(pass) authority rejects disabled ruleset [0.28ms]
+(pass) authority rejects bypass actor [0.21ms]
+(pass) authority rejects wrong branch [0.26ms]
+(pass) authority rejects excluded branch [0.18ms]
+(pass) authority rejects no approval [0.18ms]
+(pass) authority rejects stale approval retained [0.20ms]
+(pass) authority rejects force pushes allowed [0.17ms]
+(pass) authority rejects deletion allowed [0.19ms]
+(pass) effective rules must independently contain the required controls [0.19ms]
+(pass) inaccessible rules endpoint is recorded as inaccessible rather than no protection [0.22ms]
+(pass) missing workflow evidence fails qualification [0.18ms]
+(pass) artifact metadata rejects expired [0.19ms]
+(pass) artifact metadata rejects past expiry [0.18ms]
+(pass) artifact metadata rejects missing digest [0.23ms]
+(pass) artifact metadata rejects forged digest format [0.14ms]
+(pass) artifact metadata rejects wrong producer [0.16ms]
+(pass) artifact metadata rejects wrong branch [0.18ms]
+(pass) direct artifact metadata mismatch rejects a listing-only identity [0.20ms]
+(pass) PR-produced runs cannot qualify metadata authority [0.18ms]
+(pass) merged PR must bind exact producer and destination repository [0.23ms]
+(pass) wrong commit object cannot supply a producer tree [0.20ms]
+(pass) truncated recursive tree fails qualification [0.20ms]
+(pass) continues to older candidate after newest metadata fails [0.22ms]
+(pass) run scan bound rejects oversized results [0.17ms]
+(pass) local gh observations never qualify the Actions token [0.21ms]
+(pass) workflow token label without actual Actions context fails [0.19ms]
+(pass) API failures preserve endpoint inventory without secret text [0.14ms]
+(pass) read-only gh adapter rejects endpoints outside repository before subprocess [0.10ms]
+(pass) ruleset helper rejects missing controls without throwing [0.02ms]
+(pass) total live endpoint requests are bounded when artifact reads repeatedly fail [1.80ms]
+
+tests/browser-live-profile.test.js:
+(pass) CI-INVARIANT-002 refreshed harness reviews bind browser-relative imports and all ordinary helper imports [8.18ms]
+
+tests/browser-package-provenance.test.js:
+(pass) known runtime copies and fourteen exact entry rewrites bind to original Git source [40.65ms]
+(pass) local provenance replay rejects forged HTML, copied code and unknown generated members [71.66ms]
+
+tests/browser-cache-profile.test.js:
+(pass) live browser profile extends frozen policy without changing protection or whole-package boundaries [1.33ms]
+(pass) the live offline-worker pin admits only the inspected bytes and preserves the frozen pin [2.62ms]
+(pass) live profile rejects invented fields, changed frozen identity, unsafe paths and mismatched opaque pins [8.22ms]
+(pass) live contract extensions add obligations without replacing frozen requirements [6.53ms]
+(pass) one-run live qualification still requires an exact authenticated source and environment match [1.12ms]
+(pass) live policy identity invalidates old qualification receipts and reaches all seven suite decisions [17.45ms]
+(pass) exact opaque source pin can describe reviewed local resources; changed or unknown source still executes [0.62ms]
+(pass) an active editor import of a dormant builder copy invalidates its reviewed executable pin [0.28ms]
+(pass) only exact audited sources seed generated runtime copies [0.17ms]
+(pass) copy-specific opaque reviews survive a verified namespace rename, not changed resources or new code [0.24ms]
+(pass) relocated opaque resource roots remain dependencies and missing or newly added assets cannot qualify [0.35ms]
+
+tests/browser-receipt-codec.test.js:
+(pass) compact receipt fits existing wire limit and preserves all seven execution inputs [20.53ms]
+(pass) tampered blocks, references, fingerprints and unknown fields fail closed [143.94ms]
+(pass) bounded decoder rejects wire and expansion amplification [44.72ms]
+
+tests/lab-endurance-plan.test.js:
+(pass) four named browser groups cover eight distinct packaged labs [0.08ms]
+(pass) CI defaults to exactly 1000 executed cycles per selected lab [0.10ms]
+(pass) unknown groups, duplicate options, shell-like values and invalid counts fail closed [0.11ms]
+(pass) iteration seeds are stable and intentionally vary across repetition index [0.41ms]
+
+tests/ci-invariant-workload.test.js:
+(pass) reviewed workload fixture retains original closure invalidations and qualification counts [11.26ms]
+(pass) unreviewed editor runtime forces both consumers without aborting the workload [8.22ms]
+(pass) unreviewed harness issues remain force-executed with matching qualification fixtures [8.99ms]
+(pass) unknown dependency syntax and shared diagnostics are retained and never reused [15.02ms]
+
+tests/browser-suite-cache.test.js:
+(pass) A/K: three distinct qualified executions reuse; retries and reuse never add evidence [0.67ms]
+(pass) B/C: documentation ignored; standalone unreachable math invalidates worker scopes only [1.16ms]
+(pass) D: reachable runtime invalidates every consumer [1.37ms]
+(pass) E: oracle code, mathematical contract and domain identity are bound, not expected value alone [2.03ms]
+(pass) F: unknown imports, missing source, new unclassified packages and unsupported syntax fail closed [3.51ms]
+(pass) G/H: scoped harness and all execution environment inputs invalidate identities [2.98ms]
+(pass) M: cross-suite imports and generated service-worker/index dependencies are explicit [3.22ms]
+(pass) literal static/re-export/dynamic imports, comments, strings, cycles and resource syntax [0.47ms]
+(pass) I/J: forged metadata, PR producer, source tree substitution, failed/reused run cannot authenticate [0.72ms]
+(pass) I: corrupt, oversized, wrong digest or wrong ZIP membership never authenticates [211.21ms]
+(pass) trust audit fails closed on absent protection, unreadable API or no required review [1.00ms]
+(pass) immutable artifact is selected by authoritative run, never restored cache metadata [47.85ms]
+(pass) full source policies bind approval changes and reject new bypass or inactive rules [180.05ms]
+(pass) unreadable ruleset source cannot qualify even alongside classic approval controls [21.78ms]
+(pass) classic review protection remains a fallback with no effective rules source [0.15ms]
+(pass) effective rules without immutable source IDs fail closed [22.18ms]
+(pass) direct push without exact merged PR binding cannot supply Flight evidence [184.92ms]
+(pass) L: manual full-browser selects all seven regardless of qualification [1.50ms]
+(pass) workflow retains mandatory gates, main-only artifact publication and no PR-scoped witness restore [2.11ms]
+(pass) seven hosted workers retain timeout headroom and only a complete plan can stage Pages [755.60ms]
+(pass) independent Python fixture agrees on finite closure and qualification cases [1.25ms]
+(pass) changed reachable executable cannot qualify until its closure audit is reviewed [1.07ms]
+
+tests/browser-shards.test.js:
+(pass) all 51 original module scenarios and the complete home scenario have exactly one worker [4.82ms]
+(pass) only complete fresh executions in the measured environment can produce new suite witnesses [1.44ms]
+(pass) aggregation rejects incomplete, duplicate, foreign, mismatched or replayed shard evidence [3.41ms]
+(pass) the workflow extracts the verified bytes including dotfiles and rejects altered inputs before extraction [14.97ms]
+
+ 95 pass
+ 0 fail
+Ran 95 tests across 11 files. [1.95s]

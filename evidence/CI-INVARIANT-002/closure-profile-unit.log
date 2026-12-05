@@ -1,0 +1,25 @@
+bun test v1.4.5 (a7733435c)
+
+tests/browser-live-profile.test.js:
+(pass) CI-INVARIANT-002 refreshed harness reviews bind browser-relative imports and all ordinary helper imports [11.81ms]
+
+tests/browser-package-provenance.test.js:
+(pass) known runtime copies and fourteen exact entry rewrites bind to original Git source [41.71ms]
+(pass) local provenance replay rejects forged HTML, copied code and unknown generated members [71.57ms]
+
+tests/browser-cache-profile.test.js:
+(pass) live browser profile extends frozen policy without changing protection or whole-package boundaries [1.47ms]
+(pass) the live offline-worker pin admits only the inspected bytes and preserves the frozen pin [4.39ms]
+(pass) live profile rejects invented fields, changed frozen identity, unsafe paths and mismatched opaque pins [9.31ms]
+(pass) live contract extensions add obligations without replacing frozen requirements [6.28ms]
+(pass) one-run live qualification still requires an exact authenticated source and environment match [1.04ms]
+(pass) live policy identity invalidates old qualification receipts and reaches all seven suite decisions [16.78ms]
+(pass) exact opaque source pin can describe reviewed local resources; changed or unknown source still executes [0.64ms]
+(pass) an active editor import of a dormant builder copy invalidates its reviewed executable pin [0.28ms]
+(pass) only exact audited sources seed generated runtime copies [0.18ms]
+(pass) copy-specific opaque reviews survive a verified namespace rename, not changed resources or new code [0.24ms]
+(pass) relocated opaque resource roots remain dependencies and missing or newly added assets cannot qualify [0.38ms]
+
+ 14 pass
+ 0 fail
+Ran 14 tests across 3 files. [193.00ms]

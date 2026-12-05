@@ -1,0 +1,593 @@
+{
+  "schema": "qsol.vanillajs.owner-small-workload-admissions.v1",
+  "entries": [
+    {
+      "workflow": ".github/workflows/blit-001.yml",
+      "job": "blit-001",
+      "classification": "ACTIVE_REGRESSION",
+      "harness": "scripts/blit-browser.mjs",
+      "status": "CONDITIONAL_OWNER_ADMISSION",
+      "inputContract": "PINNED_CLOSED_PACKAGE_SUBSET_V1",
+      "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+      "ownerDirective": "THIRD-DIMENSION-OWNER-CONTROLLED-2026-12-05",
+      "environmentScope": "HISTORICAL_PINNED",
+      "historicalPRAdmission": true,
+      "producer": {
+        "repository": "QSOLKCB/VANILLAJS",
+        "run": 45068806122,
+        "attempt": 1,
+        "sha": "e1bbcab0e67ebd1739d7a306f0b3fc01850dda10",
+        "tree": "ee9f7e103ff43aeea67a29f77033ec94ac087c5c",
+        "runHeadSHA": "82410676f611d007441b555ea828b38430ce4aa3",
+        "integratedSHA": "9d95d74b355ec17add32db0b55f0f71130f9c004",
+        "integratedTree": "ee9f7e103ff43aeea67a29f77033ec94ac087c5c",
+        "event": "pull_request",
+        "branch": "feat/copper-001-raster-conductor",
+        "mergedPR": 155
+      },
+      "metadata": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/blit-001.yml.original-pr.json",
+        "sha256": "14ef6752f72373672c543b6885d690b32b15c95be36482ad0c77e724fa4b0f68"
+      },
+      "mergedPRMetadata": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/pr-155.json",
+        "sha256": "e688504697a0dc909c9e6c5a10d737f7b06067787bf49e034849a92d17760345"
+      },
+      "artifact": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/14772213516.zip",
+        "sha256": "7ded2e4259d115b0a937db8d8a4a79dc7d3b0720620307210b537c135612e65d",
+        "id": 14772213516,
+        "name": "blit-001-45068806122-1",
+        "retentionPolicy": "qsol.vanillajs.owner-preserved-artifact.v1",
+        "preservedAt": "2026-12-05T06:58:10.865340+00:00"
+      },
+      "execution": {
+        "jobId": 137350893830,
+        "stepNumber": 7,
+        "stepName": "Check actual Canvas2D pixels, mask, overlap and reset",
+        "log": {
+          "path": "evidence/CI-INVARIANT-002/owner-workload-history/137350893830.log.gz",
+          "sha256": "76ee475e1af83f0998e70482037f6a1e97873082d3daf759ffd3cd89844609ad"
+        },
+        "originalWorkflowSHA256": "3272ed454563a7063c783e56686fb8704b54fcce76aca3c60ec7d259d7499481"
+      },
+      "report": {
+        "member": "blit-browser.json",
+        "sha256": "e5085460f3b2b46078d1ab1c77088262a159aeb4968f313f6301afa7a38bd3ae",
+        "identity": "1c782e4cb10734986dadc347292df0a1ca207a3f4a3c1fb4dc1be0808791bac3",
+        "sourceField": "sourceHead",
+        "browserField": "chromium"
+      },
+      "environment": {
+        "node": "v22.23.5",
+        "chromium": "156.0.8078.4",
+        "playwright": "1.64.0",
+        "runnerImage": "ubuntu-24.04/20261116.376.1",
+        "platform": "linux",
+        "architecture": "x64",
+        "browserContext": "exact original harness flags; serviceWorkers block; no offline registration or global manifest requests",
+        "graphicsBackendObservation": "original declared Canvas2D or ANGLE SwiftShader, not native GPU qualification"
+      },
+      "environmentLogMarkers": [
+        "node: v22.23.5",
+        "Image: ubuntu-24.04",
+        "Version: 20261116.376.1",
+        "playwright@1.64.0",
+        "node scripts/blit-browser.mjs"
+      ],
+      "sourceBindings": [
+        {
+          "path": "docs/BLIT_001.md",
+          "sha256": "82c777ec508258db43c62a7db2194b4e7f7a0875beed4b4b61c5d1ee2582b401",
+          "gitBlob": "12bc64d84915d91b68cb8b0a5c7abeb457df0fc6"
+        },
+        {
+          "path": "scripts/blit-browser.mjs",
+          "sha256": "f8ce7e6fe97a356f251ad6613908577df1bf228afa72e8622e6052aed48c82d6",
+          "gitBlob": "05efaeb61fdae1293f8285ce3527949aaed83f3a"
+        },
+        {
+          "path": "tests/blit.test.js",
+          "sha256": "3f2c2ebe6a5af68efded6c0d8f32b61c1ef6d67651716f9faaa984a79181763d",
+          "gitBlob": "45fc8a0382865575f9a6aa34c2754ac6c76c44b5"
+        }
+      ],
+      "subset": {
+        "roots": [
+          "demos/blit-lab/",
+          "modules/blit/"
+        ],
+        "entries": [
+          "demos/blit-lab/index.html"
+        ],
+        "files": [
+          {
+            "path": "demos/blit-lab/index.html",
+            "sha256": "48f9c9fc82a8bea0bfbefe17ede1ab0bd37259abc91193171eb70cd332441a35"
+          },
+          {
+            "path": "demos/blit-lab/main.js",
+            "sha256": "62e8559be9cea2a6a3ba4c6cb8d44a81389504711574a7bb4709e11ceb18887a"
+          },
+          {
+            "path": "modules/blit/index.js",
+            "sha256": "8d9b6f335af47022b318ee9643bbdc5641571ef384e2a499dfd5d8ebba7f71fd"
+          }
+        ],
+        "catalogue": {
+          "schemaVersion": 1,
+          "release": "1.0.0",
+          "modules": {
+            "blit": {
+              "entry": "modules/blit/index.js",
+              "depends": [],
+              "environment": "pure-js",
+              "status": "experimental",
+              "description": "Bounded packed 16-bit indexed bitplanes, three-input Boolean blitting, masked sprites, fills and lines"
+            }
+          }
+        },
+        "observedRequests": [
+          "/VANILLAJS/demos/blit-lab/index.html",
+          "/VANILLAJS/demos/blit-lab/main.js",
+          "/VANILLAJS/modules/blit/index.js"
+        ],
+        "originalBuild": [
+          {
+            "path": "scripts/build.js",
+            "sha256": "3fae55d7a6855cf9e5727c6566e35e62a4fa43c90b90a64456b1c6953d7f0d1f"
+          },
+          {
+            "path": "scripts/pursuit-package.mjs",
+            "sha256": "b43a8932d588e85ec3d15c3c00973f36a8ab7b9ae716cf68bd22409499669c25"
+          },
+          {
+            "path": "scripts/game-maker-runtime.mjs",
+            "sha256": "e3f7b3e4413df3ce7e288b522eba91d3c6e96c882aa35ef971718557b98871ad"
+          },
+          {
+            "path": "scripts/horizon-race-runtime.mjs",
+            "sha256": "e9f16c0bbff1e15ddeeaf30ccf1677ea14ab93512e2120c3179356438a583377"
+          },
+          {
+            "path": "scripts/fps-source-identity.mjs",
+            "sha256": "a25d3f5f88af589d8a06eb5865ddba5cf1b85387d41a7b29a036bb9069926fde"
+          },
+          {
+            "path": "scripts/service-worker.template.js",
+            "sha256": "106071637f85b1129da93638d1ffab15dea110ab3effe2e13f637579ac7b9674"
+          },
+          {
+            "path": "package.json",
+            "sha256": "f284bac9ec9b5d9e06372f0b22e1cd514380d5ad4a53dc75ea5eb70a97c3af95"
+          }
+        ]
+      },
+      "limitations": [
+        "Explicit owner admission of a historical PR execution; never ordinary main receipt authority or independent human approval.",
+        "Authenticated PR155 integration has the identical full Git tree to the original synthetic tested merge; source commit identities remain distinct.",
+        "Runtime roots are copied unchanged by original build; current packaged bytes and closed dependencies checked independently. Workers blocked, no manifest reads.",
+        "Original timings and pixels remain archival; reuse applies only in declared original runtime domain; zero new browser execution."
+      ],
+      "targetBindings": [
+        {
+          "path": ".github/workflows/blit-001.yml",
+          "sha256": "fe5aee7ef319e40a9ee1fdea9a3185b7884952026982e5a0c49af32eb2222fad"
+        },
+        {
+          "path": ".github/actions/historical-execution-scope/action.yml",
+          "sha256": "8bc02d8fa0f9a1ab777c2f12c4090dc640a02ea693630d6faa636ad3d682c9f5"
+        }
+      ],
+      "allowedEnvironmentOverrides": {}
+    },
+    {
+      "workflow": ".github/workflows/copper-001.yml",
+      "job": "copper-001",
+      "classification": "ACTIVE_REGRESSION",
+      "harness": "scripts/copper-browser.mjs",
+      "status": "CONDITIONAL_OWNER_ADMISSION",
+      "inputContract": "PINNED_CLOSED_PACKAGE_SUBSET_V1",
+      "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+      "ownerDirective": "THIRD-DIMENSION-OWNER-CONTROLLED-2026-12-05",
+      "environmentScope": "HISTORICAL_PINNED",
+      "historicalPRAdmission": true,
+      "producer": {
+        "repository": "QSOLKCB/VANILLAJS",
+        "run": 45068806272,
+        "attempt": 1,
+        "sha": "e1bbcab0e67ebd1739d7a306f0b3fc01850dda10",
+        "tree": "ee9f7e103ff43aeea67a29f77033ec94ac087c5c",
+        "runHeadSHA": "82410676f611d007441b555ea828b38430ce4aa3",
+        "integratedSHA": "9d95d74b355ec17add32db0b55f0f71130f9c004",
+        "integratedTree": "ee9f7e103ff43aeea67a29f77033ec94ac087c5c",
+        "event": "pull_request",
+        "branch": "feat/copper-001-raster-conductor",
+        "mergedPR": 155
+      },
+      "metadata": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/copper-001.yml.original-pr.json",
+        "sha256": "d2a757e499f8ea3085b3952f9b748cdaceb33e13dffd3981d5d6225dbf041d62"
+      },
+      "mergedPRMetadata": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/pr-155.json",
+        "sha256": "e688504697a0dc909c9e6c5a10d737f7b06067787bf49e034849a92d17760345"
+      },
+      "artifact": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/14772656853.zip",
+        "sha256": "9fc66ddcadc21bf3ff4c1559d74e36f4a7a9cf5487740618c8442aea69cca752",
+        "id": 14772656853,
+        "name": "copper-001-45068806272-1",
+        "retentionPolicy": "qsol.vanillajs.owner-preserved-artifact.v1",
+        "preservedAt": "2026-12-05T06:58:10.865340+00:00"
+      },
+      "execution": {
+        "jobId": 137350895474,
+        "stepNumber": 7,
+        "stepName": "Browser palette/scroll bypass and reset pixels",
+        "log": {
+          "path": "evidence/CI-INVARIANT-002/owner-workload-history/137350895474.log.gz",
+          "sha256": "5e8cd27e229f8565ac0a1170481e1ea5487013fd7b68d799f901e1426c56fb67"
+        },
+        "originalWorkflowSHA256": "c7dcee99ba72ccb4113773c458c58c40fdc5363e95b87ce2bcafe873e7c30906"
+      },
+      "report": {
+        "member": "copper-browser.json",
+        "sha256": "5b8e45fc4cafcbb3a9ee93cf1cf4cef47ace63476eeca743f7072591a3991082",
+        "identity": "ccfab1b304a0e43886d55685d15ca3b0fead352caf196e0f443c8d02be1bf936",
+        "sourceField": "sourceHead",
+        "browserField": "chromium"
+      },
+      "environment": {
+        "node": "v22.23.5",
+        "chromium": "156.0.8078.4",
+        "playwright": "1.64.0",
+        "runnerImage": "ubuntu-24.04/20261116.376.1",
+        "platform": "linux",
+        "architecture": "x64",
+        "browserContext": "exact original harness flags; serviceWorkers block; no offline registration or global manifest requests",
+        "graphicsBackendObservation": "original declared Canvas2D or ANGLE SwiftShader, not native GPU qualification"
+      },
+      "environmentLogMarkers": [
+        "node: v22.23.5",
+        "Image: ubuntu-24.04",
+        "Version: 20261116.376.1",
+        "playwright@1.64.0",
+        "node scripts/copper-browser.mjs"
+      ],
+      "sourceBindings": [
+        {
+          "path": "docs/COPPER_001.md",
+          "sha256": "bc259f845dfb221edbc0a40e910d58b84f4fb119e13cefeb5bc880fc3d4238c4",
+          "gitBlob": "4ffb57302bfe808afbfa67886afa9046012a6f9f"
+        },
+        {
+          "path": "scripts/copper-browser.mjs",
+          "sha256": "03059ba19154aba5186f14a5654e1c1621dd93990d6844af51909661d1a903c2",
+          "gitBlob": "c210f9e5e0264ad25152105b94690366e9c5643e"
+        },
+        {
+          "path": "tests/copper.test.js",
+          "sha256": "62bcce94d7d16c8286e8e14f3ada56c918cadb359080461ead1188d7db20333e",
+          "gitBlob": "bc31e8a20df0c227fc3495048fcc757719f5e676"
+        }
+      ],
+      "subset": {
+        "roots": [
+          "demos/copper-lab/",
+          "modules/copper/",
+          "modules/blit/"
+        ],
+        "entries": [
+          "demos/copper-lab/index.html"
+        ],
+        "files": [
+          {
+            "path": "demos/copper-lab/index.html",
+            "sha256": "8fa2ef45881af7fda8cd9496fe4069b0e60f4d82bc12da083a98215dc04dbe19"
+          },
+          {
+            "path": "demos/copper-lab/main.js",
+            "sha256": "29023d2318ded51a7d4935395932b7fcce390696484473ffe93d436ac38f7acc"
+          },
+          {
+            "path": "modules/blit/index.js",
+            "sha256": "8d9b6f335af47022b318ee9643bbdc5641571ef384e2a499dfd5d8ebba7f71fd"
+          },
+          {
+            "path": "modules/copper/index.js",
+            "sha256": "3a0986e6377f334c9042ef25603fb390ad35452af82ee1423016801465a08131"
+          }
+        ],
+        "catalogue": {
+          "schemaVersion": 1,
+          "release": "1.0.0",
+          "modules": {
+            "copper": {
+              "entry": "modules/copper/index.js",
+              "depends": [],
+              "environment": "pure-js",
+              "status": "experimental",
+              "description": "Bounded inert scanline palette and horizontal scroll commands for indexed presentation frames"
+            },
+            "blit": {
+              "entry": "modules/blit/index.js",
+              "depends": [],
+              "environment": "pure-js",
+              "status": "experimental",
+              "description": "Bounded packed 16-bit indexed bitplanes, three-input Boolean blitting, masked sprites, fills and lines"
+            }
+          }
+        },
+        "observedRequests": [
+          "/VANILLAJS/demos/copper-lab/index.html",
+          "/VANILLAJS/demos/copper-lab/main.js",
+          "/VANILLAJS/modules/blit/index.js",
+          "/VANILLAJS/modules/copper/index.js"
+        ],
+        "originalBuild": [
+          {
+            "path": "scripts/build.js",
+            "sha256": "3fae55d7a6855cf9e5727c6566e35e62a4fa43c90b90a64456b1c6953d7f0d1f"
+          },
+          {
+            "path": "scripts/pursuit-package.mjs",
+            "sha256": "b43a8932d588e85ec3d15c3c00973f36a8ab7b9ae716cf68bd22409499669c25"
+          },
+          {
+            "path": "scripts/game-maker-runtime.mjs",
+            "sha256": "e3f7b3e4413df3ce7e288b522eba91d3c6e96c882aa35ef971718557b98871ad"
+          },
+          {
+            "path": "scripts/horizon-race-runtime.mjs",
+            "sha256": "e9f16c0bbff1e15ddeeaf30ccf1677ea14ab93512e2120c3179356438a583377"
+          },
+          {
+            "path": "scripts/fps-source-identity.mjs",
+            "sha256": "a25d3f5f88af589d8a06eb5865ddba5cf1b85387d41a7b29a036bb9069926fde"
+          },
+          {
+            "path": "scripts/service-worker.template.js",
+            "sha256": "106071637f85b1129da93638d1ffab15dea110ab3effe2e13f637579ac7b9674"
+          },
+          {
+            "path": "package.json",
+            "sha256": "f284bac9ec9b5d9e06372f0b22e1cd514380d5ad4a53dc75ea5eb70a97c3af95"
+          }
+        ]
+      },
+      "limitations": [
+        "Explicit owner admission of a historical PR execution; never ordinary main receipt authority or independent human approval.",
+        "Authenticated PR155 integration has the identical full Git tree to the original synthetic tested merge; source commit identities remain distinct.",
+        "Runtime roots are copied unchanged by original build; current packaged bytes and closed dependencies checked independently. Workers blocked, no manifest reads.",
+        "Original timings and pixels remain archival; reuse applies only in declared original runtime domain; zero new browser execution."
+      ],
+      "targetBindings": [
+        {
+          "path": ".github/workflows/copper-001.yml",
+          "sha256": "209f7a6052969afc72e5bf8be0ea4d4ef63dc833f1508c978a714e584bda6148"
+        },
+        {
+          "path": ".github/actions/historical-execution-scope/action.yml",
+          "sha256": "8bc02d8fa0f9a1ab777c2f12c4090dc640a02ea693630d6faa636ad3d682c9f5"
+        }
+      ],
+      "allowedEnvironmentOverrides": {}
+    },
+    {
+      "workflow": ".github/workflows/fx-pipe-001.yml",
+      "job": "fx-pipe-001",
+      "classification": "ACTIVE_REGRESSION",
+      "harness": "scripts/fx-pipe-browser.mjs",
+      "status": "CONDITIONAL_OWNER_ADMISSION",
+      "inputContract": "PINNED_CLOSED_PACKAGE_SUBSET_V1",
+      "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+      "ownerDirective": "THIRD-DIMENSION-OWNER-CONTROLLED-2026-12-05",
+      "environmentScope": "HISTORICAL_PINNED",
+      "historicalPRAdmission": true,
+      "producer": {
+        "repository": "QSOLKCB/VANILLAJS",
+        "run": 45068806399,
+        "attempt": 1,
+        "sha": "e1bbcab0e67ebd1739d7a306f0b3fc01850dda10",
+        "tree": "ee9f7e103ff43aeea67a29f77033ec94ac087c5c",
+        "runHeadSHA": "82410676f611d007441b555ea828b38430ce4aa3",
+        "integratedSHA": "9d95d74b355ec17add32db0b55f0f71130f9c004",
+        "integratedTree": "ee9f7e103ff43aeea67a29f77033ec94ac087c5c",
+        "event": "pull_request",
+        "branch": "feat/copper-001-raster-conductor",
+        "mergedPR": 155
+      },
+      "metadata": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/fx-pipe-001.yml.original-pr.json",
+        "sha256": "b945a442cdc3ea06724392d4fbc7e8c15c5b9fe68330f5c4240c38807a970f38"
+      },
+      "mergedPRMetadata": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/pr-155.json",
+        "sha256": "e688504697a0dc909c9e6c5a10d737f7b06067787bf49e034849a92d17760345"
+      },
+      "artifact": {
+        "path": "evidence/CI-INVARIANT-002/owner-workload-history/14772362726.zip",
+        "sha256": "3ee333341bab69045f57812b64df2d0e37e48feb9000d9e3e619a747196328a9",
+        "id": 14772362726,
+        "name": "fx-pipe-001-45068806399-1",
+        "retentionPolicy": "qsol.vanillajs.owner-preserved-artifact.v1",
+        "preservedAt": "2026-12-05T06:58:10.865340+00:00"
+      },
+      "execution": {
+        "jobId": 137350895762,
+        "stepNumber": 7,
+        "stepName": "Verify actual packaged WebGL1 draw pixels",
+        "log": {
+          "path": "evidence/CI-INVARIANT-002/owner-workload-history/137350895762.log.gz",
+          "sha256": "ec554b23e33ef0bf189b7148ad969583c2a736fe851c765cbab39f730846d547"
+        },
+        "originalWorkflowSHA256": "6e3fdbfdb58dc3d20fd3d5e395a59a6084a450d09eacfb884d9588f1a184c696"
+      },
+      "report": {
+        "member": "fx-pipe-evidence/fx-pipe-001.json",
+        "sha256": "0c35058acbcfdd42a6700f1c45e1773b4ede434daf1f276aa640f5f4e1a2e88e",
+        "identity": "a566a313faa5a2a83a7289d02d99a037fae08fdbbcc09afe7a4a977c3632f694",
+        "sourceField": "sourceHead",
+        "browserField": "chromium"
+      },
+      "environment": {
+        "node": "v22.23.5",
+        "chromium": "156.0.8078.4",
+        "playwright": "1.64.0",
+        "runnerImage": "ubuntu-24.04/20261116.376.1",
+        "platform": "linux",
+        "architecture": "x64",
+        "browserContext": "exact original harness flags; serviceWorkers block; no offline registration or global manifest requests",
+        "graphicsBackendObservation": "original declared Canvas2D or ANGLE SwiftShader, not native GPU qualification"
+      },
+      "environmentLogMarkers": [
+        "node: v22.23.5",
+        "Image: ubuntu-24.04",
+        "Version: 20261116.376.1",
+        "playwright@1.64.0",
+        "node scripts/fx-pipe-browser.mjs"
+      ],
+      "sourceBindings": [
+        {
+          "path": "docs/FX_PIPE_001.md",
+          "sha256": "a51a9ecfbcc47292a759b8931999a3e984623e1b8f838f4c05a49624c0a30eb5",
+          "gitBlob": "5713af111894f9de6a4feb845b0ff52b85f811fa"
+        },
+        {
+          "path": "scripts/fx-pipe-browser.mjs",
+          "sha256": "a21309551328721177d5ad80d0dded09c5f8ab69e33d89dd153e7091420a7f6e",
+          "gitBlob": "78dcd50d51d648f4e75a519696b58cfe85ed1ade"
+        },
+        {
+          "path": "tests/fx-pipe.test.js",
+          "sha256": "1f8634dc9e89211bac2bb7b899d2878c21d84d72dd00f579be19ef4a5db75f51",
+          "gitBlob": "211ba78d4905c5dfc5b51b7ef89f763edb9303b5"
+        }
+      ],
+      "subset": {
+        "roots": [
+          "modules/fx-pipe/",
+          "modules/integer-math/",
+          "modules/render-webgl/",
+          "modules/math/"
+        ],
+        "entries": [
+          "modules/fx-pipe/index.js",
+          "modules/integer-math/index.js",
+          "modules/render-webgl/index.js"
+        ],
+        "files": [
+          {
+            "path": "modules/fx-pipe/index.js",
+            "sha256": "60b399acaf5a11978a2234d98aa6b081f1aaadf64b5e23b31a8da928ce9ffa29"
+          },
+          {
+            "path": "modules/integer-math/index.js",
+            "sha256": "4c0bb66780bf9e810efb1963c0238d9356814abf79c959dcd1734164de57905f"
+          },
+          {
+            "path": "modules/math/index.js",
+            "sha256": "4f4ebf0786b97342c11004b8830a535890b16693458a0436edb1fc581a411da7"
+          },
+          {
+            "path": "modules/render-webgl/index.js",
+            "sha256": "b23b2c427d3bf8b29c991e3cf676bcda13bdffa9dae88bbb9f0f4594088aba2d"
+          }
+        ],
+        "catalogue": {
+          "schemaVersion": 1,
+          "release": "1.0.0",
+          "modules": {
+            "math": {
+              "entry": "modules/math/index.js",
+              "depends": [],
+              "environment": "pure-js",
+              "status": "experimental",
+              "description": "Vectors, quaternions, matrices and seeded randomness"
+            },
+            "render-webgl": {
+              "entry": "modules/render-webgl/index.js",
+              "depends": [
+                "math"
+              ],
+              "environment": "browser-webgl1",
+              "status": "experimental",
+              "description": "Minimal coloured geometry, lines, points and camera rendering"
+            },
+            "fx-pipe": {
+              "entry": "modules/fx-pipe/index.js",
+              "depends": [
+                "integer-math"
+              ],
+              "environment": "pure-js",
+              "status": "experimental",
+              "description": "Bounded Q16 affine transform and reusable Float32 XYZ/RGB triangle/sprite batching"
+            },
+            "integer-math": {
+              "entry": "modules/integer-math/index.js",
+              "depends": [],
+              "environment": "pure-js",
+              "status": "experimental",
+              "description": "Checked signed fixed-point arithmetic, integer square root and explicit uint32 PRNG"
+            }
+          }
+        },
+        "observedRequests": [
+          "/VANILLAJS/fx-pipe-fixture.html",
+          "/VANILLAJS/modules/fx-pipe/index.js",
+          "/VANILLAJS/modules/integer-math/index.js",
+          "/VANILLAJS/modules/math/index.js",
+          "/VANILLAJS/modules/render-webgl/index.js"
+        ],
+        "originalBuild": [
+          {
+            "path": "scripts/build.js",
+            "sha256": "3fae55d7a6855cf9e5727c6566e35e62a4fa43c90b90a64456b1c6953d7f0d1f"
+          },
+          {
+            "path": "scripts/pursuit-package.mjs",
+            "sha256": "b43a8932d588e85ec3d15c3c00973f36a8ab7b9ae716cf68bd22409499669c25"
+          },
+          {
+            "path": "scripts/game-maker-runtime.mjs",
+            "sha256": "e3f7b3e4413df3ce7e288b522eba91d3c6e96c882aa35ef971718557b98871ad"
+          },
+          {
+            "path": "scripts/horizon-race-runtime.mjs",
+            "sha256": "e9f16c0bbff1e15ddeeaf30ccf1677ea14ab93512e2120c3179356438a583377"
+          },
+          {
+            "path": "scripts/fps-source-identity.mjs",
+            "sha256": "a25d3f5f88af589d8a06eb5865ddba5cf1b85387d41a7b29a036bb9069926fde"
+          },
+          {
+            "path": "scripts/service-worker.template.js",
+            "sha256": "106071637f85b1129da93638d1ffab15dea110ab3effe2e13f637579ac7b9674"
+          },
+          {
+            "path": "package.json",
+            "sha256": "f284bac9ec9b5d9e06372f0b22e1cd514380d5ad4a53dc75ea5eb70a97c3af95"
+          }
+        ]
+      },
+      "limitations": [
+        "Explicit owner admission of a historical PR execution; never ordinary main receipt authority or independent human approval.",
+        "Authenticated PR155 integration has the identical full Git tree to the original synthetic tested merge; source commit identities remain distinct.",
+        "Runtime roots are copied unchanged by original build; current packaged bytes and closed dependencies checked independently. Workers blocked, no manifest reads.",
+        "Original timings and pixels remain archival; reuse applies only in declared original runtime domain; zero new browser execution."
+      ],
+      "targetBindings": [
+        {
+          "path": ".github/workflows/fx-pipe-001.yml",
+          "sha256": "b9e06e659d871d556b726bcbea4c709f80b0c94552a2a0878e172139946812f2"
+        },
+        {
+          "path": ".github/actions/historical-execution-scope/action.yml",
+          "sha256": "8bc02d8fa0f9a1ab777c2f12c4090dc640a02ea693630d6faa636ad3d682c9f5"
+        }
+      ],
+      "allowedEnvironmentOverrides": {}
+    }
+  ]
+}

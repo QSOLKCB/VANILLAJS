@@ -1,0 +1,9 @@
+test_candidate_is_exact_and_cannot_claim_review_or_override_mathematics (test_alien_math_live_admission.LiveToolingTests.test_candidate_is_exact_and_cannot_claim_review_or_override_mathematics) ... ok
+test_changed_source_missing_source_symlinks_and_manifest_are_rejected (test_alien_math_live_admission.LiveToolingTests.test_changed_source_missing_source_symlinks_and_manifest_are_rejected) ... ok
+test_historical_manifest_bytes_remain_the_original_witness (test_alien_math_live_admission.LiveToolingTests.test_historical_manifest_bytes_remain_the_original_witness) ... ok
+test_historical_sharded_workflow_remains_a_distinct_admitted_witness (test_alien_math_live_admission.LiveToolingTests.test_historical_sharded_workflow_remains_a_distinct_admitted_witness) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.012s
+
+OK

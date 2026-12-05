@@ -1,0 +1,157 @@
+{
+  "schema": "qsol.vanillajs.historical-workload-decision.v1",
+  "status": "NOT RUN",
+  "execute": true,
+  "executed": false,
+  "reused": false,
+  "archival": false,
+  "cycles": 0,
+  "required": true,
+  "scopeSatisfied": true,
+  "humanReview": false,
+  "authorization": "qsol.vanillajs.targeted-browser-authorization.v1",
+  "proposalSHA256": "3881d943a5545f4cc2eef47a1bb0338834158a3d685b1c01c6cea9cfb350988b",
+  "reason": "Explicit owner authorization for this existing PR159 check on GitHub-hosted Chromium; execution remains pending",
+  "authority": {
+    "ok": true,
+    "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+    "reason": "Protected main and mandatory PR controls observed under owner-controlled authority; no external review required by this evidence policy",
+    "policyDigest": "d1d03bfd09968f5a81a3e124aed53ee897b09f60dfa314ec51bff14aef1b1733",
+    "snapshot": {
+      "schema": 4,
+      "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+      "rules": [
+        {
+          "type": "deletion",
+          "ruleset_source_type": "Repository",
+          "ruleset_source": "QSOLKCB/VANILLAJS",
+          "ruleset_id": 28804290
+        },
+        {
+          "type": "non_fast_forward",
+          "ruleset_source_type": "Repository",
+          "ruleset_source": "QSOLKCB/VANILLAJS",
+          "ruleset_id": 28804290
+        },
+        {
+          "type": "pull_request",
+          "parameters": {
+            "required_approving_review_count": 0,
+            "dismiss_stale_reviews_on_push": true,
+            "required_reviewers": [],
+            "require_code_owner_review": false,
+            "dismissal_restriction": {
+              "enabled": false,
+              "allowed_actors": []
+            },
+            "require_last_push_approval": false,
+            "required_review_thread_resolution": false,
+            "require_extra_approval_for_unattributed_changes": false,
+            "allowed_merge_methods": [
+              "merge",
+              "squash",
+              "rebase"
+            ]
+          },
+          "ruleset_source_type": "Repository",
+          "ruleset_source": "QSOLKCB/VANILLAJS",
+          "ruleset_id": 28804290
+        }
+      ],
+      "classic": null,
+      "rulesets": [
+        {
+          "id": 28804290,
+          "name": "CI-INVARIANT-001 — Reviewed Main",
+          "target": "branch",
+          "source_type": "Repository",
+          "source": "QSOLKCB/VANILLAJS",
+          "enforcement": "active",
+          "conditions": {
+            "ref_name": {
+              "exclude": [],
+              "include": [
+                "~DEFAULT_BRANCH"
+              ]
+            }
+          },
+          "rules": [
+            {
+              "type": "deletion"
+            },
+            {
+              "type": "non_fast_forward"
+            },
+            {
+              "type": "pull_request",
+              "parameters": {
+                "required_approving_review_count": 0,
+                "dismiss_stale_reviews_on_push": true,
+                "required_reviewers": [],
+                "require_code_owner_review": false,
+                "dismissal_restriction": {
+                  "enabled": false,
+                  "allowed_actors": []
+                },
+                "require_last_push_approval": false,
+                "required_review_thread_resolution": false,
+                "require_extra_approval_for_unattributed_changes": false,
+                "allowed_merge_methods": [
+                  "merge",
+                  "squash",
+                  "rebase"
+                ]
+              }
+            }
+          ],
+          "node_id": "RRS_lACqUmVwb3NpdG9yec5WAhRbzgG3hMI",
+          "created_at": "2026-12-05T05:04:00.276Z",
+          "updated_at": "2026-12-05T06:35:25.442Z",
+          "current_user_can_bypass": "never",
+          "_links": {
+            "self": {
+              "href": "https://api.github.com/repos/QSOLKCB/VANILLAJS/rulesets/28804290"
+            },
+            "html": {
+              "href": "https://github.com/QSOLKCB/VANILLAJS/rules/28804290"
+            }
+          }
+        }
+      ],
+      "visibility": [
+        {
+          "ruleset": 28804290,
+          "bypassActors": "NOT_EXPOSED"
+        }
+      ]
+    },
+    "requiredApprovals": 0,
+    "configuredApprovalCount": 0,
+    "trustLimitations": [
+      "Current policy observation does not establish historical enforcement.",
+      "Owner-controlled provenance is not independent human review; historical admission requires its own exact pinned decision.",
+      "Workflow-token ruleset responses do not expose bypass actors; no empty-bypass claim is made."
+    ],
+    "endpoints": [
+      {
+        "path": "repos/QSOLKCB/VANILLAJS/branches/main",
+        "status": "READABLE"
+      },
+      {
+        "path": "repos/QSOLKCB/VANILLAJS/rules/branches/main",
+        "status": "READABLE"
+      },
+      {
+        "path": "repos/QSOLKCB/VANILLAJS/branches/main/protection",
+        "status": "INACCESSIBLE",
+        "reason": "GitHub 403 repos/QSOLKCB/VANILLAJS/branches/main/protection"
+      },
+      {
+        "path": "repos/QSOLKCB/VANILLAJS/rulesets/28804290",
+        "status": "READABLE"
+      }
+    ]
+  },
+  "workflow": ".github/workflows/dreamline.yml",
+  "job": "dreamline"
+}

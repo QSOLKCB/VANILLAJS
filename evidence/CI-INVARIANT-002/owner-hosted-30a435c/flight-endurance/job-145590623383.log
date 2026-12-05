@@ -1,0 +1,439 @@
+﻿2026-12-05T07:17:26.3754235Z Current runner version: '2.338.2'
+2026-12-05T07:17:26.3790184Z ##[group]Runner Image Provisioner
+2026-12-05T07:17:26.3790882Z Hosted Compute Agent
+2026-12-05T07:17:26.3791468Z Version: 20261111.635
+2026-12-05T07:17:26.3792028Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-05T07:17:26.3792541Z Build Date: 2026-11-11T01:49:01Z
+2026-12-05T07:17:26.3793028Z Worker ID: {1de10901-623f-4ce2-80a0-4408b276a8f9}
+2026-12-05T07:17:26.3793554Z Region: us-east-1
+2026-12-05T07:17:26.3793978Z Cloud: AWS
+2026-12-05T07:17:26.3794406Z ##[endgroup]
+2026-12-05T07:17:26.3795700Z ##[group]Operating System
+2026-12-05T07:17:26.3796167Z Ubuntu
+2026-12-05T07:17:26.3796541Z 24.04.5
+2026-12-05T07:17:26.3796902Z LTS
+2026-12-05T07:17:26.3797270Z ##[endgroup]
+2026-12-05T07:17:26.3797667Z ##[group]Runner Image
+2026-12-05T07:17:26.3798068Z Image: ubuntu-24.04
+2026-12-05T07:17:26.3798481Z Version: 20261129.29.1
+2026-12-05T07:17:26.3799373Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-05T07:17:26.3800503Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-05T07:17:26.3801166Z ##[endgroup]
+2026-12-05T07:17:26.3802042Z ##[group]GITHUB_TOKEN Permissions
+2026-12-05T07:17:26.3803561Z Actions: read
+2026-12-05T07:17:26.3803966Z Contents: read
+2026-12-05T07:17:26.3804439Z Metadata: read
+2026-12-05T07:17:26.3804851Z ##[endgroup]
+2026-12-05T07:17:26.3806532Z Secret source: Actions
+2026-12-05T07:17:26.3807181Z Cache mode: write
+2026-12-05T07:17:26.3807669Z Prepare workflow directory
+2026-12-05T07:17:26.4028485Z Prepare all required actions
+2026-12-05T07:17:26.4079905Z Getting action download info
+2026-12-05T07:17:26.5747099Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-05T07:17:28.0589748Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-05T07:17:28.1853704Z Download action repository 'actions/cache@9255dc7a253b0ccc959486e2bca901246202afeb' (SHA:9255dc7a253b0ccc959486e2bca901246202afeb)
+2026-12-05T07:17:28.3878354Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-05T07:17:28.6413897Z Complete job name: 1000 cycles / racing labs
+2026-12-05T07:17:28.7046426Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-05T07:17:28.7046970Z with:
+2026-12-05T07:17:28.7047301Z   repository: QSOLKCB/VANILLAJS
+2026-12-05T07:17:28.7049360Z   token: ***
+2026-12-05T07:17:28.7049608Z   ssh-strict: true
+2026-12-05T07:17:28.7049879Z   ssh-user: git
+2026-12-05T07:17:28.7050138Z   persist-credentials: true
+2026-12-05T07:17:28.7050446Z   clean: true
+2026-12-05T07:17:28.7050710Z   sparse-checkout-cone-mode: true
+2026-12-05T07:17:28.7050994Z   fetch-depth: 1
+2026-12-05T07:17:28.7051268Z   fetch-tags: false
+2026-12-05T07:17:28.7051534Z   show-progress: true
+2026-12-05T07:17:28.7051824Z   lfs: false
+2026-12-05T07:17:28.7052064Z   submodules: false
+2026-12-05T07:17:28.7052309Z   set-safe-directory: true
+2026-12-05T07:17:28.7052628Z   allow-unsafe-pr-checkout: false
+2026-12-05T07:17:28.7052999Z ##[endgroup]
+2026-12-05T07:17:31.7748815Z Syncing repository: QSOLKCB/VANILLAJS
+2026-12-05T07:17:31.7750090Z ##[group]Getting Git version info
+2026-12-05T07:17:31.7750634Z Working directory is '/home/runner/work/VANILLAJS/VANILLAJS'
+2026-12-05T07:17:31.7751217Z [command]/usr/bin/git version
+2026-12-05T07:17:32.0068489Z git version 2.56.1
+2026-12-05T07:17:32.0081487Z ##[endgroup]
+2026-12-05T07:17:32.0089841Z Temporarily overriding HOME='/home/runner/work/_temp/0119bf3f-dbaf-40c7-8eae-34105fbf3159' before making global git config changes
+2026-12-05T07:17:32.0090654Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T07:17:32.0092923Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/VANILLAJS/VANILLAJS
+2026-12-05T07:17:32.0512243Z Deleting the contents of '/home/runner/work/VANILLAJS/VANILLAJS'
+2026-12-05T07:17:32.0515457Z ##[group]Initializing the repository
+2026-12-05T07:17:32.0518640Z [command]/usr/bin/git init /home/runner/work/VANILLAJS/VANILLAJS
+2026-12-05T07:17:32.0964345Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-05T07:17:32.0965051Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-05T07:17:32.0965546Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-05T07:17:32.0965934Z hint: call:
+2026-12-05T07:17:32.0966134Z hint:
+2026-12-05T07:17:32.0966405Z hint: 	git config --global init.defaultBranch <name>
+2026-12-05T07:17:32.0966767Z hint:
+2026-12-05T07:17:32.0967176Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-05T07:17:32.0967751Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-05T07:17:32.0968252Z hint:
+2026-12-05T07:17:32.0968522Z hint: 	git branch -m <name>
+2026-12-05T07:17:32.0968896Z hint:
+2026-12-05T07:17:32.0969333Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-05T07:17:32.0970010Z Initialized empty Git repository in /home/runner/work/VANILLAJS/VANILLAJS/.git/
+2026-12-05T07:17:32.0974509Z [command]/usr/bin/git remote add origin https://github.com/QSOLKCB/VANILLAJS
+2026-12-05T07:17:32.1006024Z ##[endgroup]
+2026-12-05T07:17:32.1006550Z ##[group]Disabling automatic garbage collection
+2026-12-05T07:17:32.1009250Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-05T07:17:32.1028428Z ##[endgroup]
+2026-12-05T07:17:32.1029138Z ##[group]Setting up auth
+2026-12-05T07:17:32.1033482Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T07:17:32.1056599Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T07:17:32.4093240Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T07:17:32.4113932Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T07:17:32.4257984Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T07:17:32.4279333Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T07:17:32.4422395Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-05T07:17:32.4445514Z ##[endgroup]
+2026-12-05T07:17:32.4446026Z ##[group]Fetching the repository
+2026-12-05T07:17:32.4456730Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +5dbfdcaa55d386e5d111d70128a266f237f27983:refs/remotes/pull/159/merge
+2026-12-05T07:17:33.6721616Z From https://github.com/QSOLKCB/VANILLAJS
+2026-12-05T07:17:33.6722252Z  * [new ref]         5dbfdcaa55d386e5d111d70128a266f237f27983 -> pull/159/merge
+2026-12-05T07:17:33.6726021Z ##[endgroup]
+2026-12-05T07:17:33.6726603Z ##[group]Determining the checkout info
+2026-12-05T07:17:33.6728304Z ##[endgroup]
+2026-12-05T07:17:33.6732691Z [command]/usr/bin/git sparse-checkout disable
+2026-12-05T07:17:33.6782823Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-05T07:17:33.6802897Z ##[group]Checking out the ref
+2026-12-05T07:17:33.6806492Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/159/merge
+2026-12-05T07:17:34.0667020Z Note: switching to 'refs/remotes/pull/159/merge'.
+2026-12-05T07:17:34.0667435Z 
+2026-12-05T07:17:34.0667651Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-05T07:17:34.0668210Z changes and commit them, and you can discard any commits you make in this
+2026-12-05T07:17:34.0669270Z state without impacting any branches by switching back to a branch.
+2026-12-05T07:17:34.0669516Z 
+2026-12-05T07:17:34.0669669Z If you want to create a new branch to retain commits you create, you may
+2026-12-05T07:17:34.0670101Z do so (now or later) by using -c with the switch command. Example:
+2026-12-05T07:17:34.0670352Z 
+2026-12-05T07:17:34.0670499Z   git switch -c <new-branch-name>
+2026-12-05T07:17:34.0670653Z 
+2026-12-05T07:17:34.0670789Z Or undo this operation with:
+2026-12-05T07:17:34.0670962Z 
+2026-12-05T07:17:34.0671085Z   git switch -
+2026-12-05T07:17:34.0671195Z 
+2026-12-05T07:17:34.0671401Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-05T07:17:34.0671703Z 
+2026-12-05T07:17:34.0671985Z HEAD is now at 5dbfdca Merge 30a435cfb66c30dc2dd1b160ce215c0a4294a998 into 3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff
+2026-12-05T07:17:34.0705384Z ##[endgroup]
+2026-12-05T07:17:34.0738711Z [command]/usr/bin/git log -1 --format=%H
+2026-12-05T07:17:34.0756234Z 5dbfdcaa55d386e5d111d70128a266f237f27983
+2026-12-05T07:17:34.0979348Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+2026-12-05T07:17:34.0979674Z with:
+2026-12-05T07:17:34.0979864Z   node-version: 22
+2026-12-05T07:17:34.0980096Z   always-auth: false
+2026-12-05T07:17:34.0980325Z   check-latest: false
+2026-12-05T07:17:34.0982322Z   token: ***
+2026-12-05T07:17:34.0982531Z ##[endgroup]
+2026-12-05T07:17:34.3988688Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-05T07:17:34.3989872Z (node:2132) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T07:17:34.3990651Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T07:17:34.3992544Z ##[group]Environment details
+2026-12-05T07:17:37.3012760Z node: v22.23.5
+2026-12-05T07:17:37.3013233Z npm: 10.9.9
+2026-12-05T07:17:37.3013525Z yarn: 1.22.22
+2026-12-05T07:17:37.3014130Z ##[endgroup]
+2026-12-05T07:17:37.3120706Z ##[group]Run node --test tests/lab-endurance-plan.test.js tests/lab-endurance-cache.test.js tests/lab-endurance-identity.test.js tests/lab-endurance-owner-admission.test.js
+2026-12-05T07:17:37.3121753Z [36;1mnode --test tests/lab-endurance-plan.test.js tests/lab-endurance-cache.test.js tests/lab-endurance-identity.test.js tests/lab-endurance-owner-admission.test.js[0m
+2026-12-05T07:17:37.8026820Z shell: /usr/bin/bash -e {0}
+2026-12-05T07:17:37.8027106Z ##[endgroup]
+2026-12-05T07:17:37.8845148Z TAP version 13
+2026-12-05T07:17:37.9532906Z # Subtest: endurance reuses an immutable complete main execution tied to a merged PR
+2026-12-05T07:17:37.9536382Z ok 1 - endurance reuses an immutable complete main execution tied to a merged PR
+2026-12-05T07:17:37.9546337Z   ---
+2026-12-05T07:17:37.9546621Z   duration_ms: 3.866731
+2026-12-05T07:17:37.9546919Z   type: 'test'
+2026-12-05T07:17:37.9547174Z   ...
+2026-12-05T07:17:37.9547661Z # Subtest: owner-controlled producer does not require external human approval
+2026-12-05T07:17:37.9548176Z ok 2 - owner-controlled producer does not require external human approval
+2026-12-05T07:17:37.9548498Z   ---
+2026-12-05T07:17:37.9548727Z   duration_ms: 0.889475
+2026-12-05T07:17:37.9548951Z   type: 'test'
+2026-12-05T07:17:37.9549206Z   ...
+2026-12-05T07:17:37.9549645Z # Subtest: partial progress, missing labs/probes and forged execution metadata cannot qualify
+2026-12-05T07:17:37.9550177Z ok 3 - partial progress, missing labs/probes and forged execution metadata cannot qualify
+2026-12-05T07:17:37.9550554Z   ---
+2026-12-05T07:17:37.9550755Z   duration_ms: 15.916069
+2026-12-05T07:17:37.9550982Z   type: 'test'
+2026-12-05T07:17:37.9551395Z   ...
+2026-12-05T07:17:37.9551819Z # Subtest: any source, environment, lab inventory, seed or cycle-count difference invalidates reuse
+2026-12-05T07:17:37.9552549Z ok 4 - any source, environment, lab inventory, seed or cycle-count difference invalidates reuse
+2026-12-05T07:17:37.9552928Z   ---
+2026-12-05T07:17:37.9553604Z   duration_ms: 2.664608
+2026-12-05T07:17:37.9553847Z   type: 'test'
+2026-12-05T07:17:37.9554076Z   ...
+2026-12-05T07:17:37.9554500Z # Subtest: PR runs, wrong workflows, failed runs and direct pushes without a merged PR are rejected
+2026-12-05T07:17:37.9555287Z ok 5 - PR runs, wrong workflows, failed runs and direct pushes without a merged PR are rejected
+2026-12-05T07:17:37.9555683Z   ---
+2026-12-05T07:17:37.9555901Z   duration_ms: 2.426609
+2026-12-05T07:17:37.9556142Z   type: 'test'
+2026-12-05T07:17:37.9556363Z   ...
+2026-12-05T07:17:37.9556764Z # Subtest: missing, expired, foreign, corrupt and wrong-attempt artifacts fail closed without reuse
+2026-12-05T07:17:37.9557327Z ok 6 - missing, expired, foreign, corrupt and wrong-attempt artifacts fail closed without reuse
+2026-12-05T07:17:37.9557888Z   ---
+2026-12-05T07:17:37.9558104Z   duration_ms: 2.527824
+2026-12-05T07:17:37.9558353Z   type: 'test'
+2026-12-05T07:17:37.9558563Z   ...
+2026-12-05T07:17:37.9558940Z # Subtest: manual full-run and unauthenticated runs never consult cached evidence
+2026-12-05T07:17:37.9559435Z ok 7 - manual full-run and unauthenticated runs never consult cached evidence
+2026-12-05T07:17:37.9559826Z   ---
+2026-12-05T07:17:37.9560052Z   duration_ms: 0.590334
+2026-12-05T07:17:37.9560296Z   type: 'test'
+2026-12-05T07:17:37.9560500Z   ...
+2026-12-05T07:17:37.9584740Z # Subtest: package profile rejects stale manifests, unlisted files and symlinks before closure admission
+2026-12-05T07:17:37.9586266Z ok 8 - package profile rejects stale manifests, unlisted files and symlinks before closure admission
+2026-12-05T07:17:37.9587032Z   ---
+2026-12-05T07:17:37.9587896Z   duration_ms: 7.588032
+2026-12-05T07:17:37.9588396Z   type: 'test'
+2026-12-05T07:17:37.9588721Z   ...
+2026-12-05T07:17:37.9589420Z # Subtest: functional reuse keeps original report and build provenance while unrelated manifest digests change
+2026-12-05T07:17:37.9590438Z ok 9 - functional reuse keeps original report and build provenance while unrelated manifest digests change
+2026-12-05T07:17:37.9591274Z   ---
+2026-12-05T07:17:37.9591582Z   duration_ms: 0.658669
+2026-12-05T07:17:37.9591887Z   type: 'test'
+2026-12-05T07:17:37.9592319Z   ...
+2026-12-05T07:17:37.9850181Z # Subtest: the pinned harness inventory covers every local import and workflow retains mandatory gates
+2026-12-05T07:17:37.9851177Z ok 10 - the pinned harness inventory covers every local import and workflow retains mandatory gates
+2026-12-05T07:17:37.9851740Z   ---
+2026-12-05T07:17:37.9852080Z   duration_ms: 23.033498
+2026-12-05T07:17:37.9852615Z   type: 'test'
+2026-12-05T07:17:37.9852910Z   ...
+2026-12-05T07:17:37.9853425Z # Subtest: v1 and v2 endurance receipts remain archival and cannot acquire v3 owner authority
+2026-12-05T07:17:37.9854199Z ok 11 - v1 and v2 endurance receipts remain archival and cannot acquire v3 owner authority
+2026-12-05T07:17:37.9854652Z   ---
+2026-12-05T07:17:37.9855073Z   duration_ms: 0.850807
+2026-12-05T07:17:37.9855344Z   type: 'test'
+2026-12-05T07:17:37.9855571Z   ...
+2026-12-05T07:17:37.9855970Z # Subtest: v3 endurance receipt requires unchanged current owner authority policy
+2026-12-05T07:17:37.9856482Z ok 12 - v3 endurance receipt requires unchanged current owner authority policy
+2026-12-05T07:17:37.9856810Z   ---
+2026-12-05T07:17:37.9857028Z   duration_ms: 2.081554
+2026-12-05T07:17:37.9857272Z   type: 'test'
+2026-12-05T07:17:37.9857488Z   ...
+2026-12-05T07:17:37.9857921Z # Subtest: unavailable effective policy source rejects endurance reuse before artifact downloads
+2026-12-05T07:17:37.9858489Z ok 13 - unavailable effective policy source rejects endurance reuse before artifact downloads
+2026-12-05T07:17:37.9858859Z   ---
+2026-12-05T07:17:37.9859077Z   duration_ms: 0.396106
+2026-12-05T07:17:37.9859305Z   type: 'test'
+2026-12-05T07:17:37.9859532Z   ...
+2026-12-05T07:17:38.0737399Z # Subtest: group identity binds transitive imports, styles and all selected lab assets
+2026-12-05T07:17:38.0738640Z ok 14 - group identity binds transitive imports, styles and all selected lab assets
+2026-12-05T07:17:38.0739744Z   ---
+2026-12-05T07:17:38.0740248Z   duration_ms: 143.036147
+2026-12-05T07:17:38.0740750Z   type: 'test'
+2026-12-05T07:17:38.0741130Z   ...
+2026-12-05T07:17:38.0741895Z # Subtest: new selected-root assets, source and stylesheet changes invalidate the group
+2026-12-05T07:17:38.0742807Z ok 15 - new selected-root assets, source and stylesheet changes invalidate the group
+2026-12-05T07:17:38.0743504Z   ---
+2026-12-05T07:17:38.0743911Z   duration_ms: 1.663907
+2026-12-05T07:17:38.0744329Z   type: 'test'
+2026-12-05T07:17:38.0744784Z   ...
+2026-12-05T07:17:38.0747229Z # Subtest: unknown imports, resources, namespaces and unqualified executable changes fail closed
+2026-12-05T07:17:38.0748302Z ok 16 - unknown imports, resources, namespaces and unqualified executable changes fail closed
+2026-12-05T07:17:38.0748919Z   ---
+2026-12-05T07:17:38.0749355Z   duration_ms: 3.240085
+2026-12-05T07:17:38.0749778Z   type: 'test'
+2026-12-05T07:17:38.0750191Z   ...
+2026-12-05T07:17:38.0750955Z # Subtest: generated namespace copies keep their own paths and original audited module identities
+2026-12-05T07:17:38.0751715Z ok 17 - generated namespace copies keep their own paths and original audited module identities
+2026-12-05T07:17:38.0752347Z   ---
+2026-12-05T07:17:38.0752677Z   duration_ms: 0.618799
+2026-12-05T07:17:38.0752979Z   type: 'test'
+2026-12-05T07:17:38.0753406Z   ...
+2026-12-05T07:17:38.0770089Z # Subtest: opaque executable exceptions bind exact bytes and explicit dependencies
+2026-12-05T07:17:38.0780315Z ok 18 - opaque executable exceptions bind exact bytes and explicit dependencies
+2026-12-05T07:17:38.0781091Z   ---
+2026-12-05T07:17:38.0783720Z   duration_ms: 0.391631
+2026-12-05T07:17:38.0784230Z   type: 'test'
+2026-12-05T07:17:38.0784529Z   ...
+2026-12-05T07:17:38.0785548Z # Subtest: manifest projection requires exact registration source and valid bounded worker-bearing input
+2026-12-05T07:17:38.0786525Z ok 19 - manifest projection requires exact registration source and valid bounded worker-bearing input
+2026-12-05T07:17:38.0787370Z   ---
+2026-12-05T07:17:38.0787702Z   duration_ms: 0.54187
+2026-12-05T07:17:38.0787998Z   type: 'test'
+2026-12-05T07:17:38.0788321Z   ...
+2026-12-05T07:17:38.0789077Z # Subtest: independent evaluation of exact register source confirms unrelated manifest rows cannot alter its DOM observation
+2026-12-05T07:17:38.0790474Z ok 20 - independent evaluation of exact register source confirms unrelated manifest rows cannot alter its DOM observation
+2026-12-05T07:17:38.0791159Z   ---
+2026-12-05T07:17:38.0791434Z   duration_ms: 8.584546
+2026-12-05T07:17:38.0791770Z   type: 'test'
+2026-12-05T07:17:38.0792048Z   ...
+2026-12-05T07:17:38.0792893Z # Subtest: original runner bytes enforce blocked workers and unchanged observation semantics
+2026-12-05T07:17:38.0793761Z ok 21 - original runner bytes enforce blocked workers and unchanged observation semantics
+2026-12-05T07:17:38.0794276Z   ---
+2026-12-05T07:17:38.0794582Z   duration_ms: 4.629898
+2026-12-05T07:17:38.0795134Z   type: 'test'
+2026-12-05T07:17:38.0795547Z   ...
+2026-12-05T07:17:38.0796214Z # Subtest: fingerprint preserves complete environment identity and original manifest attribution separately
+2026-12-05T07:17:38.0797166Z ok 22 - fingerprint preserves complete environment identity and original manifest attribution separately
+2026-12-05T07:17:38.0797795Z   ---
+2026-12-05T07:17:38.0798084Z   duration_ms: 0.85048
+2026-12-05T07:17:38.0798401Z   type: 'test'
+2026-12-05T07:17:38.0798714Z   ...
+2026-12-05T07:17:38.0866471Z # Subtest: owner historical admission preserves complete original receipt and emits only zero-cycle inference
+2026-12-05T07:17:38.0867444Z ok 23 - owner historical admission preserves complete original receipt and emits only zero-cycle inference
+2026-12-05T07:17:38.0868001Z   ---
+2026-12-05T07:17:38.0868279Z   duration_ms: 128.065996
+2026-12-05T07:17:38.0868570Z   type: 'test'
+2026-12-05T07:17:38.0868781Z   ...
+2026-12-05T07:17:38.0869337Z # Subtest: missing owner decision, forged report, wrong producer, failed run, foreign artifact and source changes reject historical admission
+2026-12-05T07:17:38.0886456Z ok 24 - missing owner decision, forged report, wrong producer, failed run, foreign artifact and source changes reject historical admission
+2026-12-05T07:17:38.0887334Z   ---
+2026-12-05T07:17:38.0887756Z   duration_ms: 13.820134
+2026-12-05T07:17:38.0888166Z   type: 'test'
+2026-12-05T07:17:38.0888613Z   ...
+2026-12-05T07:17:38.0889367Z # Subtest: every requested browser/toolchain environment field remains binding for historical admission
+2026-12-05T07:17:38.0890378Z ok 25 - every requested browser/toolchain environment field remains binding for historical admission
+2026-12-05T07:17:38.0891022Z   ---
+2026-12-05T07:17:38.0891388Z   duration_ms: 6.924271
+2026-12-05T07:17:38.0892186Z   type: 'test'
+2026-12-05T07:17:38.0892514Z   ...
+2026-12-05T07:17:38.0893354Z # Subtest: historical admission derives relevant catalogue contracts from original source instead of copying the candidate
+2026-12-05T07:17:38.0894451Z ok 26 - historical admission derives relevant catalogue contracts from original source instead of copying the candidate
+2026-12-05T07:17:38.0895379Z   ---
+2026-12-05T07:17:38.0895704Z   duration_ms: 3.969737
+2026-12-05T07:17:38.0895979Z   type: 'test'
+2026-12-05T07:17:38.0896256Z   ...
+2026-12-05T07:17:38.0896962Z # Subtest: declared Endurance target rejects runtime, browser, operating-system and custom executable changes
+2026-12-05T07:17:38.0897806Z ok 27 - declared Endurance target rejects runtime, browser, operating-system and custom executable changes
+2026-12-05T07:17:38.0898385Z   ---
+2026-12-05T07:17:38.0898650Z   duration_ms: 4.877197
+2026-12-05T07:17:38.0898975Z   type: 'test'
+2026-12-05T07:17:38.0899254Z   ...
+2026-12-05T07:17:38.0908882Z # Subtest: historical and regular Endurance invocations cannot diverge in seeds, iterations, groups or module resolution
+2026-12-05T07:17:38.0910119Z ok 28 - historical and regular Endurance invocations cannot diverge in seeds, iterations, groups or module resolution
+2026-12-05T07:17:38.0910833Z   ---
+2026-12-05T07:17:38.0911389Z   duration_ms: 4.348789
+2026-12-05T07:17:38.0911768Z   type: 'test'
+2026-12-05T07:17:38.0912102Z   ...
+2026-12-05T07:17:38.1311284Z # Subtest: manual full-run override bypasses historical admission and never claims reuse or browser execution
+2026-12-05T07:17:38.1312598Z ok 29 - manual full-run override bypasses historical admission and never claims reuse or browser execution
+2026-12-05T07:17:38.1313305Z   ---
+2026-12-05T07:17:38.1313725Z   duration_ms: 40.373148
+2026-12-05T07:17:38.1314154Z   type: 'test'
+2026-12-05T07:17:38.1314506Z   ...
+2026-12-05T07:17:38.1361228Z # Subtest: four named browser groups cover eight distinct packaged labs
+2026-12-05T07:17:38.1361812Z ok 30 - four named browser groups cover eight distinct packaged labs
+2026-12-05T07:17:38.1362573Z   ---
+2026-12-05T07:17:38.1362872Z   duration_ms: 0.927604
+2026-12-05T07:17:38.1363172Z   type: 'test'
+2026-12-05T07:17:38.1363445Z   ...
+2026-12-05T07:17:38.1363860Z # Subtest: CI defaults to exactly 1000 executed cycles per selected lab
+2026-12-05T07:17:38.1364394Z ok 31 - CI defaults to exactly 1000 executed cycles per selected lab
+2026-12-05T07:17:38.1364790Z   ---
+2026-12-05T07:17:38.1365224Z   duration_ms: 0.378012
+2026-12-05T07:17:38.1365612Z   type: 'test'
+2026-12-05T07:17:38.1365865Z   ...
+2026-12-05T07:17:38.1366389Z # Subtest: unknown groups, duplicate options, shell-like values and invalid counts fail closed
+2026-12-05T07:17:38.1367087Z ok 32 - unknown groups, duplicate options, shell-like values and invalid counts fail closed
+2026-12-05T07:17:38.1367442Z   ---
+2026-12-05T07:17:38.1367693Z   duration_ms: 0.374862
+2026-12-05T07:17:38.1367916Z   type: 'test'
+2026-12-05T07:17:38.1368135Z   ...
+2026-12-05T07:17:38.1368514Z # Subtest: iteration seeds are stable and intentionally vary across repetition index
+2026-12-05T07:17:38.1369005Z ok 33 - iteration seeds are stable and intentionally vary across repetition index
+2026-12-05T07:17:38.1369384Z   ---
+2026-12-05T07:17:38.1369588Z   duration_ms: 1.301538
+2026-12-05T07:17:38.1369984Z   type: 'test'
+2026-12-05T07:17:38.1370232Z   ...
+2026-12-05T07:17:38.1370417Z 1..33
+2026-12-05T07:17:38.1370632Z # tests 33
+2026-12-05T07:17:38.1370833Z # suites 0
+2026-12-05T07:17:38.1371083Z # pass 33
+2026-12-05T07:17:38.1371276Z # fail 0
+2026-12-05T07:17:38.1371460Z # cancelled 0
+2026-12-05T07:17:38.1371684Z # skipped 0
+2026-12-05T07:17:38.1371879Z # todo 0
+2026-12-05T07:17:38.1372111Z # duration_ms 304.132903
+2026-12-05T07:17:38.1426947Z ##[group]Run node scripts/check.js
+2026-12-05T07:17:38.1427277Z [36;1mnode scripts/check.js[0m
+2026-12-05T07:17:38.1427596Z [36;1mnode scripts/build.js[0m
+2026-12-05T07:17:38.1427844Z [36;1mnode scripts/verify-offline.js[0m
+2026-12-05T07:17:38.1454720Z shell: /usr/bin/bash -e {0}
+2026-12-05T07:17:38.1455148Z ##[endgroup]
+2026-12-05T07:17:48.4946371Z Verified VOIDWARD source pin, 27 donor files and 9 native dependencies.
+2026-12-05T07:17:48.4980951Z Verified SubHunt release pins and 9 adapted/retained files.
+2026-12-05T07:17:48.4997578Z Verified SOCCERWEB v3.1.1 pin, 11 source records and 4 adapted/retained targets.
+2026-12-05T07:17:48.5033251Z Verified Outruin pin, 8 source records and 15 pursuit adaptations/original files.
+2026-12-05T07:17:48.5064319Z Verified Spooky v0.1.0 pin, 8 source records and 10 Skyguard adaptations/original files.
+2026-12-05T07:17:49.2804449Z Verified Demoscene source/asset closure and full-minute PCM/WAV receipt; fresh command parity (archive uses a different runtime).
+2026-12-05T07:17:49.3467121Z Checked 615 JavaScript files, 87 module contracts and 2 research experiments.
+2026-12-05T07:17:49.5029997Z Documentation audit: 909 local links, 167 source imports, unchanged historical archives, published baseline references and 13 workflows passed.
+2026-12-05T07:17:50.1075795Z Packaged 1107 files into dist/; SHA-256 manifest written.
+2026-12-05T07:17:50.2292234Z {"kind":"qsol.vanillajs.offline-package.v1","verified":1107,"bytes":8584171,"workerSha256":"ff9b4908575c686912d790dcf03e6f3e2d91a5e131493560e1c0caef9a84181b"}
+2026-12-05T07:17:50.2355636Z ##[group]Run set -euo pipefail
+2026-12-05T07:17:50.2355948Z [36;1mset -euo pipefail[0m
+2026-12-05T07:17:50.2356223Z [36;1mif [[ "$AUTHORITY_RESULT" != success ]]; then[0m
+2026-12-05T07:17:50.2356819Z [36;1m  echo 'Browser NOT RUN (0 workload cycles): authority/execution qualification failed; independent offline checks completed.' | tee -a "$GITHUB_STEP_SUMMARY"[0m
+2026-12-05T07:17:50.2357334Z [36;1m  exit 1[0m
+2026-12-05T07:17:50.2357537Z [36;1mfi[0m
+2026-12-05T07:17:50.2357918Z [36;1mecho 'Authority/execution gate satisfied; no historical receipt admitted by this gate.' >> "$GITHUB_STEP_SUMMARY"[0m
+2026-12-05T07:17:50.2385150Z shell: /usr/bin/bash -e {0}
+2026-12-05T07:17:50.2385418Z env:
+2026-12-05T07:17:50.2385639Z   AUTHORITY_RESULT: success
+2026-12-05T07:17:50.2385891Z ##[endgroup]
+2026-12-05T07:17:50.2481030Z ##[group]Run producer=3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff
+2026-12-05T07:17:50.2481427Z [36;1mproducer=3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff[0m
+2026-12-05T07:17:50.2481811Z [36;1mif ! git cat-file -e "$producer^{commit}" 2>/dev/null; then[0m
+2026-12-05T07:17:50.2482164Z [36;1m  git fetch --no-tags --depth=1 origin "$producer"[0m
+2026-12-05T07:17:50.2482434Z [36;1mfi[0m
+2026-12-05T07:17:50.2482729Z [36;1mnode scripts/lab-endurance-cache.mjs --historical-pinned \[0m
+2026-12-05T07:17:50.2483151Z [36;1m  "--group=racing" --iterations=1000 "--seed=$LAB_ENDURANCE_SEED"[0m
+2026-12-05T07:17:50.2503461Z shell: /usr/bin/bash -e {0}
+2026-12-05T07:17:50.2503772Z env:
+2026-12-05T07:17:50.2506089Z   GITHUB_TOKEN: ***
+2026-12-05T07:17:50.2506323Z   LAB_ENDURANCE_SEED: 7337
+2026-12-05T07:17:50.2506594Z   LAB_ENDURANCE_FORCE_FULL: false
+2026-12-05T07:17:50.2506914Z ##[endgroup]
+2026-12-05T07:17:50.4063681Z From https://github.com/QSOLKCB/VANILLAJS
+2026-12-05T07:17:50.4064461Z  * branch            3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff -> FETCH_HEAD
+2026-12-05T07:17:51.4025899Z Endurance racing: REUSED; 0 new browser cycles; HISTORICAL_PINNED owner admission. Original environment and complete report preserved. Performance observations remain ARCHIVAL. [Original execution](https://github.com/QSOLKCB/VANILLAJS/actions/runs/45392966405).
+2026-12-05T07:17:51.4222356Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-05T07:17:51.4222720Z with:
+2026-12-05T07:17:51.4222946Z   name: lab-endurance-racing-47493256500-1
+2026-12-05T07:17:51.4223232Z   path: browser-artifacts/lab-endurance/
+2026-12-05T07:17:51.4223495Z   if-no-files-found: warn
+2026-12-05T07:17:51.4223744Z   retention-days: 14
+2026-12-05T07:17:51.4223956Z   compression-level: 6
+2026-12-05T07:17:51.4224158Z   overwrite: false
+2026-12-05T07:17:51.4224389Z   include-hidden-files: false
+2026-12-05T07:17:51.4224617Z ##[endgroup]
+2026-12-05T07:17:51.5422434Z (node:6674) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T07:17:51.5423091Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T07:17:51.5466240Z With the provided path, there will be 1 file uploaded
+2026-12-05T07:17:51.5467643Z Artifact name is valid!
+2026-12-05T07:17:51.5468242Z Root directory input is valid!
+2026-12-05T07:17:51.9621279Z Beginning upload of artifact content to blob storage
+2026-12-05T07:17:52.0875816Z (node:6674) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-05T07:17:52.2127226Z Uploaded bytes 13370
+2026-12-05T07:17:52.2477178Z Finished uploading artifact content to blob storage!
+2026-12-05T07:17:52.2478166Z SHA256 digest of uploaded artifact zip is 871e838a094de6da7a47768de47732b87c4b15581a89a85c387c745b01174a43
+2026-12-05T07:17:52.2478841Z Finalizing artifact upload
+2026-12-05T07:17:52.5780218Z Artifact lab-endurance-racing-47493256500-1.zip successfully finalized. Artifact ID 15921452046
+2026-12-05T07:17:52.5780990Z Artifact lab-endurance-racing-47493256500-1 has been successfully uploaded! Final size is 13370 bytes. Artifact ID is 15921452046
+2026-12-05T07:17:52.5784512Z Artifact download URL: https://github.com/QSOLKCB/VANILLAJS/actions/runs/47493256500/artifacts/15921452046
+2026-12-05T07:17:52.5922191Z Post job cleanup.
+2026-12-05T07:17:52.6842657Z (node:6686) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T07:17:52.6843297Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T07:17:52.6957674Z Post job cleanup.
+2026-12-05T07:17:52.7566480Z [command]/usr/bin/git version
+2026-12-05T07:17:52.7592809Z git version 2.56.1
+2026-12-05T07:17:52.7615369Z Temporarily overriding HOME='/home/runner/work/_temp/9e39043e-0da9-4038-8b07-e281174e55f4' before making global git config changes
+2026-12-05T07:17:52.7616330Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T07:17:52.7620163Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/VANILLAJS/VANILLAJS
+2026-12-05T07:17:52.7646073Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T07:17:52.7669044Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T07:17:52.7822792Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T07:17:52.7840045Z http.https://github.com/.extraheader
+2026-12-05T07:17:52.7846649Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-05T07:17:52.7871996Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T07:17:52.8022127Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T07:17:52.8043899Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T07:17:52.8297433Z Cleaning up orphan processes
+2026-12-05T07:17:52.8574754Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+
