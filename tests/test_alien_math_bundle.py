@@ -326,9 +326,41 @@ class LiveToolingCapsuleTests(unittest.TestCase):
             members = bundle.check(self.archive, self.revision)
         self.assertEqual(members, self.payload)
         formal = json.loads(members['source/' + bundle.FORMAL])
-        for path in bundle.LIVE_TOOLING_PATHS:
+        policy = json.loads(members['source/' + bundle.LIVE_TOOLING])
+        scope = bundle.LIVE_TOOLING_SCOPES[policy['schema']]
+        for path in scope:
             self.assertNotEqual(bundle.sha(members['source/' + path]), formal['files'][path])
+        self.assertEqual(set(bundle.live_tooling_pins(members, formal)), scope)
+
+    def test_versioned_policy_preserves_v1_and_admits_only_exact_v2_agents_extension(self):
+        members = dict(self.payload)
+        formal = json.loads(members['source/' + bundle.FORMAL])
+        policy = json.loads(members['source/' + bundle.LIVE_TOOLING])
+        policy['schema'] = 'qsol.alien-math-006.live-tooling.v1'
+        policy['files'].pop('AGENTS.md', None)
+        members['source/' + bundle.LIVE_TOOLING] = bundle.canonical(policy)
+        self.assertEqual(set(bundle.live_tooling_pins(members, formal)), bundle.LIVE_TOOLING_SCOPES[policy['schema']])
+        policy['files']['AGENTS.md'] = {
+            'historicalSHA256': formal['files']['AGENTS.md'],
+            'candidateSHA256': bundle.sha(members['source/AGENTS.md'])}
+        members['source/' + bundle.LIVE_TOOLING] = bundle.canonical(policy)
+        with self.assertRaisesRegex(ValueError, 'boundary mismatch'):
+            bundle.live_tooling_pins(members, formal)
+        policy['schema'] = 'qsol.alien-math-006.live-tooling.v2'
+        members['source/' + bundle.LIVE_TOOLING] = bundle.canonical(policy)
         self.assertEqual(set(bundle.live_tooling_pins(members, formal)), bundle.LIVE_TOOLING_PATHS)
+        for mutate in [
+            lambda p: p.update(schema='qsol.alien-math-006.live-tooling.v3'),
+            lambda p: p.update(schema=[]),
+            lambda p: p['files'].pop('AGENTS.md'),
+            lambda p: p['files'].update({'modules/exact-rational/index.js': p['files']['AGENTS.md']}),
+            lambda p: p['files']['AGENTS.md'].update(candidateSHA256='0' * 64),
+        ]:
+            changed = json.loads(json.dumps(policy))
+            mutate(changed)
+            members['source/' + bundle.LIVE_TOOLING] = bundle.canonical(changed)
+            with self.assertRaises(ValueError):
+                bundle.live_tooling_pins(members, formal)
 
     def test_rehashed_overlay_cannot_impersonate_external_source_revision(self):
         changed = dict(self.payload)

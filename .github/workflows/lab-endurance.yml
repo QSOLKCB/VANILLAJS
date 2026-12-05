@@ -31,6 +31,7 @@ jobs:
       - name: Qualify actual workflow token before any browser workload
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          CI_AUTHORITY_FULL_RUN: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.full_run == true }}
         run: node scripts/ci-authority-probe.mjs --out authority-probe.json
       - name: Preserve endpoint diagnostics including failures
         if: always()
@@ -42,6 +43,7 @@ jobs:
           retention-days: 90
   headless-endurance:
     needs: authority
+    if: ${{ !cancelled() }}
     name: 1000 cycles / ${{ matrix.group }} labs
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -64,6 +66,17 @@ jobs:
           node scripts/check.js
           node scripts/build.js
           node scripts/verify-offline.js
+      - name: Require authority qualification before browser tooling
+        id: authority-gate
+        env:
+          AUTHORITY_RESULT: ${{ needs.authority.result }}
+        run: |
+          set -euo pipefail
+          if [[ "$AUTHORITY_RESULT" != success ]]; then
+            echo 'Browser NOT RUN (0 workload cycles): authority/execution qualification failed; independent offline checks completed.' | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          echo 'Authority/execution gate satisfied; no historical receipt admitted by this gate.' >> "$GITHUB_STEP_SUMMARY"
       - name: Configure isolated pinned Chromium
         run: echo "PLAYWRIGHT_BROWSERS_PATH=$RUNNER_TEMP/flight-browser/browsers" >> "$GITHUB_ENV"
       - name: Restore existing pinned headless browser cache

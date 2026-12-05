@@ -121,9 +121,10 @@ export async function sourceProfile(options){
   for(const profile of Object.values(profiles)){profile.inputs.packageProvenance=inputs.packageProvenance;profile.fingerprint=identity(profile.inputs);}
   return {policy:inputs.policy,profiles};
 }
-export function executionReceipt({repository,ref,event,run,attempt,sha,workflow,authorityDigest},profiles,executed){
+export function executionReceipt({repository,ref,event,run,attempt,sha,workflow,authorityDigest,governanceModel},profiles,executed){
   if(!producerAllowed({repository,ref,event})||!/^\d+$/.test(run??'')||!/^\d+$/.test(attempt??'')||!/^[a-f0-9]{40}$/.test(sha??''))throw Error('untrusted execution producer');
-  return {kind:RECEIPT_KIND,repository,ref,event,run,attempt,sha,workflow,authorityDigest,
+  if(!['qsol.vanillajs.authority.owner-controlled-main.v1','qsol.vanillajs.authority.independent-review-main.v1'].includes(governanceModel))throw Error('unqualified governance model');
+  return {kind:RECEIPT_KIND,repository,ref,event,run,attempt,sha,workflow,authorityDigest,governanceModel,
     results:Object.fromEntries(executed.map(g=>[g,{status:'PASS',executed:true,fingerprint:profiles[g].fingerprint,inputs:profiles[g].inputs}]))};
 }
 // Historical oracle/workload callers keep three runs; live execute() must pass
@@ -180,7 +181,7 @@ function runChromium(suites,shard,report){
 }
 async function summarize(data,eligible){
   const {profiles,authority,plan}=data,stale=staleSuites(data);
-  const context={...runContext(),workflow:data.workflow,authorityDigest:authority.policyDigest};
+  const context={...runContext(),workflow:data.workflow,authorityDigest:authority.policyDigest,governanceModel:authority.governanceModel};
   const out=join(process.env.RUNNER_TEMP,'flight-suite-evidence');
   await mkdir(out,{recursive:true});
   if(authority.ok&&producerAllowed(context)&&eligible.length){

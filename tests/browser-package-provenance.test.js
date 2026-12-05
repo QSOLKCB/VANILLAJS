@@ -40,7 +40,7 @@ async function fixture(){
   await put('demos/horizon-lab/drive-start.js',"import '../../modules/core/index.js';\n");
   await put('demos/horizon-lab/race.html','<script type="module" src="./race-start.js"></script>\n');
   await put('demos/horizon-lab/race-start.js',"import '../../modules/core/index.js';\n");
-  for(const path of ['scripts/build.js','scripts/pursuit-package.mjs','scripts/browser-dependencies.mjs','scripts/browser-package-provenance.mjs','scripts/game-maker-runtime.mjs','scripts/horizon-race-runtime.mjs'])
+  for(const path of ['scripts/build.js','scripts/pursuit-package.mjs','scripts/browser-dependencies.mjs','scripts/browser-package-provenance.mjs','scripts/game-maker-runtime.mjs','scripts/horizon-race-runtime.mjs','scripts/public-documents.mjs','scripts/public-documents.json'])
     await put(path,await readFile(new URL('../'+path,import.meta.url)));
   const sourceRows=await Promise.all((await inventory(root)).map(async path=>row(path,await readFile(join(root,path)))));
   await mkdir(join(root,'dist'));

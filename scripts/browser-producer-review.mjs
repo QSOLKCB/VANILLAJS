@@ -10,12 +10,27 @@ const LIMITATIONS=Object.freeze([
   'This record does not retroactively admit historical executions under a later protection policy.'
 ]);
 const positive=value=>Number.isSafeInteger(value)&&value>0;
+export const OWNER_CONTROLLED_MODEL='qsol.vanillajs.authority.owner-controlled-main.v1';
+export const INDEPENDENT_REVIEW_MODEL='qsol.vanillajs.authority.independent-review-main.v1';
+export const authorityModel=value=>value===OWNER_CONTROLLED_MODEL||value===INDEPENDENT_REVIEW_MODEL;
 function timestamp(value){
   if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/.test(value))return NaN;
   const milliseconds=Date.parse(value);
   if(!Number.isFinite(milliseconds))return NaN;
   const canonical=value.includes('.')?value.replace(/\.(\d+)Z$/,(_,digits)=>'.'+digits.padEnd(3,'0')+'Z'):value.replace('Z','.000Z');
   return new Date(milliseconds).toISOString()===canonical?milliseconds:NaN;
+}
+// Owner-controlled governance has no external-review or reviewer-permission
+// prerequisite. It does not turn historical evidence into admitted evidence.
+export function qualifyOwnerControlledProducer({pr,run}={}){
+  const ok=positive(pr?.number)&&pr.merged===true&&pr.state==='closed'&&Number.isFinite(timestamp(pr.merged_at))&&
+    SHA.test(pr.head?.sha??'')&&SHA.test(run?.head_sha??'')&&pr.merge_commit_sha===run.head_sha&&
+    pr.base?.ref==='main'&&pr.base?.repo?.full_name==='QSOLKCB/VANILLAJS';
+  return {ok,governanceModel:OWNER_CONTROLLED_MODEL,classification:'OWNER-CONTROLLED',humanReview:false,
+    requiredApprovals:0,approvals:[],head:pr?.head?.sha??null,producerSHA:run?.head_sha??null,
+    reason:ok?'exact merged PR producer under owner-controlled policy; no external approval required':'invalid owner-controlled merged PR producer',
+    limitations:['This is owner-controlled provenance, not independent human review.',
+      'Immutable artifact, producer tree, execution inputs and any separately pinned historical admission remain mandatory.']};
 }
 function records(pr,reviews){
   const fail=reason=>({reason});
@@ -60,7 +75,8 @@ export function candidateReviewerLogins(pr,reviews){
 // responses keyed by immutable numeric user ID. Never mutates caller records.
 // Missing, malformed, revoked, stale or ambiguous evidence fails closed.
 export function qualifyProducerReviews({pr,reviews,requiredApprovals,reviewerPermissions={}}={}){
-  const result={ok:false,reason:'',requiredApprovals,head:pr?.head?.sha??null,approvals:[],limitations:[...LIMITATIONS]};
+  const result={ok:false,governanceModel:INDEPENDENT_REVIEW_MODEL,classification:'INDEPENDENT-REVIEW',humanReview:false,
+    reason:'',requiredApprovals,head:pr?.head?.sha??null,approvals:[],limitations:[...LIMITATIONS]};
   if(!positive(requiredApprovals)||requiredApprovals>=100)return {...result,reason:'unsupported required approval count'};
   const parsed=records(pr,reviews);
   if(parsed.reason)return {...result,reason:parsed.reason};
@@ -76,6 +92,6 @@ export function qualifyProducerReviews({pr,reviews,requiredApprovals,reviewerPer
       submittedAt:review.submitted_at,permission:permission.permission});
   }
   const ok=approvals.length>=requiredApprovals;
-  return {...result,ok,head:parsed.head,approvals,reason:ok?'independent exact-head approvals with currently observed write authority':
+  return {...result,ok,humanReview:ok,head:parsed.head,approvals,reason:ok?'independent exact-head approvals with currently observed write authority':
     `independent exact-head approvals with verified permissions ${approvals.length}/${requiredApprovals}: missing, stale or revoked evidence`};
 }

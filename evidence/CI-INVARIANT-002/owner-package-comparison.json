@@ -1,0 +1,15 @@
+{
+  "status": "EXECUTED",
+  "browserCycles": 0,
+  "command": [
+    "bun scripts/build.js",
+    "bun scripts/verify-offline.js"
+  ],
+  "packageManifestSHA256": "2237c78ae9fe73df2f352c20341543acae2f7a75900c76ffe70d31783243d998",
+  "verifiedFiles": 1107,
+  "originalArtifact": 14919427452,
+  "originalProducer": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+  "comparison": "exact original archived manifest equality checked; all current file digests independently verified",
+  "runtime": "Bun 1.4.5",
+  "newBrowserExecution": false
+}

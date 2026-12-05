@@ -2,6 +2,7 @@
 // Independent package membership, byte-count and content-digest verification.
 import {readFile,readdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
+import {publicDocuments} from './public-documents.mjs';
 import {resolve,relative} from 'node:path';
 import assert from 'node:assert/strict';
 const root=resolve(import.meta.dirname,'../dist');
@@ -18,6 +19,8 @@ async function walk(dir){
 }
 const actual=(await walk(root)).filter(p=>p!=='manifest.json').sort();
 assert.deepEqual(actual,[...listed.keys()].sort(),'allowlisted package membership must be complete');
+const publicDocs=publicDocuments(JSON.parse(await readFile(resolve(import.meta.dirname,'public-documents.json'),'utf8')));
+assert.deepEqual(actual.filter(p=>p.startsWith('docs/')),publicDocs,'only explicit public documentation may ship');
 for(const [path,entry] of listed){
   assert.match(path,/^[a-zA-Z0-9._/-]+$/);
   assert.ok(!path.includes('..')&&!path.startsWith('/'),'safe package path');

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {candidateReviewerLogins,qualifyProducerReviews} from '../scripts/browser-producer-review.mjs';
+import {candidateReviewerLogins,qualifyProducerReviews,qualifyOwnerControlledProducer,OWNER_CONTROLLED_MODEL,INDEPENDENT_REVIEW_MODEL} from '../scripts/browser-producer-review.mjs';
 const head='a'.repeat(40),before='2026-12-03T12:00:00Z',merged='2026-12-03T13:00:00Z';
 function fixture(){
   const user={id:2,login:'reviewer',type:'User'};
@@ -67,4 +67,16 @@ test('pending reviews cannot qualify; permission Map works and rejected data lea
   const accepted=qualifyProducerReviews(f);assert.equal(accepted.ok,true);
   f.reviews[0].state='DISMISSED';assert.equal(qualifyProducerReviews(f).ok,false);
   assert.equal(accepted.ok,true);assert.equal(accepted.approvals.length,1);
+});
+test('owner-controlled producer requires exact merged PR but no external reviewer or human-review claim',()=>{
+  const f=fixture(),run={head_sha:'b'.repeat(40)};
+  f.pr.merge_commit_sha=run.head_sha;f.pr.base={ref:'main',repo:{full_name:'QSOLKCB/VANILLAJS'}};
+  const snapshot=structuredClone(f.pr),r=qualifyOwnerControlledProducer({pr:f.pr,run});
+  assert.equal(r.ok,true);assert.equal(r.governanceModel,OWNER_CONTROLLED_MODEL);assert.equal(r.humanReview,false);
+  assert.equal(r.requiredApprovals,0);assert.deepEqual(r.approvals,[]);assert.deepEqual(f.pr,snapshot);
+  assert.equal(qualifyProducerReviews(f).governanceModel,INDEPENDENT_REVIEW_MODEL);
+  for(const mutate of [pr=>pr.merged=false,pr=>pr.state='open',pr=>pr.merge_commit_sha='c'.repeat(40),
+    pr=>pr.base.ref='topic',pr=>pr.base.repo.full_name='fork/repo',pr=>pr.head.sha='bad',pr=>pr.merged_at='2026-02-30T12:00:00Z']){
+    const pr=structuredClone(f.pr);mutate(pr);assert.equal(qualifyOwnerControlledProducer({pr,run}).ok,false,String(mutate));
+  }
 });

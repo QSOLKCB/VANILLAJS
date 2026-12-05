@@ -19,7 +19,11 @@ MANIFEST=FORMAL+'manifest.json'
 # Separately bound live tooling is a review candidate, never a rewritten proof witness.
 LIVE_TOOLING='scripts/alien-math-live-tooling.json'
 FROZEN_MANIFEST_SHA256='740f59c0c2b2a2e56ac4e0e514577a8dbfb48c556b9474a9dd6727302f8d081f'
-LIVE_TOOLING_PATHS={'.github/workflows/flight-lab.yml','scripts/verify_alien_math_006.py'}
+LIVE_TOOLING_SCOPES={
+    'qsol.alien-math-006.live-tooling.v1':frozenset(('.github/workflows/flight-lab.yml','scripts/verify_alien_math_006.py')),
+    'qsol.alien-math-006.live-tooling.v2':frozenset(('.github/workflows/flight-lab.yml','scripts/verify_alien_math_006.py','AGENTS.md')),
+}
+LIVE_TOOLING_PATHS=LIVE_TOOLING_SCOPES['qsol.alien-math-006.live-tooling.v2']
 LEAN_VERSION='4.35.0'
 LEAN_COMMIT='eb6cafb7290e8bd5f2937522d8d804f58f02bafc'
 ALLOWED={'propext','Classical.choice','Quot.sound'}
@@ -74,8 +78,10 @@ def live_tooling(root=ROOT,manifest=None):
     """Admit exact candidate tooling bytes while retaining immutable historical pins.
 
     This is source admission for tests, not independent review or permission to
-    reuse execution evidence. Mathematical, oracle, test and proof paths cannot
-    be overridden. The owner still controls review and promotion.
+    reuse execution evidence. V1 retains its original two-path boundary; V2 adds
+    only owner engineering instructions in AGENTS.md. Mathematical, oracle,
+    test and proof paths cannot be overridden. Historical AGENTS bytes remain
+    separately verified by verify_baseline. The owner controls promotion.
     """
     path=root/LIVE_TOOLING
     if not path.exists():return {}
@@ -87,10 +93,11 @@ def live_tooling(root=ROOT,manifest=None):
     policy=json.loads(path.read_bytes())
     if not isinstance(policy,dict) or set(policy)!={'schema','status','independentApproval','frozenManifestSHA256','files'}:
         raise ValueError('live tooling policy fields mismatch')
-    if (policy['schema']!='qsol.alien-math-006.live-tooling.v1'
+    scope=LIVE_TOOLING_SCOPES.get(policy['schema']) if isinstance(policy['schema'],str) else None
+    if (scope is None
         or policy['status']!='REVIEW_CANDIDATE' or policy['independentApproval'] is not False
         or policy['frozenManifestSHA256']!=FROZEN_MANIFEST_SHA256 or not isinstance(policy['files'],dict)
-        or set(policy['files'])!=LIVE_TOOLING_PATHS):raise ValueError('live tooling policy boundary mismatch')
+        or set(policy['files'])!=scope):raise ValueError('live tooling policy boundary mismatch')
     admitted={}
     for name,entry in policy['files'].items():
         if not isinstance(entry,dict) or set(entry)!={'historicalSHA256','candidateSHA256'}:raise ValueError('live tooling entry fields mismatch')
@@ -215,7 +222,7 @@ def main():
     manifest_raw=(ROOT/MANIFEST).read_bytes();manifest=json.loads(manifest_raw)
     verify_pins(ROOT,manifest);verify_baseline(ROOT,manifest)
     if args.pins_only:
-        qualification='; historical manifest preserved; live tooling REVIEW_CANDIDATE, independent approval outstanding' if live_tooling() else ''
+        qualification='; historical manifest preserved; live tooling REVIEW_CANDIDATE, owner acceptance outstanding; no independent approval claimed' if live_tooling() else ''
         print('SOURCE PINS ONLY verified'+qualification+'; Lean proof and conformance NOT RUN');return
     if sys.version_info<(3,10):raise ValueError('Python 3.10+ required')
     node=run(['node','--version']).decode().strip()

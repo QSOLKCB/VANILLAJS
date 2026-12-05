@@ -1,99 +1,92 @@
-# CI-INVARIANT-002 limited-visibility authority
+# CI-INVARIANT-002 authority policies
 
-The workflow token must establish the facts it can observe, and every reused
-producer must independently satisfy the review contract. A readable protection
-endpoint is not proof that a particular execution was independently reviewed.
+The owner selected `qsol.vanillajs.authority.owner-controlled-main.v1` on
+5 December 2026. It requires protected main, mandatory pull-request integration,
+no force pushes and no branch deletion. It requires zero external human approvals
+for evidence admission. Owner-admitted historical evidence is not independently
+human-approved evidence. Automated technical reviews are not GitHub approvals.
 
-GitHub documents that `bypass_actors` is returned only to callers with ruleset
-write access. The actual first workflow probe could read effective main rules,
-ruleset 28804290, successful runs, artifact metadata/digests, associated merged
-PRs and producer commits/trees; classic branch protection returned HTTP 403.
-The probe failed because the implementation treated withheld bypass metadata
-as a malformed policy. That failure is preserved under
-`evidence/CI-INVARIANT-002/ci-first-attempt/`. No browser workload ran.
+The optional `qsol.vanillajs.authority.independent-review-main.v1` policy retains
+the stronger human-review contract. Its exact-head independent approvals and
+reviewer permissions are required only when that model is explicitly selected.
 
-Source: [GitHub repository ruleset API](https://docs.github.com/en/rest/repos/rules#get-a-repository-ruleset).
+## Protection and integration
 
-## Observable policy and unknown fields
+Authority snapshot schema 4 binds the selected model, effective main rules,
+readable ruleset sources, optional classic protection and field visibility.
+Changes to these inputs change its SHA-256 identity. `configuredApprovalCount`
+records GitHub's administrative setting; `requiredApprovals` records the selected
+evidence model's requirement.
 
-Authority snapshot schema 3 binds the exact effective rules, readable source
-policies, optional classic protection response and explicit field visibility.
-Required effective controls remain at least one approval, dismissal of stale
-approvals, force-push prevention and branch-deletion prevention. Source rulesets
-must be active branch policies targeting main with no exclusion. An exposed
-nonempty or malformed bypass list rejects authority. An omitted list records
-`NOT_EXPOSED`; it is never converted to `[]` or described as an empty policy.
-Snapshot changes, including visibility changes, change the authority digest.
+Selecting an evidence policy does not change GitHub's merge rules or grant bypass.
+The owner confirmed that required approvals will be set to zero with other
+protections retained. Inspect the live ruleset again before final acceptance;
+do not infer completion from that intent. No merge, protection edit, release or
+tag operation is part of this implementation.
 
-The classic-policy fallback still requires explicit equivalent controls,
-administrator enforcement and empty user/team/app review-bypass lists. No
-administrative credential, write permission, bypass or ruleset change is needed
-for the limited-visibility path. Owner observations under local credentials do
-not establish what the workflow token can read.
+GitHub can withhold `bypass_actors` from read-only tokens. Omission records
+`NOT_EXPOSED`, never an empty policy. An exposed nonempty or malformed list
+rejects authority. Classic protection can return HTTP 403 while effective branch
+rules and source policies remain readable. Neither is evidence of absent
+protection. See the [GitHub ruleset API](https://docs.github.com/en/rest/repos/rules#get-a-repository-ruleset).
 
-This snapshot establishes visible controls only. It does not establish the
-complete hidden bypass configuration or historical enforcement. Those limits
-are present in machine-readable authority and probe results. Earlier authority
-schemas cannot qualify through the schema 3 digest.
+## Producer provenance
 
-## Independent producer approval
+Ordinary reusable receipts require an authenticated successful GitHub Actions
+execution on this repository's main, an exact merged-PR association and direct
+PR identity checks. Producer commit/tree, immutable artifact ID and digest,
+complete execution inputs and validated dependency closures remain mandatory.
+A PR-produced cache or reused result cannot create fresh main execution evidence.
 
-Flight and endurance receipt admission now reads the exact associated merged
-PR directly, verifies its merge commit against the producer SHA and reads its
-complete bounded review inventory. A qualifying review must:
+The owner path reports `OWNER-CONTROLLED`, `humanReview: false`, and zero required
+external approvals. It does not require review or collaborator-permission
+endpoints. Historical executions additionally need a separate explicit owner
+admission bound to their original evidence and trust limitations. Current policy
+does not establish the policy in effect at historical execution time.
 
-- Be submitted by a distinct GitHub `User` identity other than the PR author.
-- Be `APPROVED` on the exact final `pr.head.sha` before or at merge time.
-- Remain the latest decisive review from that identity; a later dismissal,
-  change request or approval of another head cannot revive an older approval.
-- Have a matching immutable user ID and login in a currently readable
-  collaborator-permission response with `write` or `admin` permission.
+The independent path additionally requires distinct non-author GitHub `User`
+identities with latest decisive `APPROVED` records on the exact final PR head,
+submitted no later than merge, and identity-matched current write/admin roles.
+Comments do not revoke approvals; change requests and dismissals do. Missing,
+duplicate or potentially paginated records reject. Bounds are fewer than 100
+reviews and at most 32 candidate permission lookups. Current permissions do not
+prove historical permissions. GitHub account identity does not prove a physical
+human identity. Review of the PR head does not prove separate review of each
+differing merge-tree byte.
 
-Only distinct qualifying reviewers count. Their number must meet the current
-required approval count. Comments do not revoke an approval; pending reviews do
-not qualify. Missing, malformed, duplicate, ambiguous or potentially paginated
-inventories reject. The initial bound is fewer than 100 reviews and at most 32
-candidate reviewer permission lookups. Nothing edits reviews or supplies an
-approval on behalf of a person.
+## Receipt generations and historical admission
 
-The permission observation is current, not proof of the reviewer's permissions
-at historical merge time. GitHub user type and identity establish an independent
-GitHub account, not the physical identity of a person operating it. Approval is
-of the exact PR head; the normal GitHub merged-PR relationship binds the producer
-merge commit. This does not claim a second independent review of every byte in
-a merge tree that differs from that head. Existing immutable artifact digest,
-source tree, workload, environment and policy checks remain mandatory.
+Flight execution v4 and compact envelope v2 carry `governanceModel` and the
+authority digest. Original v3/compact-v1 records remain readable archival data;
+decoding never upgrades their authority. Endurance v3 carries the selected model
+and separates functional input identity from full-package provenance. Original
+v1/v2 receipts remain unchanged.
 
-Review qualification sidecars are retained in Flight's plan and endurance reuse
-reports without modifying original execution receipts. Endurance v1 remains
-archival. Existing Flight v3 and endurance v2 receipts must match the new
-authority digest and independently pass review admission before any reuse.
+Owner historical admission is a separate inference, not a new execution receipt.
+It must bind complete original reports, artifact bytes, source commit/tree and
+execution domain to established unchanged inputs. It reports `REUSED`,
+`executed: false`, zero new cycles, original producer identity and no claim of
+human approval. Timings and screenshots remain original observations; they do
+not measure present performance. Arbitrary PR caches, unknown closures, changed
+requested environments, missing evidence and forged identities still reject.
+Implementation and qualification of the concrete historical records are tracked
+in the recovery journal; the policy alone does not admit an artifact.
 
-Sources: [GitHub review records](https://docs.github.com/en/rest/pulls/reviews#list-reviews-for-a-pull-request),
-[current collaborator permissions](https://docs.github.com/en/rest/collaborators/collaborators#get-repository-permissions-for-a-user).
+## Probe and execution scope
 
-## Access qualification and execution scope
+The bounded read-only probe distinguishes metadata access from receipt admission.
+Local `gh` access never establishes actual Actions-token capability. Owner
+qualification does not depend on human-review endpoints; the optional independent
+policy preserves its stronger requirements.
 
-The authority-only probe distinguishes a readable review endpoint from a
-qualified producer. A successful response containing `[]` establishes read
-access and records producer approval as `NOT QUALIFIED`. It never admits a
-receipt. An inaccessible review endpoint remains an access failure. Missing
-reviewer permission evidence blocks admission even when review records are
-readable. The actual workflow token must demonstrate these endpoint abilities;
-local `gh` observations cannot stand in for it.
+An explicit manual full run on main can authorize fresh execution when historical
+artifacts are absent or expired, provided actual Actions context and visible
+protection controls qualify. Metadata qualification remains false in that case;
+no old receipt is admitted. Inaccessible mandatory endpoints or invalid policy
+do not gain this exception.
 
-Browser status stays `NOT RUN`, with zero cycles, throughout this probe.
-Historical records without qualifying approval still require a separately
-reviewed admission decision; a merged PR alone cannot substitute for one.
-The existing explicit manual main full-run override and failing `NOT RUN`
-cache-miss gates remain unchanged.
-
-## Regression evidence
-
-Targeted tests cover hidden versus exposed bypass metadata; visible protection
-controls; readable empty versus inaccessible review records; exact head, author,
-bot, timestamp and reviewer-count rejection; revoked approvals; duplicate and
-paginated data; current role checks; and unchanged valid reuse in the limited
-visibility domain. Raw results are retained separately from any browser evidence.
-These tests use synthetic API records and do not prove current GitHub endpoint
-access or qualify an actual historical producer.
+Unit, source, package and archival integrity checks run independently of probe
+success. A late gate blocks browser provisioning after failed qualification.
+Frozen experiments, active regressions, qualified reuse and outstanding checks
+are separate obligations. Missing evidence never authorizes a blanket historical
+rerun or an executed PASS.

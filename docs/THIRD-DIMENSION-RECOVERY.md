@@ -1,5 +1,59 @@
 # Third Dimension recovery
 
+## Current owner correction — implementation in progress
+
+The owner superseded mandatory independent human review with
+`qsol.vanillajs.authority.owner-controlled-main.v1` on 5 December 2026 and
+confirmed that required GitHub approvals will be set to zero, preserving every
+other protection. Verify live ruleset 28804290 before final acceptance; the last
+read still showed one approval. Do not mutate it or bypass it. The optional
+`qsol.vanillajs.authority.independent-review-main.v1` retains stronger review.
+
+Current branch is `codex/ci-invariant-002`, published PR #159. Starting correction
+HEAD `3842d9fb020198aa675c4b7d161d10372963184f`, tree
+`40b648f2e56963a51b06a880a1285e933a8c8f4e`. GitHub reported MERGEABLE,
+REVIEW_REQUIRED; the owner marked the PR ready, so older references to draft
+below are historical observations. No merge or administrative edit performed.
+
+Implemented current correction: named owner/independent models, schema-4 policy
+identity, Flight execution-v4/compact-v2 governance, exact producer PR checks
+without universal human-review queries, manual override after absent/expired
+history, and independent CPU/package/archive checks before a late browser gate.
+AGENTS now records the owner policy and permanent Bun preference while explicitly
+retaining BUN-002 as unfinished. Versioned live-tooling overlay v2 includes exact
+AGENTS bytes; original v1 and the frozen mathematical manifest remain intact.
+
+Public help now uses `scripts/public-documents.json` (153 explicit guides).
+CI journals and evidence remain in the repository. Actual Bun rebuild and
+independent offline verification reproduce the original Flight package exactly:
+1,107 files, 8,584,171 bytes, manifest SHA-256
+`2237c78ae9fe73df2f352c20341543acae2f7a75900c76ffe70d31783243d998`,
+worker `ff9b4908575c686912d790dcf03e6f3e2d91a5e131493560e1c0caef9a84181b`.
+This is output equality, not a new browser observation or receipt.
+
+EXECUTED: 103 targeted JavaScript tests across eight files passed under Bun1.4.5;
+log `evidence/CI-INVARIANT-002/owner-integration-unit.log`. Formal source pins pass.
+Earlier frozen-boundary/v1-v2 capsule tests passed17 targeted Python tests.
+No historical browsers or GPU workloads executed during this correction.
+
+Preserved original Flight inputs artifact14919427452 and complete reports
+artifact14919539148 unchanged, with authenticated API digests. All52 original
+checks across seven shards remain original evidence. Additional historical main
+artifacts and full job logs are under `owner-workload-history/`; these have been
+collected, not automatically admitted. Audit catalogue identifies19 active
+regressions and three measurement programmes, not22 frozen browser experiments.
+
+Still in progress: concrete owner historical admission records, Flight planning
+before browser provisioning, dependency-specific Endurance identity and historical
+hook, and classification/admission of the22 formerly blanket-blocked jobs.
+Agents may have coherent but uncommitted work in these files. Inspect `git status`
+and messages before editing. Do not claim PR1 complete until these are qualified.
+Next action: finish those source/evidence comparisons and regression negatives,
+wire accurate workflow outcomes, publish the revised PR, inspect CI and live
+rules, then continue BUN-002. PR2–PR6 remain unimplemented.
+
+## Earlier implementation observations
+
 Status: implementation in progress; no milestone accepted, no browser suites run.
 
 Working branch: `codex/ci-invariant-002`. Initial clean HEAD:

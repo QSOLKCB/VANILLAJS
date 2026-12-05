@@ -5,15 +5,17 @@ import {packagePursuitRuntime,packageLabRuntime,packageEditorRuntime} from './pu
 import {verifyGameMakerRuntime} from './game-maker-runtime.mjs';
 import {verifyHorizonRaceRuntime} from './horizon-race-runtime.mjs';
 import {verifyFPSSource} from './fps-source-identity.mjs';
+import {publicDocuments} from './public-documents.mjs';
 await verifyFPSSource();
 await verifyGameMakerRuntime();
 await verifyHorizonRaceRuntime();
 const root=resolve(import.meta.dirname,'..'),out=resolve(root,'dist');
 await rm(out,{recursive:true,force:true});await mkdir(out,{recursive:true});
 for(const path of ['index.html','modules','demos','api','offline','LICENSE','NOTICE','MODULES.json'])await cp(resolve(root,path),resolve(out,path),{recursive:true});
-// Offline help is explicitly limited to text guides; no evidence or tooling.
+// Offline help is explicitly allowlisted; CI journals/evidence remain local.
 await mkdir(resolve(out,'docs'),{recursive:true});
-for(const name of await readdir(resolve(root,'docs')))if(name.endsWith('.md'))await cp(resolve(root,'docs',name),resolve(out,'docs',name));
+const publicDocs=publicDocuments(JSON.parse(await readFile(resolve(root,'scripts/public-documents.json'),'utf8')));
+for(const path of publicDocs)await cp(resolve(root,path),resolve(out,path));
 await cp(resolve(root,'BUILD_A_GAME.md'),resolve(out,'BUILD_A_GAME.md'));
 // Research tooling and evidence stay out of the runtime. Only this pure kernel ships.
 await mkdir(resolve(out,'experiments/arch-omi'),{recursive:true});

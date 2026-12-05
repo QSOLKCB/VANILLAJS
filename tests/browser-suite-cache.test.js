@@ -5,7 +5,7 @@ import {readFile} from 'node:fs/promises';
 import {spawnSync} from 'node:child_process';
 import {hash,gitBlob,identity,jsDependencies,assetDependencies,closures,resolveLocal,validateInventory} from '../scripts/browser-dependencies.mjs';
 import {sourceProfile,SUITES,executionReceipt,executionPlan} from '../scripts/browser-suite-cache.mjs';
-import {decide,producerAllowed,validateExecution,sourceBoundToTree,unpackArtifact,auditAuthority,loadMainExecutions,RECEIPT_KIND,ARTIFACT_PREFIX} from '../scripts/browser-receipt-authority.mjs';
+import {decide,producerAllowed,validateExecution,sourceBoundToTree,unpackArtifact,auditAuthority,loadMainExecutions,RECEIPT_KIND,ARTIFACT_PREFIX,OWNER_CONTROLLED_MODEL,INDEPENDENT_REVIEW_MODEL} from '../scripts/browser-receipt-authority.mjs';
 const environment={node:'22',playwright:'1.64.0',chromium:'156',platform:'linux',arch:'x64',imageVersion:'image1'};
 function fixture(){
   const files={'modules/math/index.js':'export const x=1;','modules/navigation/index.js':'export const route=1;','index.html':'<script type="module" src="./demos/home/app.js"></script>','service-worker.js':'// generated','offline/register.js':'// registration'};
@@ -61,11 +61,11 @@ test('literal static/re-export/dynamic imports, comments, strings, cycles and re
   assert.ok(assetDependencies('x.html','<script>import(x)</script>').issues.length);
   const f=fixture();f.files['modules/navigation/index.js']="import './cycle.js';";f.files['modules/navigation/cycle.js']="export * from './index.js';";assert.deepEqual(compute(f).worlds.issues,[]);
 });
-function authenticatedFixture(){
+function authenticatedFixture(model=OWNER_CONTROLLED_MODEL){
   const row={path:'scripts/browser-suite-cache.mjs',sha256:hash('verified'),gitBlob:gitBlob('verified')};
   const inputs={shared:[row],tests:[],runtime:[],requirements:[]};
   const run={id:1,run_attempt:1,head_sha:'a'.repeat(40),event:'push',head_branch:'main',repository:{full_name:'QSOLKCB/VANILLAJS'},path:'.github/workflows/flight-lab.yml',status:'completed',conclusion:'success'};
-  const receipt={kind:RECEIPT_KIND,repository:run.repository.full_name,ref:'refs/heads/main',event:run.event,run:'1',attempt:'1',sha:run.head_sha,workflow:run.path,results:{worlds:{status:'PASS',executed:true,inputs,fingerprint:identity(inputs)}}};
+  const receipt={kind:RECEIPT_KIND,governanceModel:model,repository:run.repository.full_name,ref:'refs/heads/main',event:run.event,run:'1',attempt:'1',sha:run.head_sha,workflow:run.path,results:{worlds:{status:'PASS',executed:true,inputs,fingerprint:identity(inputs)}}};
   return {run,receipt,tree:{truncated:false,tree:[{path:row.path,type:'blob',mode:'100644',sha:row.gitBlob}]}};
 }
 test('I/J: forged metadata, PR producer, source tree substitution, failed/reused run cannot authenticate',()=>{
@@ -110,11 +110,11 @@ test('trust audit fails closed on absent protection, unreadable API or no requir
   const policy={repository:'QSOLKCB/VANILLAJS',workflow:'.github/workflows/flight-lab.yml'};
   const loaded=await loadMainExecutions({policy,api:async()=>({protected:false}),download:()=>{throw Error('must not download');}});assert.deepEqual(loaded.executions,[]);
 });
-function immutableFixture(hiddenBypass=false){
-  const {run,receipt,tree}=authenticatedFixture(),policy=reviewedPolicy();
+function immutableFixture(hiddenBypass=false,model=INDEPENDENT_REVIEW_MODEL){
+  const {run,receipt,tree}=authenticatedFixture(model),policy=reviewedPolicy();
   if(hiddenBypass)delete policy.rulesets[0].bypass_actors;
   tree.sha='b'.repeat(40);
-  receipt.authorityDigest=identity({schema:3,...policy,visibility:[{ruleset:28804290,bypassActors:hiddenBypass?'NOT_EXPOSED':'OBSERVED_EMPTY'}]});const bytes=zip(receipt);
+  receipt.authorityDigest=identity({schema:4,governanceModel:model,...policy,visibility:[{ruleset:28804290,bypassActors:hiddenBypass?'NOT_EXPOSED':'OBSERVED_EMPTY'}]});const bytes=zip(receipt);
   const pr={number:158,state:'closed',merged:true,user:{id:1,login:'author',type:'User'},head:{sha:'c'.repeat(40)},
     merged_at:'2026-12-01T00:00:00Z',merge_commit_sha:run.head_sha,base:{ref:'main',repo:{full_name:receipt.repository}}};
   const reviewer={id:2,login:'reviewer',type:'User'},reviews=[{id:3,user:reviewer,state:'APPROVED',
@@ -133,7 +133,7 @@ function immutableFixture(hiddenBypass=false){
     if(p.includes('/git/trees/'))return tree;
     throw Error(p);
   };
-  return {run,receipt,tree,policy,pr,reviews,bytes,api,load:patch=>loadMainExecutions({policy:{repository:receipt.repository,workflow:receipt.workflow},api,download:async()=>bytes,...patch})};
+  return {run,receipt,tree,policy,pr,reviews,bytes,api,load:patch=>loadMainExecutions({policy:{repository:receipt.repository,workflow:receipt.workflow,authorityModel:model},api,download:async()=>bytes,...patch})};
 }
 test('immutable artifact is selected by authoritative run, never restored cache metadata',async()=>{
   const f=immutableFixture();
@@ -182,13 +182,13 @@ test('classic fallback requires explicit no-bypass and all equivalent review con
     p=>delete p.required_pull_request_reviews.bypass_pull_request_allowances,
     ...['users','teams','apps'].map(key=>p=>p.required_pull_request_reviews.bypass_pull_request_allowances[key].push({id:1}))]){
     const classic=classicPolicy();mutate(classic);
-    const r=await auditAuthority(async p=>{if(p.endsWith('/rules/branches/main'))throw Error('GitHub 404 '+p);if(p.endsWith('/protection'))return classic;return {protected:true};});
+    const r=await auditAuthority(async p=>{if(p.endsWith('/rules/branches/main'))throw Error('GitHub 404 '+p);if(p.endsWith('/protection'))return classic;return {protected:true};},{model:INDEPENDENT_REVIEW_MODEL});
     assert.equal(r.ok,false,String(mutate));
   }
 });
 test('read-only ruleset omission is unknown bypass visibility, never an empty policy claim',async()=>{
   const f=immutableFixture();delete f.policy.rulesets[0].bypass_actors;
-  const a=await auditAuthority(f.api);assert.equal(a.ok,true);assert.equal(a.snapshot.schema,3);
+  const a=await auditAuthority(f.api,{model:INDEPENDENT_REVIEW_MODEL});assert.equal(a.ok,true);assert.equal(a.snapshot.schema,4);
   assert.deepEqual(a.snapshot.visibility,[{ruleset:28804290,bypassActors:'NOT_EXPOSED'}]);
   assert.equal(Object.hasOwn(a.snapshot.rulesets[0],'bypass_actors'),false);
   assert.ok(a.trustLimitations.some(reason=>reason.includes('no empty-bypass claim')));
@@ -198,7 +198,7 @@ test('limited policy visibility admits reuse only with actual independent produc
   const f=immutableFixture(true),r=await f.load();assert.equal(r.authority.ok,true);assert.equal(r.executions.length,1);
   assert.deepEqual(r.authority.snapshot.visibility,[{ruleset:28804290,bypassActors:'NOT_EXPOSED'}]);
   f.reviews.length=0;const missing=await f.load();assert.equal(missing.executions.length,0);
-  assert.match(missing.diagnostics.join(' '),/independent approval/);
+  assert.match(missing.diagnostics.join(' '),/independent exact-head approvals/);
 });
 test('merged Flight producer without qualified independent exact-head approval cannot be reused',async()=>{
   for(const mutate of [f=>f.reviews.length=0,f=>f.reviews[0].commit_id='d'.repeat(40),

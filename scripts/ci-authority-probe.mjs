@@ -4,7 +4,7 @@ import {spawnSync} from 'node:child_process';
 import {writeFile,mkdir} from 'node:fs/promises';
 import {resolve,dirname} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {auditAuthority,githubJSON,producerReviewAuthority} from './browser-receipt-authority.mjs';
+import {auditAuthority,githubJSON,producerAuthority,protectionAccepted,authorityModel,OWNER_CONTROLLED_MODEL,INDEPENDENT_REVIEW_MODEL} from './browser-receipt-authority.mjs';
 
 export const REPOSITORY='QSOLKCB/VANILLAJS';
 export const RULESET=28804290;
@@ -21,11 +21,9 @@ function failure(path,error){
   return {path,status:'INACCESSIBLE',httpStatus:status===null?null:Number(status),
     reason:status?`GitHub ${status} ${path}`:localReason?`${localReason}: ${path}`:`Read unavailable for ${path}; no response status established`};
 }
-export function reviewedRuleset(ruleset,rules){
+export function reviewedRuleset(ruleset,rules,model=OWNER_CONTROLLED_MODEL){
   const policy=ruleset?.rules,conditions=ruleset?.conditions?.ref_name;
-  const guard=list=>Array.isArray(list)&&list.some(r=>r.type==='pull_request'&&
-    Number.isInteger(r.parameters?.required_approving_review_count)&&r.parameters.required_approving_review_count>=1&&
-    r.parameters.dismiss_stale_reviews_on_push===true)&&list.some(r=>r.type==='non_fast_forward')&&list.some(r=>r.type==='deletion');
+  const guard=list=>protectionAccepted({protected:true},list,null,{model});
   return ruleset?.id===RULESET&&ruleset.target==='branch'&&ruleset.enforcement==='active'&&
     (!Object.hasOwn(ruleset,'bypass_actors')||(Array.isArray(ruleset.bypass_actors)&&ruleset.bypass_actors.length===0))&&
     Array.isArray(conditions?.include)&&conditions.include.some(v=>['~DEFAULT_BRANCH','refs/heads/main'].includes(v))&&
@@ -42,8 +40,8 @@ function mergedPR(pr,run){return validId(pr?.number)&&pr.state==='closed'&&Numbe
   pr.merge_commit_sha===run.head_sha&&pr.base?.ref==='main'&&pr.base?.repo?.full_name===REPOSITORY;}
 
 /** api is a trusted read-only adapter; returned evidence is diagnostic, never a reuse receipt. */
-export async function probeAuthority({api,mode='workflow-token',now=Date.now(),context={}}={}){
-  if(typeof api!=='function'||!['workflow-token','local-gh'].includes(mode)||!Number.isFinite(now))throw TypeError('invalid probe configuration');
+export async function probeAuthority({api,mode='workflow-token',now=Date.now(),context={},governanceModel=OWNER_CONTROLLED_MODEL}={}){
+  if(typeof api!=='function'||!['workflow-token','local-gh'].includes(mode)||!Number.isFinite(now)||!authorityModel(governanceModel))throw TypeError('invalid probe configuration');
   const endpoints=[],cache=new Map(),issues=[];let requests=0;
   const read=async path=>{
     if(!endpoint(path))throw Error('unapproved GitHub endpoint');
@@ -53,25 +51,31 @@ export async function probeAuthority({api,mode='workflow-token',now=Date.now(),c
     cache.set(path,pending);return pending;
   };
   const optional=async path=>{try{return await read(path);}catch{return null;}};
-  const authority=await auditAuthority(read);
+  const authority=await auditAuthority(read,{model:governanceModel});
   const branch=await optional(prefix+'branches/main');
   const rules=await optional(prefix+'rules/branches/main');
   await optional(prefix+'branches/main/protection');
   const ruleset=await optional(prefix+`rulesets/${RULESET}`);
   if(!authority.ok)issues.push(authority.reason);
   if(branch?.protected!==true)issues.push('main protection is absent or inaccessible; inspect endpoint records');
-  if(!reviewedRuleset(ruleset,rules))issues.push('required visible active-main ruleset controls and effective branch rules not established');
+  if(!reviewedRuleset(ruleset,rules,governanceModel))issues.push('required visible active-main ruleset controls and effective branch rules not established');
   const workflows=[];
   for(const workflow of WORKFLOWS){
-    const result={workflow,status:'NOT QUALIFIED',candidate:null,diagnostics:[]};
+    const result={workflow,status:'NOT QUALIFIED',candidate:null,historicalEvidenceAbsentOnly:true,diagnostics:[]};
     const list=await optional(prefix+`actions/workflows/${workflow}/runs?branch=main&status=success&per_page=30`);
-    if(!Array.isArray(list?.workflow_runs)||list.workflow_runs.length>30){result.diagnostics.push('successful main run inventory missing or exceeds bound');}
+    if(!Array.isArray(list?.workflow_runs)||list.workflow_runs.length>30){result.historicalEvidenceAbsentOnly=false;result.diagnostics.push('successful main run inventory missing or exceeds bound');}
     else for(const run of list.workflow_runs){
-      if(!eligible(run,workflow)){result.diagnostics.push({run:run?.id??null,reason:'ineligible producer branch/event/repository/workflow/outcome'});continue;}
+      if(!eligible(run,workflow)){result.historicalEvidenceAbsentOnly=false;result.diagnostics.push({run:run?.id??null,reason:'ineligible producer branch/event/repository/workflow/outcome'});continue;}
       const artifacts=await optional(prefix+`actions/runs/${run.id}/artifacts?per_page=100`);
-      if(!Array.isArray(artifacts?.artifacts)||artifacts.artifacts.length>100){result.diagnostics.push({run:run.id,reason:'artifact inventory inaccessible or exceeds bound'});continue;}
+      if(!Array.isArray(artifacts?.artifacts)||artifacts.artifacts.length>100){result.historicalEvidenceAbsentOnly=false;result.diagnostics.push({run:run.id,reason:'artifact inventory inaccessible or exceeds bound'});continue;}
       const available=artifacts.artifacts.filter(a=>artifactMetadata(a,run,now));
-      if(!available.length){result.diagnostics.push({run:run.id,reason:'no unexpired artifact with digest and exact producer binding in bounded inventory'});continue;}
+      if(!available.length){
+        if(!artifacts.artifacts.every(a=>a?.expired===true||Number.isFinite(Date.parse(a?.expires_at))&&Date.parse(a.expires_at)<=now))result.historicalEvidenceAbsentOnly=false;
+        result.diagnostics.push({run:run.id,reason:'no unexpired artifact with digest and exact producer binding in bounded inventory'});continue;
+      }
+      // Once an unexpired candidate exists, missing/invalid metadata is not the
+      // empty-history bootstrap case and cannot authorize the manual exception.
+      result.historicalEvidenceAbsentOnly=false;
       // A direct immutable-ID read tests the endpoint separately from list metadata.
       let artifact=null;
       for(const candidate of available){
@@ -85,7 +89,7 @@ export async function probeAuthority({api,mode='workflow-token',now=Date.now(),c
       const pr=prs.find(p=>mergedPR(p,run));
       if(!pr){result.diagnostics.push({run:run.id,reason:'exact producer commit is not bound to a merged PR into this repository main'});continue;}
       let reviewed;
-      try{reviewed=await producerReviewAuthority(read,pr,run,authority.requiredApprovals??1);}
+      try{reviewed=await producerAuthority(read,pr,run,authority);}
       catch{result.diagnostics.push({run:run.id,reason:'direct producer PR or review records inaccessible or invalid; inspect endpoint inventory'});continue;}
       const commit=await optional(prefix+`git/commits/${run.head_sha}`);
       if(commit?.sha!==run.head_sha||!sha.test(commit.tree?.sha??'')){result.diagnostics.push({run:run.id,reason:'exact producer commit/tree unavailable or mismatched'});continue;}
@@ -93,8 +97,10 @@ export async function probeAuthority({api,mode='workflow-token',now=Date.now(),c
       if(tree?.sha!==commit.tree.sha||tree.truncated!==false||!Array.isArray(tree.tree)){result.diagnostics.push({run:run.id,reason:'producer recursive tree unavailable, mismatched or truncated'});continue;}
       result.status='METADATA READABLE';result.candidate={run:run.id,attempt:run.run_attempt,event:run.event,
         commit:run.head_sha,tree:commit.tree.sha,mergedPR:pr.number,mergedAt:pr.merged_at,
-        producerReview:{status:reviewed.qualification.ok?'QUALIFIED':'NOT QUALIFIED',
-          reviewEndpoint:'READABLE',reviewCount:reviewed.reviewCount,qualification:reviewed.qualification,permissionReads:reviewed.permissionReads},
+        producerGovernance:{governanceModel,status:reviewed.qualification.ok?'QUALIFIED':'NOT QUALIFIED',qualification:reviewed.qualification},
+        producerReview:{status:governanceModel===OWNER_CONTROLLED_MODEL?'NOT REQUIRED BY OWNER-CONTROLLED POLICY':reviewed.qualification.ok?'QUALIFIED':'NOT QUALIFIED',
+          reviewEndpoint:governanceModel===OWNER_CONTROLLED_MODEL?'NOT RUN':'READABLE',reviewCount:reviewed.reviewCount,
+          qualification:reviewed.qualification,permissionReads:reviewed.permissionReads},
         artifact:{id:artifact.id,name:artifact.name,digest:artifact.digest,size:artifact.size_in_bytes,createdAt:artifact.created_at,expiresAt:artifact.expires_at}};
       break;
     }
@@ -104,19 +110,29 @@ export async function probeAuthority({api,mode='workflow-token',now=Date.now(),c
   const workflowContext=mode==='workflow-token'&&context.actions===true&&context.repository===REPOSITORY&&validId(context.runId);
   if(mode==='workflow-token'&&!workflowContext)issues.push('actual Actions workflow-token execution context not established');
   const ok=issues.length===0;
-  return {kind:'qsol.vanillajs.ci-authority-probe.v1',repository:REPOSITORY,status:'EXECUTED',mode,
+  const manualExecutionAuthorized=workflowContext&&context.event==='workflow_dispatch'&&context.ref==='refs/heads/main'&&context.fullRun===true&&
+    authority.ok&&branch?.protected===true&&reviewedRuleset(ruleset,rules,governanceModel)&&
+    workflows.every(workflow=>workflow.candidate!==null||workflow.historicalEvidenceAbsentOnly)&&
+    !endpoints.some(item=>item.status==='INACCESSIBLE'&&item.path!==prefix+'branches/main/protection');
+  const executionGateSatisfied=workflowContext&&(ok||manualExecutionAuthorized);
+  return {kind:'qsol.vanillajs.ci-authority-probe.v1',repository:REPOSITORY,status:'EXECUTED',mode,governanceModel,
     observedAt:new Date(now).toISOString(),ok,workflowTokenQualified:ok&&workflowContext,
+    manualExecutionAuthorized,executionGateSatisfied,
+    executionGateReason:manualExecutionAuthorized&&!ok?'Explicit main full-run authorizes fresh execution despite absent/expired historical evidence; metadata qualification remains incomplete.':
+      executionGateSatisfied?'Required metadata access qualified.':'Required metadata access or explicit safe main full-run authorization is outstanding.',
     bounds:{runsPerWorkflow:30,artifactsPerRun:100,endpointRequests:128},
     browser:{status:'NOT RUN',cycles:0},receiptAdmission:false,
     limitations:['Metadata access is not artifact-byte verification, receipt admission or independent approval.',
       'Current policy observation does not establish protection at historical execution time.',
       'Ruleset bypass actors may be withheld by GitHub; omitted fields are NOT_EXPOSED, never an empty bypass policy.',
-      'Readable review records, including an empty list, establish endpoint access only. Receipt admission separately requires qualified producer approval.',
+      'Owner-controlled provenance does not claim independent human review. The optional independent-review model requires separately qualified producer approval.',
+      'An explicit main full-run may authorize fresh execution when history is absent or expired; it does not qualify unavailable artifact metadata or admit old receipts.',
       'Local gh authentication cannot establish Actions workflow-token permissions.'],
-    authority:{ok:authority.ok,reason:authority.reason,policyDigest:authority.policyDigest??null,ruleset:RULESET,
+    authority:{ok:authority.ok,reason:authority.reason,governanceModel,requiredApprovals:authority.requiredApprovals??null,
+      configuredApprovalCount:authority.configuredApprovalCount??null,policyDigest:authority.policyDigest??null,ruleset:RULESET,
       snapshot:authority.snapshot??null,trustLimitations:authority.trustLimitations??[],
       bypassActors:ruleset&&Object.hasOwn(ruleset,'bypass_actors')?'EXPOSED':'NOT_EXPOSED',
-      requiredVisiblePolicyObserved:reviewedRuleset(ruleset,rules)},endpoints,workflows,issues};
+      requiredVisiblePolicyObserved:reviewedRuleset(ruleset,rules,governanceModel)},endpoints,workflows,issues};
 }
 export function ghReadOnly(path){
   if(!endpoint(path))throw Error('unapproved GitHub endpoint');
@@ -130,9 +146,11 @@ async function main(){
   if(!['workflow-token','local-gh'].includes(mode))throw Error('invalid authentication mode');
   const token=process.env.GITHUB_TOKEN;
   const api=mode==='local-gh'?ghReadOnly:path=>{if(!token)throw Error('workflow token unavailable');return githubJSON(path,token);};
-  const result=await probeAuthority({api,mode,context:{actions:process.env.GITHUB_ACTIONS==='true',repository:process.env.GITHUB_REPOSITORY,runId:Number(process.env.GITHUB_RUN_ID)}});
+  const result=await probeAuthority({api,mode,governanceModel:process.env.CI_AUTHORITY_MODEL??OWNER_CONTROLLED_MODEL,
+    context:{actions:process.env.GITHUB_ACTIONS==='true',repository:process.env.GITHUB_REPOSITORY,runId:Number(process.env.GITHUB_RUN_ID),
+    event:process.env.GITHUB_EVENT_NAME,ref:process.env.GITHUB_REF,fullRun:process.env.CI_AUTHORITY_FULL_RUN==='true'}});
   const path=resolve(out);await mkdir(dirname(path),{recursive:true});await writeFile(path,JSON.stringify(result,null,2)+'\n');
-  console.log(`Authority probe EXECUTED; qualified=${result.ok}; workflow token qualified=${result.workflowTokenQualified}; browser NOT RUN (0 cycles); report ${path}`);
-  if(!result.ok)process.exitCode=1;
+  console.log(`Authority probe EXECUTED; metadata qualified=${result.ok}; workflow token qualified=${result.workflowTokenQualified}; manual execution authorized=${result.manualExecutionAuthorized}; execution gate satisfied=${result.executionGateSatisfied}; browser NOT RUN (0 cycles); report ${path}`);
+  if(mode==='local-gh'?!result.ok:!result.executionGateSatisfied)process.exitCode=1;
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href)main().catch(()=>{console.error('Authority probe failed before report completion; no browser executed');process.exitCode=1;});

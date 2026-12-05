@@ -10,12 +10,19 @@ The native engine is unchanged. CI authority and reuse remain development tools.
 The runtime package does not import the diagnostic, credentials or test tools.
 
 `scripts/ci-authority-probe.mjs` performs bounded read-only qualification before
-Flight and Endurance can reach any browser work. It reads effective main rules,
+Flight and Endurance can reach any browser work. Independent unit, package and
+archival checks run even if that lookup fails; a later explicit gate prevents
+browser provisioning after unsuccessful authority/execution qualification.
+The probe reads effective main rules,
 their source policies, successful main runs, direct immutable artifact metadata,
 digests, producer-associated merged PRs, and exact commit/tree objects. It records
 unreadable endpoints separately from absent protection. Classic protection may
 be unavailable while active ruleset protection remains readable. An unsuccessful
-required read fails the job and preserves its diagnostic JSON.
+required read preserves its diagnostic JSON. Historical metadata qualification
+and authorization for an explicit full run on main are separate outcomes: an
+expired or missing artifact does not disable the manual override. The override
+still requires an actual workflow-token context and the required visible main
+policy. It never converts missing historical evidence into a qualified receipt.
 
 `probeAuthority({api, mode, now, context})` accepts a trusted read-only API adapter,
 an explicit credential domain and finite observation time. It caps calls at 128,
@@ -37,14 +44,14 @@ individual admission/closure contracts is outstanding work.
 
 Flight's source-bound immutable receipt also requires an exact merged-PR producer.
 All exposed source policy fields and their visibility domain are bound into the
-schema-3 authority digest. Withheld bypass metadata is NOT_EXPOSED, never an
-empty list. Observed bypass actors reject. Actual reuse separately requires
-independent human APPROVED reviews of the exact merged PR head, the applicable
-review count, and identity-matched currently observed write/admin permissions.
-Current permissions do not prove permissions at historical merge time. See the
-[authority contract](CI_INVARIANT_002_AUTHORITY.md). Endurance uses the separately versioned
-`qsol.vanillajs.lab-endurance-execution.v2` for current policy-bound receipts.
-Its old v1 records are archival and cannot automatically qualify as v2.
+schema-4 authority digest, including the selected governance model. Withheld
+bypass metadata is NOT_EXPOSED, never an empty list. Observed bypass actors reject.
+The owner-controlled policy requires exact merged-PR provenance without external
+human approval. The optional independent-review policy additionally requires
+qualified exact-head reviews and current eligible reviewer permissions. See the
+[authority contract](CI_INVARIANT_002_AUTHORITY.md). Flight execution v4 and
+Endurance execution v3 carry their governance identity. Older records remain
+unchanged and cannot automatically acquire the new authority.
 
 ## Dependency review
 
@@ -68,7 +75,9 @@ list cannot establish this independence. No per-group savings are claimed.
 
 ## HISTORICAL-EVIDENCE-ADMISSION-001
 
-This separately named proposed admission policy is currently **NOT ADMITTED**.
+The earlier independent-review proposal was **NOT ADMITTED**. The owner has since
+authorized a separately versioned owner-controlled historical admission policy;
+each concrete artifact still requires exact input/provenance qualification.
 All eight original artifacts of run `45392966405` are preserved unchanged in
 `evidence/CI-INVARIANT-002/`, including four execution ZIPs and four report/screenshot
 ZIPs. GitHub metadata and SHA-256 digests accompany them. The execution producer
@@ -83,13 +92,14 @@ cycles and admission `NOT RUN`. The reports retain Node 22.23.5 / Chromium
 156.0.8078.4 / software SwiftShader attribution and original failed/raw evidence
 where present. Their historical timing is not a current performance result.
 
-Admission still needs an explicit independent reviewed decision binding these
+Owner-controlled admission needs an explicit owner decision binding these
 exact archive digests, producer/workflow identity, complete original reports,
 input/environment identity and trust limitations. Execution predates current
 protection; no statement that it ran under today's approval policy is permitted.
 Current policy approval does not establish historical review retroactively.
 The live PR #158 reviews endpoint returned an empty list on 2026-12-05; the
-merged association alone cannot meet the independent producer-approval gate.
+merged association alone cannot meet the optional independent producer-approval
+gate. The owner-controlled policy does not impose that human-review prerequisite.
 Changed harness/source/runtime identities also need a justified equivalence
 contract before any historical observation could satisfy current obligations.
 
@@ -109,7 +119,8 @@ claims, lifecycle counts or procedural seed counts for PR3–PR6 exist yet.
 
 Required order remains CI-INVARIANT-002, BUN-002, INTEROP-001, ASSET-001,
 ANIM-001/MATERIAL-002, PROC-001. Only the first has implementation changes here.
-Owner review and one independent approval remain required. No merges, tags,
+Owner acceptance remains required. Independent human approval is an optional
+stronger authority policy, not a universal reuse prerequisite. No merges, tags,
 releases, rule changes or personal GPU runner execution are authorized by this
 candidate. Resolve the remaining CI admission/dependency scope before claiming
 the milestone accepted or presenting later milestones as complete.

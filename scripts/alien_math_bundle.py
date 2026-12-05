@@ -24,7 +24,11 @@ FORMAL = 'formal/alien-math-006/manifest.json'
 SCHEMA = 'qsol.alien-math-final.capsule.v1'
 LIVE_TOOLING = 'scripts/alien-math-live-tooling.json'
 FROZEN_MANIFEST_SHA256 = '740f59c0c2b2a2e56ac4e0e514577a8dbfb48c556b9474a9dd6727302f8d081f'
-LIVE_TOOLING_PATHS = frozenset(('.github/workflows/flight-lab.yml', 'scripts/verify_alien_math_006.py'))
+LIVE_TOOLING_SCOPES = {
+    'qsol.alien-math-006.live-tooling.v1': frozenset(('.github/workflows/flight-lab.yml', 'scripts/verify_alien_math_006.py')),
+    'qsol.alien-math-006.live-tooling.v2': frozenset(('.github/workflows/flight-lab.yml', 'scripts/verify_alien_math_006.py', 'AGENTS.md')),
+}
+LIVE_TOOLING_PATHS = LIVE_TOOLING_SCOPES['qsol.alien-math-006.live-tooling.v2']
 # This helper was introduced after the original capsule. Include its exact path
 # when present in the selected Git revision; never discover arbitrary tooling.
 OPTIONAL_EXTRA = ('scripts/browser-producer-review.mjs',)
@@ -225,10 +229,11 @@ def live_tooling_pins(members, formal):
     need(isinstance(policy, dict) and set(policy) == {
         'schema', 'status', 'independentApproval', 'frozenManifestSHA256', 'files'
     }, 'live tooling policy fields mismatch')
-    need(policy['schema'] == 'qsol.alien-math-006.live-tooling.v1'
+    scope = LIVE_TOOLING_SCOPES.get(policy['schema']) if isinstance(policy['schema'], str) else None
+    need(scope is not None
          and policy['status'] == 'REVIEW_CANDIDATE' and policy['independentApproval'] is False
          and policy['frozenManifestSHA256'] == FROZEN_MANIFEST_SHA256
-         and isinstance(policy['files'], dict) and set(policy['files']) == LIVE_TOOLING_PATHS,
+         and isinstance(policy['files'], dict) and set(policy['files']) == scope,
          'live tooling policy boundary mismatch')
     admitted = {}
     for path, entry in policy['files'].items():

@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {probeAuthority,reviewedRuleset,REPOSITORY,RULESET,WORKFLOWS,ghReadOnly} from '../scripts/ci-authority-probe.mjs';
+import {OWNER_CONTROLLED_MODEL,INDEPENDENT_REVIEW_MODEL} from '../scripts/browser-receipt-authority.mjs';
 const base=`repos/${REPOSITORY}/`,commit='a'.repeat(40),tree='b'.repeat(40),digest='sha256:'+'c'.repeat(64),now=Date.parse('2026-12-05T00:00:00Z');
 function fixture(){
   const controls=[{type:'pull_request',parameters:{required_approving_review_count:1,dismiss_stale_reviews_on_push:true}},{type:'non_fast_forward'},{type:'deletion'}].map(r=>({...r,ruleset_id:RULESET}));
@@ -21,7 +22,7 @@ function fixture(){
   });
   const calls=[];
   const api=async path=>{calls.push(path);assert.ok(!path.endsWith('/zip'),'probe must never download an artifact');if(!map.has(path))throw Error('GitHub 404 '+path);const v=map.get(path);if(v instanceof Error)throw v;return structuredClone(v);};
-  const run=options=>probeAuthority({api,now,context:{actions:true,repository:REPOSITORY,runId:99},...options});
+  const run=options=>probeAuthority({api,now,governanceModel:INDEPENDENT_REVIEW_MODEL,context:{actions:true,repository:REPOSITORY,runId:99},...options});
   return {map,calls,run};
 }
 test('authority metadata probe reads both workflows with zero browser cycles and no receipt admission',async()=>{
@@ -41,9 +42,35 @@ for(const [name,change] of [
 test('actual read-only bypass omission qualifies visible controls without claiming complete policy access',async()=>{
   const f=fixture();delete f.map.get(base+`rulesets/${RULESET}`).bypass_actors;
   const r=await f.run();assert.equal(r.ok,true);assert.equal(r.authority.requiredVisiblePolicyObserved,true);
-  assert.equal(r.authority.bypassActors,'NOT_EXPOSED');assert.equal(r.authority.snapshot.schema,3);
+  assert.equal(r.authority.bypassActors,'NOT_EXPOSED');assert.equal(r.authority.snapshot.schema,4);
   assert.ok(r.authority.trustLimitations.some(reason=>reason.includes('no empty-bypass claim')));
   assert.ok(r.workflows.every(w=>w.candidate.producerReview.status==='NOT QUALIFIED'));
+});
+test('owner-controlled probe admits zero-approval protected PR policy without calling review or permission endpoints',async()=>{
+  const f=fixture();
+  for(const rules of [f.map.get(base+'rules/branches/main'),f.map.get(base+`rulesets/${RULESET}`).rules]){
+    rules[0].parameters.required_approving_review_count=0;rules[0].parameters.dismiss_stale_reviews_on_push=false;
+  }
+  f.map.set(base+'pulls/158/reviews?per_page=100',new Error('GitHub 403 optional review access'));
+  const r=await f.run({governanceModel:OWNER_CONTROLLED_MODEL});assert.equal(r.ok,true);assert.equal(r.workflowTokenQualified,true);
+  assert.equal(r.authority.governanceModel,OWNER_CONTROLLED_MODEL);assert.equal(r.authority.requiredApprovals,0);
+  assert.equal(r.authority.configuredApprovalCount,0);assert.equal(r.authority.snapshot.schema,4);
+  assert.ok(r.workflows.every(w=>w.candidate.producerGovernance.status==='QUALIFIED'&&w.candidate.producerGovernance.qualification.humanReview===false));
+  assert.ok(r.workflows.every(w=>w.candidate.producerReview.reviewEndpoint==='NOT RUN'));
+  assert.ok(!f.calls.some(path=>path.includes('/reviews?')||path.includes('/collaborators/')));
+  const stronger=await f.run();assert.equal(stronger.ok,false,'independent review remains an explicitly stronger policy');
+});
+test('owner-controlled probe records stronger live approval setting without falsely claiming it removed a merge requirement',async()=>{
+  const f=fixture(),r=await f.run({governanceModel:OWNER_CONTROLLED_MODEL});
+  assert.equal(r.ok,true);assert.equal(r.authority.requiredApprovals,0);assert.equal(r.authority.configuredApprovalCount,1);
+  assert.ok(r.authority.trustLimitations.some(reason=>reason.includes('only the owner can change')));
+});
+test('owner-controlled provenance still rejects missing merged PR and source identity',async()=>{
+  for(const change of [f=>f.map.get(base+'pulls/158').merged=false,
+    f=>f.map.get(base+'pulls/158').merge_commit_sha='f'.repeat(40),
+    f=>f.map.get(base+`git/commits/${commit}`).sha='f'.repeat(40)]){
+    const f=fixture();change(f);assert.equal((await f.run({governanceModel:OWNER_CONTROLLED_MODEL})).ok,false);
+  }
 });
 test('review endpoint denial is an access failure, while readable empty reviews are not admission',async()=>{
   const f=fixture();f.map.set(base+'pulls/158/reviews?per_page=100',new Error('GitHub 403 denied SECRET_VALUE'));
@@ -53,6 +80,65 @@ test('review endpoint denial is an access failure, while readable empty reviews 
 test('effective rules must independently contain the required controls',async()=>{const f=fixture();f.map.set(base+'rules/branches/main',[{type:'pull_request',parameters:{required_approving_review_count:1}}]);assert.equal((await f.run()).ok,false);});
 test('inaccessible rules endpoint is recorded as inaccessible rather than no protection',async()=>{const f=fixture();f.map.set(base+'rules/branches/main',new Error('GitHub 403 denied SECRET_VALUE'));const r=await f.run();assert.equal(r.ok,false);const e=r.endpoints.find(e=>e.path.endsWith('/rules/branches/main'));assert.equal(e.httpStatus,403);assert.equal(e.status,'INACCESSIBLE');assert.ok(!JSON.stringify(r).includes('SECRET_VALUE'));});
 test('missing workflow evidence fails qualification',async()=>{const f=fixture();f.map.set(base+'actions/workflows/flight-lab.yml/runs?branch=main&status=success&per_page=30',{workflow_runs:[]});assert.equal((await f.run()).ok,false);});
+const manualContext={actions:true,repository:REPOSITORY,runId:99,event:'workflow_dispatch',ref:'refs/heads/main',fullRun:true};
+function absentHistory(f,kind){
+  for(const [i,workflow] of WORKFLOWS.entries()){
+    if(kind==='runs')f.map.set(base+`actions/workflows/${workflow}/runs?branch=main&status=success&per_page=30`,{workflow_runs:[]});
+    else if(kind==='artifacts')f.map.set(base+`actions/runs/${10+i}/artifacts?per_page=100`,{artifacts:[]});
+    else f.map.get(base+`actions/runs/${10+i}/artifacts?per_page=100`).artifacts.forEach(a=>{
+      if(kind==='expired')a.expired=true;else a.expires_at='2026-12-04T00:00:00Z';
+    });
+  }
+}
+test('explicit main full-run breaks empty or expired history bootstrap without qualifying metadata',async()=>{
+  for(const kind of ['runs','artifacts','expired','past-expiry']){
+    const f=fixture();absentHistory(f,kind);const r=await f.run({context:manualContext});
+    assert.equal(r.ok,false,kind);assert.equal(r.workflowTokenQualified,false,kind);
+    assert.equal(r.manualExecutionAuthorized,true,kind);assert.equal(r.executionGateSatisfied,true,kind);
+    assert.equal(r.receiptAdmission,false);assert.deepEqual(r.browser,{status:'NOT RUN',cycles:0});
+    assert.ok(r.workflows.every(w=>w.candidate===null&&w.historicalEvidenceAbsentOnly));
+    assert.match(r.executionGateReason,/metadata qualification remains incomplete/);
+  }
+});
+test('manual full-run can recover one missing workflow while preserving the other metadata observation',async()=>{
+  const f=fixture();f.map.set(base+'actions/runs/10/artifacts?per_page=100',{artifacts:[]});
+  const r=await f.run({context:manualContext});assert.equal(r.ok,false);assert.equal(r.workflowTokenQualified,false);
+  assert.equal(r.executionGateSatisfied,true);assert.equal(r.workflows[0].candidate,null);assert.ok(r.workflows[1].candidate);
+});
+test('empty history cannot authorize PR, push, other branch, local credentials or implicit full-run',async()=>{
+  for(const patch of [{event:'pull_request'},{event:'push'},{ref:'refs/heads/topic'},{fullRun:false},{fullRun:undefined},
+    {fullRun:'true'},{actions:false},{repository:'fork/repo'},{runId:0}]){
+    const f=fixture();absentHistory(f,'artifacts');const r=await f.run({context:{...manualContext,...patch}});
+    assert.equal(r.ok,false);assert.equal(r.manualExecutionAuthorized,false,JSON.stringify(patch));assert.equal(r.executionGateSatisfied,false);
+  }
+  const f=fixture();absentHistory(f,'artifacts');const r=await f.run({mode:'local-gh',context:manualContext});
+  assert.equal(r.manualExecutionAuthorized,false);assert.equal(r.executionGateSatisfied,false);
+});
+test('manual authorization cannot hide inaccessible or malformed mandatory metadata and policy',async()=>{
+  for(const change of [
+    f=>f.map.set(base+'actions/runs/10/artifacts?per_page=100',new Error('GitHub 403 denied SECRET')),
+    f=>f.map.set(base+'actions/workflows/flight-lab.yml/runs?branch=main&status=success&per_page=30',new Error('GitHub 403 denied SECRET')),
+    f=>f.map.set(base+'actions/runs/10/artifacts?per_page=100',{artifacts:null}),
+    f=>f.map.set(base+'rules/branches/main',new Error('GitHub 403 denied SECRET')),
+    f=>f.map.get(base+`rulesets/${RULESET}`).enforcement='disabled',
+    f=>f.map.get(base+`rulesets/${RULESET}`).bypass_actors.push({actor_id:1})
+  ]){
+    const f=fixture();absentHistory(f,'artifacts');change(f);const r=await f.run({context:manualContext});
+    assert.equal(r.ok,false);assert.equal(r.manualExecutionAuthorized,false,String(change));assert.equal(r.executionGateSatisfied,false);
+    assert.ok(!JSON.stringify(r).includes('SECRET'));
+  }
+});
+test('manual bootstrap applies only to absent history, never unexpired forged or unreadable candidates',async()=>{
+  for(const change of [
+    f=>f.map.get(base+'actions/runs/10/artifacts?per_page=100').artifacts[0].digest='forged',
+    f=>f.map.get(base+'actions/artifacts/100').digest='sha256:'+'d'.repeat(64),
+    f=>f.map.set(base+'pulls/158/reviews?per_page=100',new Error('GitHub 403 denied')),
+    f=>f.map.get(base+`git/trees/${tree}?recursive=1`).truncated=true
+  ]){
+    const f=fixture();change(f);const r=await f.run({context:manualContext});
+    assert.equal(r.ok,false);assert.equal(r.manualExecutionAuthorized,false,String(change));assert.equal(r.executionGateSatisfied,false);
+  }
+});
 for(const [name,change] of [
   ['expired',a=>a.expired=true],['past expiry',a=>a.expires_at='2026-01-01T00:00:00Z'],['missing digest',a=>delete a.digest],
   ['forged digest format',a=>a.digest='sha256:fake'],['wrong producer',a=>a.workflow_run.head_sha='d'.repeat(40)],['wrong branch',a=>a.workflow_run.head_branch='feature']

@@ -15,11 +15,51 @@
   Document frame conventions and approximation limits explicitly.
 - Preserve fixed-step simulation, bounded catch-up and input cancellation on
   pause/focus changes. Gameplay tests must include relevant failure paths.
-- Run `node --test tests/*.test.js`, `node scripts/check.js`, and
-  `node scripts/build.js` for implementation changes.
-- Incremental Chromium CI may reuse only source-bound PASS witnesses produced on reviewed main; unknown/shared source changes must fail closed to the real browser. Always rerun Node tests, package verification and archived evidence checks. Maintain manual full-browser override. Browser changes also require
-  the packaged Chromium check in CI. Record actual execution separately from
-  inferred behaviour and unavailable device coverage.
+- Owner tooling policy from 3 December 2026: use explicitly pinned, qualified
+  Bun for JavaScript regression and compatible development tooling. Keep native
+  browser ES modules, Python standard library, uv/uvx and Git. Do not introduce
+  mandatory npm execution, bundlers, containers or cloud services; do not remove
+  Node or modify global system configuration.
+- BUN-002 migration is incomplete; see docs/THIRD-DIMENSION-BUN-AUDIT.md.
+  The current compatibility-suite command is
+  `bun test --timeout 120000 ./tests/*.test.js`; explicit `./` paths exclude
+  incidental frozen-archive test discovery. Preserve every original named test
+  and negative assertion, report failures, and do not claim native `bun:test`
+  migration or Node independence before qualification. Never substitute Bun's
+  `--check` for Node's syntax-only check: Bun can execute the checked source.
+- Implementation changes still require the complete applicable regression
+  inventory, source checks, package build, offline verification and archived
+  evidence integrity checks. Until their Bun replacements are qualified,
+  retained `node scripts/check.js`, `node scripts/build.js` and
+  `node scripts/verify-offline.js` remain explicit migration obligations, not
+  permission to omit these checks. Preserve historical Node/V8 attribution.
+- Incremental Chromium reuse requires source/environment-bound executed PASS
+  evidence authenticated from protected main under an explicit named, versioned
+  authority policy. The owner-authorized OWNER-CONTROLLED policy
+  (`qsol.vanillajs.authority.owner-controlled-main.v1`) requires pull requests,
+  no force pushes, no branch deletion and zero external approvals; owner admission
+  and promotion remain explicit. Retain the stronger independently reviewed
+  policy (`qsol.vanillajs.authority.independent-review-main.v1`) as an option,
+  requiring its configured human approvals when selected. Keep actual GitHub
+  approval requirements distinct from the selected model: this authorization
+  does not alter existing rulesets or permit bypassing them.
+  Current protection cannot retroactively qualify old executions:
+  historical evidence needs a separate explicit owner admission bound to its
+  original inputs, producer, artifacts and trust limits. Unknown closures,
+  missing receipts or failed authority checks
+  remain unresolved NOT RUN obligations and must fail the acceptance gate;
+  they are never executed PASS or successful skipped verification.
+- Do not automatically rerun historical browser workloads on a cache miss or
+  because a module was added. Frozen archives ordinarily receive integrity and
+  provenance checks. Changed active workloads and new functionality still need
+  appropriate targeted actual browser verification through an explicit qualified
+  execution scope, including packaged/project-relative and offline checks where
+  applicable. Missing scope or evidence is outstanding work, not an exemption.
+- Retain the explicit manual full-browser override on main. Obtain owner
+  authorization for necessary expensive historical reruns; do not launch them
+  merely to manufacture a fresh receipt. Record EXECUTED, REUSED, ARCHIVAL,
+  NOT RUN and FAILED distinctly, with actual cycles and execution domains.
+  Never trigger PR code on the owner's personal self-hosted GPU runner.
 - Keep public packaging allowlisted. Never include tooling dependencies, secrets,
   browser profiles or temporary preview configuration in the deployed artifact.
 - Future features in ROADMAP.md are not implemented APIs. Mark API maturity

@@ -85,6 +85,53 @@ class LiveToolingTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             v.verify_workflow_budget_revision(original, sharded + b'\n')
 
+    def test_agents_policy_requires_v2_and_cannot_change_the_historical_baseline(self):
+        root = self.fixture()
+        manifest = v.load_manifest()
+        # Use the complete source inventory so rejection comes from the actual
+        # AGENTS source pin rather than a missing unrelated fixture file.
+        for name in v.FILES:
+            target = root / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((ROOT / name).read_bytes())
+        policy = json.loads((root / v.LIVE_TOOLING).read_bytes())
+        self.assertEqual(policy['schema'], 'qsol.alien-math-006.live-tooling.v2')
+        self.assertTrue(v.verify_pins(root, manifest))
+        historical = v.run(['git', 'show', v.BASE + ':AGENTS.md'])
+        self.assertEqual(v.sha(historical), manifest['files']['AGENTS.md'])
+        self.assertNotEqual(historical, (ROOT / 'AGENTS.md').read_bytes())
+        bad = copy.deepcopy(manifest)
+        bad['files']['AGENTS.md'] = v.sha((ROOT / 'AGENTS.md').read_bytes())
+        with self.assertRaisesRegex(ValueError, 'historical baseline drift: AGENTS.md'):
+            v.verify_baseline(ROOT, bad)
+        policy['schema'] = 'qsol.alien-math-006.live-tooling.v1'
+        (root / v.LIVE_TOOLING).write_text(json.dumps(policy))
+        with self.assertRaisesRegex(ValueError, 'boundary mismatch'):
+            v.live_tooling(root)
+        policy['files'].pop('AGENTS.md')
+        (root / v.LIVE_TOOLING).write_text(json.dumps(policy))
+        self.assertEqual(set(v.live_tooling(root)), v.LIVE_TOOLING_SCOPES[policy['schema']])
+        with self.assertRaisesRegex(ValueError, 'source digest mismatch: AGENTS.md'):
+            v.verify_pins(root, manifest)
+        (root / 'AGENTS.md').write_bytes(historical)
+        self.assertTrue(v.verify_pins(root, manifest), 'v1 preserves its original historical AGENTS boundary')
+
+    def test_versioned_scopes_reject_missing_agents_unknown_versions_and_extra_paths(self):
+        good = json.loads((ROOT / v.LIVE_TOOLING).read_bytes())
+        for mutate in [
+            lambda p: p.update(schema='qsol.alien-math-006.live-tooling.v3'),
+            lambda p: p.update(schema=[]),
+            lambda p: p['files'].pop('AGENTS.md'),
+            lambda p: p['files'].update({'README.md': p['files']['AGENTS.md']}),
+            lambda p: p['files'].update({'formal/alien-math-006/AlienMath006.lean': p['files']['AGENTS.md']}),
+        ]:
+            root = self.fixture()
+            policy = copy.deepcopy(good)
+            mutate(policy)
+            (root / v.LIVE_TOOLING).write_text(json.dumps(policy))
+            with self.assertRaisesRegex(ValueError, 'boundary mismatch'):
+                v.live_tooling(root)
+
 
 if __name__ == '__main__':
     unittest.main()
