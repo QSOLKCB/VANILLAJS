@@ -1,31 +1,36 @@
 // SPDX-License-Identifier: Apache-2.0
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtemp,mkdir,readFile,writeFile,rm} from 'node:fs/promises';
+import {mkdtemp,mkdir,readFile,writeFile,rm,symlink} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join,dirname} from 'node:path';
 import {hash,identity,jsDependencies,resolveLocal} from '../scripts/browser-dependencies.mjs';
 import {endurancePlan} from '../scripts/lab-endurance-plan.mjs';
+import {ENDURANCE_DOMAIN,EXECUTION_PINS} from '../scripts/lab-endurance-identity.mjs';
+import {OWNER_CONTROLLED_MODEL} from '../scripts/browser-receipt-authority.mjs';
 import {HARNESS,KIND,ARCHIVAL_KIND,REPOSITORY,WORKFLOW,artifactName,executionInputs,reportComplete,
-  eligibleRun,mergedPRForRun,validateExecution,findExecution} from '../scripts/lab-endurance-cache.mjs';
+  eligibleRun,mergedPRForRun,validateExecution,findExecution,executionFingerprint} from '../scripts/lab-endurance-cache.mjs';
 
 function fixture(){
   const rules=[{type:'pull_request',parameters:{required_approving_review_count:1,dismiss_stale_reviews_on_push:true}},
     {type:'non_fast_forward'},{type:'deletion'}].map(rule=>({...rule,ruleset_id:28804290})),classic={};
   const rulesets=[{id:28804290,target:'branch',enforcement:'active',bypass_actors:[],rules:structuredClone(rules),conditions:{ref_name:{include:['~DEFAULT_BRANCH'],exclude:[]}}}];
-  const authority={ok:true,requiredApprovals:1,policyDigest:identity({schema:3,rules,classic,rulesets,visibility:[{ruleset:28804290,bypassActors:'OBSERVED_EMPTY'}]})};
+  const authority={ok:true,governanceModel:OWNER_CONTROLLED_MODEL,requiredApprovals:0,policyDigest:identity({schema:4,governanceModel:OWNER_CONTROLLED_MODEL,rules,classic,rulesets,visibility:[{ruleset:28804290,bypassActors:'OBSERVED_EMPTY'}]})};
   const run={id:42,run_attempt:2,repository:{full_name:REPOSITORY},head_branch:'main',
     head_sha:'a'.repeat(40),path:WORKFLOW,event:'push',status:'completed',conclusion:'success'};
-  const inputs={schema:1,plan:endurancePlan(['--group=racing']),packageManifestSHA256:'b'.repeat(64),
+  const inputs={schema:2,domain:ENDURANCE_DOMAIN,plan:endurancePlan(['--group=racing']),packageManifestSHA256:'b'.repeat(64),
     environment:{chromium:'156',node:'v22',imageVersion:'test'},
-    harness:HARNESS.map(path=>({path,sha256:hash(path),gitBlob:'c'.repeat(40)}))};
+    harness:Object.keys(EXECUTION_PINS).map(path=>({path,sha256:hash(path),gitBlob:'c'.repeat(40)})),
+    runtime:[{path:'demos/racing-lab/index.html',sha256:hash('page')}],
+    sourceBindings:[{path:'demos/racing-lab/index.html',sha256:hash('page'),gitBlob:'b'.repeat(40)}],
+    buildBindings:[{path:'scripts/build.js',sha256:hash('builder'),gitBlob:'e'.repeat(40)}],requirements:[]};
   const report={kind:'qsol.vanillajs.lab-endurance.v1',status:'PASS',group:'racing',seed:7337,
     requiredCyclesPerLab:1000,sourceSHA:run.head_sha,packageManifestSHA256:inputs.packageManifestSHA256,
     chromium:'156',labs:inputs.plan.labs.map(lab=>({lab,status:'PASS',required:1000,completed:1000,
       digestSHA256:hash(lab),pixelProbes:[{at:1,width:800,height:600},{at:1000,width:800,height:600}]}))};
-  const receipt={kind:KIND,executed:true,authorityDigest:authority.policyDigest,repository:REPOSITORY,workflow:WORKFLOW,ref:'refs/heads/main',
-    event:'push',run:'42',attempt:'2',sha:run.head_sha,fingerprint:identity(inputs),inputs,report};
-  const tree={sha:'d'.repeat(40),truncated:false,tree:inputs.harness.map(f=>({path:f.path,sha:f.gitBlob,mode:'100644',type:'blob'}))};
+  const receipt={kind:KIND,executed:true,governanceModel:OWNER_CONTROLLED_MODEL,authorityDigest:authority.policyDigest,repository:REPOSITORY,workflow:WORKFLOW,ref:'refs/heads/main',
+    event:'push',run:'42',attempt:'2',sha:run.head_sha,fingerprint:executionFingerprint(inputs),inputs,report};
+  const tree={sha:'d'.repeat(40),truncated:false,tree:[...inputs.harness,...inputs.sourceBindings,...inputs.buildBindings].map(f=>({path:f.path,sha:f.gitBlob,mode:'100644',type:'blob'}))};
   const pr={number:158,state:'closed',merged:true,user:{id:1,login:'author',type:'User'},head:{sha:'e'.repeat(40)},merged_at:'2026-11-24T12:00:00Z',merge_commit_sha:run.head_sha,
     base:{ref:'main',repo:{full_name:REPOSITORY}}};
   const reviewer={id:2,login:'reviewer',type:'User'},reviews=[{id:3,user:reviewer,state:'APPROVED',
@@ -50,7 +55,7 @@ function fixture(){
     throw Error('unexpected endpoint '+path);
   };
   return {run,inputs,report,receipt,tree,pr,reviews,artifact,calls,api,authority,rules,classic,rulesets,download:async()=>Buffer.from('archive'),
-    unpack:()=>receipt,token:'test-token'};
+    unpack:()=>receipt,token:'test-token',allowHistorical:false};
 }
 
 test('endurance reuses an immutable complete main execution tied to a merged PR',async()=>{
@@ -60,12 +65,12 @@ test('endurance reuses an immutable complete main execution tied to a merged PR'
   assert.ok(f.calls.some(p=>p.includes('/pulls?')));
   assert.ok(f.calls.some(p=>p.includes('/git/trees/')));
 });
-test('merged endurance producer without exact independently approved PR head stays unqualified',async()=>{
-  for(const mutate of [f=>f.reviews.length=0,f=>f.reviews[0].commit_id='f'.repeat(40),
-    f=>f.reviews[0].user=f.pr.user,f=>f.reviews[0].state='CHANGES_REQUESTED']){
-    const f=fixture();mutate(f);const r=await findExecution(f);
-    assert.equal(r.receipt,undefined);assert.match(r.diagnostics.join(' '),/approval/);
-  }
+test('owner-controlled producer does not require external human approval',async()=>{
+  const f=fixture();f.reviews.length=0;
+  const decision=await findExecution(f);
+  assert.equal(decision.receipt,f.receipt);assert.equal(decision.producerAuthority.humanReview,false);
+  assert.equal(decision.producerAuthority.requiredApprovals,0);
+  assert.ok(!f.calls.some(path=>path.includes('/reviews?')||path.includes('/permission')));
 });
 
 test('partial progress, missing labs/probes and forged execution metadata cannot qualify',()=>{
@@ -89,7 +94,7 @@ test('partial progress, missing labs/probes and forged execution metadata cannot
 
 test('any source, environment, lab inventory, seed or cycle-count difference invalidates reuse',()=>{
   const changes=[
-    i=>i.packageManifestSHA256='f'.repeat(64),i=>i.harness[0].sha256='f'.repeat(64),
+    i=>i.runtime[0].sha256='f'.repeat(64),i=>i.harness[0].sha256='f'.repeat(64),
     i=>i.environment.chromium='157',i=>i.environment.node='v23',i=>i.environment.imageVersion='new',
     i=>i.environment.playwright='different',i=>i.environment.renderer='hardware',
     i=>i.plan.seed=2,i=>i.plan.iterations=999,i=>i.plan.labs.reverse(),i=>i.plan.group='combat'
@@ -136,24 +141,32 @@ test('manual full-run and unauthenticated runs never consult cached evidence',as
   }
 });
 
-test('package profile rejects stale manifests and hashes every packaged byte and harness',async()=>{
+test('package profile rejects stale manifests, unlisted files and symlinks before closure admission',async()=>{
   const root=await mkdtemp(join(tmpdir(),'endurance-cache-test-'));
   try{
-    for(const path of HARNESS){await mkdir(dirname(join(root,path)),{recursive:true});await writeFile(join(root,path),path);}
     await mkdir(join(root,'dist'));
     const plan=endurancePlan(['--group=racing']),environment={chromium:'test'};
-    async function packageFile(content){
-      await writeFile(join(root,'dist/index.html'),content);
-      await writeFile(join(root,'dist/manifest.json'),JSON.stringify({files:[{path:'index.html',bytes:content.length,sha256:hash(content)}]}));
-    }
-    await packageFile('first');const first=await executionInputs(root,plan,environment);
-    await writeFile(join(root,'dist/index.html'),'stale');await assert.rejects(executionInputs(root,plan,environment));
-    await packageFile('second');const second=await executionInputs(root,plan,environment);
-    assert.notEqual(identity(first),identity(second));
-    await writeFile(join(root,HARNESS[0]),'changed harness');
-    assert.notEqual(identity(second),identity(await executionInputs(root,plan,environment)));
-    await writeFile(join(root,'dist/new.js'),'new asset');await assert.rejects(executionInputs(root,plan,environment));
+    await writeFile(join(root,'dist/index.html'),'actual');
+    await writeFile(join(root,'dist/manifest.json'),JSON.stringify({files:[{path:'index.html',bytes:5,sha256:hash('stale')}]}));
+    await assert.rejects(executionInputs(root,plan,environment),/package digest/);
+    await writeFile(join(root,'dist/new.js'),'new asset');
+    await assert.rejects(executionInputs(root,plan,environment),/inventory changed/);
+    await symlink('index.html',join(root,'dist/linked.html'));
+    await assert.rejects(executionInputs(root,plan,environment),/symlink/);
   }finally{await rm(root,{recursive:true,force:true});}
+});
+
+test('functional reuse keeps original report and build provenance while unrelated manifest digests change',()=>{
+  const f=fixture(),current=structuredClone(f.inputs);
+  current.packageManifestSHA256='f'.repeat(64);
+  current.buildBindings[0].sha256=hash('independently verified new builder');
+  current.buildBindings[0].gitBlob='f'.repeat(40);
+  assert.equal(executionFingerprint(current),f.receipt.fingerprint);
+  assert.equal(validateExecution(f.receipt,f.run,current,f.tree,f.authority),true);
+  assert.equal(f.receipt.report.packageManifestSHA256,'b'.repeat(64));
+  assert.equal(f.receipt.inputs.buildBindings[0].gitBlob,'e'.repeat(40));
+  f.tree.tree.find(row=>row.path==='scripts/build.js').sha='f'.repeat(40);
+  assert.equal(validateExecution(f.receipt,f.run,current,f.tree,f.authority),false,'original builder remains source bound');
 });
 
 test('the pinned harness inventory covers every local import and workflow retains mandatory gates',async()=>{
@@ -171,13 +184,15 @@ test('the pinned harness inventory covers every local import and workflow retain
 });
 
 
-test('v1 endurance receipts remain archival and cannot acquire v2 review authority',async()=>{
-  const f=fixture();f.receipt.kind=ARCHIVAL_KIND;delete f.receipt.authorityDigest;
-  assert.equal(validateExecution(f.receipt,f.run,f.inputs,f.tree,f.authority),false);
-  const r=await findExecution(f);assert.equal(r.receipt,undefined);assert.match(r.diagnostics.join(' '),/ARCHIVAL v1/);
+test('v1 and v2 endurance receipts remain archival and cannot acquire v3 owner authority',async()=>{
+  for(const kind of [ARCHIVAL_KIND,'qsol.vanillajs.lab-endurance-execution.v2']){
+    const f=fixture();f.receipt.kind=kind;delete f.receipt.authorityDigest;
+    assert.equal(validateExecution(f.receipt,f.run,f.inputs,f.tree,f.authority),false);
+    const r=await findExecution(f);assert.equal(r.receipt,undefined);assert.match(r.diagnostics.join(' '),/ARCHIVAL legacy/);
+  }
 });
-test('v2 endurance receipt requires unchanged current review policy',async()=>{
-  for(const mutate of [f=>delete f.receipt.authorityDigest,f=>f.receipt.authorityDigest='f'.repeat(64),
+test('v3 endurance receipt requires unchanged current owner authority policy',async()=>{
+  for(const mutate of [f=>delete f.receipt.governanceModel,f=>f.receipt.governanceModel='independent-review',f=>delete f.receipt.authorityDigest,f=>f.receipt.authorityDigest='f'.repeat(64),
     f=>f.rulesets[0].rules[0].parameters.dismiss_stale_reviews_on_push=false,
     f=>f.rulesets[0].rules[0].parameters.required_approving_review_count=2,
     f=>f.rulesets[0].bypass_actors.push({actor_id:1}),f=>f.rulesets[0].enforcement='disabled']){

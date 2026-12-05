@@ -13,6 +13,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   fx-pipe-001:
     runs-on: ubuntu-24.04
@@ -36,8 +37,10 @@ jobs:
       - name: Record paired CPU graphics preparation observations
         run: node scripts/fx-pipe-workload.mjs > fx-pipe-001-workload.json
       - name: Resolve historical browser execution scope before tooling
+        id: historical-scope
         uses: ./.github/actions/historical-execution-scope
       - name: Install isolated pinned browser test tooling on GitHub-hosted runner
+        if: steps.historical-scope.outputs.execute == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -49,13 +52,14 @@ jobs:
             playwright@1.64.0
           node "$RUNNER_TEMP/fx-pipe/node_modules/playwright/cli.js" install --only-shell chromium
       - name: Verify actual packaged WebGL1 draw pixels
+        if: steps.historical-scope.outputs.execute == 'true'
         env:
           NODE_PATH: ${{ runner.temp }}/fx-pipe/node_modules
         run: |
           node scripts/fx-pipe-browser.mjs fx-pipe-evidence
           (cd fx-pipe-evidence && sha256sum -c SHA256SUMS)
       - name: Summarize scope-limited evidence
-        if: success()
+        if: steps.historical-scope.outputs.execute == 'true' && (success())
         run: |
           python3 - <<'PY'
           import json, os

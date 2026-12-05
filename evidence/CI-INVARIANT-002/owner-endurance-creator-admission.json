@@ -1,0 +1,1243 @@
+{
+  "status": "REUSED",
+  "executed": false,
+  "cycles": 0,
+  "environmentScope": "HISTORICAL_PINNED",
+  "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+  "humanReview": false,
+  "domain": "qsol.vanillajs.endurance.functional-blocked-worker.v1",
+  "projectionFingerprint": "744f3d17202094ad39455df596bf856addb831f200f3e91be2e6d41da3f7c9ee",
+  "originalProjection": {
+    "schema": 2,
+    "domain": "qsol.vanillajs.endurance.functional-blocked-worker.v1",
+    "plan": {
+      "group": "creator",
+      "labs": [
+        "sprite-foundry",
+        "game-maker"
+      ],
+      "iterations": 1000,
+      "seed": 7337
+    },
+    "packageManifestSHA256": "2237c78ae9fe73df2f352c20341543acae2f7a75900c76ffe70d31783243d998",
+    "manifestObservation": {
+      "schema": 1,
+      "responseStatus": 200,
+      "jsonFilesArray": true,
+      "serviceWorkerPresent": true,
+      "registration": "blocked-by-harness",
+      "registerSHA256": "9d17c57a7c03a5b05c36556b712c8f5b2990a6cae4e358d217e378405eb24db9"
+    },
+    "runtime": [
+      {
+        "path": "api/audio/effects.js",
+        "sha256": "fc026d3cb208e3a915ad06c6bffae73f267c1ce7d5748ef5a6205b4df594fc5b"
+      },
+      {
+        "path": "api/game-maker/index.js",
+        "sha256": "1142b1af9d65a576616819fe0093d9ea6eba31a0fe6d406c6cf5bc7d1bc4c159"
+      },
+      {
+        "path": "api/package/zip.js",
+        "sha256": "4c0c3ec13a1c4b628198c1001ecfbbd9825216d13f6aba7ff8fa52d6077589f3"
+      },
+      {
+        "path": "demos/game-maker-lab/api-example.html",
+        "sha256": "48ca4b9513438dc8c61d67bf61c0bbe568b14f5fa9904b59aafad52c59dc746a"
+      },
+      {
+        "path": "demos/game-maker-lab/api-example.js",
+        "sha256": "8908e5366eb74980eca923704c37f4ab40789c1f3a79970f380ebda5c73f40a2"
+      },
+      {
+        "path": "demos/game-maker-lab/app.js",
+        "sha256": "e17fa7aeb0854fab48d1eb30ab7c17b2511f183764f1cfc178f1d8a1a4e2d038"
+      },
+      {
+        "path": "demos/game-maker-lab/export.js",
+        "sha256": "6d93eca0c8198f36af981fb7d67e0e134ade0a3ef133bb3c1bc8a4cfa12bb0b5"
+      },
+      {
+        "path": "demos/game-maker-lab/game.js",
+        "sha256": "f8dac11c3903d90cfe51c0002ceb6cb5ecfe10a0023db862163992fd5b542827"
+      },
+      {
+        "path": "demos/game-maker-lab/index.html",
+        "sha256": "befd2622f04d4b3e5929bceee3d0cb44c7d47532d47262b76cfe9d1e4f3c936e"
+      },
+      {
+        "path": "demos/game-maker-lab/player.js",
+        "sha256": "52a8acd71d30d0664b006180c0722267059df9e4822c1ac22544aff5904f80e0"
+      },
+      {
+        "path": "demos/game-maker-lab/portable-runtime.js",
+        "sha256": "9d03ac3c9c7535851cd23eb7834e639b9c7d228edd9803a05722e9e627e375e7"
+      },
+      {
+        "path": "demos/game-maker-lab/portable-shell.txt",
+        "sha256": "435006bfb8d244f0a85bbd64b44f2b451a4e57e10fd7cdb074f6ffa9554a8c50"
+      },
+      {
+        "path": "demos/game-maker-lab/portable.js",
+        "sha256": "29e489a336a56ab0f996b5a82765a16b861f445d5550495fb9335ddc2dbf3384"
+      },
+      {
+        "path": "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/api/audio/effects.js",
+        "sha256": "fc026d3cb208e3a915ad06c6bffae73f267c1ce7d5748ef5a6205b4df594fc5b"
+      },
+      {
+        "path": "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/api/game-maker/index.js",
+        "sha256": "1142b1af9d65a576616819fe0093d9ea6eba31a0fe6d406c6cf5bc7d1bc4c159"
+      },
+      {
+        "path": "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/api/package/zip.js",
+        "sha256": "4c0c3ec13a1c4b628198c1001ecfbbd9825216d13f6aba7ff8fa52d6077589f3"
+      },
+      {
+        "path": "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/demos/game-maker-lab/app.js",
+        "sha256": "e17fa7aeb0854fab48d1eb30ab7c17b2511f183764f1cfc178f1d8a1a4e2d038"
+      },
+      {
+        "path": "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/demos/game-maker-lab/export.js",
+        "sha256": "6d93eca0c8198f36af981fb7d67e0e134ade0a3ef133bb3c1bc8a4cfa12bb0b5"
+      },
+      {
+        "path": "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/demos/game-maker-lab/game.js",
+        "sha256": "f8dac11c3903d90cfe51c0002ceb6cb5ecfe10a0023db862163992fd5b542827"
+      },
+      {
+        "path": "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/demos/game-maker-lab/player.js",
+        "sha256": "52a8acd71d30d0664b006180c0722267059df9e4822c1ac22544aff5904f80e0"
+      },
+      {
+        "path": "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/demos/game-maker-lab/portable-runtime.js",
+        "sha256": "9d03ac3c9c7535851cd23eb7834e639b9c7d228edd9803a05722e9e627e375e7"
+      },
+      {
+        "path": "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/demos/game-maker-lab/start.js",
+        "sha256": "b6ed9deb9344498b86a1e1f0aad273720e9d4943e4ac6e50d9e62cd529437b38"
+      },
+      {
+        "path": "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/demos/game-maker-lab/starter.js",
+        "sha256": "7a2fbae57726aacfb356f8eb376e30c9fa8599787c1eaf0fabfd9d8bcdd03c6c"
+      },
+      {
+        "path": "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/modules/audio2d/index.js",
+        "sha256": "838c90cc71d2ffb89a205eb47d280721bd36e3bfd8b3f7467f31668359d50034"
+      },
+      {
+        "path": "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/modules/input/index.js",
+        "sha256": "e157c0eaee89ea240fa0abe43ca24d02620c917f3188f75dcc4d765392eca025"
+      },
+      {
+        "path": "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/modules/math/index.js",
+        "sha256": "4f4ebf0786b97342c11004b8830a535890b16693458a0436edb1fc581a411da7"
+      },
+      {
+        "path": "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/modules/motion2d/index.js",
+        "sha256": "fb50d25a6c502e294a10c5daf9b227988d4465363c38cb428415383653e7e789"
+      },
+      {
+        "path": "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/modules/sprite2d/index.js",
+        "sha256": "c9876733224f9bcda13e086d20e5cdcc8e2616df109f07587c37eabb2f4c12e9"
+      },
+      {
+        "path": "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/modules/tilemap/index.js",
+        "sha256": "6b7ee93efff8c2b14d5d3a53d09d7a2c64e61b37939a272d8e679e47ff4f38a2"
+      },
+      {
+        "path": "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/modules/time/index.js",
+        "sha256": "de94c0bc04e6a269504c5742455ce114f824c2c0d9d59a2fd94555df5d9bb4a2"
+      },
+      {
+        "path": "demos/game-maker-lab/start.js",
+        "sha256": "b6ed9deb9344498b86a1e1f0aad273720e9d4943e4ac6e50d9e62cd529437b38"
+      },
+      {
+        "path": "demos/game-maker-lab/starter.js",
+        "sha256": "7a2fbae57726aacfb356f8eb376e30c9fa8599787c1eaf0fabfd9d8bcdd03c6c"
+      },
+      {
+        "path": "demos/game-maker-lab/style.css",
+        "sha256": "21c50c17ea2d266ae33cfdea0ffc9775fda06062f6a9b0bb7f01d0d22ff8df84"
+      },
+      {
+        "path": "demos/sprite-foundry/app.js",
+        "sha256": "e221746103a52df2ddb21ec5c5386f7906903352ea4ec4ecb3c6226f76a422ff"
+      },
+      {
+        "path": "demos/sprite-foundry/examples.js",
+        "sha256": "4fb3bec069a8c820fa5ddcabbed855c845e09d568f73e43058db2af50aa8419d"
+      },
+      {
+        "path": "demos/sprite-foundry/index.html",
+        "sha256": "0d24fe0e5ac6bfb938e78ee0ecf4629125c00d67f1841b446674dc0157be3231"
+      },
+      {
+        "path": "demos/sprite-foundry/runtime-9385fda6013aec88bffa70d16805d75c5a67a2ed3067619a6bed16304f724b72/demos/sprite-foundry/app.js",
+        "sha256": "e221746103a52df2ddb21ec5c5386f7906903352ea4ec4ecb3c6226f76a422ff"
+      },
+      {
+        "path": "demos/sprite-foundry/runtime-9385fda6013aec88bffa70d16805d75c5a67a2ed3067619a6bed16304f724b72/demos/sprite-foundry/examples.js",
+        "sha256": "4fb3bec069a8c820fa5ddcabbed855c845e09d568f73e43058db2af50aa8419d"
+      },
+      {
+        "path": "demos/sprite-foundry/runtime-9385fda6013aec88bffa70d16805d75c5a67a2ed3067619a6bed16304f724b72/demos/sprite-foundry/start.js",
+        "sha256": "cc333785da659bc4fc1db89750d289aeffccf89b688a77be18d5740898f69450"
+      },
+      {
+        "path": "demos/sprite-foundry/runtime-9385fda6013aec88bffa70d16805d75c5a67a2ed3067619a6bed16304f724b72/modules/sprite2d/index.js",
+        "sha256": "c9876733224f9bcda13e086d20e5cdcc8e2616df109f07587c37eabb2f4c12e9"
+      },
+      {
+        "path": "demos/sprite-foundry/start.js",
+        "sha256": "cc333785da659bc4fc1db89750d289aeffccf89b688a77be18d5740898f69450"
+      },
+      {
+        "path": "demos/sprite-foundry/style.css",
+        "sha256": "d226e8d7e24c0959b588a6798ceb3fc70ad446fe530ecc5f8b4a4c2172c3c4d6"
+      },
+      {
+        "path": "modules/audio2d/index.js",
+        "sha256": "838c90cc71d2ffb89a205eb47d280721bd36e3bfd8b3f7467f31668359d50034"
+      },
+      {
+        "path": "modules/input/index.js",
+        "sha256": "e157c0eaee89ea240fa0abe43ca24d02620c917f3188f75dcc4d765392eca025"
+      },
+      {
+        "path": "modules/math/index.js",
+        "sha256": "4f4ebf0786b97342c11004b8830a535890b16693458a0436edb1fc581a411da7"
+      },
+      {
+        "path": "modules/motion2d/index.js",
+        "sha256": "fb50d25a6c502e294a10c5daf9b227988d4465363c38cb428415383653e7e789"
+      },
+      {
+        "path": "modules/sprite2d/index.js",
+        "sha256": "c9876733224f9bcda13e086d20e5cdcc8e2616df109f07587c37eabb2f4c12e9"
+      },
+      {
+        "path": "modules/tilemap/index.js",
+        "sha256": "6b7ee93efff8c2b14d5d3a53d09d7a2c64e61b37939a272d8e679e47ff4f38a2"
+      },
+      {
+        "path": "modules/time/index.js",
+        "sha256": "de94c0bc04e6a269504c5742455ce114f824c2c0d9d59a2fd94555df5d9bb4a2"
+      },
+      {
+        "path": "offline/register.js",
+        "sha256": "9d17c57a7c03a5b05c36556b712c8f5b2990a6cae4e358d217e378405eb24db9"
+      }
+    ],
+    "dependencyEdges": [
+      [
+        "api/audio/effects.js",
+        "modules/audio2d/index.js"
+      ],
+      [
+        "api/game-maker/index.js",
+        "api/audio/effects.js"
+      ],
+      [
+        "api/game-maker/index.js",
+        "modules/audio2d/index.js"
+      ],
+      [
+        "api/game-maker/index.js",
+        "modules/input/index.js"
+      ],
+      [
+        "api/game-maker/index.js",
+        "modules/sprite2d/index.js"
+      ],
+      [
+        "api/game-maker/index.js",
+        "modules/tilemap/index.js"
+      ],
+      [
+        "api/game-maker/index.js",
+        "modules/time/index.js"
+      ],
+      [
+        "demos/game-maker-lab/api-example.html",
+        "demos/game-maker-lab/api-example.js"
+      ],
+      [
+        "demos/game-maker-lab/api-example.js",
+        "api/game-maker/index.js"
+      ],
+      [
+        "demos/game-maker-lab/api-example.js",
+        "modules/input/index.js"
+      ],
+      [
+        "demos/game-maker-lab/api-example.js",
+        "modules/motion2d/index.js"
+      ],
+      [
+        "demos/game-maker-lab/api-example.js",
+        "modules/sprite2d/index.js"
+      ],
+      [
+        "demos/game-maker-lab/api-example.js",
+        "modules/tilemap/index.js"
+      ],
+      [
+        "demos/game-maker-lab/app.js",
+        "demos/game-maker-lab/export.js"
+      ],
+      [
+        "demos/game-maker-lab/app.js",
+        "demos/game-maker-lab/game.js"
+      ],
+      [
+        "demos/game-maker-lab/app.js",
+        "demos/game-maker-lab/player.js"
+      ],
+      [
+        "demos/game-maker-lab/app.js",
+        "demos/game-maker-lab/starter.js"
+      ],
+      [
+        "demos/game-maker-lab/app.js",
+        "modules/sprite2d/index.js"
+      ],
+      [
+        "demos/game-maker-lab/export.js",
+        "api/package/zip.js"
+      ],
+      [
+        "demos/game-maker-lab/export.js",
+        "demos/game-maker-lab/game.js"
+      ],
+      [
+        "demos/game-maker-lab/export.js",
+        "demos/game-maker-lab/portable-runtime.js"
+      ],
+      [
+        "demos/game-maker-lab/game.js",
+        "modules/motion2d/index.js"
+      ],
+      [
+        "demos/game-maker-lab/game.js",
+        "modules/sprite2d/index.js"
+      ],
+      [
+        "demos/game-maker-lab/game.js",
+        "modules/tilemap/index.js"
+      ],
+      [
+        "demos/game-maker-lab/index.html",
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/demos/game-maker-lab/start.js"
+      ],
+      [
+        "demos/game-maker-lab/index.html",
+        "demos/game-maker-lab/style.css"
+      ],
+      [
+        "demos/game-maker-lab/index.html",
+        "offline/register.js"
+      ],
+      [
+        "demos/game-maker-lab/player.js",
+        "api/game-maker/index.js"
+      ],
+      [
+        "demos/game-maker-lab/player.js",
+        "demos/game-maker-lab/game.js"
+      ],
+      [
+        "demos/game-maker-lab/player.js",
+        "modules/input/index.js"
+      ],
+      [
+        "demos/game-maker-lab/player.js",
+        "modules/tilemap/index.js"
+      ],
+      [
+        "demos/game-maker-lab/portable.js",
+        "demos/game-maker-lab/game.js"
+      ],
+      [
+        "demos/game-maker-lab/portable.js",
+        "demos/game-maker-lab/player.js"
+      ],
+      [
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/api/audio/effects.js",
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/modules/audio2d/index.js"
+      ],
+      [
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/api/game-maker/index.js",
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/api/audio/effects.js"
+      ],
+      [
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/api/game-maker/index.js",
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/modules/audio2d/index.js"
+      ],
+      [
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/api/game-maker/index.js",
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/modules/input/index.js"
+      ],
+      [
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/api/game-maker/index.js",
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/modules/sprite2d/index.js"
+      ],
+      [
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/api/game-maker/index.js",
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/modules/tilemap/index.js"
+      ],
+      [
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/api/game-maker/index.js",
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/modules/time/index.js"
+      ],
+      [
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/demos/game-maker-lab/app.js",
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/demos/game-maker-lab/export.js"
+      ],
+      [
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/demos/game-maker-lab/app.js",
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/demos/game-maker-lab/game.js"
+      ],
+      [
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/demos/game-maker-lab/app.js",
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/demos/game-maker-lab/player.js"
+      ],
+      [
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/demos/game-maker-lab/app.js",
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/demos/game-maker-lab/starter.js"
+      ],
+      [
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/demos/game-maker-lab/app.js",
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/modules/sprite2d/index.js"
+      ],
+      [
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/demos/game-maker-lab/export.js",
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/api/package/zip.js"
+      ],
+      [
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/demos/game-maker-lab/export.js",
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/demos/game-maker-lab/game.js"
+      ],
+      [
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/demos/game-maker-lab/export.js",
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/demos/game-maker-lab/portable-runtime.js"
+      ],
+      [
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/demos/game-maker-lab/game.js",
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/modules/motion2d/index.js"
+      ],
+      [
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/demos/game-maker-lab/game.js",
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/modules/sprite2d/index.js"
+      ],
+      [
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/demos/game-maker-lab/game.js",
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/modules/tilemap/index.js"
+      ],
+      [
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/demos/game-maker-lab/player.js",
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/api/game-maker/index.js"
+      ],
+      [
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/demos/game-maker-lab/player.js",
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/demos/game-maker-lab/game.js"
+      ],
+      [
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/demos/game-maker-lab/player.js",
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/modules/input/index.js"
+      ],
+      [
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/demos/game-maker-lab/player.js",
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/modules/tilemap/index.js"
+      ],
+      [
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/demos/game-maker-lab/start.js",
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/demos/game-maker-lab/app.js"
+      ],
+      [
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/demos/game-maker-lab/starter.js",
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/demos/game-maker-lab/game.js"
+      ],
+      [
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/demos/game-maker-lab/starter.js",
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/modules/sprite2d/index.js"
+      ],
+      [
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/demos/game-maker-lab/starter.js",
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/modules/tilemap/index.js"
+      ],
+      [
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/modules/input/index.js",
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/modules/math/index.js"
+      ],
+      [
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/modules/tilemap/index.js",
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/modules/motion2d/index.js"
+      ],
+      [
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/modules/tilemap/index.js",
+        "demos/game-maker-lab/runtime-f0dd9ec5a4d8632e4b27b2c7d9bcafd2740815380ab2461274443c0f29032579/modules/sprite2d/index.js"
+      ],
+      [
+        "demos/game-maker-lab/start.js",
+        "demos/game-maker-lab/app.js"
+      ],
+      [
+        "demos/game-maker-lab/starter.js",
+        "demos/game-maker-lab/game.js"
+      ],
+      [
+        "demos/game-maker-lab/starter.js",
+        "modules/sprite2d/index.js"
+      ],
+      [
+        "demos/game-maker-lab/starter.js",
+        "modules/tilemap/index.js"
+      ],
+      [
+        "demos/sprite-foundry/app.js",
+        "demos/sprite-foundry/examples.js"
+      ],
+      [
+        "demos/sprite-foundry/app.js",
+        "modules/sprite2d/index.js"
+      ],
+      [
+        "demos/sprite-foundry/examples.js",
+        "modules/sprite2d/index.js"
+      ],
+      [
+        "demos/sprite-foundry/index.html",
+        "demos/sprite-foundry/runtime-9385fda6013aec88bffa70d16805d75c5a67a2ed3067619a6bed16304f724b72/demos/sprite-foundry/start.js"
+      ],
+      [
+        "demos/sprite-foundry/index.html",
+        "demos/sprite-foundry/style.css"
+      ],
+      [
+        "demos/sprite-foundry/index.html",
+        "offline/register.js"
+      ],
+      [
+        "demos/sprite-foundry/runtime-9385fda6013aec88bffa70d16805d75c5a67a2ed3067619a6bed16304f724b72/demos/sprite-foundry/app.js",
+        "demos/sprite-foundry/runtime-9385fda6013aec88bffa70d16805d75c5a67a2ed3067619a6bed16304f724b72/demos/sprite-foundry/examples.js"
+      ],
+      [
+        "demos/sprite-foundry/runtime-9385fda6013aec88bffa70d16805d75c5a67a2ed3067619a6bed16304f724b72/demos/sprite-foundry/app.js",
+        "demos/sprite-foundry/runtime-9385fda6013aec88bffa70d16805d75c5a67a2ed3067619a6bed16304f724b72/modules/sprite2d/index.js"
+      ],
+      [
+        "demos/sprite-foundry/runtime-9385fda6013aec88bffa70d16805d75c5a67a2ed3067619a6bed16304f724b72/demos/sprite-foundry/examples.js",
+        "demos/sprite-foundry/runtime-9385fda6013aec88bffa70d16805d75c5a67a2ed3067619a6bed16304f724b72/modules/sprite2d/index.js"
+      ],
+      [
+        "demos/sprite-foundry/runtime-9385fda6013aec88bffa70d16805d75c5a67a2ed3067619a6bed16304f724b72/demos/sprite-foundry/start.js",
+        "demos/sprite-foundry/runtime-9385fda6013aec88bffa70d16805d75c5a67a2ed3067619a6bed16304f724b72/demos/sprite-foundry/app.js"
+      ],
+      [
+        "demos/sprite-foundry/start.js",
+        "demos/sprite-foundry/app.js"
+      ],
+      [
+        "modules/input/index.js",
+        "modules/math/index.js"
+      ],
+      [
+        "modules/tilemap/index.js",
+        "modules/motion2d/index.js"
+      ],
+      [
+        "modules/tilemap/index.js",
+        "modules/sprite2d/index.js"
+      ]
+    ],
+    "dependencyAudits": [
+      {
+        "path": "api/audio/effects.js",
+        "sha256": "fc026d3cb208e3a915ad06c6bffae73f267c1ce7d5748ef5a6205b4df594fc5b"
+      },
+      {
+        "path": "api/game-maker/index.js",
+        "sha256": "1142b1af9d65a576616819fe0093d9ea6eba31a0fe6d406c6cf5bc7d1bc4c159"
+      },
+      {
+        "path": "api/package/zip.js",
+        "sha256": "4c0c3ec13a1c4b628198c1001ecfbbd9825216d13f6aba7ff8fa52d6077589f3"
+      },
+      {
+        "path": "demos/game-maker-lab/api-example.js",
+        "sha256": "8908e5366eb74980eca923704c37f4ab40789c1f3a79970f380ebda5c73f40a2"
+      },
+      {
+        "path": "demos/game-maker-lab/app.js",
+        "sha256": "e17fa7aeb0854fab48d1eb30ab7c17b2511f183764f1cfc178f1d8a1a4e2d038"
+      },
+      {
+        "path": "demos/game-maker-lab/export.js",
+        "sha256": "6d93eca0c8198f36af981fb7d67e0e134ade0a3ef133bb3c1bc8a4cfa12bb0b5"
+      },
+      {
+        "path": "demos/game-maker-lab/game.js",
+        "sha256": "f8dac11c3903d90cfe51c0002ceb6cb5ecfe10a0023db862163992fd5b542827"
+      },
+      {
+        "path": "demos/game-maker-lab/player.js",
+        "sha256": "52a8acd71d30d0664b006180c0722267059df9e4822c1ac22544aff5904f80e0"
+      },
+      {
+        "path": "demos/game-maker-lab/portable-runtime.js",
+        "sha256": "9d03ac3c9c7535851cd23eb7834e639b9c7d228edd9803a05722e9e627e375e7"
+      },
+      {
+        "path": "demos/game-maker-lab/portable.js",
+        "sha256": "29e489a336a56ab0f996b5a82765a16b861f445d5550495fb9335ddc2dbf3384"
+      },
+      {
+        "path": "demos/game-maker-lab/start.js",
+        "sha256": "b6ed9deb9344498b86a1e1f0aad273720e9d4943e4ac6e50d9e62cd529437b38"
+      },
+      {
+        "path": "demos/game-maker-lab/starter.js",
+        "sha256": "7a2fbae57726aacfb356f8eb376e30c9fa8599787c1eaf0fabfd9d8bcdd03c6c"
+      },
+      {
+        "path": "demos/sprite-foundry/app.js",
+        "sha256": "e221746103a52df2ddb21ec5c5386f7906903352ea4ec4ecb3c6226f76a422ff"
+      },
+      {
+        "path": "demos/sprite-foundry/examples.js",
+        "sha256": "4fb3bec069a8c820fa5ddcabbed855c845e09d568f73e43058db2af50aa8419d"
+      },
+      {
+        "path": "demos/sprite-foundry/start.js",
+        "sha256": "cc333785da659bc4fc1db89750d289aeffccf89b688a77be18d5740898f69450"
+      },
+      {
+        "path": "modules/audio2d/index.js",
+        "sha256": "838c90cc71d2ffb89a205eb47d280721bd36e3bfd8b3f7467f31668359d50034"
+      },
+      {
+        "path": "modules/input/index.js",
+        "sha256": "e157c0eaee89ea240fa0abe43ca24d02620c917f3188f75dcc4d765392eca025"
+      },
+      {
+        "path": "modules/math/index.js",
+        "sha256": "4f4ebf0786b97342c11004b8830a535890b16693458a0436edb1fc581a411da7"
+      },
+      {
+        "path": "modules/motion2d/index.js",
+        "sha256": "fb50d25a6c502e294a10c5daf9b227988d4465363c38cb428415383653e7e789"
+      },
+      {
+        "path": "modules/sprite2d/index.js",
+        "sha256": "c9876733224f9bcda13e086d20e5cdcc8e2616df109f07587c37eabb2f4c12e9"
+      },
+      {
+        "path": "modules/tilemap/index.js",
+        "sha256": "6b7ee93efff8c2b14d5d3a53d09d7a2c64e61b37939a272d8e679e47ff4f38a2"
+      },
+      {
+        "path": "modules/time/index.js",
+        "sha256": "de94c0bc04e6a269504c5742455ce114f824c2c0d9d59a2fd94555df5d9bb4a2"
+      },
+      {
+        "path": "offline/register.js",
+        "sha256": "9d17c57a7c03a5b05c36556b712c8f5b2990a6cae4e358d217e378405eb24db9"
+      }
+    ],
+    "sourceBindings": [
+      {
+        "path": "api/audio/effects.js",
+        "sha256": "fc026d3cb208e3a915ad06c6bffae73f267c1ce7d5748ef5a6205b4df594fc5b",
+        "gitBlob": "eafdb7147d16686c53d3e71aeb99cb44c189f834"
+      },
+      {
+        "path": "api/game-maker/index.js",
+        "sha256": "1142b1af9d65a576616819fe0093d9ea6eba31a0fe6d406c6cf5bc7d1bc4c159",
+        "gitBlob": "eff59c350493b648fa71fd2bc91026109df509a4"
+      },
+      {
+        "path": "api/package/zip.js",
+        "sha256": "4c0c3ec13a1c4b628198c1001ecfbbd9825216d13f6aba7ff8fa52d6077589f3",
+        "gitBlob": "b6f791f08a70ea94dc28282cda31df3503c06360"
+      },
+      {
+        "path": "demos/game-maker-lab/api-example.html",
+        "sha256": "48ca4b9513438dc8c61d67bf61c0bbe568b14f5fa9904b59aafad52c59dc746a",
+        "gitBlob": "0073bd7096bc9e6a5e59d8e84b7799f483aa7cc5"
+      },
+      {
+        "path": "demos/game-maker-lab/api-example.js",
+        "sha256": "8908e5366eb74980eca923704c37f4ab40789c1f3a79970f380ebda5c73f40a2",
+        "gitBlob": "bdcf149fddffa2d767f610325f6b6384f33c5d61"
+      },
+      {
+        "path": "demos/game-maker-lab/app.js",
+        "sha256": "e17fa7aeb0854fab48d1eb30ab7c17b2511f183764f1cfc178f1d8a1a4e2d038",
+        "gitBlob": "fbffb216432c77dcccf7f7f4f77edd95fd0583fd"
+      },
+      {
+        "path": "demos/game-maker-lab/export.js",
+        "sha256": "6d93eca0c8198f36af981fb7d67e0e134ade0a3ef133bb3c1bc8a4cfa12bb0b5",
+        "gitBlob": "5e7d1e3f978b8964791a85d833b753bd1f89e14c"
+      },
+      {
+        "path": "demos/game-maker-lab/game.js",
+        "sha256": "f8dac11c3903d90cfe51c0002ceb6cb5ecfe10a0023db862163992fd5b542827",
+        "gitBlob": "a3c231523f23ee6766daee5ce7d080632c2fb029"
+      },
+      {
+        "path": "demos/game-maker-lab/index.html",
+        "sha256": "fb91c29127db4296ddda3ec73d586976e3d45b7f52804882bdc040a6fca80fc5",
+        "gitBlob": "d7f7d63d8ab861065a05e2498b568e0b2eb82270"
+      },
+      {
+        "path": "demos/game-maker-lab/player.js",
+        "sha256": "52a8acd71d30d0664b006180c0722267059df9e4822c1ac22544aff5904f80e0",
+        "gitBlob": "e7b8220e396851c8770a781c7320248ddf3e5d6f"
+      },
+      {
+        "path": "demos/game-maker-lab/portable-runtime.js",
+        "sha256": "9d03ac3c9c7535851cd23eb7834e639b9c7d228edd9803a05722e9e627e375e7",
+        "gitBlob": "234a08e6f15e19e9335f0bd5d82dd1c3a3b5a10a"
+      },
+      {
+        "path": "demos/game-maker-lab/portable-shell.txt",
+        "sha256": "435006bfb8d244f0a85bbd64b44f2b451a4e57e10fd7cdb074f6ffa9554a8c50",
+        "gitBlob": "4ae225debf08a7f98e0353bf92f2934bd7a27f44"
+      },
+      {
+        "path": "demos/game-maker-lab/portable.js",
+        "sha256": "29e489a336a56ab0f996b5a82765a16b861f445d5550495fb9335ddc2dbf3384",
+        "gitBlob": "f0b5398f730b3b4d2ce07fa0404ec655a8845fa1"
+      },
+      {
+        "path": "demos/game-maker-lab/start.js",
+        "sha256": "b6ed9deb9344498b86a1e1f0aad273720e9d4943e4ac6e50d9e62cd529437b38",
+        "gitBlob": "0f12ee3241ab4fe9618f0bf42d2dff2aa4574517"
+      },
+      {
+        "path": "demos/game-maker-lab/starter.js",
+        "sha256": "7a2fbae57726aacfb356f8eb376e30c9fa8599787c1eaf0fabfd9d8bcdd03c6c",
+        "gitBlob": "5ec94fa37f9a729fa7653a2e27db4b0e80fdcbab"
+      },
+      {
+        "path": "demos/game-maker-lab/style.css",
+        "sha256": "21c50c17ea2d266ae33cfdea0ffc9775fda06062f6a9b0bb7f01d0d22ff8df84",
+        "gitBlob": "bfdfdb74259bb407044e4f51f098b1420bd8df0e"
+      },
+      {
+        "path": "demos/sprite-foundry/app.js",
+        "sha256": "e221746103a52df2ddb21ec5c5386f7906903352ea4ec4ecb3c6226f76a422ff",
+        "gitBlob": "f9524c68c126892d04334d9597c893beacea7ef5"
+      },
+      {
+        "path": "demos/sprite-foundry/examples.js",
+        "sha256": "4fb3bec069a8c820fa5ddcabbed855c845e09d568f73e43058db2af50aa8419d",
+        "gitBlob": "c898852eeb2e0be62545d7aa4da3088966bdc541"
+      },
+      {
+        "path": "demos/sprite-foundry/index.html",
+        "sha256": "8c73315d483d59efd0bcca7344855110e1e6b23a159018fda9e83ce324a49c11",
+        "gitBlob": "bed6c490ab1abb612b8873c60b36b927988086a7"
+      },
+      {
+        "path": "demos/sprite-foundry/start.js",
+        "sha256": "cc333785da659bc4fc1db89750d289aeffccf89b688a77be18d5740898f69450",
+        "gitBlob": "76f6ee524a2a4bcd16861947e58c7282733f1fcf"
+      },
+      {
+        "path": "demos/sprite-foundry/style.css",
+        "sha256": "d226e8d7e24c0959b588a6798ceb3fc70ad446fe530ecc5f8b4a4c2172c3c4d6",
+        "gitBlob": "c81772a9b57bee9c5462f8aa749dd54e1406493f"
+      },
+      {
+        "path": "modules/audio2d/index.js",
+        "sha256": "838c90cc71d2ffb89a205eb47d280721bd36e3bfd8b3f7467f31668359d50034",
+        "gitBlob": "0070317edcfdc63a314ebab0b29241f9cf315e36"
+      },
+      {
+        "path": "modules/input/index.js",
+        "sha256": "e157c0eaee89ea240fa0abe43ca24d02620c917f3188f75dcc4d765392eca025",
+        "gitBlob": "86ace0c541434c01a1ede954a8a2e67ad77f5a6f"
+      },
+      {
+        "path": "modules/math/index.js",
+        "sha256": "4f4ebf0786b97342c11004b8830a535890b16693458a0436edb1fc581a411da7",
+        "gitBlob": "45e5fc4d6c6daa472a89fa59c80e6fd70b2c1455"
+      },
+      {
+        "path": "modules/motion2d/index.js",
+        "sha256": "fb50d25a6c502e294a10c5daf9b227988d4465363c38cb428415383653e7e789",
+        "gitBlob": "56174c2bc135239ff8677bd337665df54f0df4e5"
+      },
+      {
+        "path": "modules/sprite2d/index.js",
+        "sha256": "c9876733224f9bcda13e086d20e5cdcc8e2616df109f07587c37eabb2f4c12e9",
+        "gitBlob": "30a62b8f07dcd3d71161f8730fae1bd89c08df76"
+      },
+      {
+        "path": "modules/tilemap/index.js",
+        "sha256": "6b7ee93efff8c2b14d5d3a53d09d7a2c64e61b37939a272d8e679e47ff4f38a2",
+        "gitBlob": "8a1999ad7c90dad3104f376f97c49a53eca2d680"
+      },
+      {
+        "path": "modules/time/index.js",
+        "sha256": "de94c0bc04e6a269504c5742455ce114f824c2c0d9d59a2fd94555df5d9bb4a2",
+        "gitBlob": "60c1532aaaac36beceb3e81f1a935c59478976b2"
+      },
+      {
+        "path": "offline/register.js",
+        "sha256": "9d17c57a7c03a5b05c36556b712c8f5b2990a6cae4e358d217e378405eb24db9",
+        "gitBlob": "2c0af52db3d6450449fcb93dc077e7dbca114f0b"
+      }
+    ],
+    "buildBindings": [
+      {
+        "path": "scripts/build.js",
+        "sha256": "3fae55d7a6855cf9e5727c6566e35e62a4fa43c90b90a64456b1c6953d7f0d1f",
+        "gitBlob": "4c19f36761e5a0c640f35757bc85f2b2a3f8cf8d"
+      },
+      {
+        "path": "scripts/pursuit-package.mjs",
+        "sha256": "b43a8932d588e85ec3d15c3c00973f36a8ab7b9ae716cf68bd22409499669c25",
+        "gitBlob": "5852806b6d01cf267d5ad5b7f53db94bab0aa948"
+      },
+      {
+        "path": "scripts/browser-dependencies.mjs",
+        "sha256": "0d7b95f30017874304d58750a40ffc8de5d80610b34cd639ffd3c46fbc7219ab",
+        "gitBlob": "53062117809cee04aaafc90b434f2d76a16e5779"
+      },
+      {
+        "path": "scripts/browser-package-provenance.mjs",
+        "sha256": "ee70ac276b0c4d49692c87a8fa5f2a8ecddde92fe2783a6650e343602dbcf012",
+        "gitBlob": "c6a7e3cbe39b9ddf12cc58f170d55f8a67c34fc4"
+      },
+      {
+        "path": "scripts/game-maker-runtime.mjs",
+        "sha256": "e3f7b3e4413df3ce7e288b522eba91d3c6e96c882aa35ef971718557b98871ad",
+        "gitBlob": "3780c59187fc3cb73a06047395d7c7543c5feca3"
+      },
+      {
+        "path": "scripts/horizon-race-runtime.mjs",
+        "sha256": "e9f16c0bbff1e15ddeeaf30ccf1677ea14ab93512e2120c3179356438a583377",
+        "gitBlob": "d8d11ea5ae944e565127598c7830db50897c3ecc"
+      }
+    ],
+    "requirements": [
+      {
+        "path": "docs/SUBHUNT_INTEGRATION.md",
+        "sha256": "1d3ca83b384781f7b4e1b23d12bebf7a92c36c5525024c977ed3cdedbcfb96d7",
+        "gitBlob": "907685c2a095f69b2fc6231d369f4639282e2b6a"
+      },
+      {
+        "path": "tests/audio-player.test.js",
+        "sha256": "9a8ce40f079000a57920f861d5930632ef3ea83acce73fd226fc6e2c2ab95728",
+        "gitBlob": "eec113e2c3ffcebacf432939a3d0119f7ea0738a"
+      }
+    ],
+    "catalogue": {
+      "schemaVersion": 1,
+      "modules": {
+        "math": {
+          "entry": "modules/math/index.js",
+          "depends": [],
+          "environment": "pure-js",
+          "status": "experimental",
+          "description": "Vectors, quaternions, matrices and seeded randomness"
+        },
+        "time": {
+          "entry": "modules/time/index.js",
+          "depends": [],
+          "environment": "pure-js",
+          "status": "experimental",
+          "description": "Fixed simulation ticks, interpolation and pause"
+        },
+        "input": {
+          "entry": "modules/input/index.js",
+          "depends": [
+            "math"
+          ],
+          "environment": "pure state with opt-in browser adapter",
+          "status": "experimental",
+          "description": "Action state, keyboard/mouse lifecycle and standard gamepad mapping"
+        },
+        "motion2d": {
+          "entry": "modules/motion2d/index.js",
+          "depends": [],
+          "environment": "pure-js",
+          "status": "experimental",
+          "description": "Deterministic integer X/Y movement for RTS, shooter, platformer and car with explicit bounds"
+        },
+        "audio2d": {
+          "entry": "modules/audio2d/index.js",
+          "depends": [],
+          "environment": "pure-js",
+          "status": "experimental",
+          "description": "Four-lane, bounded, integer-sample procedural audio and 48kHz mono PCM16LE WAV output"
+        },
+        "sprite2d": {
+          "entry": "modules/sprite2d/index.js",
+          "depends": [],
+          "environment": "pure-js",
+          "status": "experimental",
+          "description": "Bounded seeded pixel sprites, palette/frame editing, exact RGBA, masks and versioned atlases"
+        },
+        "tilemap": {
+          "entry": "modules/tilemap/index.js",
+          "depends": [
+            "motion2d",
+            "sprite2d"
+          ],
+          "environment": "pure-js",
+          "status": "experimental",
+          "description": "Bounded layered tile worlds, sprite atlases, integer body sweeps, markers and camera follow",
+          "demo": "demos/game-maker-lab/index.html"
+        }
+      }
+    },
+    "harness": [
+      {
+        "path": "scripts/lab-endurance-plan.mjs",
+        "sha256": "27579628bfb188f53b7842196c7b7785f2bec27e853121dc18ff24cb625ff590",
+        "gitBlob": "509cef25312f706d4ec2e7d932b079039d6868a9"
+      },
+      {
+        "path": "scripts/lab-endurance.mjs",
+        "sha256": "2d526d34de59c44a1f25d78db70007969f4d5ddd27f3eb19ad8b3add5b9194d0",
+        "gitBlob": "a137589edf0ce1b669a015458d6a15b725f7cbb3"
+      }
+    ],
+    "environment": {
+      "arch": "x64",
+      "browserManifestSHA256": "2cfd419f71ac6475d81e1301fa86c34cf2a2a6bae2a0da4b5a2b18310216b6bf",
+      "chromium": "156.0.8078.4",
+      "imageVersion": "20261116.376.1",
+      "locale": "default",
+      "node": "v22.23.5",
+      "platform": "linux",
+      "playwright": "1.64.0",
+      "renderer": "headless-swiftshader",
+      "timezone": "system"
+    }
+  },
+  "reason": "Explicit owner admission: unchanged source observations in the original pinned endurance environment",
+  "limitations": [
+    "Original executions predate current owner admission and branch protection; no retroactive enforcement or independent human review is claimed.",
+    "Only bounded functional assertions are reused. Complete original reports, source attribution, package identities and elapsed observations remain unchanged.",
+    "Manifest projection applies only to exact pinned registration source and the original serviceWorkers:block harness. It does not establish equal timing, scheduling or memory cost.",
+    "The complete requested environment remains binding. Historical-domain inference is not a current browser or platform execution PASS.",
+    "Preserved original artifact digests authenticate local archival copies even after upstream retention ends; no unavailable remote artifact is newly admitted."
+  ],
+  "performance": "ARCHIVAL; no current timing, screenshot or current-platform PASS claim",
+  "artifact": 14918524755,
+  "artifactSHA256": "0ff775388eb478bfb952bc6196511d7ac61491d014eb2bd1d0bff8e6bb4223c5",
+  "inputArchiveSHA256": "197b6b0d6179684d42b929e7eb16fffb931cb0918cd575b3a5cb5d35c301b797",
+  "originalReceiptIdentity": "74f12cfe09f884f2be60eec94136d2e45a2ac152f538cd4443aa396fabd2bf50",
+  "originalReportIdentity": "dbe90734c4a2fbc12fdddf09efa4f9bb6ba4e2a600cd0902ffa14d80de3f382d",
+  "producerTree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+  "producerURL": "https://github.com/QSOLKCB/VANILLAJS/actions/runs/45392966405",
+  "receipt": {
+    "kind": "qsol.vanillajs.lab-endurance-execution.v1",
+    "executed": true,
+    "repository": "QSOLKCB/VANILLAJS",
+    "ref": "refs/heads/main",
+    "event": "push",
+    "workflow": ".github/workflows/lab-endurance.yml",
+    "run": "45392966405",
+    "attempt": "1",
+    "sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+    "fingerprint": "2ca61c72a0195c4ba14ae33361f7860dc03d4875313dc50d4cbad6f0ea8e4d4a",
+    "inputs": {
+      "schema": 1,
+      "plan": {
+        "group": "creator",
+        "labs": [
+          "sprite-foundry",
+          "game-maker"
+        ],
+        "iterations": 1000,
+        "seed": 7337
+      },
+      "packageManifestSHA256": "2237c78ae9fe73df2f352c20341543acae2f7a75900c76ffe70d31783243d998",
+      "harness": [
+        {
+          "path": ".github/workflows/lab-endurance.yml",
+          "sha256": "14e80cddedbec38345d4fd2e791816a4dea77e50cf35c4ca1c6a576232bdb132",
+          "gitBlob": "69cb28cf3092957b990847e018909069a8652083"
+        },
+        {
+          "path": "scripts/browser-dependencies.mjs",
+          "sha256": "0d7b95f30017874304d58750a40ffc8de5d80610b34cd639ffd3c46fbc7219ab",
+          "gitBlob": "53062117809cee04aaafc90b434f2d76a16e5779"
+        },
+        {
+          "path": "scripts/browser-package-provenance.mjs",
+          "sha256": "ee70ac276b0c4d49692c87a8fa5f2a8ecddde92fe2783a6650e343602dbcf012",
+          "gitBlob": "c6a7e3cbe39b9ddf12cc58f170d55f8a67c34fc4"
+        },
+        {
+          "path": "scripts/browser-receipt-authority.mjs",
+          "sha256": "251b5195651200c73df2b94554a29fa0275ddaa8145483995905485c5cb6c8ab",
+          "gitBlob": "9a9788ae27db7eb04923d64bdd167525840bad25"
+        },
+        {
+          "path": "scripts/browser-receipt-codec.mjs",
+          "sha256": "b523f25afbd2f4b528df722e990f084253670af636dfa74dda492d5df5405ea6",
+          "gitBlob": "703ab54c2427a45d12cccd038eaa8297c2cc1f9e"
+        },
+        {
+          "path": "scripts/flight-browser-preflight.mjs",
+          "sha256": "da7a334287d00d839f237645d7cdf9e1297d0481a7bed1f7f6f3ba814e09988d",
+          "gitBlob": "045414bce2d64495ecfe92e81f2ebaeddd2aecad"
+        },
+        {
+          "path": "scripts/lab-endurance-cache.mjs",
+          "sha256": "954c847ef489bb2c12aec3ebbb57b3fda30cfa18177e3bbdde189f20c0346bc3",
+          "gitBlob": "85a071286d4f7e94c631179c4874a193f745b663"
+        },
+        {
+          "path": "scripts/lab-endurance-plan.mjs",
+          "sha256": "27579628bfb188f53b7842196c7b7785f2bec27e853121dc18ff24cb625ff590",
+          "gitBlob": "509cef25312f706d4ec2e7d932b079039d6868a9"
+        },
+        {
+          "path": "scripts/lab-endurance.mjs",
+          "sha256": "2d526d34de59c44a1f25d78db70007969f4d5ddd27f3eb19ad8b3add5b9194d0",
+          "gitBlob": "a137589edf0ce1b669a015458d6a15b725f7cbb3"
+        },
+        {
+          "path": "scripts/pursuit-package.mjs",
+          "sha256": "b43a8932d588e85ec3d15c3c00973f36a8ab7b9ae716cf68bd22409499669c25",
+          "gitBlob": "5852806b6d01cf267d5ad5b7f53db94bab0aa948"
+        }
+      ],
+      "environment": {
+        "node": "v22.23.5",
+        "platform": "linux",
+        "arch": "x64",
+        "imageVersion": "20261116.376.1",
+        "playwright": "1.64.0",
+        "chromium": "156.0.8078.4",
+        "browserManifestSHA256": "2cfd419f71ac6475d81e1301fa86c34cf2a2a6bae2a0da4b5a2b18310216b6bf",
+        "renderer": "headless-swiftshader",
+        "locale": "default",
+        "timezone": "system"
+      }
+    },
+    "report": {
+      "kind": "qsol.vanillajs.lab-endurance.v1",
+      "group": "creator",
+      "sourceSHA": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+      "packageManifestSHA256": "2237c78ae9fe73df2f352c20341543acae2f7a75900c76ffe70d31783243d998",
+      "seed": 7337,
+      "requiredCyclesPerLab": 1000,
+      "browser": "headless Chromium / software SwiftShader (not physical GPU)",
+      "status": "PASS",
+      "labs": [
+        {
+          "lab": "sprite-foundry",
+          "required": 1000,
+          "completed": 1000,
+          "status": "PASS",
+          "sample": [
+            {
+              "index": 0,
+              "seed": 538957330,
+              "tag": "538957330/1"
+            },
+            {
+              "index": 1,
+              "seed": 3546816256,
+              "tag": "3546816256/2"
+            },
+            {
+              "index": 2,
+              "seed": 2260092338,
+              "tag": "2260092338/3"
+            }
+          ],
+          "last": [
+            {
+              "index": 992,
+              "seed": 2672702364,
+              "tag": "2672702364/993"
+            },
+            {
+              "index": 993,
+              "seed": 2611744070,
+              "tag": "2611744070/994"
+            },
+            {
+              "index": 994,
+              "seed": 3884359377,
+              "tag": "3884359377/995"
+            },
+            {
+              "index": 995,
+              "seed": 2018506119,
+              "tag": "2018506119/996"
+            },
+            {
+              "index": 996,
+              "seed": 3124129909,
+              "tag": "3124129909/997"
+            },
+            {
+              "index": 997,
+              "seed": 417795367,
+              "tag": "417795367/998"
+            },
+            {
+              "index": 998,
+              "seed": 2933836210,
+              "tag": "2933836210/999"
+            },
+            {
+              "index": 999,
+              "seed": 1763814244,
+              "tag": "1763814244/1000"
+            }
+          ],
+          "startup": {
+            "nativePageReady": true
+          },
+          "pixelProbes": [
+            {
+              "at": 1,
+              "width": 256,
+              "height": 256,
+              "rgba": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "renderer": "canvas2d"
+            },
+            {
+              "at": 1000,
+              "width": 256,
+              "height": 256,
+              "rgba": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "renderer": "canvas2d"
+            }
+          ],
+          "screenshots": [
+            "/home/runner/work/VANILLAJS/VANILLAJS/browser-artifacts/lab-endurance/creator-sprite-foundry-first.png",
+            "/home/runner/work/VANILLAJS/VANILLAJS/browser-artifacts/lab-endurance/creator-sprite-foundry-last.png"
+          ],
+          "digestSHA256": "433852659d210d6bcb401039b13a2f9c07b3ff63f06b561bd984d0b967638b7c",
+          "elapsedMs": 8099
+        },
+        {
+          "lab": "game-maker",
+          "required": 1000,
+          "completed": 1000,
+          "status": "PASS",
+          "sample": [
+            {
+              "index": 0,
+              "seed": 538957330,
+              "tag": "maker/0/true"
+            },
+            {
+              "index": 1,
+              "seed": 3546816256,
+              "tag": "maker/0/true"
+            },
+            {
+              "index": 2,
+              "seed": 2260092338,
+              "tag": "maker/0/true"
+            }
+          ],
+          "last": [
+            {
+              "index": 992,
+              "seed": 2672702364,
+              "tag": "maker/0/true"
+            },
+            {
+              "index": 993,
+              "seed": 2611744070,
+              "tag": "maker/0/true"
+            },
+            {
+              "index": 994,
+              "seed": 3884359377,
+              "tag": "maker/0/true"
+            },
+            {
+              "index": 995,
+              "seed": 2018506119,
+              "tag": "maker/0/true"
+            },
+            {
+              "index": 996,
+              "seed": 3124129909,
+              "tag": "maker/0/true"
+            },
+            {
+              "index": 997,
+              "seed": 417795367,
+              "tag": "maker/0/true"
+            },
+            {
+              "index": 998,
+              "seed": 2933836210,
+              "tag": "maker/0/true"
+            },
+            {
+              "index": 999,
+              "seed": 1763814244,
+              "tag": "maker/0/true"
+            }
+          ],
+          "startup": {
+            "physicalTicks": 3
+          },
+          "pixelProbes": [
+            {
+              "at": 1,
+              "width": 576,
+              "height": 288,
+              "rgba": [
+                245,
+                190,
+                80,
+                255
+              ],
+              "renderer": "canvas2d"
+            },
+            {
+              "at": 1000,
+              "width": 576,
+              "height": 288,
+              "rgba": [
+                245,
+                190,
+                80,
+                255
+              ],
+              "renderer": "canvas2d"
+            }
+          ],
+          "screenshots": [
+            "/home/runner/work/VANILLAJS/VANILLAJS/browser-artifacts/lab-endurance/creator-game-maker-first.png",
+            "/home/runner/work/VANILLAJS/VANILLAJS/browser-artifacts/lab-endurance/creator-game-maker-last.png"
+          ],
+          "digestSHA256": "453cda0cb2b1e11707cc0b5c1be765bd247bc5a1aede28c98d00d2a09e71f657",
+          "elapsedMs": 5753
+        }
+      ],
+      "chromium": "156.0.8078.4"
+    }
+  }
+}

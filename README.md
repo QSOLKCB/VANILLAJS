@@ -63,8 +63,10 @@ Published 22 November 2026 at `9d95d74b355ec17add32db0b55f0f71130f9c004`.
 The private package and catalogue `1.0.0` fields are historical metadata.
 
 **Third Dimension qualification candidate:** [CI-INVARIANT-002](docs/CI_INVARIANT_002.md)
-adds browser-free authority diagnostics, explicit historical execution scope and
-source closure repairs. Historical artifacts remain archival pending admission.
+adds owner-controlled authority, explicit historical admission and dependency
+closure checks. Human approvals are optional under the stronger review policy;
+owner-admitted reuse preserves original producer identities and reports zero new
+browser cycles. Hosted qualification remains in progress.
 The six-part engine programme is incomplete; no Three.js or new asset pipeline
 is included in this candidate.
 

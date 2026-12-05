@@ -1,0 +1,67 @@
+{
+  "schema": "qsol.vanillajs.local-voidward-qualification.v1",
+  "credentialDomain": "LOCAL_CREDENTIAL_DOMAIN",
+  "status": "EXECUTED",
+  "operation": "Read-only static/source/archive/authority qualification",
+  "started": "2026-12-05T07:12:18.698Z",
+  "finished": "2026-12-05T07:12:18.739Z",
+  "candidate": {
+    "head": "c12d6ae817b3c60f7762c5517953309dc39f4ce7",
+    "tree": "41d22c5a4e395b6bf9bf411eb3d804ec14511f6e",
+    "worktree": "Local candidate contains uncommitted mission changes; validated current files and package bound in inference"
+  },
+  "browser": {
+    "status": "NOT RUN",
+    "executed": false,
+    "cycles": 0
+  },
+  "workflowTokenQualified": false,
+  "authority": {
+    "ok": false,
+    "reason": "GitHub INACCESSIBLE repos/QSOLKCB/VANILLAJS/branches/main",
+    "endpoints": [
+      {
+        "path": "repos/QSOLKCB/VANILLAJS/branches/main",
+        "status": "INACCESSIBLE",
+        "reason": "GitHub INACCESSIBLE repos/QSOLKCB/VANILLAJS/branches/main"
+      }
+    ]
+  },
+  "endpointSummary": [
+    {
+      "endpoint": "repos/QSOLKCB/VANILLAJS/branches/main",
+      "method": "GET",
+      "exitCode": 1,
+      "httpStatus": null,
+      "status": "INACCESSIBLE",
+      "error": "error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com"
+    }
+  ],
+  "endpointResponses": [
+    {
+      "endpoint": "repos/QSOLKCB/VANILLAJS/branches/main",
+      "method": "GET",
+      "exitCode": 1,
+      "httpStatus": null,
+      "status": "INACCESSIBLE",
+      "response": null,
+      "error": "error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com"
+    }
+  ],
+  "result": {
+    "schema": "qsol.vanillajs.voidward-coverage-inference.v1",
+    "status": "NOT RUN",
+    "ok": false,
+    "required": true,
+    "scopeSatisfied": false,
+    "execute": false,
+    "executed": false,
+    "reused": false,
+    "cycles": 0,
+    "reason": "current owner authority required"
+  },
+  "limitations": [
+    "Local gh read access does not establish actual Actions workflow-token access.",
+    "No browser, historical suite or current-host graphical benchmark executed."
+  ]
+}

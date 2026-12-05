@@ -19,9 +19,10 @@ records GitHub's administrative setting; `requiredApprovals` records the selecte
 evidence model's requirement.
 
 Selecting an evidence policy does not change GitHub's merge rules or grant bypass.
-The owner confirmed that required approvals will be set to zero with other
-protections retained. Inspect the live ruleset again before final acceptance;
-do not infer completion from that intent. No merge, protection edit, release or
+Live read-only effective-rule observations on 5 December 2026 show zero required
+approvals with PR integration, deletion and force-push restrictions retained.
+Inspect the live ruleset again before final acceptance; local credentials do not
+stand in for the actual Actions-token qualification. No merge, protection edit, release or
 tag operation is part of this implementation.
 
 GitHub can withhold `bypass_actors` from read-only tokens. Omission records
@@ -69,8 +70,14 @@ execution domain to established unchanged inputs. It reports `REUSED`,
 human approval. Timings and screenshots remain original observations; they do
 not measure present performance. Arbitrary PR caches, unknown closures, changed
 requested environments, missing evidence and forged identities still reject.
-Implementation and qualification of the concrete historical records are tracked
-in the recovery journal; the policy alone does not admit an artifact.
+Concrete versioned admission records and original bytes are checked by separate
+Flight, Endurance and standalone qualifiers. Their zero-cycle results and trust
+limits are tracked in the recovery journal; the policy alone admits no artifact.
+An explicit historical PR exception additionally requires the exact tested
+checkout tree to equal its subsequently merged main tree. It never enables
+dynamic PR-produced cache selection. A separately named pinned-copy retention
+policy preserves authenticated original artifacts beyond remote expiry; ordinary
+expired receipt discovery remains rejected.
 
 ## Probe and execution scope
 

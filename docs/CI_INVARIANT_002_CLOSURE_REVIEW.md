@@ -114,10 +114,14 @@ boundary. Neither document is an execution receipt. Unit test success is not
 independent human review, rendered screenshot evidence, performance evidence,
 or permission to run historical suites.
 
-Endurance dependency-specific reuse remains a separate unfinished obligation.
-All eight lab entries still import `offline/register.js`, which fetches/parses
-the full manifest even where Playwright blocks workers. Its observable startup
-and timing effects must be accounted for before eliminating that dependency.
-The existing package-provenance contract also authenticates all eleven complete
-namespaces. This review does not assert that unrelated package edits are safe
-to exclude from endurance identity, or mint a new receipt from historical data.
+The original review left Endurance dependency projection unresolved. The later
+owner correction now adds a separately bounded functional contract in
+`scripts/lab-endurance-identity.mjs`: exact runner/registrar, blocked workers,
+per-group runtime closure, independent generated-output reconstruction, original
+catalogue subset, host fixtures and workflow seed/iteration/toolchain mappings.
+Tests execute the exact registrar in an isolated VM against changed manifests;
+they do not claim that browser startup timings are invariant. Historical timings
+remain archival. New relevant assets, unreviewed imports and catalogue changes
+reject; unrelated module changes qualify only under the established projection.
+All four current group comparisons qualify with zero new cycles. Full current
+package identity also matches the original; no performance saving is measured.

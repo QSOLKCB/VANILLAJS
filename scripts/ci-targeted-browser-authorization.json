@@ -1,0 +1,16 @@
+{
+  "schema": "qsol.vanillajs.targeted-browser-authorization.v1",
+  "status": "OWNER_AUTHORIZED",
+  "repository": "QSOLKCB/VANILLAJS",
+  "pullRequest": 159,
+  "proposalSHA256": "3881d943a5545f4cc2eef47a1bb0338834158a3d685b1c01c6cea9cfb350988b",
+  "ownerDirective": "AUTHORIZED \u2014 CI-INVARIANT-002 targeted browser qualification. Only ALIEN, Racing and Dreamline on GitHub-hosted Chromium for PR159. Flight and Endurance remain unexecuted.",
+  "humanReview": false,
+  "conditions": [
+    "exact candidate SHA/tree, workload inputs and observed environment",
+    "preserve original evidence",
+    "retain actual duration, results and external artifact digest",
+    "no personal/self-hosted GPU runner",
+    "no unrelated acceptance changes"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "kind": "qsol.vanillajs.endurance.owner-admission-observation.v1",
+  "browserCycles": 0,
+  "command": "bun scripts/lab-endurance-cache.mjs --historical-pinned --group=<group> --iterations=1000 --seed=7337",
+  "classification": "Static/source/provenance qualification EXECUTED; historical functional results REUSED; new browser execution NOT RUN",
+  "groups": [
+    {
+      "group": "racing",
+      "path": "evidence/CI-INVARIANT-002/owner-endurance-racing-admission.json",
+      "sha256": "bd145909557aee83d2066d8f4ff852eef1f3e44352c3c77d3f818c390b55fb05",
+      "status": "REUSED",
+      "browserCycles": 0,
+      "environmentScope": "HISTORICAL_PINNED",
+      "artifact": 14919748776,
+      "artifactSHA256": "27e5b27ccba91d65a1a6ece75294be095d78cf51510ea06129d6bb9fb6c73251",
+      "runtimeFiles": 93,
+      "projectionFingerprint": "84b0cc5a71025d15543e3883591e93f46fd5649b52f0a12c4e867ca76798fd1d"
+    },
+    {
+      "group": "combat",
+      "path": "evidence/CI-INVARIANT-002/owner-endurance-combat-admission.json",
+      "sha256": "c8c934ad952c9188b7ee8770efcdebae316b4778651bb400b08f1c7f96b04c63",
+      "status": "REUSED",
+      "browserCycles": 0,
+      "environmentScope": "HISTORICAL_PINNED",
+      "artifact": 14918684281,
+      "artifactSHA256": "ce66c335c46f94bfae0846dfb4d6d0e32b3a6866955cb7b1dec5e69a488d0050",
+      "runtimeFiles": 76,
+      "projectionFingerprint": "19c4574e826364a7069c0d5d32f4c090f81b231deb9ddd3d29cafb4a1c8874a4"
+    },
+    {
+      "group": "creator",
+      "path": "evidence/CI-INVARIANT-002/owner-endurance-creator-admission.json",
+      "sha256": "98a45d1f775fe918781b7481e7adb3673d67582dd155b90918e4c93302136a11",
+      "status": "REUSED",
+      "browserCycles": 0,
+      "environmentScope": "HISTORICAL_PINNED",
+      "artifact": 14918524755,
+      "artifactSHA256": "0ff775388eb478bfb952bc6196511d7ac61491d014eb2bd1d0bff8e6bb4223c5",
+      "runtimeFiles": 50,
+      "projectionFingerprint": "744f3d17202094ad39455df596bf856addb831f200f3e91be2e6d41da3f7c9ee"
+    },
+    {
+      "group": "visual",
+      "path": "evidence/CI-INVARIANT-002/owner-endurance-visual-admission.json",
+      "sha256": "ef19499ad06c54d1da1016a6dc8aea38bc9804842f80afa927f6c73c5d868c49",
+      "status": "REUSED",
+      "browserCycles": 0,
+      "environmentScope": "HISTORICAL_PINNED",
+      "artifact": 14920186201,
+      "artifactSHA256": "24918adc1e7d9a78d45307d969cc0144ed79f964da3e85f8b42b35510fb704ae",
+      "runtimeFiles": 52,
+      "projectionFingerprint": "aaa3828cea1fc23ee9e4da2a51b1cab35957f5641cd463149669fe32db779a6f"
+    }
+  ]
+}

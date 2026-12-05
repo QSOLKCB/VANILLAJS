@@ -11,7 +11,8 @@ import {encodeReceipt} from './browser-receipt-codec.mjs';
 import {applyLiveProfile,LIVE_PROFILE} from './browser-cache-profile.mjs';
 import {packageProvenance} from './browser-package-provenance.mjs';
 import {executionDisposition,browserEnvironment} from './ci-execution-scope.mjs';
-import {RECEIPT_KIND,producerAllowed,loadMainExecutions,decide,changedInputs} from './browser-receipt-authority.mjs';
+import {RECEIPT_KIND,producerAllowed,loadMainExecutions,decide,changedInputs,auditAuthority,githubJSON} from './browser-receipt-authority.mjs';
+import {declaredFlightDomain,admitFlightHistorical,readFlightOwnerAdmission,OWNER_ADMISSION_KIND} from './browser-owner-admission.mjs';
 const ROOT=resolve(import.meta.dirname,'..');
 export {SUITES};
 export const REQUIRED_PASSES=1;
@@ -137,7 +138,68 @@ export function executionPlan(profiles,authority,receipts,forceFull=false,qualif
     return [group,{...decision,changed:prior?changedInputs(prior.results[group].inputs,profiles[group].inputs):['no prior authenticated execution']}];
   }));
 }
+/** Validate same-job scheduling data. This is not a receipt or a trust source. */
+export function validateHistoricalPlan(data,context,admission,forceFull=false){
+  assert.equal(forceFull,false,'manual full-run overrides historical reuse');
+  assert.equal(data.protocol,PROFILE);assert.equal(data.workflow,admission.producer.workflow);
+  sameRun(data.source,context);assert.equal(data.source.attempt,context.attempt,'historical plan from another attempt');
+  attempt(context.attempt);assert.match(context.run,/^[1-9]\d*$/);assert.match(context.sha,/^[a-f0-9]{40}$/);
+  const result=data.ownerAdmission;
+  assert.equal(result?.kind,OWNER_ADMISSION_KIND);assert.equal(result.status,'REUSED');assert.equal(result.reuse,true);
+  assert.equal(result.executed,false);assert.equal(result.newChecks,0);assert.equal(result.newCycles,0);
+  assert.equal(result.originalChecks,selectedChecks(SUITES).length);assert.equal(result.humanReview,false);
+  assert.equal(result.ownerDirective,'THIRD-DIMENSION-OWNER-CONTROLLED-2026-12-05');
+  assert.equal(result.governanceModel,admission.governanceModel);assert.deepEqual(result.producer,admission.producer);
+  assert.equal(data.authority?.ok,true);assert.equal(data.authority.governanceModel,admission.governanceModel);
+  assert.equal(data.authority.policyDigest,identity(data.authority.snapshot),'authority snapshot digest mismatch');
+  assert.equal(result.authorityDigest,data.authority.policyDigest);
+  assert.deepEqual(result.artifacts,[admission.inputArchive,admission.evidenceArchive].map(row=>({id:row.artifactId,sha256:row.sha256})));
+  const domain={kind:'ORIGINAL_PINNED_RUNTIME',environment:admission.environment,executionTarget:admission.executionTarget};
+  assert.deepEqual(data.executionDomain,domain);assert.deepEqual(result.domain,domain);
+  assert.deepEqual(Object.keys(data.profiles).sort(),[...SUITES].sort());
+  assert.deepEqual(Object.keys(result.fingerprints).sort(),[...SUITES].sort());assert.deepEqual(staleSuites(data),[]);
+  for(const suite of SUITES){
+    const profile=data.profiles[suite],decision=data.plan[suite];
+    assert.equal(decision.evidenceKind,OWNER_ADMISSION_KIND);assert.deepEqual(decision.runs,[admission.producer.run]);
+    assert.deepEqual(decision.changed,[]);assert.equal(profile.fingerprint,identity(profile.inputs));
+    assert.deepEqual(profile.inputs.environment,admission.environment);assert.equal(result.fingerprints[suite],profile.fingerprint);
+  }
+  return data;
+}
+async function prepareHistorical(){
+  const temp=process.env.RUNNER_TEMP;if(!temp)throw Error('RUNNER_TEMP required');
+  const out=join(temp,'flight-suite-evidence');await mkdir(out,{recursive:true});
+  let result={status:'NOT RUN',reuse:false,executed:false,newCycles:0,reason:'explicit manual full-browser run selected'};
+  if(process.env.BROWSER_FORCE_FULL!=='true'){
+    try{
+      const domain=await declaredFlightDomain(ROOT),{policy,profiles}=await sourceProfile({environment:domain.environment});
+      const token=process.env.GITHUB_TOKEN;
+      if(!token)throw Error('GitHub token unavailable for current authority');
+      const api=path=>githubJSON(path,token),authority=await auditAuthority(api);
+      result=await admitFlightHistorical({root:ROOT,profiles,authority,domain,api});
+      if(result.reuse){
+        const plan=Object.fromEntries(SUITES.map(suite=>[suite,{reuse:true,reason:result.reason,runs:[result.producer.run],changed:[],evidenceKind:OWNER_ADMISSION_KIND}]));
+        const data={protocol:PROFILE,workflow:policy.workflow,source:runContext(),authority,plan,diagnostics:[],producerReviews:[],profiles,
+          ownerAdmission:result,executionDomain:domain};
+        validateHistoricalPlan(data,runContext(),await readFlightOwnerAdmission(ROOT));
+        await writeFile(join(out,'plan.json'),JSON.stringify(data,null,2)+'\n');
+      }
+    }catch(error){result={status:'NOT RUN',reuse:false,executed:false,newCycles:0,reason:String(error.message).split('\n')[0]};}
+  }
+  await writeFile(join(out,'owner-admission.json'),JSON.stringify(result,null,2)+'\n');
+  if(process.env.GITHUB_OUTPUT)await writeFile(process.env.GITHUB_OUTPUT,'reused='+Boolean(result.reuse)+'\n',{flag:'a'});
+  const summary=result.reuse?'Flight: REUSED 52 original checks across seven suites; 0 new checks/cycles; owner-admitted ORIGINAL_PINNED_RUNTIME. No present browser/performance claim.':
+    'Flight historical admission: NOT RUN; '+result.reason;
+  console.log(summary);if(process.env.GITHUB_STEP_SUMMARY)await writeFile(process.env.GITHUB_STEP_SUMMARY,summary+'\n',{flag:'a'});
+  return result;
+}
 async function prepare(){
+  if(process.env.BROWSER_HISTORY_REUSED==='true'&&process.env.BROWSER_FORCE_FULL!=='true'){
+    const data=JSON.parse(await readFile(join(process.env.RUNNER_TEMP,'flight-suite-evidence/plan.json'),'utf8'));
+    validateHistoricalPlan(data,runContext(),await readFlightOwnerAdmission(ROOT));
+    if(process.env.GITHUB_OUTPUT)await writeFile(process.env.GITHUB_OUTPUT,'shards=[]\n',{flag:'a'});
+    return data;
+  }
   const {policy,profiles}=await sourceProfile(),token=process.env.GITHUB_TOKEN;
   const {authority,executions,diagnostics,producerReviews=[]}=token?await loadMainExecutions({token,policy}):{authority:{ok:false,reason:'GitHub token unavailable'},executions:[],diagnostics:[]};
   const plan=executionPlan(profiles,authority,executions,process.env.BROWSER_FORCE_FULL==='true',policy.qualification);
@@ -263,6 +325,7 @@ async function main(){
   switch(process.argv[2]){
   case 'plan': console.log(JSON.stringify((await sourceProfile()).profiles,null,2));break;
   case 'prepare': await prepare();break;
+  case 'prepare-history': await prepareHistorical();break;
   case 'worker': await worker(process.argv[3]);break;
   case 'finish': await finish();break;
   case 'execute': {
@@ -271,7 +334,7 @@ async function main(){
     await summarize(data,stale.filter(g=>!data.profiles[g].issues.length));
     break;
   }
-  default: throw Error('usage: browser-suite-cache.mjs plan|prepare|worker NAME|finish|execute');
+  default: throw Error('usage: browser-suite-cache.mjs plan|prepare-history|prepare|worker NAME|finish|execute');
   }
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))main().catch(e=>{console.error(e.stack);process.exitCode=1;});

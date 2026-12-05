@@ -1,0 +1,329 @@
+{
+  "schema": "qsol.vanillajs.owner-flight-local-qualification.v1",
+  "observedAt": "2026-12-05T06:54:39.327Z",
+  "credentialDomain": "LOCAL_CREDENTIAL_DOMAIN",
+  "workflowTokenQualified": false,
+  "verificationStatus": "EXECUTED_STATIC_QUALIFICATION",
+  "browserExecution": "NOT RUN",
+  "newBrowserChecks": 0,
+  "newBrowserCycles": 0,
+  "source": {
+    "head": "c12d6ae817b3c60f7762c5517953309dc39f4ce7",
+    "headTree": "41d22c5a4e395b6bf9bf411eb3d804ec14511f6e",
+    "worktreeDirty": true,
+    "files": [
+      {
+        "path": "scripts/browser-suite-cache.mjs",
+        "sha256": "86639b42c7e5738d712bee526605cdb14a136ad641abb853766f33a3e31bf4d6"
+      },
+      {
+        "path": "scripts/browser-owner-admission.mjs",
+        "sha256": "fb9131eea11e97a7fd72c3366e9733da8ab4ac650167c16ad9b25a65ae1835b0"
+      },
+      {
+        "path": "scripts/read-flight-owner-archive.py",
+        "sha256": "78a4226b0e22a7d6069d7afd062ca76bc6b152f24c167c85c8f51aceb2ccb131"
+      },
+      {
+        "path": "scripts/owner-evidence-admissions.json",
+        "sha256": "e0c6d2fea52665c6f620559038211d184dd9285c1f8096c7a7887cbbb0bf16c2"
+      },
+      {
+        "path": "scripts/browser-receipt-authority.mjs",
+        "sha256": "812450e55fe6b7990ef3ed3548d95fed427ce3e1e5528bf9c096c631d1de7aba"
+      },
+      {
+        "path": "scripts/browser-producer-review.mjs",
+        "sha256": "e56e5fc73732a4720cdc24423dc724ea9a9265f97130c0709e68f8b67e30a07b"
+      },
+      {
+        "path": "scripts/browser-cache-profile.json",
+        "sha256": "f0b524f894b45f18b226123174e5f127fa7e9d28c541b78b80cce96d6418c51d"
+      },
+      {
+        "path": "scripts/browser-reuse-policy.json",
+        "sha256": "bbe475409e15aff5ea43d4d38f97a40d990a284c576782e80e070f3ec3ed85c4"
+      },
+      {
+        "path": "scripts/browser-package-provenance.mjs",
+        "sha256": "93426b4611f87083e9ab107aedc2a7980d64a1b091c15fa1bbbb3cc4f901e608"
+      },
+      {
+        "path": "scripts/browser-dependencies.mjs",
+        "sha256": "0d7b95f30017874304d58750a40ffc8de5d80610b34cd639ffd3c46fbc7219ab"
+      },
+      {
+        "path": ".github/workflows/flight-lab.yml",
+        "sha256": "f3df49c7c192d982648a8d7400bc2e6677f807869934bd5749bb0a35007d350c"
+      }
+    ]
+  },
+  "authority": {
+    "ok": true,
+    "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+    "reason": "Protected main and mandatory PR controls observed under owner-controlled authority; no external review required by this evidence policy",
+    "policyDigest": "4ab0e51914de39361151157cd6b64da5915ef1f09811a3228b080e701bcda5ab",
+    "snapshot": {
+      "schema": 4,
+      "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+      "rules": [
+        {
+          "type": "deletion",
+          "ruleset_source_type": "Repository",
+          "ruleset_source": "QSOLKCB/VANILLAJS",
+          "ruleset_id": 28804290
+        },
+        {
+          "type": "non_fast_forward",
+          "ruleset_source_type": "Repository",
+          "ruleset_source": "QSOLKCB/VANILLAJS",
+          "ruleset_id": 28804290
+        },
+        {
+          "type": "pull_request",
+          "parameters": {
+            "required_approving_review_count": 0,
+            "dismiss_stale_reviews_on_push": true,
+            "required_reviewers": [],
+            "require_code_owner_review": false,
+            "dismissal_restriction": {
+              "enabled": false,
+              "allowed_actors": []
+            },
+            "require_last_push_approval": false,
+            "required_review_thread_resolution": false,
+            "require_extra_approval_for_unattributed_changes": false,
+            "allowed_merge_methods": [
+              "merge",
+              "squash",
+              "rebase"
+            ]
+          },
+          "ruleset_source_type": "Repository",
+          "ruleset_source": "QSOLKCB/VANILLAJS",
+          "ruleset_id": 28804290
+        }
+      ],
+      "classic": null,
+      "rulesets": [
+        {
+          "id": 28804290,
+          "name": "CI-INVARIANT-001 — Reviewed Main",
+          "target": "branch",
+          "source_type": "Repository",
+          "source": "QSOLKCB/VANILLAJS",
+          "enforcement": "active",
+          "conditions": {
+            "ref_name": {
+              "exclude": [],
+              "include": [
+                "~DEFAULT_BRANCH"
+              ]
+            }
+          },
+          "rules": [
+            {
+              "type": "deletion"
+            },
+            {
+              "type": "non_fast_forward"
+            },
+            {
+              "type": "pull_request",
+              "parameters": {
+                "required_approving_review_count": 0,
+                "dismiss_stale_reviews_on_push": true,
+                "required_reviewers": [],
+                "require_code_owner_review": false,
+                "dismissal_restriction": {
+                  "enabled": false,
+                  "allowed_actors": []
+                },
+                "require_last_push_approval": false,
+                "required_review_thread_resolution": false,
+                "require_extra_approval_for_unattributed_changes": false,
+                "allowed_merge_methods": [
+                  "merge",
+                  "squash",
+                  "rebase"
+                ]
+              }
+            }
+          ],
+          "node_id": "RRS_lACqUmVwb3NpdG9yec5WAhRbzgG3hMI",
+          "created_at": "2026-12-05T15:34:00.276+10:30",
+          "updated_at": "2026-12-05T17:05:25.442+10:30",
+          "bypass_actors": [],
+          "current_user_can_bypass": "never",
+          "_links": {
+            "self": {
+              "href": "https://api.github.com/repos/QSOLKCB/VANILLAJS/rulesets/28804290"
+            },
+            "html": {
+              "href": "https://github.com/QSOLKCB/VANILLAJS/rules/28804290"
+            }
+          }
+        }
+      ],
+      "visibility": [
+        {
+          "ruleset": 28804290,
+          "bypassActors": "OBSERVED_EMPTY"
+        }
+      ]
+    },
+    "requiredApprovals": 0,
+    "configuredApprovalCount": 0,
+    "trustLimitations": [
+      "Current policy observation does not establish historical enforcement.",
+      "Owner-controlled provenance is not independent human review; historical admission requires its own exact pinned decision."
+    ],
+    "endpoints": [
+      {
+        "path": "repos/QSOLKCB/VANILLAJS/branches/main",
+        "status": "READABLE"
+      },
+      {
+        "path": "repos/QSOLKCB/VANILLAJS/rules/branches/main",
+        "status": "READABLE"
+      },
+      {
+        "path": "repos/QSOLKCB/VANILLAJS/branches/main/protection",
+        "status": "INACCESSIBLE",
+        "reason": "GitHub 404 repos/QSOLKCB/VANILLAJS/branches/main/protection"
+      },
+      {
+        "path": "repos/QSOLKCB/VANILLAJS/rulesets/28804290",
+        "status": "READABLE"
+      }
+    ]
+  },
+  "profileInventory": {
+    "home": {
+      "fingerprint": "1870e06a7da4c7105a51a3368f4f58e605d7216de0690bae4296680f7d62b74f",
+      "issues": [],
+      "inputsSHA256": "1870e06a7da4c7105a51a3368f4f58e605d7216de0690bae4296680f7d62b74f"
+    },
+    "render": {
+      "fingerprint": "7fcfd3c37e09a77eeabf31df6d4fcc0c826a31b8a811b89bf7d0031b740f13fb",
+      "issues": [],
+      "inputsSHA256": "7fcfd3c37e09a77eeabf31df6d4fcc0c826a31b8a811b89bf7d0031b740f13fb"
+    },
+    "play": {
+      "fingerprint": "90a0455cee9e9c5e3308342a18ff0b30ffc3ba0c5cf6c1ff8cbec6fe10e46ced",
+      "issues": [],
+      "inputsSHA256": "90a0455cee9e9c5e3308342a18ff0b30ffc3ba0c5cf6c1ff8cbec6fe10e46ced"
+    },
+    "worlds": {
+      "fingerprint": "c3cc9a393dfc53738be1ef40ab4460c8f10e3e1794475aa2a0338ee9df31313c",
+      "issues": [],
+      "inputsSHA256": "c3cc9a393dfc53738be1ef40ab4460c8f10e3e1794475aa2a0338ee9df31313c"
+    },
+    "research": {
+      "fingerprint": "91df5a13fe587e1376c936b24545b008cc18bd8409f1b844c3c4f6ac725366b3",
+      "issues": [],
+      "inputsSHA256": "91df5a13fe587e1376c936b24545b008cc18bd8409f1b844c3c4f6ac725366b3"
+    },
+    "donor": {
+      "fingerprint": "f054d8b23d0561e6adf540316766b62230d85315d30bf6430e3fa86fe82b2506",
+      "issues": [],
+      "inputsSHA256": "f054d8b23d0561e6adf540316766b62230d85315d30bf6430e3fa86fe82b2506"
+    },
+    "editor": {
+      "fingerprint": "c68d00aa1da6ab9f90629511f05e31a911bd86c2e594b58ef38c1450ef1c7890",
+      "issues": [],
+      "inputsSHA256": "c68d00aa1da6ab9f90629511f05e31a911bd86c2e594b58ef38c1450ef1c7890"
+    }
+  },
+  "admission": {
+    "kind": "qsol.vanillajs.owner-flight-inference.v1",
+    "status": "REUSED",
+    "reuse": true,
+    "executed": false,
+    "newCycles": 0,
+    "newChecks": 0,
+    "originalChecks": 52,
+    "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+    "humanReview": false,
+    "ownerDirective": "THIRD-DIMENSION-OWNER-CONTROLLED-2026-12-05",
+    "producer": {
+      "repository": "QSOLKCB/VANILLAJS",
+      "workflow": ".github/workflows/flight-lab.yml",
+      "run": "45392966295",
+      "attempt": "1",
+      "sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+      "tree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+      "mergedPR": 158
+    },
+    "authorityDigest": "4ab0e51914de39361151157cd6b64da5915ef1f09811a3228b080e701bcda5ab",
+    "domain": {
+      "kind": "ORIGINAL_PINNED_RUNTIME",
+      "environment": {
+        "arch": "x64",
+        "browserManifestSHA256": "2cfd419f71ac6475d81e1301fa86c34cf2a2a6bae2a0da4b5a2b18310216b6bf",
+        "chromium": "156.0.8078.4",
+        "imageVersion": "20261116.376.1",
+        "locale": "default",
+        "node": "v22.23.5",
+        "platform": "linux",
+        "playwright": "1.64.0",
+        "renderer": "headless-swiftshader",
+        "timezone": "system"
+      },
+      "executionTarget": {
+        "nodeMajor": 22,
+        "playwright": "1.64.0",
+        "chromium": "156.0.8078.4",
+        "runnerOS": "ubuntu-24.04",
+        "arch": "x64",
+        "browserArgs": [
+          "--use-angle=swiftshader",
+          "--enable-unsafe-swiftshader"
+        ],
+        "customExecutable": false
+      }
+    },
+    "artifacts": [
+      {
+        "id": 14919427452,
+        "sha256": "197b6b0d6179684d42b929e7eb16fffb931cb0918cd575b3a5cb5d35c301b797"
+      },
+      {
+        "id": 14919539148,
+        "sha256": "c162b2f56f7370641ccfc70e154fd8eb9e1e08a73b8b452e7a6a2b030b25908f"
+      }
+    ],
+    "fingerprints": {
+      "home": "1870e06a7da4c7105a51a3368f4f58e605d7216de0690bae4296680f7d62b74f",
+      "render": "7fcfd3c37e09a77eeabf31df6d4fcc0c826a31b8a811b89bf7d0031b740f13fb",
+      "play": "90a0455cee9e9c5e3308342a18ff0b30ffc3ba0c5cf6c1ff8cbec6fe10e46ced",
+      "worlds": "c3cc9a393dfc53738be1ef40ab4460c8f10e3e1794475aa2a0338ee9df31313c",
+      "research": "91df5a13fe587e1376c936b24545b008cc18bd8409f1b844c3c4f6ac725366b3",
+      "donor": "f054d8b23d0561e6adf540316766b62230d85315d30bf6430e3fa86fe82b2506",
+      "editor": "c68d00aa1da6ab9f90629511f05e31a911bd86c2e594b58ef38c1450ef1c7890"
+    },
+    "limitations": [
+      "Original execution predates current branch protection and has no independent human approval.",
+      "No original reusable execution receipt was published; this is separately authorized inference from complete original reports.",
+      "Original timings remain archival; no present-day performance or environment observation is claimed.",
+      "Conditional scope is ORIGINAL_PINNED_RUNTIME; any changed requested execution domain rejects."
+    ],
+    "reason": "Owner-admitted original execution: exact package, executor, complete checks and declared historical runtime match; no new execution.",
+    "admissionRecordSHA256": "e0c6d2fea52665c6f620559038211d184dd9285c1f8096c7a7887cbbb0bf16c2",
+    "liveArtifactObservations": [
+      {
+        "artifact": 14919427452,
+        "status": "LIVE METADATA MATCH"
+      },
+      {
+        "artifact": 14919539148,
+        "status": "LIVE METADATA MATCH"
+      }
+    ]
+  },
+  "limitations": [
+    "Local credential observation cannot establish Actions workflow-token permission.",
+    "Source hashes bind this working-tree qualification; HEAD/tree are its committed base, not a claim that the working tree is committed.",
+    "Original runtime environment is a conditional execution domain; no current browser, GPU or performance observation is made."
+  ]
+}

@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: exact three authorized PR159 workloads select only their pinned original harnesses
+ok 1 - exact three authorized PR159 workloads select only their pinned original harnesses
+  ---
+  duration_ms: 7.282707
+  type: 'test'
+  ...
+# Subtest: target authorization rejects other PRs, repositories, events, refs and personal runners
+ok 2 - target authorization rejects other PRs, repositories, events, refs and personal runners
+  ---
+  duration_ms: 4.743095
+  type: 'test'
+  ...
+# Subtest: actual workflow and job must match the authorized declaration and CLI request
+ok 3 - actual workflow and job must match the authorized declaration and CLI request
+  ---
+  duration_ms: 2.692303
+  type: 'test'
+  ...
+# Subtest: missing authorization, altered proposal and duplicate or expanded scope cannot authorize work
+ok 4 - missing authorization, altered proposal and duplicate or expanded scope cannot authorize work
+  ---
+  duration_ms: 6.145626
+  type: 'test'
+  ...
+# Subtest: authorized planning remains NOT RUN with zero cycles until real child execution occurs
+ok 5 - authorized planning remains NOT RUN with zero cycles until real child execution occurs
+  ---
+  duration_ms: 5.369735
+  type: 'test'
+  ...
+# Subtest: current harness mutation and raw proposal mutation reject before any browser is considered
+ok 6 - current harness mutation and raw proposal mutation reject before any browser is considered
+  ---
+  duration_ms: 17.314578
+  type: 'test'
+  ...
+# Subtest: existing main manual dispatch stays available only in owner repository on hosted runners
+ok 7 - existing main manual dispatch stays available only in owner repository on hosted runners
+  ---
+  duration_ms: 0.24883
+  type: 'test'
+  ...
+# Subtest: event context keeps workflow checkout and candidate identities separate without trusting PR title or labels
+ok 8 - event context keeps workflow checkout and candidate identities separate without trusting PR title or labels
+  ---
+  duration_ms: 2.880703
+  type: 'test'
+  ...
+# Subtest: child environment removes credentials while retaining the explicitly pinned tooling path
+ok 9 - child environment removes credentials while retaining the explicitly pinned tooling path
+  ---
+  duration_ms: 1.035241
+  type: 'test'
+  ...
+# Subtest: spawn failure, failed browser execution and successful execution have distinct honest outcomes
+ok 10 - spawn failure, failed browser execution and successful execution have distinct honest outcomes
+  ---
+  duration_ms: 0.491401
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 99.896663

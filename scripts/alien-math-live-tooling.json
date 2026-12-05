@@ -6,7 +6,7 @@
   "files": {
     ".github/workflows/flight-lab.yml": {
       "historicalSHA256": "104b7bdc9956fa1c6ac93d99600a8a1e655bdeab69e5aa0c7a22785d98c9371f",
-      "candidateSHA256": "1785d14225bc69eb3fd63d967660b62c8e12b9df786078c2b39d174013a9fc8f"
+      "candidateSHA256": "cd3700659b5d05eee971868fdf9f55334fa8dfb8139b704e45cb0f581f7fe6b7"
     },
     "scripts/verify_alien_math_006.py": {
       "historicalSHA256": "f2c7a92bb002bf0e7fcd7400699d5d178480b61f342f3d951457e328269042be",

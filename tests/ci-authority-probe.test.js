@@ -105,6 +105,54 @@ test('manual full-run can recover one missing workflow while preserving the othe
   const r=await f.run({context:manualContext});assert.equal(r.ok,false);assert.equal(r.workflowTokenQualified,false);
   assert.equal(r.executionGateSatisfied,true);assert.equal(r.workflows[0].candidate,null);assert.ok(r.workflows[1].candidate);
 });
+const preservedContext={actions:true,repository:REPOSITORY,runId:99,event:'pull_request',ref:'refs/pull/159/merge'};
+test('owner automatic empty or expired history permits only pinned-copy evaluation with zero browser cycles',async()=>{
+  for(const kind of ['runs','artifacts','expired','past-expiry']){
+    const f=fixture();absentHistory(f,kind);
+    const r=await f.run({governanceModel:OWNER_CONTROLLED_MODEL,context:preservedContext});
+    assert.equal(r.ok,false,kind);assert.equal(r.workflowTokenQualified,false,kind);assert.equal(r.manualExecutionAuthorized,false,kind);
+    assert.equal(r.preservedEvidenceEvaluationAuthorized,true,kind);assert.equal(r.executionGateSatisfied,true,kind);
+    assert.equal(r.receiptAdmission,false);assert.deepEqual(r.browser,{status:'NOT RUN',cycles:0});
+    assert.ok(r.workflows.every(w=>w.candidate===null&&w.historicalEvidenceAbsentOnly));
+    assert.match(r.executionGateReason,/only evaluation.*fresh browser execution is not authorized/);
+  }
+});
+test('owner preserved-copy evaluation permits automatic main but rejects wrong branches, events and credential domains',async()=>{
+  for(const patch of [{event:'push',ref:'refs/heads/main'},{event:'workflow_dispatch',ref:'refs/heads/main',fullRun:false}]){
+    const f=fixture();absentHistory(f,'artifacts');const r=await f.run({governanceModel:OWNER_CONTROLLED_MODEL,context:{...preservedContext,...patch}});
+    assert.equal(r.preservedEvidenceEvaluationAuthorized,true);assert.equal(r.manualExecutionAuthorized,false);
+  }
+  for(const patch of [{event:'push',ref:'refs/heads/feature'},{ref:'refs/heads/main'},{ref:'refs/pull/0/merge'},
+    {event:'pull_request_target'},{event:'workflow_dispatch',ref:'refs/heads/feature'},{actions:false},{repository:'fork/repo'},{runId:0}]){
+    const f=fixture();absentHistory(f,'artifacts');const r=await f.run({governanceModel:OWNER_CONTROLLED_MODEL,context:{...preservedContext,...patch}});
+    assert.equal(r.preservedEvidenceEvaluationAuthorized,false,JSON.stringify(patch));assert.equal(r.executionGateSatisfied,false);
+  }
+  for(const options of [{mode:'local-gh',governanceModel:OWNER_CONTROLLED_MODEL},{governanceModel:INDEPENDENT_REVIEW_MODEL}]){
+    const f=fixture();absentHistory(f,'artifacts');const r=await f.run({...options,context:preservedContext});
+    assert.equal(r.preservedEvidenceEvaluationAuthorized,false);assert.equal(r.executionGateSatisfied,false);
+  }
+});
+test('owner preserved-copy evaluation rejects inaccessible endpoints, malformed expired rows and wrong producers',async()=>{
+  for(const change of [
+    f=>f.map.set(base+'actions/runs/10/artifacts?per_page=100',new Error('GitHub 403 hidden SECRET')),
+    f=>f.map.set(base+'actions/workflows/flight-lab.yml/runs?branch=main&status=success&per_page=30',{workflow_runs:null}),
+    f=>f.map.set(base+'actions/runs/10/artifacts?per_page=100',{artifacts:null}),
+    f=>delete f.map.get(base+'actions/runs/10/artifacts?per_page=100').artifacts[0].digest,
+    f=>Object.assign(f.map.get(base+'actions/runs/10/artifacts?per_page=100').artifacts[0],{expired:false,digest:'forged'}),
+    f=>f.map.get(base+'actions/runs/10/artifacts?per_page=100').artifacts[0].workflow_run.head_sha='f'.repeat(40),
+    f=>f.map.get(base+'actions/runs/10/artifacts?per_page=100').artifacts[0].workflow_run.head_branch='feature',
+    f=>f.map.get(base+'actions/runs/10/artifacts?per_page=100').artifacts[0].expires_at='invalid',
+    f=>f.map.get(base+'actions/workflows/flight-lab.yml/runs?branch=main&status=success&per_page=30').workflow_runs[0].event='pull_request',
+    f=>f.map.set(base+'rules/branches/main',new Error('GitHub 403 hidden SECRET')),
+    f=>f.map.get(base+`rulesets/${RULESET}`).enforcement='disabled',
+    f=>f.map.get(base+`rulesets/${RULESET}`).bypass_actors.push({actor_id:1}),
+    f=>f.map.get(base+`rulesets/${RULESET}`).rules=f.map.get(base+`rulesets/${RULESET}`).rules.filter(row=>row.type!=='deletion')
+  ]){
+    const f=fixture();absentHistory(f,'expired');change(f);const r=await f.run({governanceModel:OWNER_CONTROLLED_MODEL,context:preservedContext});
+    assert.equal(r.ok,false);assert.equal(r.preservedEvidenceEvaluationAuthorized,false,String(change));assert.equal(r.executionGateSatisfied,false);
+    assert.equal(r.receiptAdmission,false);assert.ok(!JSON.stringify(r).includes('SECRET'));
+  }
+});
 test('empty history cannot authorize PR, push, other branch, local credentials or implicit full-run',async()=>{
   for(const patch of [{event:'pull_request'},{event:'push'},{ref:'refs/heads/topic'},{fullRun:false},{fullRun:undefined},
     {fullRun:'true'},{actions:false},{repository:'fork/repo'},{runId:0}]){

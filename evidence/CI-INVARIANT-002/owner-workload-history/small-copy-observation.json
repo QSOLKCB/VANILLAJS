@@ -1,0 +1,22 @@
+{
+  "observedAt": "2026-12-05T06:58:10.865340+00:00",
+  "kind": "LOCAL_PRESERVED_COPY_INTEGRITY_OBSERVATION",
+  "note": "Observation of preserved bytes now; not original download timestamp or new browser execution. Original authenticated artifact metadata retained separately.",
+  "files": [
+    {
+      "artifact": 14772213516,
+      "path": "evidence/CI-INVARIANT-002/owner-workload-history/14772213516.zip",
+      "sha256": "7ded2e4259d115b0a937db8d8a4a79dc7d3b0720620307210b537c135612e65d"
+    },
+    {
+      "artifact": 14772656853,
+      "path": "evidence/CI-INVARIANT-002/owner-workload-history/14772656853.zip",
+      "sha256": "9fc66ddcadc21bf3ff4c1559d74e36f4a7a9cf5487740618c8442aea69cca752"
+    },
+    {
+      "artifact": 14772362726,
+      "path": "evidence/CI-INVARIANT-002/owner-workload-history/14772362726.zip",
+      "sha256": "3ee333341bab69045f57812b64df2d0e37e48feb9000d9e3e619a747196328a9"
+    }
+  ]
+}

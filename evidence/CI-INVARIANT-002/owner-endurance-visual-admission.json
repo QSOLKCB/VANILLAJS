@@ -1,0 +1,1289 @@
+{
+  "status": "REUSED",
+  "executed": false,
+  "cycles": 0,
+  "environmentScope": "HISTORICAL_PINNED",
+  "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+  "humanReview": false,
+  "domain": "qsol.vanillajs.endurance.functional-blocked-worker.v1",
+  "projectionFingerprint": "aaa3828cea1fc23ee9e4da2a51b1cab35957f5641cd463149669fe32db779a6f",
+  "originalProjection": {
+    "schema": 2,
+    "domain": "qsol.vanillajs.endurance.functional-blocked-worker.v1",
+    "plan": {
+      "group": "visual",
+      "labs": [
+        "narrative-foundry",
+        "demoscene"
+      ],
+      "iterations": 1000,
+      "seed": 7337
+    },
+    "packageManifestSHA256": "2237c78ae9fe73df2f352c20341543acae2f7a75900c76ffe70d31783243d998",
+    "manifestObservation": {
+      "schema": 1,
+      "responseStatus": 200,
+      "jsonFilesArray": true,
+      "serviceWorkerPresent": true,
+      "registration": "blocked-by-harness",
+      "registerSHA256": "9d17c57a7c03a5b05c36556b712c8f5b2990a6cae4e358d217e378405eb24db9"
+    },
+    "runtime": [
+      {
+        "path": "api/demoscene/transport.js",
+        "sha256": "29f611e934be035526ebe25530878fc88bfa53fb8e6b2a9fbbb9ac7f81000f53"
+      },
+      {
+        "path": "demos/demoscene-lab/app.js",
+        "sha256": "73f2c2afd67c75eef64fc26b22e8d688cdc1cdfc67c8fc38fdff540be67c63ba"
+      },
+      {
+        "path": "demos/demoscene-lab/index.html",
+        "sha256": "3dd3e60af0de89678acb59a206f71729d3ebaabaec2e8afe4023e0aea3e07a79"
+      },
+      {
+        "path": "demos/demoscene-lab/intro-example.js",
+        "sha256": "fce8d26121c6df537be18ad2860a12dd0dce06b3c70c56a88b56020ab9ffb95a"
+      },
+      {
+        "path": "demos/demoscene-lab/intro.html",
+        "sha256": "476d4e8264f1e2f1e12b0298676a97c0615328f7b23115bd47df4411c7a4d2cb"
+      },
+      {
+        "path": "demos/demoscene-lab/intro.js",
+        "sha256": "f08d4bd5c2cdddaf52572032a9db29bfc7cd74dc0cc758e1eaf7e7f7071fe8e3"
+      },
+      {
+        "path": "demos/demoscene-lab/player.js",
+        "sha256": "9880b22157ecbe76f174f0e8180d9b6b321fd9bf18e0d3f601563ae9e43d0e59"
+      },
+      {
+        "path": "demos/demoscene-lab/preset.js",
+        "sha256": "bfaf6286765131a6b8de039a7fb92e53d0b5c3837a540a9343e1aa8d6fe01a24"
+      },
+      {
+        "path": "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/api/demoscene/transport.js",
+        "sha256": "29f611e934be035526ebe25530878fc88bfa53fb8e6b2a9fbbb9ac7f81000f53"
+      },
+      {
+        "path": "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/demos/demoscene-lab/app.js",
+        "sha256": "73f2c2afd67c75eef64fc26b22e8d688cdc1cdfc67c8fc38fdff540be67c63ba"
+      },
+      {
+        "path": "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/demos/demoscene-lab/player.js",
+        "sha256": "9880b22157ecbe76f174f0e8180d9b6b321fd9bf18e0d3f601563ae9e43d0e59"
+      },
+      {
+        "path": "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/demos/demoscene-lab/preset.js",
+        "sha256": "bfaf6286765131a6b8de039a7fb92e53d0b5c3837a540a9343e1aa8d6fe01a24"
+      },
+      {
+        "path": "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/demos/demoscene-lab/start.js",
+        "sha256": "cb7f84dff7be5737d373994e2261b0f30a324f82d77861a363648ea69fc07b30"
+      },
+      {
+        "path": "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/demos/demoscene-lab/world.js",
+        "sha256": "cc91f03ae03ff22848bc937790c3897c2c9dccdab66d8e2177fd2ccba95043b2"
+      },
+      {
+        "path": "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/modules/audio2d/index.js",
+        "sha256": "838c90cc71d2ffb89a205eb47d280721bd36e3bfd8b3f7467f31668359d50034"
+      },
+      {
+        "path": "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/modules/demo-scene/index.js",
+        "sha256": "73e87848591b20e3903b769f8742b7ed89562e2b487208bb8425a762973f51fa"
+      },
+      {
+        "path": "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/modules/demo-timeline/index.js",
+        "sha256": "00efc76a9698aaac0f26c3ae32314dd7fd2c683a3f9e2d25108c8f9932d52229"
+      },
+      {
+        "path": "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/modules/frame-gate/index.js",
+        "sha256": "a64422e3f5a887effcbcf67581836e58c590dcb5737d2522939d1e3ff8aaa5ed"
+      },
+      {
+        "path": "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/modules/math/index.js",
+        "sha256": "4f4ebf0786b97342c11004b8830a535890b16693458a0436edb1fc581a411da7"
+      },
+      {
+        "path": "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/modules/mod-demo/index.js",
+        "sha256": "7c1a50d09487aeb150ccbb6b566975549ce736526d4ca684d98ca6251830bbe9"
+      },
+      {
+        "path": "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/modules/mod-sdk/index.js",
+        "sha256": "1b8e11d442d77365e4ec79ace6736855dcb8b7946edabbf0123168f790f52b64"
+      },
+      {
+        "path": "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/modules/render-webgl/index.js",
+        "sha256": "b23b2c427d3bf8b29c991e3cf676bcda13bdffa9dae88bbb9f0f4594088aba2d"
+      },
+      {
+        "path": "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/modules/soundtrack/index.js",
+        "sha256": "dd0760175923e4c55d85c19fb441b31890bc1bf6c138965f301cfbbb1eddaaee"
+      },
+      {
+        "path": "demos/demoscene-lab/start.js",
+        "sha256": "cb7f84dff7be5737d373994e2261b0f30a324f82d77861a363648ea69fc07b30"
+      },
+      {
+        "path": "demos/demoscene-lab/style.css",
+        "sha256": "638d7e989b994f2691342e5a39fc852ff29b4978f989d451f7e8b6fa6f94db9a"
+      },
+      {
+        "path": "demos/demoscene-lab/world.js",
+        "sha256": "cc91f03ae03ff22848bc937790c3897c2c9dccdab66d8e2177fd2ccba95043b2"
+      },
+      {
+        "path": "demos/narrative-foundry/app.js",
+        "sha256": "cf5227f2eb54f8b98e675e3220e554b3703b500f3de63f8d4f72ee2ce0be8101"
+      },
+      {
+        "path": "demos/narrative-foundry/index.html",
+        "sha256": "614733de3bbabb7703c1f5186519666a53e6248fe3078d999fe7664ca735d63c"
+      },
+      {
+        "path": "demos/narrative-foundry/runtime-b7f094ccdc909f79b0d55c81a5351fbf9bee8daec19fa801d3d2accc166703b2/demos/narrative-foundry/app.js",
+        "sha256": "cf5227f2eb54f8b98e675e3220e554b3703b500f3de63f8d4f72ee2ce0be8101"
+      },
+      {
+        "path": "demos/narrative-foundry/runtime-b7f094ccdc909f79b0d55c81a5351fbf9bee8daec19fa801d3d2accc166703b2/demos/narrative-foundry/scene.js",
+        "sha256": "aa8cd1b8df07d4d7ddd52e99288c3243ec46bc6ffd61893f2ab9554692ed21a8"
+      },
+      {
+        "path": "demos/narrative-foundry/runtime-b7f094ccdc909f79b0d55c81a5351fbf9bee8daec19fa801d3d2accc166703b2/demos/narrative-foundry/start.js",
+        "sha256": "9df5aebd3588aef92a1585c738f53368a480fa8eeb17525b331c273bd582ca6f"
+      },
+      {
+        "path": "demos/narrative-foundry/runtime-b7f094ccdc909f79b0d55c81a5351fbf9bee8daec19fa801d3d2accc166703b2/demos/narrative-foundry/story.js",
+        "sha256": "1bbc16a52611c57e160334c930eeebcb54bd3a551b43b8d1e1607b6e3b40d59c"
+      },
+      {
+        "path": "demos/narrative-foundry/runtime-b7f094ccdc909f79b0d55c81a5351fbf9bee8daec19fa801d3d2accc166703b2/modules/math/index.js",
+        "sha256": "4f4ebf0786b97342c11004b8830a535890b16693458a0436edb1fc581a411da7"
+      },
+      {
+        "path": "demos/narrative-foundry/runtime-b7f094ccdc909f79b0d55c81a5351fbf9bee8daec19fa801d3d2accc166703b2/modules/narrative/index.js",
+        "sha256": "d3e1527a7c48f7976a638cd911a8edf694f197eff6fc5acba1c2c9b2224789b4"
+      },
+      {
+        "path": "demos/narrative-foundry/runtime-b7f094ccdc909f79b0d55c81a5351fbf9bee8daec19fa801d3d2accc166703b2/modules/render-webgl/index.js",
+        "sha256": "b23b2c427d3bf8b29c991e3cf676bcda13bdffa9dae88bbb9f0f4594088aba2d"
+      },
+      {
+        "path": "demos/narrative-foundry/runtime-b7f094ccdc909f79b0d55c81a5351fbf9bee8daec19fa801d3d2accc166703b2/modules/scene-graph/index.js",
+        "sha256": "3bc148011cf382c4e35fbea17a1df5ff5aef5caef305d3bc7c323b8986e02c16"
+      },
+      {
+        "path": "demos/narrative-foundry/scene.js",
+        "sha256": "aa8cd1b8df07d4d7ddd52e99288c3243ec46bc6ffd61893f2ab9554692ed21a8"
+      },
+      {
+        "path": "demos/narrative-foundry/start.js",
+        "sha256": "9df5aebd3588aef92a1585c738f53368a480fa8eeb17525b331c273bd582ca6f"
+      },
+      {
+        "path": "demos/narrative-foundry/story.js",
+        "sha256": "1bbc16a52611c57e160334c930eeebcb54bd3a551b43b8d1e1607b6e3b40d59c"
+      },
+      {
+        "path": "demos/narrative-foundry/style.css",
+        "sha256": "b48002e5b88fae73f79dc55c3b8e3608d50bd7acc7d896b2e594e9f509c324b4"
+      },
+      {
+        "path": "modules/audio2d/index.js",
+        "sha256": "838c90cc71d2ffb89a205eb47d280721bd36e3bfd8b3f7467f31668359d50034"
+      },
+      {
+        "path": "modules/demo-scene/index.js",
+        "sha256": "73e87848591b20e3903b769f8742b7ed89562e2b487208bb8425a762973f51fa"
+      },
+      {
+        "path": "modules/demo-timeline/index.js",
+        "sha256": "00efc76a9698aaac0f26c3ae32314dd7fd2c683a3f9e2d25108c8f9932d52229"
+      },
+      {
+        "path": "modules/frame-gate/index.js",
+        "sha256": "a64422e3f5a887effcbcf67581836e58c590dcb5737d2522939d1e3ff8aaa5ed"
+      },
+      {
+        "path": "modules/math/index.js",
+        "sha256": "4f4ebf0786b97342c11004b8830a535890b16693458a0436edb1fc581a411da7"
+      },
+      {
+        "path": "modules/mod-demo/index.js",
+        "sha256": "7c1a50d09487aeb150ccbb6b566975549ce736526d4ca684d98ca6251830bbe9"
+      },
+      {
+        "path": "modules/mod-sdk/index.js",
+        "sha256": "1b8e11d442d77365e4ec79ace6736855dcb8b7946edabbf0123168f790f52b64"
+      },
+      {
+        "path": "modules/narrative/index.js",
+        "sha256": "d3e1527a7c48f7976a638cd911a8edf694f197eff6fc5acba1c2c9b2224789b4"
+      },
+      {
+        "path": "modules/render-webgl/index.js",
+        "sha256": "b23b2c427d3bf8b29c991e3cf676bcda13bdffa9dae88bbb9f0f4594088aba2d"
+      },
+      {
+        "path": "modules/scene-graph/index.js",
+        "sha256": "3bc148011cf382c4e35fbea17a1df5ff5aef5caef305d3bc7c323b8986e02c16"
+      },
+      {
+        "path": "modules/soundtrack/index.js",
+        "sha256": "dd0760175923e4c55d85c19fb441b31890bc1bf6c138965f301cfbbb1eddaaee"
+      },
+      {
+        "path": "offline/register.js",
+        "sha256": "9d17c57a7c03a5b05c36556b712c8f5b2990a6cae4e358d217e378405eb24db9"
+      }
+    ],
+    "dependencyEdges": [
+      [
+        "api/demoscene/transport.js",
+        "modules/demo-timeline/index.js"
+      ],
+      [
+        "demos/demoscene-lab/app.js",
+        "demos/demoscene-lab/player.js"
+      ],
+      [
+        "demos/demoscene-lab/app.js",
+        "demos/demoscene-lab/preset.js"
+      ],
+      [
+        "demos/demoscene-lab/app.js",
+        "modules/mod-demo/index.js"
+      ],
+      [
+        "demos/demoscene-lab/index.html",
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/demos/demoscene-lab/start.js"
+      ],
+      [
+        "demos/demoscene-lab/index.html",
+        "demos/demoscene-lab/style.css"
+      ],
+      [
+        "demos/demoscene-lab/index.html",
+        "offline/register.js"
+      ],
+      [
+        "demos/demoscene-lab/intro-example.js",
+        "demos/demoscene-lab/intro.js"
+      ],
+      [
+        "demos/demoscene-lab/intro.html",
+        "demos/demoscene-lab/intro-example.js"
+      ],
+      [
+        "demos/demoscene-lab/intro.html",
+        "demos/demoscene-lab/style.css"
+      ],
+      [
+        "demos/demoscene-lab/intro.js",
+        "demos/demoscene-lab/player.js"
+      ],
+      [
+        "demos/demoscene-lab/intro.js",
+        "demos/demoscene-lab/preset.js"
+      ],
+      [
+        "demos/demoscene-lab/player.js",
+        "api/demoscene/transport.js"
+      ],
+      [
+        "demos/demoscene-lab/player.js",
+        "demos/demoscene-lab/world.js"
+      ],
+      [
+        "demos/demoscene-lab/player.js",
+        "modules/frame-gate/index.js"
+      ],
+      [
+        "demos/demoscene-lab/player.js",
+        "modules/math/index.js"
+      ],
+      [
+        "demos/demoscene-lab/player.js",
+        "modules/mod-demo/index.js"
+      ],
+      [
+        "demos/demoscene-lab/player.js",
+        "modules/render-webgl/index.js"
+      ],
+      [
+        "demos/demoscene-lab/preset.js",
+        "modules/mod-demo/index.js"
+      ],
+      [
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/api/demoscene/transport.js",
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/modules/demo-timeline/index.js"
+      ],
+      [
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/demos/demoscene-lab/app.js",
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/demos/demoscene-lab/player.js"
+      ],
+      [
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/demos/demoscene-lab/app.js",
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/demos/demoscene-lab/preset.js"
+      ],
+      [
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/demos/demoscene-lab/app.js",
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/modules/mod-demo/index.js"
+      ],
+      [
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/demos/demoscene-lab/player.js",
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/api/demoscene/transport.js"
+      ],
+      [
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/demos/demoscene-lab/player.js",
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/demos/demoscene-lab/world.js"
+      ],
+      [
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/demos/demoscene-lab/player.js",
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/modules/frame-gate/index.js"
+      ],
+      [
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/demos/demoscene-lab/player.js",
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/modules/math/index.js"
+      ],
+      [
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/demos/demoscene-lab/player.js",
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/modules/mod-demo/index.js"
+      ],
+      [
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/demos/demoscene-lab/player.js",
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/modules/render-webgl/index.js"
+      ],
+      [
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/demos/demoscene-lab/preset.js",
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/modules/mod-demo/index.js"
+      ],
+      [
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/demos/demoscene-lab/start.js",
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/demos/demoscene-lab/app.js"
+      ],
+      [
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/demos/demoscene-lab/world.js",
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/modules/demo-scene/index.js"
+      ],
+      [
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/demos/demoscene-lab/world.js",
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/modules/demo-timeline/index.js"
+      ],
+      [
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/demos/demoscene-lab/world.js",
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/modules/math/index.js"
+      ],
+      [
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/demos/demoscene-lab/world.js",
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/modules/mod-demo/index.js"
+      ],
+      [
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/modules/demo-scene/index.js",
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/modules/demo-timeline/index.js"
+      ],
+      [
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/modules/mod-demo/index.js",
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/modules/demo-scene/index.js"
+      ],
+      [
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/modules/mod-demo/index.js",
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/modules/demo-timeline/index.js"
+      ],
+      [
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/modules/mod-demo/index.js",
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/modules/mod-sdk/index.js"
+      ],
+      [
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/modules/mod-demo/index.js",
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/modules/soundtrack/index.js"
+      ],
+      [
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/modules/render-webgl/index.js",
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/modules/math/index.js"
+      ],
+      [
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/modules/soundtrack/index.js",
+        "demos/demoscene-lab/runtime-905351e57d1dbac487176dda08f4e29f9db39fc990f2b61cb0a82637c01fe8ed/modules/audio2d/index.js"
+      ],
+      [
+        "demos/demoscene-lab/start.js",
+        "demos/demoscene-lab/app.js"
+      ],
+      [
+        "demos/demoscene-lab/world.js",
+        "modules/demo-scene/index.js"
+      ],
+      [
+        "demos/demoscene-lab/world.js",
+        "modules/demo-timeline/index.js"
+      ],
+      [
+        "demos/demoscene-lab/world.js",
+        "modules/math/index.js"
+      ],
+      [
+        "demos/demoscene-lab/world.js",
+        "modules/mod-demo/index.js"
+      ],
+      [
+        "demos/narrative-foundry/app.js",
+        "demos/narrative-foundry/scene.js"
+      ],
+      [
+        "demos/narrative-foundry/app.js",
+        "demos/narrative-foundry/story.js"
+      ],
+      [
+        "demos/narrative-foundry/app.js",
+        "modules/narrative/index.js"
+      ],
+      [
+        "demos/narrative-foundry/index.html",
+        "demos/narrative-foundry/runtime-b7f094ccdc909f79b0d55c81a5351fbf9bee8daec19fa801d3d2accc166703b2/demos/narrative-foundry/start.js"
+      ],
+      [
+        "demos/narrative-foundry/index.html",
+        "demos/narrative-foundry/style.css"
+      ],
+      [
+        "demos/narrative-foundry/index.html",
+        "offline/register.js"
+      ],
+      [
+        "demos/narrative-foundry/runtime-b7f094ccdc909f79b0d55c81a5351fbf9bee8daec19fa801d3d2accc166703b2/demos/narrative-foundry/app.js",
+        "demos/narrative-foundry/runtime-b7f094ccdc909f79b0d55c81a5351fbf9bee8daec19fa801d3d2accc166703b2/demos/narrative-foundry/scene.js"
+      ],
+      [
+        "demos/narrative-foundry/runtime-b7f094ccdc909f79b0d55c81a5351fbf9bee8daec19fa801d3d2accc166703b2/demos/narrative-foundry/app.js",
+        "demos/narrative-foundry/runtime-b7f094ccdc909f79b0d55c81a5351fbf9bee8daec19fa801d3d2accc166703b2/demos/narrative-foundry/story.js"
+      ],
+      [
+        "demos/narrative-foundry/runtime-b7f094ccdc909f79b0d55c81a5351fbf9bee8daec19fa801d3d2accc166703b2/demos/narrative-foundry/app.js",
+        "demos/narrative-foundry/runtime-b7f094ccdc909f79b0d55c81a5351fbf9bee8daec19fa801d3d2accc166703b2/modules/narrative/index.js"
+      ],
+      [
+        "demos/narrative-foundry/runtime-b7f094ccdc909f79b0d55c81a5351fbf9bee8daec19fa801d3d2accc166703b2/demos/narrative-foundry/scene.js",
+        "demos/narrative-foundry/runtime-b7f094ccdc909f79b0d55c81a5351fbf9bee8daec19fa801d3d2accc166703b2/modules/math/index.js"
+      ],
+      [
+        "demos/narrative-foundry/runtime-b7f094ccdc909f79b0d55c81a5351fbf9bee8daec19fa801d3d2accc166703b2/demos/narrative-foundry/scene.js",
+        "demos/narrative-foundry/runtime-b7f094ccdc909f79b0d55c81a5351fbf9bee8daec19fa801d3d2accc166703b2/modules/render-webgl/index.js"
+      ],
+      [
+        "demos/narrative-foundry/runtime-b7f094ccdc909f79b0d55c81a5351fbf9bee8daec19fa801d3d2accc166703b2/demos/narrative-foundry/scene.js",
+        "demos/narrative-foundry/runtime-b7f094ccdc909f79b0d55c81a5351fbf9bee8daec19fa801d3d2accc166703b2/modules/scene-graph/index.js"
+      ],
+      [
+        "demos/narrative-foundry/runtime-b7f094ccdc909f79b0d55c81a5351fbf9bee8daec19fa801d3d2accc166703b2/demos/narrative-foundry/start.js",
+        "demos/narrative-foundry/runtime-b7f094ccdc909f79b0d55c81a5351fbf9bee8daec19fa801d3d2accc166703b2/demos/narrative-foundry/app.js"
+      ],
+      [
+        "demos/narrative-foundry/runtime-b7f094ccdc909f79b0d55c81a5351fbf9bee8daec19fa801d3d2accc166703b2/modules/render-webgl/index.js",
+        "demos/narrative-foundry/runtime-b7f094ccdc909f79b0d55c81a5351fbf9bee8daec19fa801d3d2accc166703b2/modules/math/index.js"
+      ],
+      [
+        "demos/narrative-foundry/runtime-b7f094ccdc909f79b0d55c81a5351fbf9bee8daec19fa801d3d2accc166703b2/modules/scene-graph/index.js",
+        "demos/narrative-foundry/runtime-b7f094ccdc909f79b0d55c81a5351fbf9bee8daec19fa801d3d2accc166703b2/modules/math/index.js"
+      ],
+      [
+        "demos/narrative-foundry/scene.js",
+        "modules/math/index.js"
+      ],
+      [
+        "demos/narrative-foundry/scene.js",
+        "modules/render-webgl/index.js"
+      ],
+      [
+        "demos/narrative-foundry/scene.js",
+        "modules/scene-graph/index.js"
+      ],
+      [
+        "demos/narrative-foundry/start.js",
+        "demos/narrative-foundry/app.js"
+      ],
+      [
+        "modules/demo-scene/index.js",
+        "modules/demo-timeline/index.js"
+      ],
+      [
+        "modules/mod-demo/index.js",
+        "modules/demo-scene/index.js"
+      ],
+      [
+        "modules/mod-demo/index.js",
+        "modules/demo-timeline/index.js"
+      ],
+      [
+        "modules/mod-demo/index.js",
+        "modules/mod-sdk/index.js"
+      ],
+      [
+        "modules/mod-demo/index.js",
+        "modules/soundtrack/index.js"
+      ],
+      [
+        "modules/render-webgl/index.js",
+        "modules/math/index.js"
+      ],
+      [
+        "modules/scene-graph/index.js",
+        "modules/math/index.js"
+      ],
+      [
+        "modules/soundtrack/index.js",
+        "modules/audio2d/index.js"
+      ]
+    ],
+    "dependencyAudits": [
+      {
+        "path": "api/demoscene/transport.js",
+        "sha256": "29f611e934be035526ebe25530878fc88bfa53fb8e6b2a9fbbb9ac7f81000f53"
+      },
+      {
+        "path": "demos/demoscene-lab/app.js",
+        "sha256": "73f2c2afd67c75eef64fc26b22e8d688cdc1cdfc67c8fc38fdff540be67c63ba"
+      },
+      {
+        "path": "demos/demoscene-lab/intro-example.js",
+        "sha256": "fce8d26121c6df537be18ad2860a12dd0dce06b3c70c56a88b56020ab9ffb95a"
+      },
+      {
+        "path": "demos/demoscene-lab/intro.js",
+        "sha256": "f08d4bd5c2cdddaf52572032a9db29bfc7cd74dc0cc758e1eaf7e7f7071fe8e3"
+      },
+      {
+        "path": "demos/demoscene-lab/player.js",
+        "sha256": "9880b22157ecbe76f174f0e8180d9b6b321fd9bf18e0d3f601563ae9e43d0e59"
+      },
+      {
+        "path": "demos/demoscene-lab/preset.js",
+        "sha256": "bfaf6286765131a6b8de039a7fb92e53d0b5c3837a540a9343e1aa8d6fe01a24"
+      },
+      {
+        "path": "demos/demoscene-lab/start.js",
+        "sha256": "cb7f84dff7be5737d373994e2261b0f30a324f82d77861a363648ea69fc07b30"
+      },
+      {
+        "path": "demos/demoscene-lab/world.js",
+        "sha256": "cc91f03ae03ff22848bc937790c3897c2c9dccdab66d8e2177fd2ccba95043b2"
+      },
+      {
+        "path": "demos/narrative-foundry/app.js",
+        "sha256": "cf5227f2eb54f8b98e675e3220e554b3703b500f3de63f8d4f72ee2ce0be8101"
+      },
+      {
+        "path": "demos/narrative-foundry/scene.js",
+        "sha256": "aa8cd1b8df07d4d7ddd52e99288c3243ec46bc6ffd61893f2ab9554692ed21a8"
+      },
+      {
+        "path": "demos/narrative-foundry/start.js",
+        "sha256": "9df5aebd3588aef92a1585c738f53368a480fa8eeb17525b331c273bd582ca6f"
+      },
+      {
+        "path": "demos/narrative-foundry/story.js",
+        "sha256": "1bbc16a52611c57e160334c930eeebcb54bd3a551b43b8d1e1607b6e3b40d59c"
+      },
+      {
+        "path": "modules/audio2d/index.js",
+        "sha256": "838c90cc71d2ffb89a205eb47d280721bd36e3bfd8b3f7467f31668359d50034"
+      },
+      {
+        "path": "modules/demo-scene/index.js",
+        "sha256": "73e87848591b20e3903b769f8742b7ed89562e2b487208bb8425a762973f51fa"
+      },
+      {
+        "path": "modules/demo-timeline/index.js",
+        "sha256": "00efc76a9698aaac0f26c3ae32314dd7fd2c683a3f9e2d25108c8f9932d52229"
+      },
+      {
+        "path": "modules/frame-gate/index.js",
+        "sha256": "a64422e3f5a887effcbcf67581836e58c590dcb5737d2522939d1e3ff8aaa5ed"
+      },
+      {
+        "path": "modules/math/index.js",
+        "sha256": "4f4ebf0786b97342c11004b8830a535890b16693458a0436edb1fc581a411da7"
+      },
+      {
+        "path": "modules/mod-demo/index.js",
+        "sha256": "7c1a50d09487aeb150ccbb6b566975549ce736526d4ca684d98ca6251830bbe9"
+      },
+      {
+        "path": "modules/mod-sdk/index.js",
+        "sha256": "1b8e11d442d77365e4ec79ace6736855dcb8b7946edabbf0123168f790f52b64"
+      },
+      {
+        "path": "modules/narrative/index.js",
+        "sha256": "d3e1527a7c48f7976a638cd911a8edf694f197eff6fc5acba1c2c9b2224789b4"
+      },
+      {
+        "path": "modules/render-webgl/index.js",
+        "sha256": "b23b2c427d3bf8b29c991e3cf676bcda13bdffa9dae88bbb9f0f4594088aba2d"
+      },
+      {
+        "path": "modules/scene-graph/index.js",
+        "sha256": "3bc148011cf382c4e35fbea17a1df5ff5aef5caef305d3bc7c323b8986e02c16"
+      },
+      {
+        "path": "modules/soundtrack/index.js",
+        "sha256": "dd0760175923e4c55d85c19fb441b31890bc1bf6c138965f301cfbbb1eddaaee"
+      },
+      {
+        "path": "offline/register.js",
+        "sha256": "9d17c57a7c03a5b05c36556b712c8f5b2990a6cae4e358d217e378405eb24db9"
+      }
+    ],
+    "sourceBindings": [
+      {
+        "path": "api/demoscene/transport.js",
+        "sha256": "29f611e934be035526ebe25530878fc88bfa53fb8e6b2a9fbbb9ac7f81000f53",
+        "gitBlob": "bf958c138bcdb788bf8ebf844ab8137458fbd5b7"
+      },
+      {
+        "path": "demos/demoscene-lab/app.js",
+        "sha256": "73f2c2afd67c75eef64fc26b22e8d688cdc1cdfc67c8fc38fdff540be67c63ba",
+        "gitBlob": "e9d71d2fc829b48bbe099a5214d1f2f9df575508"
+      },
+      {
+        "path": "demos/demoscene-lab/index.html",
+        "sha256": "babb03c826df5edf5fac84a748c9b62a9611cc3f8064465f19788ae890ed62fa",
+        "gitBlob": "c17ea12c576b0d367673e22cb145950ffa4b5bc8"
+      },
+      {
+        "path": "demos/demoscene-lab/intro-example.js",
+        "sha256": "fce8d26121c6df537be18ad2860a12dd0dce06b3c70c56a88b56020ab9ffb95a",
+        "gitBlob": "4bac43432776c1fd7df367c9ce37026b5db51f7f"
+      },
+      {
+        "path": "demos/demoscene-lab/intro.html",
+        "sha256": "476d4e8264f1e2f1e12b0298676a97c0615328f7b23115bd47df4411c7a4d2cb",
+        "gitBlob": "bff62c240bbeb478a8cde5ee9af18bce4ce35270"
+      },
+      {
+        "path": "demos/demoscene-lab/intro.js",
+        "sha256": "f08d4bd5c2cdddaf52572032a9db29bfc7cd74dc0cc758e1eaf7e7f7071fe8e3",
+        "gitBlob": "88af64c95bad53cee1d7af868b03e51ca57aa87f"
+      },
+      {
+        "path": "demos/demoscene-lab/player.js",
+        "sha256": "9880b22157ecbe76f174f0e8180d9b6b321fd9bf18e0d3f601563ae9e43d0e59",
+        "gitBlob": "92e4f6eb3ecd64eaec0a79fd41b769da62671367"
+      },
+      {
+        "path": "demos/demoscene-lab/preset.js",
+        "sha256": "bfaf6286765131a6b8de039a7fb92e53d0b5c3837a540a9343e1aa8d6fe01a24",
+        "gitBlob": "c41e019f287e1532d2e8395748c761407d1df175"
+      },
+      {
+        "path": "demos/demoscene-lab/start.js",
+        "sha256": "cb7f84dff7be5737d373994e2261b0f30a324f82d77861a363648ea69fc07b30",
+        "gitBlob": "d6427c1829e5dc9fd5d1c9093df644396ef3ad62"
+      },
+      {
+        "path": "demos/demoscene-lab/style.css",
+        "sha256": "638d7e989b994f2691342e5a39fc852ff29b4978f989d451f7e8b6fa6f94db9a",
+        "gitBlob": "fa48f125bf9999a8c32dd6521404ba475a4c0640"
+      },
+      {
+        "path": "demos/demoscene-lab/world.js",
+        "sha256": "cc91f03ae03ff22848bc937790c3897c2c9dccdab66d8e2177fd2ccba95043b2",
+        "gitBlob": "2ce3693dbb815a0589944b70709eefc4ad16025f"
+      },
+      {
+        "path": "demos/narrative-foundry/app.js",
+        "sha256": "cf5227f2eb54f8b98e675e3220e554b3703b500f3de63f8d4f72ee2ce0be8101",
+        "gitBlob": "37f93ef06f3d25ff0c29eaddbd1ad689a489d367"
+      },
+      {
+        "path": "demos/narrative-foundry/index.html",
+        "sha256": "ce546c3471bb84209c3f9fb6b25d71b32ffc5885b391e4a93ef26b1e84b2e0f8",
+        "gitBlob": "84de927a667aa3868c8b51d5e09bb3d6abda3a0c"
+      },
+      {
+        "path": "demos/narrative-foundry/scene.js",
+        "sha256": "aa8cd1b8df07d4d7ddd52e99288c3243ec46bc6ffd61893f2ab9554692ed21a8",
+        "gitBlob": "c6ead25fb9362fa9f7b936a110eb5128ba0582b0"
+      },
+      {
+        "path": "demos/narrative-foundry/start.js",
+        "sha256": "9df5aebd3588aef92a1585c738f53368a480fa8eeb17525b331c273bd582ca6f",
+        "gitBlob": "4ed69500881cb89906e15e601af9489e930f7a4a"
+      },
+      {
+        "path": "demos/narrative-foundry/story.js",
+        "sha256": "1bbc16a52611c57e160334c930eeebcb54bd3a551b43b8d1e1607b6e3b40d59c",
+        "gitBlob": "369345bb286872320a162613e6c42c3db884c27d"
+      },
+      {
+        "path": "demos/narrative-foundry/style.css",
+        "sha256": "b48002e5b88fae73f79dc55c3b8e3608d50bd7acc7d896b2e594e9f509c324b4",
+        "gitBlob": "2a7412a15f9b9973e425af4fce2144fa755a8a1c"
+      },
+      {
+        "path": "modules/audio2d/index.js",
+        "sha256": "838c90cc71d2ffb89a205eb47d280721bd36e3bfd8b3f7467f31668359d50034",
+        "gitBlob": "0070317edcfdc63a314ebab0b29241f9cf315e36"
+      },
+      {
+        "path": "modules/demo-scene/index.js",
+        "sha256": "73e87848591b20e3903b769f8742b7ed89562e2b487208bb8425a762973f51fa",
+        "gitBlob": "6a393fd986a16c9bc2258ddbc0e12ec65ec44fd1"
+      },
+      {
+        "path": "modules/demo-timeline/index.js",
+        "sha256": "00efc76a9698aaac0f26c3ae32314dd7fd2c683a3f9e2d25108c8f9932d52229",
+        "gitBlob": "894883e4ab42db855c8cd8806ae5838c7ead0764"
+      },
+      {
+        "path": "modules/frame-gate/index.js",
+        "sha256": "a64422e3f5a887effcbcf67581836e58c590dcb5737d2522939d1e3ff8aaa5ed",
+        "gitBlob": "3657ee3ce3eac5e6a46d5239a5070763c00c9121"
+      },
+      {
+        "path": "modules/math/index.js",
+        "sha256": "4f4ebf0786b97342c11004b8830a535890b16693458a0436edb1fc581a411da7",
+        "gitBlob": "45e5fc4d6c6daa472a89fa59c80e6fd70b2c1455"
+      },
+      {
+        "path": "modules/mod-demo/index.js",
+        "sha256": "7c1a50d09487aeb150ccbb6b566975549ce736526d4ca684d98ca6251830bbe9",
+        "gitBlob": "1f08541a3861a261c42a63a1b2fd012751828ede"
+      },
+      {
+        "path": "modules/mod-sdk/index.js",
+        "sha256": "1b8e11d442d77365e4ec79ace6736855dcb8b7946edabbf0123168f790f52b64",
+        "gitBlob": "cd56ce978a3c50e5041ae456cf8f7c5c14c0efba"
+      },
+      {
+        "path": "modules/narrative/index.js",
+        "sha256": "d3e1527a7c48f7976a638cd911a8edf694f197eff6fc5acba1c2c9b2224789b4",
+        "gitBlob": "cd83ca0ac1a2be65f5eeb8aaa21467ac9a898815"
+      },
+      {
+        "path": "modules/render-webgl/index.js",
+        "sha256": "b23b2c427d3bf8b29c991e3cf676bcda13bdffa9dae88bbb9f0f4594088aba2d",
+        "gitBlob": "2403972b13838359c1e2ab50a9bce7749eae149c"
+      },
+      {
+        "path": "modules/scene-graph/index.js",
+        "sha256": "3bc148011cf382c4e35fbea17a1df5ff5aef5caef305d3bc7c323b8986e02c16",
+        "gitBlob": "e35474f13f1920ff8cc55728683ee87e177427e1"
+      },
+      {
+        "path": "modules/soundtrack/index.js",
+        "sha256": "dd0760175923e4c55d85c19fb441b31890bc1bf6c138965f301cfbbb1eddaaee",
+        "gitBlob": "add66c6382508fef3e2363c4f7a0d040a46fb286"
+      },
+      {
+        "path": "offline/register.js",
+        "sha256": "9d17c57a7c03a5b05c36556b712c8f5b2990a6cae4e358d217e378405eb24db9",
+        "gitBlob": "2c0af52db3d6450449fcb93dc077e7dbca114f0b"
+      }
+    ],
+    "buildBindings": [
+      {
+        "path": "scripts/build.js",
+        "sha256": "3fae55d7a6855cf9e5727c6566e35e62a4fa43c90b90a64456b1c6953d7f0d1f",
+        "gitBlob": "4c19f36761e5a0c640f35757bc85f2b2a3f8cf8d"
+      },
+      {
+        "path": "scripts/pursuit-package.mjs",
+        "sha256": "b43a8932d588e85ec3d15c3c00973f36a8ab7b9ae716cf68bd22409499669c25",
+        "gitBlob": "5852806b6d01cf267d5ad5b7f53db94bab0aa948"
+      },
+      {
+        "path": "scripts/browser-dependencies.mjs",
+        "sha256": "0d7b95f30017874304d58750a40ffc8de5d80610b34cd639ffd3c46fbc7219ab",
+        "gitBlob": "53062117809cee04aaafc90b434f2d76a16e5779"
+      },
+      {
+        "path": "scripts/browser-package-provenance.mjs",
+        "sha256": "ee70ac276b0c4d49692c87a8fa5f2a8ecddde92fe2783a6650e343602dbcf012",
+        "gitBlob": "c6a7e3cbe39b9ddf12cc58f170d55f8a67c34fc4"
+      },
+      {
+        "path": "scripts/game-maker-runtime.mjs",
+        "sha256": "e3f7b3e4413df3ce7e288b522eba91d3c6e96c882aa35ef971718557b98871ad",
+        "gitBlob": "3780c59187fc3cb73a06047395d7c7543c5feca3"
+      },
+      {
+        "path": "scripts/horizon-race-runtime.mjs",
+        "sha256": "e9f16c0bbff1e15ddeeaf30ccf1677ea14ab93512e2120c3179356438a583377",
+        "gitBlob": "d8d11ea5ae944e565127598c7830db50897c3ecc"
+      }
+    ],
+    "requirements": [
+      {
+        "path": "docs/MOD_SDK_001.md",
+        "sha256": "629d5709e4a5b18bc84fc94eb9deadf5964d462433cb4cba02db4682b4c20157",
+        "gitBlob": "d94055e097aa98dec6e6d1b3f9f2e63c8f0cb132"
+      },
+      {
+        "path": "docs/SUBHUNT_INTEGRATION.md",
+        "sha256": "1d3ca83b384781f7b4e1b23d12bebf7a92c36c5525024c977ed3cdedbcfb96d7",
+        "gitBlob": "907685c2a095f69b2fc6231d369f4639282e2b6a"
+      },
+      {
+        "path": "scripts/mod_sdk_001_oracle.py",
+        "sha256": "1dbbf59b04f2934634d6d09229cc396f113f11b48fd40a217815001bc3ce54b9",
+        "gitBlob": "53379919346e3f7ed33b8a199b56aa6eb18f4a58"
+      },
+      {
+        "path": "tests/fixtures/mod-sdk-001-graph.json",
+        "sha256": "8e453e36c5443f1385e487251a898b3fc68043ea8e4facec0e577c05c6b7134f",
+        "gitBlob": "f9305ec7dbce8741ee5801b9806f21c4bb6e6218"
+      },
+      {
+        "path": "tests/mod-sdk.test.js",
+        "sha256": "c26e634e87cedd151d87f169022cf805b0c770e81515b8f5b37c581874cd89ce",
+        "gitBlob": "d519bd9767425b1c7e1c9f903a29f580c8a5a881"
+      },
+      {
+        "path": "tests/soundtrack-sequence.test.js",
+        "sha256": "c18d88104fcd4063526f4e06b08c08288c4927f5d155791275bc518c137287b4",
+        "gitBlob": "14e3ab5ff9141636cfe3549beb3440a4de4332f0"
+      }
+    ],
+    "catalogue": {
+      "schemaVersion": 1,
+      "modules": {
+        "math": {
+          "entry": "modules/math/index.js",
+          "depends": [],
+          "environment": "pure-js",
+          "status": "experimental",
+          "description": "Vectors, quaternions, matrices and seeded randomness"
+        },
+        "render-webgl": {
+          "entry": "modules/render-webgl/index.js",
+          "depends": [
+            "math"
+          ],
+          "environment": "browser-webgl1",
+          "status": "experimental",
+          "description": "Minimal coloured geometry, lines, points and camera rendering"
+        },
+        "frame-gate": {
+          "entry": "modules/frame-gate/index.js",
+          "depends": [],
+          "environment": "pure-js",
+          "status": "experimental",
+          "description": "Transactional opt-in presentation invalidation, exact primitive keys and skipped idle rendering"
+        },
+        "audio2d": {
+          "entry": "modules/audio2d/index.js",
+          "depends": [],
+          "environment": "pure-js",
+          "status": "experimental",
+          "description": "Four-lane, bounded, integer-sample procedural audio and 48kHz mono PCM16LE WAV output"
+        },
+        "mod-sdk": {
+          "entry": "modules/mod-sdk/index.js",
+          "depends": [],
+          "environment": "pure-js",
+          "status": "experimental",
+          "description": "Bounded data-only manifest registry, exact-version dependencies and transactional local lifecycle; no executable plugin loading"
+        },
+        "soundtrack": {
+          "entry": "modules/soundtrack/index.js",
+          "depends": [
+            "audio2d"
+          ],
+          "environment": "pure-js",
+          "status": "experimental",
+          "description": "Bounded multi-phrase PCM scores, exact tick positions and complete loop WAV export"
+        },
+        "demo-timeline": {
+          "entry": "modules/demo-timeline/index.js",
+          "depends": [],
+          "environment": "pure-js",
+          "status": "experimental",
+          "description": "Absolute 48 kHz sample time, seekable keyframes and score-driven cue envelopes",
+          "demo": "demos/demoscene-lab/index.html"
+        },
+        "demo-scene": {
+          "entry": "modules/demo-scene/index.js",
+          "depends": [
+            "demo-timeline"
+          ],
+          "environment": "pure-js",
+          "status": "experimental",
+          "description": "Bounded procedural choreography, original 3D block glyphs and retained geometry streams",
+          "demo": "demos/demoscene-lab/index.html"
+        },
+        "mod-demo": {
+          "entry": "modules/mod-demo/index.js",
+          "depends": [
+            "mod-sdk",
+            "soundtrack",
+            "demo-timeline",
+            "demo-scene"
+          ],
+          "environment": "pure-js",
+          "status": "experimental",
+          "description": "Strict inert demoscene projects, integer four-voice scores and atomic activation",
+          "demo": "demos/demoscene-lab/index.html"
+        },
+        "scene-graph": {
+          "entry": "modules/scene-graph/index.js",
+          "depends": [
+            "math"
+          ],
+          "environment": "pure-js",
+          "status": "experimental",
+          "description": "Bounded hierarchical scene composition, affine transforms, typed descriptors, caller-time animation and nested prefabs"
+        },
+        "narrative": {
+          "entry": "modules/narrative/index.js",
+          "depends": [],
+          "environment": "pure-js",
+          "status": "experimental",
+          "description": "Inert branching-story graphs, typed conditions/effects, objective state, deterministic choice traversal and replay-validated saves"
+        }
+      }
+    },
+    "harness": [
+      {
+        "path": "scripts/lab-endurance-plan.mjs",
+        "sha256": "27579628bfb188f53b7842196c7b7785f2bec27e853121dc18ff24cb625ff590",
+        "gitBlob": "509cef25312f706d4ec2e7d932b079039d6868a9"
+      },
+      {
+        "path": "scripts/lab-endurance.mjs",
+        "sha256": "2d526d34de59c44a1f25d78db70007969f4d5ddd27f3eb19ad8b3add5b9194d0",
+        "gitBlob": "a137589edf0ce1b669a015458d6a15b725f7cbb3"
+      }
+    ],
+    "environment": {
+      "arch": "x64",
+      "browserManifestSHA256": "2cfd419f71ac6475d81e1301fa86c34cf2a2a6bae2a0da4b5a2b18310216b6bf",
+      "chromium": "156.0.8078.4",
+      "imageVersion": "20261116.376.1",
+      "locale": "default",
+      "node": "v22.23.5",
+      "platform": "linux",
+      "playwright": "1.64.0",
+      "renderer": "headless-swiftshader",
+      "timezone": "system"
+    }
+  },
+  "reason": "Explicit owner admission: unchanged source observations in the original pinned endurance environment",
+  "limitations": [
+    "Original executions predate current owner admission and branch protection; no retroactive enforcement or independent human review is claimed.",
+    "Only bounded functional assertions are reused. Complete original reports, source attribution, package identities and elapsed observations remain unchanged.",
+    "Manifest projection applies only to exact pinned registration source and the original serviceWorkers:block harness. It does not establish equal timing, scheduling or memory cost.",
+    "The complete requested environment remains binding. Historical-domain inference is not a current browser or platform execution PASS.",
+    "Preserved original artifact digests authenticate local archival copies even after upstream retention ends; no unavailable remote artifact is newly admitted."
+  ],
+  "performance": "ARCHIVAL; no current timing, screenshot or current-platform PASS claim",
+  "artifact": 14920186201,
+  "artifactSHA256": "24918adc1e7d9a78d45307d969cc0144ed79f964da3e85f8b42b35510fb704ae",
+  "inputArchiveSHA256": "197b6b0d6179684d42b929e7eb16fffb931cb0918cd575b3a5cb5d35c301b797",
+  "originalReceiptIdentity": "bad062e28eebc06535712e596c541d6f8765f68bf32e0710f712a6c7fd5a428c",
+  "originalReportIdentity": "44912a94cb69065828bedd6b0bbb719366bf94f23262396b4e8b0037d6c55410",
+  "producerTree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+  "producerURL": "https://github.com/QSOLKCB/VANILLAJS/actions/runs/45392966405",
+  "receipt": {
+    "kind": "qsol.vanillajs.lab-endurance-execution.v1",
+    "executed": true,
+    "repository": "QSOLKCB/VANILLAJS",
+    "ref": "refs/heads/main",
+    "event": "push",
+    "workflow": ".github/workflows/lab-endurance.yml",
+    "run": "45392966405",
+    "attempt": "1",
+    "sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+    "fingerprint": "e7ef736d47526e854f8dcfc39242179b263ea8a7810164a78d85eb1312adee30",
+    "inputs": {
+      "schema": 1,
+      "plan": {
+        "group": "visual",
+        "labs": [
+          "narrative-foundry",
+          "demoscene"
+        ],
+        "iterations": 1000,
+        "seed": 7337
+      },
+      "packageManifestSHA256": "2237c78ae9fe73df2f352c20341543acae2f7a75900c76ffe70d31783243d998",
+      "harness": [
+        {
+          "path": ".github/workflows/lab-endurance.yml",
+          "sha256": "14e80cddedbec38345d4fd2e791816a4dea77e50cf35c4ca1c6a576232bdb132",
+          "gitBlob": "69cb28cf3092957b990847e018909069a8652083"
+        },
+        {
+          "path": "scripts/browser-dependencies.mjs",
+          "sha256": "0d7b95f30017874304d58750a40ffc8de5d80610b34cd639ffd3c46fbc7219ab",
+          "gitBlob": "53062117809cee04aaafc90b434f2d76a16e5779"
+        },
+        {
+          "path": "scripts/browser-package-provenance.mjs",
+          "sha256": "ee70ac276b0c4d49692c87a8fa5f2a8ecddde92fe2783a6650e343602dbcf012",
+          "gitBlob": "c6a7e3cbe39b9ddf12cc58f170d55f8a67c34fc4"
+        },
+        {
+          "path": "scripts/browser-receipt-authority.mjs",
+          "sha256": "251b5195651200c73df2b94554a29fa0275ddaa8145483995905485c5cb6c8ab",
+          "gitBlob": "9a9788ae27db7eb04923d64bdd167525840bad25"
+        },
+        {
+          "path": "scripts/browser-receipt-codec.mjs",
+          "sha256": "b523f25afbd2f4b528df722e990f084253670af636dfa74dda492d5df5405ea6",
+          "gitBlob": "703ab54c2427a45d12cccd038eaa8297c2cc1f9e"
+        },
+        {
+          "path": "scripts/flight-browser-preflight.mjs",
+          "sha256": "da7a334287d00d839f237645d7cdf9e1297d0481a7bed1f7f6f3ba814e09988d",
+          "gitBlob": "045414bce2d64495ecfe92e81f2ebaeddd2aecad"
+        },
+        {
+          "path": "scripts/lab-endurance-cache.mjs",
+          "sha256": "954c847ef489bb2c12aec3ebbb57b3fda30cfa18177e3bbdde189f20c0346bc3",
+          "gitBlob": "85a071286d4f7e94c631179c4874a193f745b663"
+        },
+        {
+          "path": "scripts/lab-endurance-plan.mjs",
+          "sha256": "27579628bfb188f53b7842196c7b7785f2bec27e853121dc18ff24cb625ff590",
+          "gitBlob": "509cef25312f706d4ec2e7d932b079039d6868a9"
+        },
+        {
+          "path": "scripts/lab-endurance.mjs",
+          "sha256": "2d526d34de59c44a1f25d78db70007969f4d5ddd27f3eb19ad8b3add5b9194d0",
+          "gitBlob": "a137589edf0ce1b669a015458d6a15b725f7cbb3"
+        },
+        {
+          "path": "scripts/pursuit-package.mjs",
+          "sha256": "b43a8932d588e85ec3d15c3c00973f36a8ab7b9ae716cf68bd22409499669c25",
+          "gitBlob": "5852806b6d01cf267d5ad5b7f53db94bab0aa948"
+        }
+      ],
+      "environment": {
+        "node": "v22.23.5",
+        "platform": "linux",
+        "arch": "x64",
+        "imageVersion": "20261116.376.1",
+        "playwright": "1.64.0",
+        "chromium": "156.0.8078.4",
+        "browserManifestSHA256": "2cfd419f71ac6475d81e1301fa86c34cf2a2a6bae2a0da4b5a2b18310216b6bf",
+        "renderer": "headless-swiftshader",
+        "locale": "default",
+        "timezone": "system"
+      }
+    },
+    "report": {
+      "kind": "qsol.vanillajs.lab-endurance.v1",
+      "group": "visual",
+      "sourceSHA": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+      "packageManifestSHA256": "2237c78ae9fe73df2f352c20341543acae2f7a75900c76ffe70d31783243d998",
+      "seed": 7337,
+      "requiredCyclesPerLab": 1000,
+      "browser": "headless Chromium / software SwiftShader (not physical GPU)",
+      "status": "PASS",
+      "labs": [
+        {
+          "lab": "narrative-foundry",
+          "required": 1000,
+          "completed": 1000,
+          "status": "PASS",
+          "sample": [
+            {
+              "index": 0,
+              "seed": 538957330,
+              "tag": "dark/1"
+            },
+            {
+              "index": 1,
+              "seed": 3546816256,
+              "tag": "dark/1"
+            },
+            {
+              "index": 2,
+              "seed": 2260092338,
+              "tag": "dark/1"
+            }
+          ],
+          "last": [
+            {
+              "index": 992,
+              "seed": 2672702364,
+              "tag": "dark/1"
+            },
+            {
+              "index": 993,
+              "seed": 2611744070,
+              "tag": "dark/1"
+            },
+            {
+              "index": 994,
+              "seed": 3884359377,
+              "tag": "dark/1"
+            },
+            {
+              "index": 995,
+              "seed": 2018506119,
+              "tag": "dark/1"
+            },
+            {
+              "index": 996,
+              "seed": 3124129909,
+              "tag": "dark/1"
+            },
+            {
+              "index": 997,
+              "seed": 417795367,
+              "tag": "dark/1"
+            },
+            {
+              "index": 998,
+              "seed": 2933836210,
+              "tag": "dark/1"
+            },
+            {
+              "index": 999,
+              "seed": 1763814244,
+              "tag": "dark/1"
+            }
+          ],
+          "startup": {
+            "nativePageReady": true
+          },
+          "pixelProbes": [
+            {
+              "at": 1,
+              "width": 374,
+              "height": 245,
+              "rgba": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "renderer": "webgl"
+            },
+            {
+              "at": 1000,
+              "width": 374,
+              "height": 245,
+              "rgba": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "renderer": "webgl"
+            }
+          ],
+          "screenshots": [
+            "/home/runner/work/VANILLAJS/VANILLAJS/browser-artifacts/lab-endurance/visual-narrative-foundry-first.png",
+            "/home/runner/work/VANILLAJS/VANILLAJS/browser-artifacts/lab-endurance/visual-narrative-foundry-last.png"
+          ],
+          "digestSHA256": "a62594157fe192c57a840e721b98478c9c42ed2394359284533eabb6b12eaabf",
+          "elapsedMs": 25089
+        },
+        {
+          "lab": "demoscene",
+          "required": 1000,
+          "completed": 1000,
+          "status": "PASS",
+          "sample": [
+            {
+              "index": 0,
+              "seed": 538957330,
+              "tag": "1276800/standard"
+            },
+            {
+              "index": 1,
+              "seed": 3546816256,
+              "tag": "245760/low"
+            },
+            {
+              "index": 2,
+              "seed": 2260092338,
+              "tag": "324480/low"
+            }
+          ],
+          "last": [
+            {
+              "index": 992,
+              "seed": 2672702364,
+              "tag": "2269440/standard"
+            },
+            {
+              "index": 993,
+              "seed": 2611744070,
+              "tag": "1027200/standard"
+            },
+            {
+              "index": 994,
+              "seed": 3884359377,
+              "tag": "1321920/standard"
+            },
+            {
+              "index": 995,
+              "seed": 2018506119,
+              "tag": "1074240/standard"
+            },
+            {
+              "index": 996,
+              "seed": 3124129909,
+              "tag": "1832640/standard"
+            },
+            {
+              "index": 997,
+              "seed": 417795367,
+              "tag": "352320/standard"
+            },
+            {
+              "index": 998,
+              "seed": 2933836210,
+              "tag": "1161600/standard"
+            },
+            {
+              "index": 999,
+              "seed": 1763814244,
+              "tag": "234240/standard"
+            }
+          ],
+          "startup": {
+            "nativePageReady": true
+          },
+          "pixelProbes": [
+            {
+              "at": 1,
+              "width": 716,
+              "height": 366,
+              "rgba": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "renderer": "webgl"
+            },
+            {
+              "at": 1000,
+              "width": 1102,
+              "height": 563,
+              "rgba": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "renderer": "webgl"
+            }
+          ],
+          "screenshots": [
+            "/home/runner/work/VANILLAJS/VANILLAJS/browser-artifacts/lab-endurance/visual-demoscene-first.png",
+            "/home/runner/work/VANILLAJS/VANILLAJS/browser-artifacts/lab-endurance/visual-demoscene-last.png"
+          ],
+          "digestSHA256": "a15c44cd62d4c75e4427f69e9ed5d58735a0d0a74b896404603a7035c0333c06",
+          "elapsedMs": 7389
+        }
+      ],
+      "chromium": "156.0.8078.4"
+    }
+  }
+}

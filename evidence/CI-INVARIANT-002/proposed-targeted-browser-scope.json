@@ -1,0 +1,44 @@
+{
+  "schema": "qsol.vanillajs.proposed-targeted-browser-scope.v1",
+  "status": "PENDING_OWNER_AUTHORIZATION",
+  "repository": "QSOLKCB/VANILLAJS",
+  "pullRequest": 159,
+  "executionBoundary": "GitHub-hosted ubuntu-24.04 Chromium only; no personal/self-hosted GPU runner",
+  "excluded": [
+    "Flight full historical suite",
+    "all four Lab Endurance groups",
+    "all other standalone browser jobs"
+  ],
+  "jobs": [
+    {
+      "name": "ALIEN delayed-module race",
+      "workflow": ".github/workflows/alien-math-freeze.yml",
+      "job": "browser-race",
+      "harness": "scripts/alien-math-browser-regression.mjs",
+      "harnessSHA256": "6d45c6c4b6b2e930c11baa9bc42499b04f704aa95f4ad805ce8ecca78ffb8afd",
+      "historicalExecutionSeconds": 33,
+      "reason": "Original browser job has no execution artifact. Its separate mathematical capsule is not browser evidence.",
+      "newExecutionClaim": false
+    },
+    {
+      "name": "Racing five-mode functional smoke",
+      "workflow": ".github/workflows/racing-lab.yml",
+      "job": "racing-browser",
+      "harness": "scripts/racing-smoke.mjs",
+      "harnessSHA256": "31c2c267a20ffe9875a9dc90179284296fca9ab7e9a7be4ca77e3c12bca701af",
+      "historicalExecutionSeconds": 98,
+      "reason": "Original package differs in four help documents and service-worker.js; live offline registrar is an input, so whole-package invariance is not established.",
+      "newExecutionClaim": false
+    },
+    {
+      "name": "Dreamline offline playback",
+      "workflow": ".github/workflows/dreamline.yml",
+      "job": "dreamline",
+      "harness": "scripts/dreamline/offline-play.mjs",
+      "harnessSHA256": "d56a1c1d2410dfcb8276b8d677d111644d24b3a3ad8bc922b2b0b2497ffee329",
+      "historicalExecutionSeconds": 100,
+      "reason": "Original run predates a service-worker implementation change; it exercises an actual offline reload. Current input equality is not established.",
+      "newExecutionClaim": false
+    }
+  ]
+}

@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   capsule:
     runs-on: ubuntu-24.04
@@ -52,26 +53,40 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
+      - name: Verify original browser inputs before authority lookup
+        run: |
+          node scripts/build.js
+          node scripts/verify-offline.js
       - name: Resolve historical browser execution scope before tooling
+        id: historical-scope
         uses: ./.github/actions/historical-execution-scope
       - name: Configure isolated browser paths on the runner
+        if: steps.historical-scope.outputs.execute == 'true'
         # runner is unavailable in jobs.<job_id>.env during workflow validation.
         run: |
           echo "PLAYWRIGHT_BROWSERS_PATH=$RUNNER_TEMP/flight-browser/browsers" >> "$GITHUB_ENV"
           echo "NODE_PATH=$RUNNER_TEMP/flight-browser/node_modules" >> "$GITHUB_ENV"
       - uses: actions/cache@9255dc7a253b0ccc959486e2bca901246202afeb # v5.0.1
+        if: steps.historical-scope.outputs.execute == 'true'
         id: playwright-tooling
         with:
           path: ${{ runner.temp }}/flight-browser
           key: flight-browser-${{ runner.os }}-${{ runner.arch }}-ubuntu24.04-node22-playwright1.64.0-only-shell-v1
       - name: Install isolated pinned tooling on miss
-        if: steps.playwright-tooling.outputs.cache-hit != 'true'
+        if: steps.historical-scope.outputs.execute == 'true' && (steps.playwright-tooling.outputs.cache-hit != 'true')
         run: |
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --prefix "$RUNNER_TEMP/flight-browser" --ignore-scripts --no-save --package-lock=false --no-audit --no-fund playwright@1.64.0
           node "$RUNNER_TEMP/flight-browser/node_modules/playwright/cli.js" install --only-shell chromium
       - name: Real preflight and delayed-module negative controls (never reused)
+        if: steps.historical-scope.outputs.execute == 'true'
         run: |
           node scripts/flight-browser-preflight.mjs
-          node scripts/build.js
-          node scripts/verify-offline.js
-          node scripts/alien-math-browser-regression.mjs
+          node scripts/ci-targeted-browser.mjs alien-math-freeze.yml
+      - name: Preserve actual bounded browser result and screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: alien-browser-${{ github.run_id }}-${{ github.run_attempt }}
+          path: browser-artifacts/
+          if-no-files-found: warn
+          retention-days: 90

@@ -5,10 +5,22 @@ import {readFile,mkdtemp,rm} from 'node:fs/promises';
 import {spawnSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
+import {pinnedEvidenceOnly} from '../scripts/ci-authority-probe.mjs';
 
 const root=new URL('../',import.meta.url);
 const sources=Object.fromEntries(await Promise.all(['flight-lab','lab-endurance'].map(async name=>
   [name,await readFile(new URL(`.github/workflows/${name}.yml`,root),'utf8')])));
+test('PR159 cannot provision Flight or Endurance after a failed owner admission',()=>{
+  for(const [name,source] of Object.entries(sources)){
+    const field=name==='flight-lab'?'reused':'historical-reused';
+    const gate=source.indexOf('        id: mission-execution-scope');
+    assert.ok(gate>source.indexOf('        id: historical'));
+    const tail=source.slice(gate),end=tail.indexOf('      - name: Require admitted pinned evidence');
+    assert.ok(end>0);const block=tail.slice(0,end);
+    assert.ok(block.includes(`github.event_name == 'pull_request' && github.event.pull_request.number == 159 && steps.historical.outputs.${field} != 'true'`));
+    assert.match(block,/exit 1/);assert.ok(!block.includes('continue-on-error'));
+  }
+});
 // Deliberately inspect the repository's bounded block-YAML layout. This is not
 // a general YAML parser or an assertion that GitHub has executed these jobs.
 function jobs(source){
@@ -66,6 +78,8 @@ function inspect(name,source){
   assert.doesNotMatch(graph.authority.block,tooling,'probe must not install or launch browsers');
   const probe=graph.authority.steps.filter(step=>step.includes('run: node scripts/ci-authority-probe.mjs'));
   assert.equal(probe.length,1,'one actual-token authority probe');
+  assert.equal(field(probe[0],'id',8),'probe','authority output binds the actual probe step');
+  assert.equal(field(graph.authority.header,'pinned-only',6),'${{ steps.probe.outputs.pinned-only }}','preserved-copy-only restriction crosses the job boundary');
   const fullInput=name==='flight-lab'?'full_browser':'full_run';
   assert.equal(expression(field(probe[0],'CI_AUTHORITY_FULL_RUN',10)),
     `github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.${fullInput} == true`,
@@ -89,6 +103,15 @@ function inspect(name,source){
     assert.ok(row.index>index,'every browser setup and execution entry follows the authority gate');
     assert.ok(!statusOverride.test(field(row.step,'if',8)??''),'browser entry cannot bypass a failed gate');
   }
+  const history=job.steps.findIndex(step=>field(step,'id',8)==='historical');
+  const pinned=job.steps.map((step,index)=>({step,index})).filter(({step})=>field(step,'id',8)==='pinned-only-gate');
+  assert.equal(pinned.length,1,'one preserved-copy-only gate');
+  const {step:pinnedGate,index:pinnedIndex}=pinned[0],reuseOutput=name==='flight-lab'?'reused':'historical-reused';
+  assert.ok(history>index&&pinnedIndex>history,'pinned-copy decision follows actual historical admission');
+  assert.equal(expression(field(pinnedGate,'if',8)),`needs.authority.outputs.pinned-only == 'true' && steps.historical.outputs.${reuseOutput} != 'true'`);
+  shell(pinnedGate);
+  for(const row of job.steps.map((step,index)=>({step,index})).filter(({step})=>/uses: \.\/\.github\/actions\/flight-tooling|PLAYWRIGHT_BROWSERS_PATH|npm install|flight-browser-preflight\.mjs/.test(step)))
+    assert.ok(row.index>pinnedIndex,'browser provisioning cannot precede the pinned-only gate');
   if(name==='flight-lab'){
     assert.deepEqual(dependencies(graph.chromium.header),['prepare'],'workers depend on gated preparation');
     assert.ok(!statusOverride.test(field(graph.chromium.header,'if',4)??''),'workers cannot bypass failed preparation');
@@ -100,7 +123,7 @@ function inspect(name,source){
     assert.equal(field(finalGate,'if',8),undefined,'final verification cannot skip its result check');
     shell(finalGate);
   }
-  return {graph,job,gate,index};
+  return {graph,job,gate,index,pinnedGate};
 }
 
 for(const [name] of configurations)test(`${name}: CPU/archive/package checks survive unavailable authority; browsers remain gated`,()=>inspect(name,sources[name]));
@@ -122,10 +145,36 @@ for(const [label,mutate] of [
     "github.event_name == 'workflow_dispatch' && inputs.full_browser == true")],
   ['manual-full qualification loses explicit owner input',source=>source.replace(
     "github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.full_browser == true",
-    "github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'")]
+    "github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'")],
+  ['pinned-only gate lets failed admission reach tooling',source=>source.replace(
+    "needs.authority.outputs.pinned-only == 'true' && steps.historical.outputs.reused != 'true'","needs.authority.outputs.pinned-only == 'false'")],
+  ['pinned-only job output is disconnected',source=>source.replace('${{ steps.probe.outputs.pinned-only }}','${{ steps.other.outputs.pinned-only }}')]
 ])test(`workflow mutation is rejected: ${label}`,()=>{
   const changed=mutate(sources['flight-lab']);assert.notEqual(changed,sources['flight-lab'],'mutation must affect actual workflow');
   assert.throws(()=>inspect('flight-lab',changed),assert.AssertionError);
+});
+
+test('preserved-copy-only output never grants provisioning and explicit manual execution disables this restriction',()=>{
+  const evaluation={executionGateSatisfied:true,preservedEvidenceEvaluationAuthorized:true,workflowTokenQualified:false,manualExecutionAuthorized:false};
+  assert.equal(pinnedEvidenceOnly(evaluation),true);
+  assert.equal(pinnedEvidenceOnly({...evaluation,manualExecutionAuthorized:true}),false,'manual full-run remains independently authorized');
+  assert.equal(pinnedEvidenceOnly({...evaluation,workflowTokenQualified:true}),false);
+  assert.equal(pinnedEvidenceOnly({...evaluation,executionGateSatisfied:false}),false);
+  assert.equal(pinnedEvidenceOnly({...evaluation,preservedEvidenceEvaluationAuthorized:false}),false);
+  assert.equal(pinnedEvidenceOnly({}),false);
+});
+
+for(const [name] of configurations)test(`${name}: pinned-only admission failure stops before a provisioning sentinel`,async()=>{
+  const {pinnedGate}=inspect(name,sources[name]);
+  for(const [pinnedOnly,reused] of [['true','false'],['true',''],['true','true'],['false','false']]){
+    // The exact Actions expression is checked by inspect(). Execute its actual
+    // shell body only in the matching branch, then a harmless next-step marker.
+    const applies=pinnedOnly==='true'&&reused!=='true';
+    const script=(applies?shell(pinnedGate):'')+'\nprintf "PROVISIONING_SENTINEL_REACHED\\n"\n';
+    const observed=await runShell(script,{});
+    assert.equal(observed.status,applies?1:0);assert.equal(observed.stdout.includes('PROVISIONING_SENTINEL_REACHED'),!applies);
+    if(applies){assert.match(observed.summary,/NOT RUN \(0 workload cycles\)/);assert.doesNotMatch(observed.summary,/\bPASS\b/);}
+  }
 });
 
 async function runShell(script,env){

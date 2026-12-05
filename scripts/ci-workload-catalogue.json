@@ -1,0 +1,1449 @@
+{
+  "schema": "qsol.vanillajs.ci-workload-source-audit.v1",
+  "purpose": "Source-inspected workload classification and admission prerequisites; not executable scheduling or evidence admission.",
+  "authority": false,
+  "auditedCheckout": {
+    "commit": "3842d9fb020198aa675c4b7d161d10372963184f",
+    "tree": "40b648f2e56963a51b06a880a1285e933a8c8f4e",
+    "workingTree": "contains concurrent CI policy changes; source hints bind actual observed bytes"
+  },
+  "counts": {
+    "activeFunctional": 19,
+    "measurementProgrammes": 3,
+    "frozenBrowserExecutions": 0
+  },
+  "commonAdmissionRequirements": [
+    "Explicit named/versioned owner-controlled historical admission; never claim old run had newly activated protection.",
+    "Authenticated successful main workflow/run/job/step, original producer commit/tree and merged PR, immutable artifact metadata and GitHub digest; preserve original report and artifacts unchanged.",
+    "Complete original package witness (directly reported, or explicitly reconstructed and corroborated by an authenticated same-producer package artifact) plus current verified full package equality. Any absent member, new asset, byte change or unknown package path rejects this coarse identity.",
+    "Exact original and current host harness import closure and filesystem fixture identity, build transformations/configuration, API/engine contracts and test obligations; hints here are not a parser proof.",
+    "Original environment identity and declared reuse domain: exact runtime engine/version, Playwright package/browsers identity, Chromium executable/revision, runner OS/architecture, launch/context flags, origin, viewport/DPR, seeds/counts and network/worker policy. Unknown required identity fails closed.",
+    "Reconstruct original producer sources as Git objects; never substitute current HEAD, use changed-file lists as proof, or manufacture a replacement execution receipt.",
+    "Full-package source equality is conservative but cannot itself bind host-only test fixtures, harness behavior, or runtime environment.",
+    "Missing/expired artifacts are unresolved active obligations NOT RUN. Archival retained bytes may remain archival; expiry is never proof of irrelevance."
+  ],
+  "buildAndPackagingRoots": [
+    "scripts/build.js",
+    "scripts/verify-offline.js",
+    "scripts/check.js",
+    "scripts/service-worker.template.js",
+    "scripts/flight-browser-preflight.mjs"
+  ],
+  "limitations": [
+    "No browser was launched for this audit. No original remote artifact was qualified by this audit.",
+    "Host import and data hints are bounded source-inspected inventories, not an automatic completeness proof or a replacement for independently admitted source closures.",
+    "Neither workflow name nor old benchmark date makes a current-source regression a frozen experiment.",
+    "A report written in finally or uploaded with always must be checked for failure, partial completion and missing checks."
+  ],
+  "workloads": [
+    {
+      "workflow": ".github/workflows/alien-math-freeze.yml",
+      "job": "browser-race",
+      "classification": "ACTIVE_REGRESSION",
+      "harness": "scripts/alien-math-browser-regression.mjs",
+      "obligation": "Delayed module delivery reproduces the old empty-SVG race; current verifyMachine must wait for load; absent application initialization must reject.",
+      "entrypoint": "demos/ancient-machine/index.html",
+      "sourceDomain": "current-checkout",
+      "report": null,
+      "manifestUploaded": false,
+      "reportGap": "No browser-job artifact is uploaded. Capsule artifact belongs to a different job. No original complete package manifest or structured terminal report is retained here.",
+      "terminalProof": "successful original job and named browser execution step, complete original terminal report or explicitly admitted full log; artifact presence alone is insufficient",
+      "hostClosureHints": [
+        {
+          "path": "demos/ancient-machine/machine.js",
+          "sha256": "b3016aee35d810961778902fa286b87d632adb609aa9f212a0371c7dfd7a8c9b"
+        },
+        {
+          "path": "experiments/arch-omi/index.js",
+          "sha256": "1b49eb986c72b108a7a5ca90480a2a70f65a9ee430937ee80af3e17a2f14dbf6"
+        },
+        {
+          "path": "scripts/alien-math-browser-regression.mjs",
+          "sha256": "6d45c6c4b6b2e930c11baa9bc42499b04f704aa95f4ad805ce8ecca78ffb8afd"
+        },
+        {
+          "path": "scripts/browser-machine.js",
+          "sha256": "ca3fcb175f0c41525226fc45f920724354cdef428d92ee5d422cf697fc12a106"
+        }
+      ],
+      "additionalSourceDataHints": [],
+      "environmentOverridesObserved": [],
+      "packageRequirement": "entire verified offline package membership and bytes, including generated namespaces, styles/assets, manifest and service worker",
+      "reuseQualification": "NOT QUALIFIED BY THIS AUDIT",
+      "executionStatus": "NOT RUN",
+      "executedCycles": 0,
+      "reconstructionCandidate": true
+    },
+    {
+      "workflow": ".github/workflows/blit-001.yml",
+      "job": "blit-001",
+      "classification": "ACTIVE_REGRESSION",
+      "harness": "scripts/blit-browser.mjs",
+      "obligation": "Canvas2D mask, move, overlapping copy and exact reset pixel parity.",
+      "entrypoint": "demos/blit-lab/index.html",
+      "sourceDomain": "current-checkout",
+      "report": "blit-001-evidence/blit-browser.json",
+      "manifestUploaded": false,
+      "reportGap": "Report seals selected JS sources only; workflow omits full package manifest and HTML/style/transitive inputs.",
+      "terminalProof": "successful original job and named browser execution step, complete original terminal report or explicitly admitted full log; artifact presence alone is insufficient",
+      "hostClosureHints": [
+        {
+          "path": "scripts/blit-browser.mjs",
+          "sha256": "f8ce7e6fe97a356f251ad6613908577df1bf228afa72e8622e6052aed48c82d6"
+        }
+      ],
+      "additionalSourceDataHints": [],
+      "environmentOverridesObserved": [
+        "GITHUB_SHA"
+      ],
+      "packageRequirement": "entire verified offline package membership and bytes, including generated namespaces, styles/assets, manifest and service worker",
+      "reuseQualification": "NOT QUALIFIED BY THIS AUDIT",
+      "executionStatus": "NOT RUN",
+      "executedCycles": 0,
+      "sourceHashReads": "Explicit selected runtime JS paths appear in report; full package requirement remains broader.",
+      "reconstructionCandidate": true
+    },
+    {
+      "workflow": ".github/workflows/cad-forge.yml",
+      "job": "browser",
+      "classification": "ACTIVE_REGRESSION",
+      "harness": "scripts/cad-forge-browser-smoke.mjs",
+      "obligation": "Closed topology and reference volume; bevel and compound authoring, save/reopen, undo atomicity, malformed polygon rejection.",
+      "entrypoint": "demos/editor/index.html",
+      "sourceDomain": "current-checkout",
+      "report": "browser-artifacts/cad-003-acceptance.json",
+      "manifestUploaded": true,
+      "reportGap": null,
+      "terminalProof": "successful original job and named browser execution step, complete original terminal report or explicitly admitted full log; artifact presence alone is insufficient",
+      "hostClosureHints": [
+        {
+          "path": "scripts/cad-forge-browser-smoke.mjs",
+          "sha256": "2bb0b320045aacd698e6f45f7b0865c0236d2b6e7a4b658f78ba98b0e8cb498d"
+        }
+      ],
+      "additionalSourceDataHints": [],
+      "environmentOverridesObserved": [
+        "GITHUB_SHA"
+      ],
+      "packageRequirement": "entire verified offline package membership and bytes, including generated namespaces, styles/assets, manifest and service worker",
+      "reuseQualification": "NOT QUALIFIED BY THIS AUDIT",
+      "executionStatus": "NOT RUN",
+      "executedCycles": 0
+    },
+    {
+      "workflow": ".github/workflows/cad-lab.yml",
+      "job": "browser",
+      "classification": "ACTIVE_REGRESSION",
+      "harness": "scripts/cad-browser-smoke.mjs",
+      "obligation": "Native editor urn geometry, changed viewport pixels, persisted source/licence, project download, undo/redo and invalid geometry rejection.",
+      "entrypoint": "demos/editor/index.html",
+      "sourceDomain": "current-checkout",
+      "report": "browser-artifacts/cad-001-acceptance.json",
+      "manifestUploaded": true,
+      "reportGap": null,
+      "terminalProof": "successful original job and named browser execution step, complete original terminal report or explicitly admitted full log; artifact presence alone is insufficient",
+      "hostClosureHints": [
+        {
+          "path": "scripts/cad-browser-smoke.mjs",
+          "sha256": "cb0117bd73ff3d60b0bc647616b72b684ff398da79c4bc4dbb25939d6df00060"
+        }
+      ],
+      "additionalSourceDataHints": [],
+      "environmentOverridesObserved": [
+        "GITHUB_SHA"
+      ],
+      "packageRequirement": "entire verified offline package membership and bytes, including generated namespaces, styles/assets, manifest and service worker",
+      "reuseQualification": "NOT QUALIFIED BY THIS AUDIT",
+      "executionStatus": "NOT RUN",
+      "executedCycles": 0
+    },
+    {
+      "workflow": ".github/workflows/cad-profile.yml",
+      "job": "browser",
+      "classification": "ACTIVE_REGRESSION",
+      "harness": "scripts/cad-profile-browser-smoke.mjs",
+      "obligation": "Radial numeric edits and pointer drag; immutable variants, project reopen, preview isolation and crossing-edit rollback.",
+      "entrypoint": "demos/editor/index.html",
+      "sourceDomain": "current-checkout",
+      "report": "browser-artifacts/cad-002-acceptance.json",
+      "manifestUploaded": true,
+      "reportGap": null,
+      "terminalProof": "successful original job and named browser execution step, complete original terminal report or explicitly admitted full log; artifact presence alone is insufficient",
+      "hostClosureHints": [
+        {
+          "path": "scripts/cad-profile-browser-smoke.mjs",
+          "sha256": "067b36ef72b0b44d6c55af0c6e2bf12d32335754435eef3684a3f8566f598f29"
+        }
+      ],
+      "additionalSourceDataHints": [],
+      "environmentOverridesObserved": [
+        "GITHUB_SHA"
+      ],
+      "packageRequirement": "entire verified offline package membership and bytes, including generated namespaces, styles/assets, manifest and service worker",
+      "reuseQualification": "NOT QUALIFIED BY THIS AUDIT",
+      "executionStatus": "NOT RUN",
+      "executedCycles": 0
+    },
+    {
+      "workflow": ".github/workflows/cockpit-lab.yml",
+      "job": "browser",
+      "classification": "ACTIVE_REGRESSION",
+      "harness": "scripts/cockpit-browser-smoke.mjs",
+      "obligation": "Sight/parallax, real fixed ticks, projectile/missile impact, inertial craft, vehicle movement, timeout negative control.",
+      "entrypoint": "demos/cockpit-physics-lab/index.html",
+      "sourceDomain": "current-checkout",
+      "report": "browser-artifacts/cockpit-smoke.json",
+      "manifestUploaded": true,
+      "reportGap": null,
+      "terminalProof": "successful original job and named browser execution step, complete original terminal report or explicitly admitted full log; artifact presence alone is insufficient",
+      "hostClosureHints": [
+        {
+          "path": "scripts/cockpit-browser-smoke.mjs",
+          "sha256": "bfde0e5551fed5b903661dbadf05bbf3af8713afd9497daebfadf3ea3f19568b"
+        }
+      ],
+      "additionalSourceDataHints": [],
+      "environmentOverridesObserved": [
+        "GITHUB_SHA"
+      ],
+      "packageRequirement": "entire verified offline package membership and bytes, including generated namespaces, styles/assets, manifest and service worker",
+      "reuseQualification": "NOT QUALIFIED BY THIS AUDIT",
+      "executionStatus": "NOT RUN",
+      "executedCycles": 0
+    },
+    {
+      "workflow": ".github/workflows/copper-001.yml",
+      "job": "copper-001",
+      "classification": "ACTIVE_REGRESSION",
+      "harness": "scripts/copper-browser.mjs",
+      "obligation": "Real Canvas2D scanline palette/scroll bypass and exact reset; source bitplanes remain intact.",
+      "entrypoint": "demos/copper-lab/index.html",
+      "sourceDomain": "current-checkout",
+      "report": "copper-001-evidence/copper-browser.json",
+      "manifestUploaded": false,
+      "reportGap": "Report seals selected JS sources only; workflow omits full package manifest and HTML/style/transitive inputs.",
+      "terminalProof": "successful original job and named browser execution step, complete original terminal report or explicitly admitted full log; artifact presence alone is insufficient",
+      "hostClosureHints": [
+        {
+          "path": "scripts/copper-browser.mjs",
+          "sha256": "03059ba19154aba5186f14a5654e1c1621dd93990d6844af51909661d1a903c2"
+        }
+      ],
+      "additionalSourceDataHints": [],
+      "environmentOverridesObserved": [
+        "GITHUB_SHA"
+      ],
+      "packageRequirement": "entire verified offline package membership and bytes, including generated namespaces, styles/assets, manifest and service worker",
+      "reuseQualification": "NOT QUALIFIED BY THIS AUDIT",
+      "executionStatus": "NOT RUN",
+      "executedCycles": 0,
+      "sourceHashReads": "Explicit selected runtime JS paths appear in report; full package requirement remains broader.",
+      "reconstructionCandidate": true
+    },
+    {
+      "workflow": ".github/workflows/creator-interop-001.yml",
+      "job": "acceptance",
+      "classification": "ACTIVE_REGRESSION",
+      "harness": "scripts/creator-interop-browser-smoke.mjs",
+      "obligation": "Physical/tactical edit agreement, SHA-sealed downloads, exact reimport, tamper rollback, mesh/no-asset editing.",
+      "entrypoint": "demos/creator-interop-lab/index.html",
+      "sourceDomain": "current-checkout",
+      "report": "browser-artifacts/creator-interop-001.json",
+      "manifestUploaded": true,
+      "reportGap": "Terminal report omits Chromium identity; resolve original exact runtime from authenticated preflight/tooling logs.",
+      "terminalProof": "successful original job and named browser execution step, complete original terminal report or explicitly admitted full log; artifact presence alone is insufficient",
+      "hostClosureHints": [
+        {
+          "path": "scripts/creator-interop-browser-smoke.mjs",
+          "sha256": "634055fdc4cf4b2187c46cd88ec1acff8897da2a5098dc45932cf07e6a27b436"
+        }
+      ],
+      "additionalSourceDataHints": [],
+      "environmentOverridesObserved": [
+        "GITHUB_SHA"
+      ],
+      "packageRequirement": "entire verified offline package membership and bytes, including generated namespaces, styles/assets, manifest and service worker",
+      "reuseQualification": "NOT QUALIFIED BY THIS AUDIT",
+      "executionStatus": "NOT RUN",
+      "executedCycles": 0
+    },
+    {
+      "workflow": ".github/workflows/dreamline.yml",
+      "job": "dreamline",
+      "classification": "ACTIVE_REGRESSION",
+      "harness": "scripts/dreamline/offline-play.mjs",
+      "obligation": "Complete original 90-second film, five actual captures, exact synthesized PCM and terminal sample, service-worker offline reload.",
+      "entrypoint": "demos/dreamline/index.html",
+      "sourceDomain": "current-checkout",
+      "report": "browser-artifacts/dreamline-offline.json",
+      "manifestUploaded": false,
+      "reportGap": "Terminal report lacks producer/package hash; workflow omits package manifest. Python film fixture checks are separate obligations.",
+      "terminalProof": "successful original job and named browser execution step, complete original terminal report or explicitly admitted full log; artifact presence alone is insufficient",
+      "hostClosureHints": [
+        {
+          "path": "scripts/dreamline/offline-play.mjs",
+          "sha256": "d56a1c1d2410dfcb8276b8d677d111644d24b3a3ad8bc922b2b0b2497ffee329"
+        }
+      ],
+      "additionalSourceDataHints": [],
+      "environmentOverridesObserved": [],
+      "packageRequirement": "entire verified offline package membership and bytes, including generated namespaces, styles/assets, manifest and service worker",
+      "reuseQualification": "NOT QUALIFIED BY THIS AUDIT",
+      "executionStatus": "NOT RUN",
+      "executedCycles": 0,
+      "reconstructionCandidate": true
+    },
+    {
+      "workflow": ".github/workflows/fps-lab-chromium-benchmark.yml",
+      "job": "headless-fps-lab",
+      "classification": "MEASUREMENT_PROGRAMME",
+      "harness": "scripts/fps-lab-chromium-benchmark.mjs",
+      "obligation": "Two FPS scenes, full/reduced resolution in AB then BA order; 40 warmup and 120 sampled RAF callbacks per configuration.",
+      "entrypoint": "demos/fps-lab/index.html",
+      "sourceDomain": "current-checkout",
+      "report": "fps-lab-chromium-observations.json",
+      "manifestUploaded": true,
+      "reportGap": "Observational raw timings cannot be promoted to current performance or a functional-suite PASS.",
+      "terminalProof": "successful original job and named browser execution step, complete original terminal report or explicitly admitted full log; artifact presence alone is insufficient",
+      "hostClosureHints": [
+        {
+          "path": "scripts/fps-lab-chromium-benchmark.mjs",
+          "sha256": "99df157336fc42aa154ef1179918b20a61f1a69a021b03bbe2a1b48bc4ecdf4f"
+        }
+      ],
+      "additionalSourceDataHints": [],
+      "environmentOverridesObserved": [
+        "GITHUB_RUN_ID",
+        "GITHUB_SHA"
+      ],
+      "packageRequirement": "entire verified offline package membership and bytes, including generated namespaces, styles/assets, manifest and service worker",
+      "reuseQualification": "NOT QUALIFIED BY THIS AUDIT",
+      "executionStatus": "NOT RUN",
+      "executedCycles": 0,
+      "proposedScheduling": "explicit manual measurement; retain all embedded measurement-validity assertions and active underlying regression obligations"
+    },
+    {
+      "workflow": ".github/workflows/fx-pipe-001.yml",
+      "job": "fx-pipe-001",
+      "classification": "ACTIVE_REGRESSION",
+      "harness": "scripts/fx-pipe-browser.mjs",
+      "obligation": "Actual WebGL1 Float32 byte parity, readPixels equality, stale-tail shrink rejection and owned buffer disposal.",
+      "entrypoint": "modules/fx-pipe/index.js",
+      "sourceDomain": "current-checkout",
+      "report": "fx-pipe-evidence/fx-pipe-001.json",
+      "manifestUploaded": true,
+      "reportGap": null,
+      "terminalProof": "successful original job and named browser execution step, complete original terminal report or explicitly admitted full log; artifact presence alone is insufficient",
+      "hostClosureHints": [
+        {
+          "path": "scripts/fx-pipe-browser.mjs",
+          "sha256": "a21309551328721177d5ad80d0dded09c5f8ab69e33d89dd153e7091420a7f6e"
+        }
+      ],
+      "additionalSourceDataHints": [],
+      "environmentOverridesObserved": [
+        "GITHUB_SHA"
+      ],
+      "packageRequirement": "entire verified offline package membership and bytes, including generated namespaces, styles/assets, manifest and service worker",
+      "reuseQualification": "NOT QUALIFIED BY THIS AUDIT",
+      "executionStatus": "NOT RUN",
+      "executedCycles": 0,
+      "sourceHashReads": "Explicit selected runtime JS paths appear in report; full package requirement remains broader."
+    },
+    {
+      "workflow": ".github/workflows/gc-profile-001.yml",
+      "job": "allocation-observatory",
+      "classification": "MEASUREMENT_PROGRAMME",
+      "harness": "scripts/gc-profile-browser.mjs",
+      "obligation": "One real FPS workload plus 16 paired 64/128/256/512-box samples; allocation/CDP GC observations and parity before observation.",
+      "entrypoint": "demos/block-arena-lab/index.html",
+      "sourceDomain": "current-checkout",
+      "report": "gc-profile-evidence/gc-profile-001.json",
+      "manifestUploaded": true,
+      "reportGap": "Tracing/sampling observations remain historical; embedded workload parity assertions still apply to any new measurement execution.",
+      "terminalProof": "successful original job and named browser execution step, complete original terminal report or explicitly admitted full log; artifact presence alone is insufficient",
+      "hostClosureHints": [
+        {
+          "path": "scripts/gc-profile-browser.mjs",
+          "sha256": "f40a09470514804c6a93c91cfdd7516409a1ab7e1c66851f06752daa63602aaf"
+        },
+        {
+          "path": "scripts/gc-profile-core.mjs",
+          "sha256": "01be3b4098a78753524af9c405a81132c2044605068756789f68a2e0c81bc6e7"
+        }
+      ],
+      "additionalSourceDataHints": [],
+      "environmentOverridesObserved": [
+        "GITHUB_HEAD_SHA",
+        "GITHUB_RUN_ID",
+        "GITHUB_SHA"
+      ],
+      "packageRequirement": "entire verified offline package membership and bytes, including generated namespaces, styles/assets, manifest and service worker",
+      "reuseQualification": "NOT QUALIFIED BY THIS AUDIT",
+      "executionStatus": "NOT RUN",
+      "executedCycles": 0,
+      "proposedScheduling": "explicit manual measurement; retain all embedded measurement-validity assertions and active underlying regression obligations"
+    },
+    {
+      "workflow": ".github/workflows/horizon-frame-comparison.yml",
+      "job": "compare",
+      "classification": "MEASUREMENT_PROGRAMME",
+      "harness": "scripts/compare-horizon-frames.mjs",
+      "obligation": "HORIZON-009 pinned reference compared with requested candidate; three diagnostic frames per scene/profile on SwiftShader.",
+      "entrypoint": "demos/horizon-lab/index.html",
+      "sourceDomain": "pinned-reference-and-current-candidate",
+      "report": "comparison.json",
+      "manifestUploaded": false,
+      "reportGap": "Both package hashes are recorded but manifests are not uploaded; DIAGNOSTIC is not PASS or hardware qualification. Failure still writes a report.",
+      "terminalProof": "successful original job and named browser execution step, complete original terminal report or explicitly admitted full log; artifact presence alone is insufficient",
+      "hostClosureHints": [
+        {
+          "path": "scripts/compare-horizon-frames.mjs",
+          "sha256": "ebb7db81d39fde3513abef7a399a8721f36016831fee48eb1179fe846b58b1ec"
+        },
+        {
+          "path": "scripts/horizon-frame-workload.mjs",
+          "sha256": "a8b848db677381d88bb46cce3fb0827322f49857e459c9f0f9e89ac152af3fa8"
+        }
+      ],
+      "additionalSourceDataHints": [],
+      "environmentOverridesObserved": [
+        "PLAYWRIGHT_CHROMIUM_EXECUTABLE"
+      ],
+      "packageRequirement": "entire verified offline package membership and bytes, including generated namespaces, styles/assets, manifest and service worker",
+      "reuseQualification": "NOT QUALIFIED BY THIS AUDIT",
+      "executionStatus": "NOT RUN",
+      "executedCycles": 0,
+      "proposedScheduling": "explicit manual measurement; retain all embedded measurement-validity assertions and active underlying regression obligations",
+      "referenceCommit": "6e4831d61f284ba6b92c33ecf598897c46eb1204",
+      "reconstructionCandidate": true
+    },
+    {
+      "workflow": ".github/workflows/material-001.yml",
+      "job": "acceptance",
+      "classification": "ACTIVE_REGRESSION",
+      "harness": "scripts/material-browser-smoke.mjs",
+      "obligation": "Material edits/readback, pause, deterministic save/load, invalid/stale import rollback, real service-worker offline first visit and reload.",
+      "entrypoint": "demos/material-lab/index.html",
+      "sourceDomain": "current-checkout",
+      "report": "browser-artifacts/material-001/acceptance.json",
+      "manifestUploaded": true,
+      "reportGap": "No status field; require successful original named step plus terminal fields and source/package binding.",
+      "terminalProof": "successful original job and named browser execution step, complete original terminal report or explicitly admitted full log; artifact presence alone is insufficient",
+      "hostClosureHints": [
+        {
+          "path": "demos/material-lab/chambers.js",
+          "sha256": "7fba8409c71311212e4b4628fd1589d8743bb9a03d7528931cf70989f4091a91"
+        },
+        {
+          "path": "modules/integer-math/index.js",
+          "sha256": "4c0bb66780bf9e810efb1963c0238d9356814abf79c959dcd1734164de57905f"
+        },
+        {
+          "path": "modules/material-grid/index.js",
+          "sha256": "493fa9cedafcc476cb00f82a03fa69a9b0b909c7876bfea1c17b61394d14556d"
+        },
+        {
+          "path": "scripts/material-browser-smoke.mjs",
+          "sha256": "c4b5e410bcdca6110e61003ddbb0f8da72560250bd5a19bea76308ce1e12dd48"
+        }
+      ],
+      "additionalSourceDataHints": [],
+      "environmentOverridesObserved": [
+        "PLAYWRIGHT_CHROMIUM_EXECUTABLE"
+      ],
+      "packageRequirement": "entire verified offline package membership and bytes, including generated namespaces, styles/assets, manifest and service worker",
+      "reuseQualification": "NOT QUALIFIED BY THIS AUDIT",
+      "executionStatus": "NOT RUN",
+      "executedCycles": 0
+    },
+    {
+      "workflow": ".github/workflows/racing-lab.yml",
+      "job": "racing-browser",
+      "classification": "ACTIVE_REGRESSION",
+      "harness": "scripts/racing-smoke.mjs",
+      "obligation": "Seven racing modes, Track Foundry author/export/reject/reimport/apply, physical arcade impact/replay, native pixels and responsive UI.",
+      "entrypoint": "demos/racing-lab/index.html",
+      "sourceDomain": "current-checkout",
+      "report": null,
+      "manifestUploaded": true,
+      "reportGap": "Only terminal stdout marker and screenshots; no structured terminal report or Chromium observation. Preserve full authenticated successful execution log and establish original environment separately.",
+      "terminalProof": "successful original job and named browser execution step, complete original terminal report or explicitly admitted full log; artifact presence alone is insufficient",
+      "hostClosureHints": [
+        {
+          "path": "demos/racing-lab/run.js",
+          "sha256": "e07201b223c7baa16ffbb9217fdf9bdc2609d1e79350fa93744fd82170d8637d"
+        },
+        {
+          "path": "demos/racing-lab/track.js",
+          "sha256": "e81fdb79e3378273c1623daea58fbfb538d6d9da71a8a214ec4bf2eaa1c765f2"
+        },
+        {
+          "path": "demos/racing-lab/world.js",
+          "sha256": "d1294f343b6a939230831732b43331a6b3262724b15e86db18c12bd8ea979e75"
+        },
+        {
+          "path": "modules/math/index.js",
+          "sha256": "4f4ebf0786b97342c11004b8830a535890b16693458a0436edb1fc581a411da7"
+        },
+        {
+          "path": "scripts/racing-smoke.mjs",
+          "sha256": "31c2c267a20ffe9875a9dc90179284296fca9ab7e9a7be4ca77e3c12bca701af"
+        }
+      ],
+      "additionalSourceDataHints": [],
+      "environmentOverridesObserved": [],
+      "packageRequirement": "entire verified offline package membership and bytes, including generated namespaces, styles/assets, manifest and service worker",
+      "reuseQualification": "NOT QUALIFIED BY THIS AUDIT",
+      "executionStatus": "NOT RUN",
+      "executedCycles": 0
+    },
+    {
+      "workflow": ".github/workflows/replay-audit-001.yml",
+      "job": "acceptance",
+      "classification": "ACTIVE_REGRESSION",
+      "harness": "scripts/replay-audit-browser-smoke.mjs",
+      "obligation": "Replay export/import and tamper rejection across FPS/trajectory/vehicle/integer scenarios; 30/60/144 Hz presentation parity and stale-async rejection.",
+      "entrypoint": "demos/replay-audit-lab/index.html",
+      "sourceDomain": "current-checkout",
+      "report": "browser-artifacts/replay-audit-001.json",
+      "manifestUploaded": true,
+      "reportGap": null,
+      "terminalProof": "successful original job and named browser execution step, complete original terminal report or explicitly admitted full log; artifact presence alone is insufficient",
+      "hostClosureHints": [
+        {
+          "path": "scripts/replay-audit-browser-smoke.mjs",
+          "sha256": "2c8f0a8f7a98c2339baf95cfad2535c90e495b58faf8197ef2388141d8a76508"
+        }
+      ],
+      "additionalSourceDataHints": [],
+      "environmentOverridesObserved": [
+        "GITHUB_SHA"
+      ],
+      "packageRequirement": "entire verified offline package membership and bytes, including generated namespaces, styles/assets, manifest and service worker",
+      "reuseQualification": "NOT QUALIFIED BY THIS AUDIT",
+      "executionStatus": "NOT RUN",
+      "executedCycles": 0
+    },
+    {
+      "workflow": ".github/workflows/replay-transport-001.yml",
+      "job": "acceptance",
+      "classification": "ACTIVE_REGRESSION",
+      "harness": "scripts/replay-transport-browser.mjs",
+      "obligation": "Two separate Chromium peers, native WebRTC host transport, offline cached origin, exact integer/multi-chunk replay and wrong-build rollback.",
+      "entrypoint": "demos/replay-link-lab/index.html",
+      "sourceDomain": "current-checkout",
+      "report": "browser-artifacts/replay-transport-001/acceptance.json",
+      "manifestUploaded": true,
+      "reportGap": "No status field; require successful original named step, both processes, terminal wrongBuildRejected/priorReceiptPreserved and source/package binding.",
+      "terminalProof": "successful original job and named browser execution step, complete original terminal report or explicitly admitted full log; artifact presence alone is insufficient",
+      "hostClosureHints": [
+        {
+          "path": "api/replay/wire.js",
+          "sha256": "f49ca84a4af80b376faf3d719fbd45fae93edf3a225249a42916101c7143c33c"
+        },
+        {
+          "path": "demos/replay-audit-lab/scenarios.js",
+          "sha256": "c635f2a4d83c7e030c2188b41b7edd6852cc4ec2fa63addbc5cf8ed352e9c456"
+        },
+        {
+          "path": "modules/collision/index.js",
+          "sha256": "99c0f4bc106d4162fc5bea057a7108d7cf52526279b2a8ad4e4f27c1f0e6f5c1"
+        },
+        {
+          "path": "modules/combat3d/index.js",
+          "sha256": "635ab98c2d654330c0d329c2f2cdbbab57ffde0b027d38cf554ccc10d1dc1c50"
+        },
+        {
+          "path": "modules/geometry/index.js",
+          "sha256": "186c7e4a930deece17a7b6f739f796ab75b0e0381631364ce6f7928a0544c8e2"
+        },
+        {
+          "path": "modules/integer-engine/index.js",
+          "sha256": "a9ad903146a18e234f03f564364bee17e90cd95f63872f3c63b7169ed3b5d78f"
+        },
+        {
+          "path": "modules/integer-math/index.js",
+          "sha256": "4c0bb66780bf9e810efb1963c0238d9356814abf79c959dcd1734164de57905f"
+        },
+        {
+          "path": "modules/integer-physics/index.js",
+          "sha256": "039c7994f48148f1baa33a3b7e16fd5f911fc2e3e7624b4a4044d3c62fd12623"
+        },
+        {
+          "path": "modules/integer-replay/index.js",
+          "sha256": "3ecdc82603efe64476f795a8ec8b9b1c74269cfbf09c2e4c7ba8f72c517c622f"
+        },
+        {
+          "path": "modules/lead-solver/index.js",
+          "sha256": "e0ed0b67ebbf972f4e1bcf900f24cf56048252bc853073ed0f89cc7328bb06c1"
+        },
+        {
+          "path": "modules/math/index.js",
+          "sha256": "4f4ebf0786b97342c11004b8830a535890b16693458a0436edb1fc581a411da7"
+        },
+        {
+          "path": "modules/projectiles/index.js",
+          "sha256": "9d1c045345593b9babebeb89999d99205a148361166c744d9f17c46ef2f0a0c1"
+        },
+        {
+          "path": "modules/replay-audit/index.js",
+          "sha256": "8f3fa6840d76c21d99f1f34ad6a7279acdef851175eec672ce777a2a415a9bda"
+        },
+        {
+          "path": "modules/sensing/index.js",
+          "sha256": "4c239932e75e6f67e547a104735e1a3b6f72cfe6accd1f8891e1d901fb92aa81"
+        },
+        {
+          "path": "modules/trajectory/index.js",
+          "sha256": "4473e04e6463dbf068c2e66b7841e7d938376df5e36be2f751c0b3ad58a5e202"
+        },
+        {
+          "path": "modules/vehicle3d/index.js",
+          "sha256": "60e0bc1e11d44773af302ab8e76e8076aacd7b324461d2ea1f08ea86297797ad"
+        },
+        {
+          "path": "modules/weapons/index.js",
+          "sha256": "13dc690282c0f14518d1c0bcc1130d1aabe383bad1354de228c7cea36f206839"
+        },
+        {
+          "path": "scripts/replay-transport-browser.mjs",
+          "sha256": "0a2e0c899f243b2afd50dedaed15c6b5cbfbe5f0fa5fee0fc5ec81ddd2c72984"
+        }
+      ],
+      "additionalSourceDataHints": [],
+      "environmentOverridesObserved": [
+        "PLAYWRIGHT_CHROMIUM_EXECUTABLE"
+      ],
+      "packageRequirement": "entire verified offline package membership and bytes, including generated namespaces, styles/assets, manifest and service worker",
+      "reuseQualification": "NOT QUALIFIED BY THIS AUDIT",
+      "executionStatus": "NOT RUN",
+      "executedCycles": 0
+    },
+    {
+      "workflow": ".github/workflows/sensing-lab.yml",
+      "job": "browser",
+      "classification": "ACTIVE_REGRESSION",
+      "harness": "scripts/sensing-browser-smoke.mjs",
+      "obligation": "Canvas2D sensing, three-view invariance, keyboard turns, undo and original 38-turn training route.",
+      "entrypoint": "demos/sensing-lab/index.html",
+      "sourceDomain": "current-checkout",
+      "report": "browser-artifacts/sense-001-acceptance.json",
+      "manifestUploaded": true,
+      "reportGap": null,
+      "terminalProof": "successful original job and named browser execution step, complete original terminal report or explicitly admitted full log; artifact presence alone is insufficient",
+      "hostClosureHints": [
+        {
+          "path": "scripts/sensing-browser-smoke.mjs",
+          "sha256": "b55f07b2d99e6d1e38a5df2e9fa4ad046539a1af53f0f7df39d99e84ce704915"
+        }
+      ],
+      "additionalSourceDataHints": [],
+      "environmentOverridesObserved": [
+        "GITHUB_SHA"
+      ],
+      "packageRequirement": "entire verified offline package membership and bytes, including generated namespaces, styles/assets, manifest and service worker",
+      "reuseQualification": "NOT QUALIFIED BY THIS AUDIT",
+      "executionStatus": "NOT RUN",
+      "executedCycles": 0
+    },
+    {
+      "workflow": ".github/workflows/tactics-lab.yml",
+      "job": "browser",
+      "classification": "ACTIVE_REGRESSION",
+      "harness": "scripts/tactics-browser-smoke.mjs",
+      "obligation": "Three-camera perception equality, atomic invisible-target rejection, native navigation/AI turns, replay/undo/reset.",
+      "entrypoint": "demos/tactics-lab/index.html",
+      "sourceDomain": "current-checkout",
+      "report": "browser-artifacts/tactics-001-acceptance.json",
+      "manifestUploaded": true,
+      "reportGap": null,
+      "terminalProof": "successful original job and named browser execution step, complete original terminal report or explicitly admitted full log; artifact presence alone is insufficient",
+      "hostClosureHints": [
+        {
+          "path": "scripts/tactics-browser-smoke.mjs",
+          "sha256": "dfec41a2a73b9a00ffb274498e450135611cfce528d4176c0ccccada42e5518d"
+        }
+      ],
+      "additionalSourceDataHints": [],
+      "environmentOverridesObserved": [
+        "GITHUB_SHA"
+      ],
+      "packageRequirement": "entire verified offline package membership and bytes, including generated namespaces, styles/assets, manifest and service worker",
+      "reuseQualification": "NOT QUALIFIED BY THIS AUDIT",
+      "executionStatus": "NOT RUN",
+      "executedCycles": 0
+    },
+    {
+      "workflow": ".github/workflows/trajectory-001.yml",
+      "job": "acceptance",
+      "classification": "ACTIVE_REGRESSION",
+      "harness": "scripts/trajectory-browser-smoke.mjs",
+      "obligation": "Actual lock, fixed-tick launch and actor contact, pre-lock rejection and reset through the packaged UI.",
+      "entrypoint": "demos/trajectory-lab/index.html",
+      "sourceDomain": "current-checkout",
+      "report": "browser-artifacts/trajectory-001.json",
+      "manifestUploaded": true,
+      "reportGap": "Terminal report omits Chromium identity; resolve original exact runtime from authenticated preflight/tooling logs.",
+      "terminalProof": "successful original job and named browser execution step, complete original terminal report or explicitly admitted full log; artifact presence alone is insufficient",
+      "hostClosureHints": [
+        {
+          "path": "scripts/trajectory-browser-smoke.mjs",
+          "sha256": "9597d814905dcf734bfe0ac4a6b7d9fd0c8642f845c20f5b70d2e74ff97b342c"
+        }
+      ],
+      "additionalSourceDataHints": [],
+      "environmentOverridesObserved": [
+        "GITHUB_SHA"
+      ],
+      "packageRequirement": "entire verified offline package membership and bytes, including generated namespaces, styles/assets, manifest and service worker",
+      "reuseQualification": "NOT QUALIFIED BY THIS AUDIT",
+      "executionStatus": "NOT RUN",
+      "executedCycles": 0
+    },
+    {
+      "workflow": ".github/workflows/voidward-focused.yml",
+      "job": "acceptance",
+      "classification": "ACTIVE_REGRESSION",
+      "harness": "scripts/voidward-focused-ci.mjs",
+      "obligation": "Same verifyVoidwardLab function as Flight worlds; complete 15-check UI/offline/persistence/render-parity workload.",
+      "entrypoint": "demos/4x-game-lab/voidward/index.html",
+      "sourceDomain": "current-checkout",
+      "report": "browser-artifacts/voidward-focused/expansion-result.json",
+      "manifestUploaded": true,
+      "reportGap": "Progress and failure JSON also exist: accept only terminal status PASS with every planned check PASS and empty failure arrays.",
+      "terminalProof": "successful original job and named browser execution step, complete original terminal report or explicitly admitted full log; artifact presence alone is insufficient",
+      "hostClosureHints": [
+        {
+          "path": "demos/4x-game-lab/voidward/js/content.js",
+          "sha256": "6f12b9ac080b22b45360143e56b2c77bdbd3c4d5bb3294becc0eae282bef0f39"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/js/core.js",
+          "sha256": "0342faf197a515bc67f7be00391f9d5afd1c31764825a4e083de9362fdbd446a"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/js/save-codec.js",
+          "sha256": "4adc27e902e2105e014132ad340aad23a25ddc8d91b4dd024fc9ab0d99c67aed"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/js/workshop.js",
+          "sha256": "9a9911397d049ddeedb96ef1c788ce1bf85fdcb0354d1f0b1a77d03d46651805"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/machine-dawn/hooks.js",
+          "sha256": "10ef17e407a80c06e33c41661ace58df6b7ed3ffa739613424c59d569a089173"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/registry.js",
+          "sha256": "8246fee946cab4388b71742adea67628b9430eaead2a852aef0fc9edd15a943d"
+        },
+        {
+          "path": "modules/exact-graph/index.js",
+          "sha256": "cdfb0e74a330e62ea1312ff042b570856707bfac2c491e3e3125647b2867aa10"
+        },
+        {
+          "path": "modules/exact-rational/index.js",
+          "sha256": "dbc7e08ee27e824c874b339074804a0d103906fb91b2f2c3b3ad806cf05e0f48"
+        },
+        {
+          "path": "modules/integer-math/index.js",
+          "sha256": "4c0bb66780bf9e810efb1963c0238d9356814abf79c959dcd1734164de57905f"
+        },
+        {
+          "path": "modules/mod-sdk/index.js",
+          "sha256": "1b8e11d442d77365e4ec79ace6736855dcb8b7946edabbf0123168f790f52b64"
+        },
+        {
+          "path": "scripts/browser-voidward.js",
+          "sha256": "a96f63b6a5ef8407dc668fe84c2f9e0a35e7bd098f4d132e6ec699901fcdbe60"
+        },
+        {
+          "path": "scripts/voidward-focused-ci.mjs",
+          "sha256": "808000b8b7bebae1947b5ff0f9aef8a551b8594c4a219f316b1a9e23371f358f"
+        },
+        {
+          "path": "tests/voidward-save-fixtures.js",
+          "sha256": "d79c082ebfe196a5e6d1b73d59f8fec8c44113f57b8005296928d24f7e57b4a7"
+        }
+      ],
+      "additionalSourceDataHints": [
+        {
+          "path": "demos/4x-game-lab/voidward/mods/emberwake/ai.txt",
+          "sha256": "71b668daf8ad5d089fdbd5283911bb8e145605def8b5c0297a1fdb1b335855cb"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/emberwake/buildings.txt",
+          "sha256": "df55f3f94f8c7564d67a8d09bc3b7c53f75b735956ab7f231d822fdc6d63ae1d"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/emberwake/campaign.txt",
+          "sha256": "26f4b02c7c20c73f1584866eb83552b3895eac03fe28fda33197d0280bab5268"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/emberwake/components.txt",
+          "sha256": "a209128d66e049410ed53d8d2d20ecfe6acadc25c60ae754491ccca5149e5a8a"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/emberwake/dependencies.txt",
+          "sha256": "3aab0e27353903d202e363068c4745307139aa9ea479e9feb40091ab9dde4729"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/emberwake/empire_names.txt",
+          "sha256": "9b52580b8e92fa796c161babfa7a65e94cb3879ce09aa4c050934793f53302d7"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/emberwake/empires.txt",
+          "sha256": "26a7fd623e1bccc75d8436318b82fc86f3db4ce2ab41649ac0865f82de31ba68"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/emberwake/events.txt",
+          "sha256": "5338ba4aa678c0b560af9482d5750ca782b37570d8a6639e7b91e7168cc0f5dc"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/emberwake/hulls.txt",
+          "sha256": "bcf136f1546d91f828527f3f5c642a0c6517ac622b8966ceed5e45f2bf420075"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/emberwake/layout.txt",
+          "sha256": "fefc4d3c67229fab3d2609595d3f5ff296eaf9a3d51f37c5a7e8c497f8bc686e"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/emberwake/map.txt",
+          "sha256": "beae3391bf3040538661312ad5bc3efb99052f6ac119c6eb0c683425d57583ac"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/emberwake/music.txt",
+          "sha256": "6d88b8d52b4ee419018603fe75f8b3e981f38d931a8acd5ed6ac17a90f1f1402"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/emberwake/objectives.txt",
+          "sha256": "27b199068ea7346a9482741cd2a560cff2989c93d49e16155ae8f006e6496197"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/emberwake/planet_names.txt",
+          "sha256": "00535179a97e87eed066be0f70a572815a80b64bc1dc36768d919ccb46761063"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/emberwake/planet_types.txt",
+          "sha256": "1a372aaf1533ec45a14034b7e145bde4e30783ec5322606891ac9441f372b63a"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/emberwake/research.txt",
+          "sha256": "a55d85d1d71275794d5f8c762971fe9e1f3536c18bb1504085859bcb714b7596"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/emberwake/rules.txt",
+          "sha256": "b83c494784a1fea50f89c931c2f3c0f7fdeb9bac23990d854a3e4252cb9afeaf"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/emberwake/scenario.txt",
+          "sha256": "25ca388680e40e92e735b8e6d3cab7e29988291e1733ef2ca4ef3c5159dbeb68"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/emberwake/ships.txt",
+          "sha256": "3ddb5de9ea9a81f1a8063548a260dddc7b32faf9247452a421b2f50f8ddd2381"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/emberwake/starts.txt",
+          "sha256": "b93e7a88fe2b9e1612a0a7979848bdc402910f2e5b204239c84d0ecd02c78e1e"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/emberwake/system_names.txt",
+          "sha256": "46dd4745c34667cab560376c38ac63a1f6c2ed8d5f16e812692431be27b8813f"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/fallen-gates/ai.txt",
+          "sha256": "9cbb7e9212521883d4dc76afbeb089995386f2b7b18f474ab1762f8d2d257104"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/fallen-gates/buildings.txt",
+          "sha256": "62bb953895c16766bab1b2e0bda006b13486ef0050d4b789459e39f1aa7de369"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/fallen-gates/campaign.txt",
+          "sha256": "18632b7db0e2c92f32355f59d196b474ecf94f30c0afdea6f9425897afc22ca7"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/fallen-gates/components.txt",
+          "sha256": "3beb5810ecc4684f5d50c5c0de6130c57558e8bf7e6b41ffb535971f72ba567e"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/fallen-gates/dependencies.txt",
+          "sha256": "573badfd17153596f369d282eedcbdae137e00563e0e294d063924c34069ba59"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/fallen-gates/empire_names.txt",
+          "sha256": "f743937e2e102baa7d354a6495ae1779c6118402a557292a7391695ee4dbcdad"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/fallen-gates/empires.txt",
+          "sha256": "3813bbf467d75c987382a0fca607213cbbfdd1ffa38001f11c83462efea4b9fb"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/fallen-gates/events.txt",
+          "sha256": "b6afb21a56bd80918a35ad7211f65ecd15976ffd249ca80fdd13a6662716a129"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/fallen-gates/hulls.txt",
+          "sha256": "604823c9467f1400708f75384e528c44b09cb72b5ba2aa11a6e2482b131dcd27"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/fallen-gates/layout.txt",
+          "sha256": "7dabdd65adf863f14b7ad54777a649ae140db78d139d9cdda942ba2a62d79e6b"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/fallen-gates/map.txt",
+          "sha256": "bdea862eeb979693bc97d206dfdcd5419468690995210054a925af36aecf3fa6"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/fallen-gates/music.txt",
+          "sha256": "d37805c2c5f579201aeda25ad21eac0f863550905428d04dabdc5f4c0b41b1b4"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/fallen-gates/objectives.txt",
+          "sha256": "ee706ede9f37a691db51957a7e552ac14ea707b6bc75143ff4b0c7be2e6a5120"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/fallen-gates/planet_names.txt",
+          "sha256": "c2cf0ed8ec70004fb4108928cb26384250b67f1adf8173f536875d8e80ee9cf7"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/fallen-gates/planet_types.txt",
+          "sha256": "1a372aaf1533ec45a14034b7e145bde4e30783ec5322606891ac9441f372b63a"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/fallen-gates/research.txt",
+          "sha256": "a55d85d1d71275794d5f8c762971fe9e1f3536c18bb1504085859bcb714b7596"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/fallen-gates/rules.txt",
+          "sha256": "447d839cab825fb9b1e79bbcfb17801213b17a82160b6ec8b8f2adaacdd32833"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/fallen-gates/scenario.txt",
+          "sha256": "36ae0ac264ba303888e4ac590812f44aab6cea223af15a6d69ac6f6c1e7878c9"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/fallen-gates/ships.txt",
+          "sha256": "b83867e7d4253ad378a67b7751859ceced0ddc8d18b59ec8e8c75e39881a58b4"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/fallen-gates/starts.txt",
+          "sha256": "5491745fd96c86d23f197f8e3c1d432a5fa2056eb5c7c853aee0ce1c4f632c18"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/fallen-gates/system_names.txt",
+          "sha256": "37667bad84281f0bf015385b8a4a4a6a7cfef40215b7510b06af82b9bc3d1592"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/frontier/buildings.txt",
+          "sha256": "930b874d75743472d5941b8e4c128ddf495bfd1c305a66d5dacab976dfbece1c"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/frontier/campaign.txt",
+          "sha256": "e97c2871791efcd254be66d8a3afd15f8b7bd94c8ace906bfa100020eaf390b1"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/frontier/components.txt",
+          "sha256": "e9ffb24657f254d8f99f735da5e506481da604dea93426a5b24a8d04cb8d8b96"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/frontier/empire_names.txt",
+          "sha256": "40c266148ec7f3da9df6898f2ac2df27947a628abdd2c6fc7779792d7e60db86"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/frontier/empires.txt",
+          "sha256": "e3ddd049453a89c91712bebe9a4b7a89c5d79911f94232c4ef2cb2acb3267a85"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/frontier/hulls.txt",
+          "sha256": "aa4d8724141c7bdc2a839d3bdc36eb6ad787b03086b130cf2aefbb1eb1846468"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/frontier/map.txt",
+          "sha256": "36107ada5f99af71c969545d88056fdde68711d509b3cdb4dc17487116b5def9"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/frontier/music.txt",
+          "sha256": "d37805c2c5f579201aeda25ad21eac0f863550905428d04dabdc5f4c0b41b1b4"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/frontier/planet_names.txt",
+          "sha256": "8f5146f02304984b46f6faf227c7cd33688383234c80bc61e227f787a117aca8"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/frontier/planet_types.txt",
+          "sha256": "1a372aaf1533ec45a14034b7e145bde4e30783ec5322606891ac9441f372b63a"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/frontier/research.txt",
+          "sha256": "a55d85d1d71275794d5f8c762971fe9e1f3536c18bb1504085859bcb714b7596"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/frontier/rules.txt",
+          "sha256": "7bd2b002fd29a249b7b79b440933da18bebd46493d293ec25f185dc27489ed0c"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/frontier/ships.txt",
+          "sha256": "12cce7f423d80a4d205a5ac7a0ba1a3e8709f142d2100bbedd88c337fc16a671"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/frontier/system_names.txt",
+          "sha256": "708b974d76a19ff703a9f670a14e5667a9c96e3240c874bc4caed8b484840298"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/glass-meridian/ai.txt",
+          "sha256": "5b03dc09f532433b2d3f35742c126ac4280ce047b2198c696760f0884cac0fe6"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/glass-meridian/buildings.txt",
+          "sha256": "8efafadd552e0dd33f2e467538ac584336d5ee7c05880f6ef2582a9966b50ccf"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/glass-meridian/campaign.txt",
+          "sha256": "91b6b6750c7ca46bfd685fffeb058ea0e14f5a1218dc719cb5e69682f17d78bf"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/glass-meridian/components.txt",
+          "sha256": "a209128d66e049410ed53d8d2d20ecfe6acadc25c60ae754491ccca5149e5a8a"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/glass-meridian/dependencies.txt",
+          "sha256": "3aab0e27353903d202e363068c4745307139aa9ea479e9feb40091ab9dde4729"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/glass-meridian/empire_names.txt",
+          "sha256": "2c2c92cf51e6b7d7a232c8c440bc483f09b084c6bb2f9ffb80725b16829e682a"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/glass-meridian/empires.txt",
+          "sha256": "75c9c0e773569192f7429dc3dd8dad18f77730672785396a93587aed76fa16b4"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/glass-meridian/events.txt",
+          "sha256": "3f04241a9342316691d2df7ac4d758b98547b05a813494b7a7394f8c8ad15873"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/glass-meridian/hulls.txt",
+          "sha256": "316682c4a687b52812a96aea4b92c7095eae84b57aeb8b830138929df0e477d3"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/glass-meridian/layout.txt",
+          "sha256": "2b01fb793259ce54071b34b6907a628f56b7256209f859665b51079c79d78410"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/glass-meridian/map.txt",
+          "sha256": "655cb6839060fdd67a9b47125dff5fb127b3507f67a520a8904f8c1e66cc961c"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/glass-meridian/music.txt",
+          "sha256": "ee9857bd5bedb0cddf4ed837afca31d518e04aaa706b7d0a7813ed0db6e4a692"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/glass-meridian/objectives.txt",
+          "sha256": "fd8a894a96968a22b48aec2387569dd7b5031f2b5439990bd360e26000ad3da9"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/glass-meridian/planet_names.txt",
+          "sha256": "427069a72cc0762b693e24dcb631af4f61f9c39f95826d2a108ce55c1c4853b8"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/glass-meridian/planet_types.txt",
+          "sha256": "1a372aaf1533ec45a14034b7e145bde4e30783ec5322606891ac9441f372b63a"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/glass-meridian/research.txt",
+          "sha256": "a55d85d1d71275794d5f8c762971fe9e1f3536c18bb1504085859bcb714b7596"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/glass-meridian/rules.txt",
+          "sha256": "6da50edfde1a948f53b098141737645fb0f04e2b44c3fa914394872c94234294"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/glass-meridian/scenario.txt",
+          "sha256": "38e9d64df68f86ae0f4978c7c216728a715ebb924425026b1760fa1ac6294164"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/glass-meridian/ships.txt",
+          "sha256": "5b0d5cbcec63ea9d931cc3ad8f48b12a1f221d35bd6da51ab81d77ea7f1574dc"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/glass-meridian/starts.txt",
+          "sha256": "9b2ec5979aa4ea0dee3c6c6efc1330e9ff73f24d1e9ec9c3158adfc990524338"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/glass-meridian/system_names.txt",
+          "sha256": "55a1abfdd5d4b1f9ca96c13951276dc51892ece24396e3a1de1aa002677183d9"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/grand-frontier/ai.txt",
+          "sha256": "a6ba9cb54c255c39401ba8c0ca44f2349ce83b9f23ba605de766ef2b3fa3af1a"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/grand-frontier/buildings.txt",
+          "sha256": "62bb953895c16766bab1b2e0bda006b13486ef0050d4b789459e39f1aa7de369"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/grand-frontier/campaign.txt",
+          "sha256": "27d984e9075c91f0cc465e06b1ac6762009fe6888e1bc914ada87595dc8120f2"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/grand-frontier/components.txt",
+          "sha256": "3beb5810ecc4684f5d50c5c0de6130c57558e8bf7e6b41ffb535971f72ba567e"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/grand-frontier/dependencies.txt",
+          "sha256": "573badfd17153596f369d282eedcbdae137e00563e0e294d063924c34069ba59"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/grand-frontier/empire_names.txt",
+          "sha256": "ff9fb19c37abe07d42b212a771103cedbf1bb6132db0462341b0b7af915f6a45"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/grand-frontier/empires.txt",
+          "sha256": "0528d3984dfca79543bbee54324ff0ed3930d713dfdc8e54d90f4b3bb89f5aab"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/grand-frontier/events.txt",
+          "sha256": "4f631856e20d63612d3ce2bd61450ffb8b616c6492dde7d2f54ccb02253b43c6"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/grand-frontier/hulls.txt",
+          "sha256": "36f6d93bb5967108df40e24cd7d128dc50ac7c4a6eafb570d8dd25eeee36e25a"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/grand-frontier/layout.txt",
+          "sha256": "b00252923107d28f57a1411cccb3ba230ae8f36c5695cbd0d5874345bbd57043"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/grand-frontier/map.txt",
+          "sha256": "32f90312ca3b9eec9087db0933809d0e2af8130b01d2f79a75550aa57a050ff2"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/grand-frontier/music.txt",
+          "sha256": "d37805c2c5f579201aeda25ad21eac0f863550905428d04dabdc5f4c0b41b1b4"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/grand-frontier/objectives.txt",
+          "sha256": "8843389fb880bc99dc518acb9c4efde2c261deda6a82f8585fe1023dd9a13e9b"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/grand-frontier/planet_names.txt",
+          "sha256": "00d3ef5aa5c8c1bb16a15020c4b2e9121e3af3c9f53c8517bb591bad668b8649"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/grand-frontier/planet_types.txt",
+          "sha256": "1a372aaf1533ec45a14034b7e145bde4e30783ec5322606891ac9441f372b63a"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/grand-frontier/research.txt",
+          "sha256": "a55d85d1d71275794d5f8c762971fe9e1f3536c18bb1504085859bcb714b7596"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/grand-frontier/rules.txt",
+          "sha256": "c577da44705c0b47443c66bc31b5f3ebaa41dcfde3cd653b29211f0566bf8aeb"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/grand-frontier/scenario.txt",
+          "sha256": "d0dd165c19b1a6e3ca09b404b3fc81a41b22216281ac5572f8187af8cd144ae3"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/grand-frontier/ships.txt",
+          "sha256": "7c25ee7a7f49c284f0403b21c1d6d7bb1bdd43106362a06e214fb1b03de74437"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/grand-frontier/starts.txt",
+          "sha256": "22b56cfc6e01c670a49f97c5286c4c1644ec043c4b08077a7cf114b3238515ff"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/grand-frontier/system_names.txt",
+          "sha256": "e306d09a7b2b92f1a90e529f544afc1f8d667fb0a0993839184ae88df6c60ed9"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/helix-accord/ai.txt",
+          "sha256": "2e62d6761ddee5618814d57ff2ac7dc0b6395cc4a9fe35dc43cb4a18e559d185"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/helix-accord/buildings.txt",
+          "sha256": "19a74ef08da1cea7411f6160b8c115995e6c21ccf5758d7767725a064db99afd"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/helix-accord/campaign.txt",
+          "sha256": "b87e1eae635fce0a9979bf654e2bf0022a9a77cc757b3f1e59e1592e6842a9f4"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/helix-accord/components.txt",
+          "sha256": "a209128d66e049410ed53d8d2d20ecfe6acadc25c60ae754491ccca5149e5a8a"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/helix-accord/dependencies.txt",
+          "sha256": "3aab0e27353903d202e363068c4745307139aa9ea479e9feb40091ab9dde4729"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/helix-accord/empire_names.txt",
+          "sha256": "fb73aa2b886fccbe714760b8b04142aabb88f3a0659d206d9f0293006a4daf0c"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/helix-accord/empires.txt",
+          "sha256": "ad3d603216ce9fa0a866515b35a98591894d07f9605c56393c5c134f759dce5e"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/helix-accord/events.txt",
+          "sha256": "ba93fc7feb450b41fe73e61e3469590e18862bc49181250a753151788830d3cf"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/helix-accord/hulls.txt",
+          "sha256": "c5f91dd9f25a16f37a601baee2f4ea7a19ab1a27edf3fe00df2aabfb21d73dcf"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/helix-accord/layout.txt",
+          "sha256": "11513ea83a575981494a621f44c87e481331ddb00f267aa3f9392a88e4726ef8"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/helix-accord/map.txt",
+          "sha256": "aa90d50c398dd74fea93bf91063a76d9e4e0bf7820dc495ea5ed26b9ed6366b1"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/helix-accord/music.txt",
+          "sha256": "4b3071a05736334c85c386b5134947b2cd7750e78d8dd86b4dfb6ffcb671ac6a"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/helix-accord/objectives.txt",
+          "sha256": "85bd9306c949b887db8f0f1d30b56be01100032f504f8d1ce0951a3b0b177474"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/helix-accord/planet_names.txt",
+          "sha256": "5f8afbf07de687170de3e9496e1feb73c63a348fdee9a139c104e1a7421c9e03"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/helix-accord/planet_types.txt",
+          "sha256": "1a372aaf1533ec45a14034b7e145bde4e30783ec5322606891ac9441f372b63a"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/helix-accord/research.txt",
+          "sha256": "a55d85d1d71275794d5f8c762971fe9e1f3536c18bb1504085859bcb714b7596"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/helix-accord/rules.txt",
+          "sha256": "cb0623978602113a12c8096f343fb02ebeed88b04656cb4d3cc25b1554df7683"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/helix-accord/scenario.txt",
+          "sha256": "12b2ff908183dda59117445a786ae906f52634673de7551953f81d66bf606d9d"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/helix-accord/ships.txt",
+          "sha256": "e737cfc76f37cd9d6316bfc674d0887a86a8c969eb429cd84316edce9c95c9c2"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/helix-accord/starts.txt",
+          "sha256": "dc46d6674892d6dff72c1fa15d4ca909358a185d3500c19bc5d1d30c8743cb2a"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/helix-accord/system_names.txt",
+          "sha256": "9cec32cb9d81388ce02156e3b2b69d11f140e28a55a9483deff75e8d6315225a"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/machine-dawn/buildings.txt",
+          "sha256": "930b874d75743472d5941b8e4c128ddf495bfd1c305a66d5dacab976dfbece1c"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/machine-dawn/campaign.txt",
+          "sha256": "4437a1174d436b289b37d9284d5c6a439285343e4cb993630998ef9141361591"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/machine-dawn/components.txt",
+          "sha256": "e9ffb24657f254d8f99f735da5e506481da604dea93426a5b24a8d04cb8d8b96"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/machine-dawn/empire_names.txt",
+          "sha256": "a1f3b76f7c7248531eaa57b670f98112143102fb50aa2a128d6b022de53b8cc8"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/machine-dawn/empires.txt",
+          "sha256": "21e3941ccac0172e192969a34089e1cdf6a0db00fcc42c41aacf6a56250409ae"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/machine-dawn/hulls.txt",
+          "sha256": "aa4d8724141c7bdc2a839d3bdc36eb6ad787b03086b130cf2aefbb1eb1846468"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/machine-dawn/map.txt",
+          "sha256": "ca5d39d7e9fa718f8da20e26d9b144b0523864e96597120df897fbab0550073e"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/machine-dawn/music.txt",
+          "sha256": "d37805c2c5f579201aeda25ad21eac0f863550905428d04dabdc5f4c0b41b1b4"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/machine-dawn/planet_names.txt",
+          "sha256": "4f6b57980c84c88ba59e1a834578d266c167eb5aa81f38108a5c8c23f5086ada"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/machine-dawn/planet_types.txt",
+          "sha256": "1a372aaf1533ec45a14034b7e145bde4e30783ec5322606891ac9441f372b63a"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/machine-dawn/research.txt",
+          "sha256": "a55d85d1d71275794d5f8c762971fe9e1f3536c18bb1504085859bcb714b7596"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/machine-dawn/rules.txt",
+          "sha256": "f7457e359c88e212028c6405cb526ff7a0ca7aa5783864642eeafaffc8437b09"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/machine-dawn/ships.txt",
+          "sha256": "a30e9de650d9d012c0aa9ad9e6b5f4b691183347fdce5992f9a9b7f499baccce"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/machine-dawn/system_names.txt",
+          "sha256": "699b0cd328d725e40306a43cbfe998f19e11b3a6d8a8050b89dc06a20430e0f9"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/outer-rim/ai.txt",
+          "sha256": "8c9d123ee1b344e4486ab5e9e8165f0b3528d77da29c86a9ccf007b5261e0a33"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/outer-rim/buildings.txt",
+          "sha256": "62bb953895c16766bab1b2e0bda006b13486ef0050d4b789459e39f1aa7de369"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/outer-rim/campaign.txt",
+          "sha256": "bd0a302e03b6fe337a19a865ce33b43ea1cc6edc82f8b270c5bc255b451ce9a3"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/outer-rim/components.txt",
+          "sha256": "3beb5810ecc4684f5d50c5c0de6130c57558e8bf7e6b41ffb535971f72ba567e"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/outer-rim/dependencies.txt",
+          "sha256": "573badfd17153596f369d282eedcbdae137e00563e0e294d063924c34069ba59"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/outer-rim/empire_names.txt",
+          "sha256": "74b5bb6959056d0ea44ebf38c657833424e554d78195553f5e42d44cd90d64f8"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/outer-rim/empires.txt",
+          "sha256": "c9933b932a1602c667a9b4b3bfab25790e2729e90be4294d9ff3344e57792070"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/outer-rim/events.txt",
+          "sha256": "df3e77b1df4817f42028315c7c672b4be97737c31eb08e02c3617db7622de7cf"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/outer-rim/hulls.txt",
+          "sha256": "229b2d5ccdc379ec3e0265762af03732e65a0002ebb9bc1123c8525888c29acd"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/outer-rim/layout.txt",
+          "sha256": "72ce3ca483e1987648f87f09e21fd7bd66d196b408b87a28ad65c0561b68433b"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/outer-rim/map.txt",
+          "sha256": "7adebb4407baaf4b37ecbdf4979d4dbd18d2613ac54fafd400ee3b8c237a35a3"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/outer-rim/music.txt",
+          "sha256": "d37805c2c5f579201aeda25ad21eac0f863550905428d04dabdc5f4c0b41b1b4"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/outer-rim/objectives.txt",
+          "sha256": "9b66b7fca53108913fef36345635f373db2f1d16eb36aeb22d545a2816dde51c"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/outer-rim/planet_names.txt",
+          "sha256": "006f6012af5e611481a00d34019f252bec0b0e3fc3b91b7b7b0a717f9dbde844"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/outer-rim/planet_types.txt",
+          "sha256": "1a372aaf1533ec45a14034b7e145bde4e30783ec5322606891ac9441f372b63a"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/outer-rim/research.txt",
+          "sha256": "a55d85d1d71275794d5f8c762971fe9e1f3536c18bb1504085859bcb714b7596"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/outer-rim/rules.txt",
+          "sha256": "8e935c785d6871d96d0f5e87227c25593c1398338657eed465e50a3c1095108f"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/outer-rim/scenario.txt",
+          "sha256": "1e87be79b4407e857e37d2a90807e3013abb631c8322fe83062cf17868e700af"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/outer-rim/ships.txt",
+          "sha256": "6d91f2ea4740f77df96f5f6324a06f18df57406c9930858cbef4a2e7ea4b9ea7"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/outer-rim/starts.txt",
+          "sha256": "7f8d06ec727a0b58ddc1ec45613cff74e2f0df8c432dd01ef8fde843de9b435c"
+        },
+        {
+          "path": "demos/4x-game-lab/voidward/mods/outer-rim/system_names.txt",
+          "sha256": "09a91edc194287bf060b4955c19f9a28f5a0dbecaac60338e2721cea79a92922"
+        },
+        {
+          "path": "tests/fixtures/voidward-v1-frontier.json",
+          "sha256": "021888774666561aad49d3d9db6da6136db75a50acab269764413cb551c84885"
+        },
+        {
+          "path": "tests/fixtures/voidward-v1-machine-dawn.json",
+          "sha256": "a07b6ca51e887b24043a95fdbb8598863d89642dbfd41afc4325ecd6fa4eefb2"
+        }
+      ],
+      "environmentOverridesObserved": [
+        "GITHUB_SHA",
+        "PLAYWRIGHT_CHROMIUM_EXECUTABLE"
+      ],
+      "packageRequirement": "entire verified offline package membership and bytes, including generated namespaces, styles/assets, manifest and service worker",
+      "reuseQualification": "NOT QUALIFIED BY THIS AUDIT",
+      "executionStatus": "NOT RUN",
+      "executedCycles": 0,
+      "duplicateCandidate": {
+        "workflow": ".github/workflows/flight-lab.yml",
+        "shard": "worlds",
+        "check": "worlds/verifyVoidwardLab",
+        "sameFunction": "scripts/browser-voidward.js#verifyVoidwardLab",
+        "limitation": "Entry wrappers differ; prove origin, launch options, generated package, fixtures, full terminal checks and environment. Timing observations remain original.",
+        "additionalHostInputs": "Both legacy JSON save fixtures and all source campaign text files, in addition to packaged counterparts; see additionalSourceDataHints."
+      }
+    },
+    {
+      "workflow": ".github/workflows/world-vis.yml",
+      "job": "browser",
+      "classification": "ACTIVE_REGRESSION",
+      "harness": "scripts/world-vis-browser-smoke.mjs",
+      "obligation": "Three frusta and full-source pixel parity, still-camera buffer reuse, GPU cap/reupload, LOD and optional real context recovery.",
+      "entrypoint": "demos/world-vis-lab/index.html",
+      "sourceDomain": "current-checkout",
+      "report": "browser-artifacts/world-vis-001-acceptance.json",
+      "manifestUploaded": true,
+      "reportGap": "Unsupported context restoration is explicitly recorded; do not promote UNSUPPORTED_BY_BROWSER to an executed recovery PASS.",
+      "terminalProof": "successful original job and named browser execution step, complete original terminal report or explicitly admitted full log; artifact presence alone is insufficient",
+      "hostClosureHints": [
+        {
+          "path": "scripts/world-vis-browser-smoke.mjs",
+          "sha256": "6d3b0976e0eb80d8351d9fb70fc9357e4b92d29c225c23671de168da0b6a53ec"
+        }
+      ],
+      "additionalSourceDataHints": [],
+      "environmentOverridesObserved": [
+        "GITHUB_SHA"
+      ],
+      "packageRequirement": "entire verified offline package membership and bytes, including generated namespaces, styles/assets, manifest and service worker",
+      "reuseQualification": "NOT QUALIFIED BY THIS AUDIT",
+      "executionStatus": "NOT RUN",
+      "executedCycles": 0
+    }
+  ],
+  "reconstructedInputWitnessRequirements": [
+    "Use authenticated exact producer commit/tree and producer workflow; prove which build command ran and that later steps did not mutate dist before browser execution.",
+    "Read every imported build transformation and build-time filesystem input; no mutable external build dependency or unbound environment input may influence output.",
+    "Reconstruct in an isolated temporary target checkout under the admitted original runtime domain; compare every member and manifest byte with a retained authenticated same-producer Flight package artifact.",
+    "Bind the corroborating artifact repository/workflow/run/producer/id/GitHub digest independently. A different producer or report domain is not interchangeable.",
+    "Record reconstructed input identity separately from original reported identity. Preserve missing original fields and known limits; never manufacture a new execution receipt or replace the producer.",
+    "Require authenticated successful original browser job/step and complete original terminal output in addition to the reconstructed package witness."
+  ]
+}

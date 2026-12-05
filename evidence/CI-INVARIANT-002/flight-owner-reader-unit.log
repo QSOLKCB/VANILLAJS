@@ -1,0 +1,13 @@
+test_actual_original_package_is_read_as_data (test_read_flight_owner_archive.ArchiveReaderTests.test_actual_original_package_is_read_as_data) ... ok
+test_selected_json_duplicate_keys_and_nonfinite_values_reject (test_read_flight_owner_archive.ArchiveReaderTests.test_selected_json_duplicate_keys_and_nonfinite_values_reject) ... ok
+test_standalone_cli_returns_only_selected_json_and_rejects_malformed_data (test_read_flight_owner_archive.ArchiveReaderTests.test_standalone_cli_returns_only_selected_json_and_rejects_malformed_data) ... ok
+test_standalone_selected_inventory_and_aggregate_limits_reject (test_read_flight_owner_archive.ArchiveReaderTests.test_standalone_selected_inventory_and_aggregate_limits_reject) ... ok
+test_tar_links_and_traversal_are_never_extracted (test_read_flight_owner_archive.ArchiveReaderTests.test_tar_links_and_traversal_are_never_extracted) ... ok
+test_zip_path_traversal_symlink_duplicate_and_size_bounds_reject (test_read_flight_owner_archive.ArchiveReaderTests.test_zip_path_traversal_symlink_duplicate_and_size_bounds_reject) ... /usr/lib/python3.14/zipfile/__init__.py:1721: UserWarning: Duplicate name: 'report.json'
+  return self._open_to_write(zinfo, force_zip64=force_zip64)
+ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.309s
+
+OK

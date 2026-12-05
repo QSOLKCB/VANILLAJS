@@ -1,8 +1,9 @@
 # CI-INVARIANT-002 — qualification candidate
 
 This is an incomplete first milestone of the Third Dimension programme. It is
-not approval to merge, historical admission, Bun migration, or graphical engine
-delivery. No new browser workload has been executed by this candidate.
+not approval to merge, Bun migration, or graphical engine delivery. Concrete
+owner historical admissions now qualify locally; actual Actions-token validation
+and the three specifically authorized browser checks remain pending.
 
 ## Architecture and execution scope
 
@@ -37,10 +38,13 @@ missing evidence and unknown closures retain outstanding regression obligations.
 They do not authorize automatic historical browser execution. The manual full
 override requires `workflow_dispatch` on `refs/heads/main`. `NOT RUN` exits with
 failure, so it cannot manufacture an executed PASS, publish a receipt, or stage
-Pages. Other hosted historical workflows also stop before browser provisioning
-unless explicitly dispatched on main; their original checks remain in place.
-These blocking gates are not evidence of invariant reuse. Completing their
-individual admission/closure contracts is outstanding work.
+Pages. The 22 standalone jobs now have source-inspected dispositions: active
+regressions require qualified evidence, while three measurement programmes retain
+manual execution and archival observations without a current performance claim.
+The owner separately authorized only ALIEN, Racing and Dreamline on hosted
+Chromium for PR #159; their exact scope and source pins are in
+`evidence/CI-INVARIANT-002/proposed-targeted-browser-scope.json`.
+No Flight or Endurance scene execution is authorized by that exception.
 
 Flight's source-bound immutable receipt also requires an exact merged-PR producer.
 All exposed source policy fields and their visibility domain are bound into the
@@ -66,12 +70,17 @@ All seven Flight profiles have zero static dependency-analysis issues after the
 review. This is not a browser execution or reuse result. Whole-package service
 worker coverage remains: the workloads observe complete offline manifests.
 
-**Dependency-specific Endurance is unfinished.** Blocking service workers in the
-browser does not eliminate `offline/register.js` fetching/parsing the complete
-manifest. The generated namespace provenance contract also validates complete
-inventories. Removing these dependencies would require an explicit qualified
-execution domain or a changed harness with its own verification. A changed-file
-list cannot establish this independence. No per-group savings are claimed.
+Endurance execution v3 has per-group functional identities: racing93, combat76,
+creator50 and visual52 runtime files. Original runner and offline registrar bytes
+are pinned; independent tests exercise the registrar with blocked workers and
+show which observable DOM behavior depends on the manifest. The original full
+manifest and generated-namespace inventories remain provenance inputs. Relevant
+module catalogue entries, host fixtures, seeds, iterations, tooling and workflow
+configuration remain bound. Changes to unknown imports/assets, relevant contracts
+or target configuration reject. Timing and scheduling observations remain archival;
+no present performance equivalence is claimed. The current complete package also
+matches the original, so today's admission does not require a projection-only
+relaxation. [Source review](CI_INVARIANT_002_CLOSURE_REVIEW.md) records the limits.
 
 ## HISTORICAL-EVIDENCE-ADMISSION-001
 
@@ -92,16 +101,39 @@ cycles and admission `NOT RUN`. The reports retain Node 22.23.5 / Chromium
 156.0.8078.4 / software SwiftShader attribution and original failed/raw evidence
 where present. Their historical timing is not a current performance result.
 
-Owner-controlled admission needs an explicit owner decision binding these
-exact archive digests, producer/workflow identity, complete original reports,
-input/environment identity and trust limitations. Execution predates current
-protection; no statement that it ran under today's approval policy is permitted.
-Current policy approval does not establish historical review retroactively.
-The live PR #158 reviews endpoint returned an empty list on 2026-12-05; the
-merged association alone cannot meet the optional independent producer-approval
-gate. The owner-controlled policy does not impose that human-review prerequisite.
-Changed harness/source/runtime identities also need a justified equivalence
-contract before any historical observation could satisfy current obligations.
+The owner directive is represented by separately named, versioned conditional
+admission records in `scripts/owner-evidence-admissions.json`,
+`ci-owner-workload-admissions.json` and `ci-small-workload-admissions.json`.
+Qualifiers independently compare original artifacts, source objects, complete
+reports and admitted current inputs. They never write a fresh execution receipt.
+Original Flight artifacts14919427452/14919539148 preserve the package and52
+successful checks. The four Endurance execution/report pairs retain their original
+v1 receipts. Current owner authority is checked independently of those historical
+executions, which predate the present policy.
+
+The small BLIT/COPPER/FX exception is explicitly historical PR admission: exact
+original synthetic checkout `e1bbcab0e67ebd1739d7a306f0b3fc01850dda10` has the same
+tree `ee9f7e103ff43aeea67a29f77033ec94ac087c5c` as PR155's main integration
+`9d95d74b355ec17add32db0b55f0f71130f9c004`. The run's API head, checkout and
+integration identities remain distinct. This is not dynamic PR-cache authority.
+Source-inspected copied runtime roots, transitive imports, full harnesses,
+contracts and target configuration are checked; no service worker or global
+manifest is consumed in these explicitly worker-blocked fixtures.
+
+Preserved original artifact bytes may outlive remote retention only under
+`qsol.vanillajs.owner-preserved-artifact.v1` or the Flight/Endurance equivalent
+explicit pinned-copy contract. Original nonexpired API metadata, exact digest
+and preserved byte identity remain mandatory. Ordinary expired cache discovery,
+missing copies and changed bytes still reject. A 404 for a deleted remote
+artifact is distinct from failed authentication or an inaccessible endpoint.
+
+Local qualification records distinguish `LOCAL_CREDENTIAL_DOMAIN` from actual
+workflow-token observations. Fifteen standalone active checks qualify locally
+for REUSED and two measurement archives qualify for ARCHIVAL. The FPS benchmark
+has no retained artifact and makes no current observation: NOT RUN, manual
+measurement scope. VOIDWARD additionally reuses the exact15 shared Flight assertions under a
+separate checked coverage bridge; its standalone wrapper is not represented as
+newly executed. Further disposition details are in the workload classification.
 
 ## Verification and outstanding work
 

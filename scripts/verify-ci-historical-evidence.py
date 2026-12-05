@@ -80,7 +80,7 @@ def verify(root=EVIDENCE):
         rows.append(dict(artifact=int(ident), sha256=digest(raw), status='ARCHIVAL'))
     return dict(policy='HISTORICAL-EVIDENCE-ADMISSION-001', integrity='EXECUTED',
                 admission='NOT RUN', browserCycles=0, producerCommit=COMMIT, producerTree=TREE,
-                limitations=['No reviewed admission decision exists.',
+                limitations=['This archive-only policy grants no admission; separately versioned owner-controlled qualifiers evaluate exact preserved copies.',
                              'Execution predates current branch review policy.',
                              'Whole-package identity does not establish per-group dependency independence.',
                              'Historical environment identity is preserved; current environment equivalence is unqualified.'],

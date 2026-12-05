@@ -23,12 +23,15 @@ jobs:
     name: Read-only authority qualification (zero browser workloads)
     runs-on: ubuntu-24.04
     timeout-minutes: 5
+    outputs:
+      pinned-only: ${{ steps.probe.outputs.pinned-only }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
       - name: Qualify actual workflow token before any browser workload
+        id: probe
         env:
           GITHUB_TOKEN: ${{ github.token }}
           CI_AUTHORITY_FULL_RUN: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.full_run == true }}
@@ -60,7 +63,7 @@ jobs:
         with:
           node-version: '22'
       - name: Verify strict endurance inventory and negative controls
-        run: node --test tests/lab-endurance-plan.test.js tests/lab-endurance-cache.test.js
+        run: node --test tests/lab-endurance-plan.test.js tests/lab-endurance-cache.test.js tests/lab-endurance-identity.test.js tests/lab-endurance-owner-admission.test.js
       - name: Build complete original offline package (existing gates remain separate)
         run: |
           node scripts/check.js
@@ -77,16 +80,43 @@ jobs:
             exit 1
           fi
           echo 'Authority/execution gate satisfied; no historical receipt admitted by this gate.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Qualify owner-admitted original group before browser provisioning
+        id: historical
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          LAB_ENDURANCE_SEED: ${{ inputs.seed || '7337' }}
+          LAB_ENDURANCE_FORCE_FULL: ${{ github.event_name == 'workflow_dispatch' && inputs.full_run == true }}
+        run: |
+          producer=3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff
+          if ! git cat-file -e "$producer^{commit}" 2>/dev/null; then
+            git fetch --no-tags --depth=1 origin "$producer"
+          fi
+          node scripts/lab-endurance-cache.mjs --historical-pinned \
+            "--group=${{ matrix.group }}" --iterations=1000 "--seed=$LAB_ENDURANCE_SEED"
+      - name: Preserve PR159 owner restriction against Flight or Endurance execution
+        id: mission-execution-scope
+        if: github.event_name == 'pull_request' && github.event.pull_request.number == 159 && steps.historical.outputs.historical-reused != 'true'
+        run: |
+          echo 'Browser NOT RUN (0 workload cycles): PR159 authorizes only ALIEN, Racing and Dreamline; this historical admission is outstanding.' | tee -a "$GITHUB_STEP_SUMMARY"
+          exit 1
+      - name: Require admitted pinned evidence when authority permits only evaluation
+        id: pinned-only-gate
+        if: needs.authority.outputs.pinned-only == 'true' && steps.historical.outputs.historical-reused != 'true'
+        run: |
+          echo 'Browser NOT RUN (0 workload cycles): authority permits only pinned evidence evaluation and historical admission failed; browser provisioning is not authorized.' | tee -a "$GITHUB_STEP_SUMMARY"
+          exit 1
       - name: Configure isolated pinned Chromium
+        if: steps.historical.outputs.historical-reused != 'true'
         run: echo "PLAYWRIGHT_BROWSERS_PATH=$RUNNER_TEMP/flight-browser/browsers" >> "$GITHUB_ENV"
       - name: Restore existing pinned headless browser cache
+        if: steps.historical.outputs.historical-reused != 'true'
         id: playwright-tooling
         uses: actions/cache@9255dc7a253b0ccc959486e2bca901246202afeb # v5.0.1
         with:
           path: ${{ runner.temp }}/flight-browser
           key: flight-browser-${{ runner.os }}-${{ runner.arch }}-ubuntu24.04-node22-playwright1.64.0-only-shell-v1
       - name: Install Playwright 1.64.0 outside repo on cache miss (no apt)
-        if: steps.playwright-tooling.outputs.cache-hit != 'true'
+        if: steps.historical.outputs.historical-reused != 'true' && steps.playwright-tooling.outputs.cache-hit != 'true'
         run: |
           set -euo pipefail
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install \
@@ -95,8 +125,10 @@ jobs:
             playwright@1.64.0
           node "$RUNNER_TEMP/flight-browser/node_modules/playwright/cli.js" install --only-shell chromium
       - name: Prove the exact pinned Playwright / Chromium shell launches
+        if: steps.historical.outputs.historical-reused != 'true'
         run: node scripts/flight-browser-preflight.mjs
       - name: Reuse exact main evidence or run 1000 browser cycles per lab
+        if: steps.historical.outputs.historical-reused != 'true'
         id: endurance
         env:
           NODE_PATH: ${{ runner.temp }}/flight-browser/node_modules

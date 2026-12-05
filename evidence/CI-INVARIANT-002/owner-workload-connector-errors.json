@@ -1,0 +1,156 @@
+[
+  {
+    "workflow": "alien-math-freeze.yml",
+    "job": "browser-race",
+    "before": "- name: Configure isolated browser paths on the runner",
+    "run": null,
+    "error": "HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)"
+  },
+  {
+    "workflow": "blit-001.yml",
+    "job": "blit-001",
+    "before": "- name: Install isolated pinned hosted browser tooling",
+    "run": null,
+    "error": "HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)"
+  },
+  {
+    "workflow": "cad-forge.yml",
+    "job": "browser",
+    "before": "- name: Use isolated pinned Playwright browser root",
+    "run": null,
+    "error": "HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)"
+  },
+  {
+    "workflow": "cad-lab.yml",
+    "job": "browser",
+    "before": "- name: Use isolated pinned Playwright browser root",
+    "run": null,
+    "error": "HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)"
+  },
+  {
+    "workflow": "cad-profile.yml",
+    "job": "browser",
+    "before": "- name: Use isolated pinned Playwright browser root",
+    "run": null,
+    "error": "HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)"
+  },
+  {
+    "workflow": "cockpit-lab.yml",
+    "job": "browser",
+    "before": "- name: Use isolated pinned Playwright browser root",
+    "run": null,
+    "error": "HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)"
+  },
+  {
+    "workflow": "copper-001.yml",
+    "job": "copper-001",
+    "before": "- name: Install isolated pinned hosted Chromium",
+    "run": null,
+    "error": "HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)"
+  },
+  {
+    "workflow": "creator-interop-001.yml",
+    "job": "acceptance",
+    "before": "- name: Use isolated pinned hosted Chromium",
+    "run": null,
+    "error": "HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)"
+  },
+  {
+    "workflow": "dreamline.yml",
+    "job": "dreamline",
+    "before": "- name: Prepare isolated film test tools",
+    "run": null,
+    "error": "HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)"
+  },
+  {
+    "workflow": "fps-lab-chromium-benchmark.yml",
+    "job": "headless-fps-lab",
+    "before": "- name: Install isolated pinned Chromium test tooling on hosted runner",
+    "run": null,
+    "error": "HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)"
+  },
+  {
+    "workflow": "fx-pipe-001.yml",
+    "job": "fx-pipe-001",
+    "before": "- name: Install isolated pinned browser test tooling on GitHub-hosted runner",
+    "run": null,
+    "error": "HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)"
+  },
+  {
+    "workflow": "gc-profile-001.yml",
+    "job": "allocation-observatory",
+    "before": "- name: Install pinned isolated Playwright on GitHub-hosted runner",
+    "run": null,
+    "error": "HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)"
+  },
+  {
+    "workflow": "horizon-frame-comparison.yml",
+    "job": "compare",
+    "before": "- name: Configure hosted browser",
+    "run": null,
+    "error": "HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)"
+  },
+  {
+    "workflow": "material-001.yml",
+    "job": "acceptance",
+    "before": "- name: Select the isolated Chromium toolchain",
+    "run": null,
+    "error": "HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)"
+  },
+  {
+    "workflow": "racing-lab.yml",
+    "job": "racing-browser",
+    "before": "- name: Pin isolated hosted Chromium tooling",
+    "run": null,
+    "error": "HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)"
+  },
+  {
+    "workflow": "replay-audit-001.yml",
+    "job": "acceptance",
+    "before": "- name: Set isolated pinned Playwright browser root",
+    "run": null,
+    "error": "HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)"
+  },
+  {
+    "workflow": "replay-transport-001.yml",
+    "job": "acceptance",
+    "before": "- name: Set isolated pinned Playwright browser root",
+    "run": null,
+    "error": "HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)"
+  },
+  {
+    "workflow": "sensing-lab.yml",
+    "job": "browser",
+    "before": "- name: Use isolated pinned Playwright browser root",
+    "run": null,
+    "error": "HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)"
+  },
+  {
+    "workflow": "tactics-lab.yml",
+    "job": "browser",
+    "before": "- name: Use isolated pinned Playwright browser root",
+    "run": null,
+    "error": "HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)"
+  },
+  {
+    "workflow": "trajectory-001.yml",
+    "job": "acceptance",
+    "before": "- name: Use isolated pinned hosted Chromium",
+    "run": null,
+    "error": "HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)"
+  },
+  {
+    "workflow": "voidward-focused.yml",
+    "job": "acceptance",
+    "before": "- name: Isolate Playwright browser tooling",
+    "run": null,
+    "error": "HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)"
+  },
+  {
+    "workflow": "world-vis.yml",
+    "job": "browser",
+    "before": "- name: Use isolated pinned Playwright browser root",
+    "run": null,
+    "error": "HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)"
+  }
+]

@@ -1,56 +1,85 @@
 # Third Dimension recovery
 
-## Current owner correction — implementation in progress
+## Current owner correction — local qualification boundary
 
-The owner superseded mandatory independent human review with
-`qsol.vanillajs.authority.owner-controlled-main.v1` on 5 December 2026 and
-confirmed that required GitHub approvals will be set to zero, preserving every
-other protection. Verify live ruleset 28804290 before final acceptance; the last
-read still showed one approval. Do not mutate it or bypass it. The optional
-`qsol.vanillajs.authority.independent-review-main.v1` retains stronger review.
+Branch: `codex/ci-invariant-002`; existing PR159. Last coherent local commit
+`c12d6ae817b3c60f7762c5517953309dc39f4ce7`, tree
+`41d22c5a4e395b6bf9bf411eb3d804ec14511f6e`. Published head remains
+`3842d9fb020198aa675c4b7d161d10372963184f` until the next recorded push.
+Current uncommitted changes implement the admission/CI wiring described below;
+inspect `git status` and the next committed boundary before resuming.
+Main remains `3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff`, tree
+`9544dfaf1eb59508136a1fc1c553e65f99d034f2`. No merge, release or tag operation.
 
-Current branch is `codex/ci-invariant-002`, published PR #159. Starting correction
-HEAD `3842d9fb020198aa675c4b7d161d10372963184f`, tree
-`40b648f2e56963a51b06a880a1285e933a8c8f4e`. GitHub reported MERGEABLE,
-REVIEW_REQUIRED; the owner marked the PR ready, so older references to draft
-below are historical observations. No merge or administrative edit performed.
+The owner selected `qsol.vanillajs.authority.owner-controlled-main.v1` and has now
+set required GitHub approvals to zero. Live effective rules and source ruleset
+28804290 were read on 5 December 2026: mandatory PR, deletion prohibition and
+force-push prohibition remain. No administrative mutation was performed by the
+agent. Recheck live policy before final acceptance. The optional independently
+reviewed model remains supported; no technical review is called human approval.
 
-Implemented current correction: named owner/independent models, schema-4 policy
-identity, Flight execution-v4/compact-v2 governance, exact producer PR checks
-without universal human-review queries, manual override after absent/expired
-history, and independent CPU/package/archive checks before a late browser gate.
-AGENTS now records the owner policy and permanent Bun preference while explicitly
-retaining BUN-002 as unfinished. Versioned live-tooling overlay v2 includes exact
-AGENTS bytes; original v1 and the frozen mathematical manifest remain intact.
+The owner explicitly authorized exactly ALIEN, Racing and Dreamline existing
+checks on GitHub-hosted Chromium for PR159. Immutable proposal and approval
+record are `evidence/CI-INVARIANT-002/proposed-targeted-browser-scope.json` and
+`scripts/ci-targeted-browser-authorization.json`. New wrapper preserves original
+harness source pins, strips credential environment, measures actual toolchain,
+binds candidate/checkout SHA and trees, package and host source inventories,
+and retains successful/failed durations. No browser execution has occurred at
+this local boundary. Flight and all Endurance groups remain unexecuted; no other
+historical browser suite or personal GPU runner is authorized.
 
-Public help now uses `scripts/public-documents.json` (153 explicit guides).
-CI journals and evidence remain in the repository. Actual Bun rebuild and
-independent offline verification reproduce the original Flight package exactly:
-1,107 files, 8,584,171 bytes, manifest SHA-256
+Locally qualified, explicitly `LOCAL_CREDENTIAL_DOMAIN`:
+- Flight52 original checks/seven profiles, all1169 executor pins and the exact
+  original1107-file offline package: conditional REUSED, zero new cycles.
+  `owner-flight-local-qualification.json`, SHA256
+  `ec0af114728be9327bbc1a0e3f20afd4004086d1114c16f1c17c960f7ef0388f`.
+- Endurance4 groups: functional closure racing93/combat76/creator50/visual52,
+  exact original reports and seed1000-iteration mapping; REUSED, zero cycles.
+  Original catalogue projection and historical/regular seed divergence negatives
+  found real flaws and now reject. Original runner/registrar bytes unchanged.
+- Standalone15 active checks (12 whole-package +3 closed BLIT/COPPER/FX fixtures)
+  qualify REUSED. GC/Horizon measurements are ARCHIVAL; no present performance
+  claim. `owner-workload-qualification/local-gh-qualification.json`, SHA256
+  `bf174b12cf4616041c8de639e4f61f0f7aaa34221cce0d24843867e953a40a2e`.
+  The original synthetic PR155 tree equals its subsequent main integration;
+  ordinary dynamic PR caches remain forbidden. Exact original copies can survive
+  remote expiry only under the separately named preserved-copy admission.
+
+Current package remains exactly1107 files/8,584,171bytes, manifest
 `2237c78ae9fe73df2f352c20341543acae2f7a75900c76ffe70d31783243d998`,
 worker `ff9b4908575c686912d790dcf03e6f3e2d91a5e131493560e1c0caef9a84181b`.
-This is output equality, not a new browser observation or receipt.
+Public help153-file allowlist excludes tooling journals from runtime. Original
+formal manifest remains unchanged. Capsule optional closure now contains the
+new owner helper and explicit documentation packager; original capsules remain
+readable. Capsule22 tests passed unrestricted after sandbox Node child-pipe
+restrictions caused a retained timeout. Source pins and invariant oracle pass.
+An accidental Bun invocation of the unmigrated syntax checker executed pure
+modules then stopped at a DOM entry (`document` undefined); it is retained as a
+failed tooling attempt, not source-check or browser PASS. Use the documented
+legacy Node syntax checker until BUN-002 replaces it.
 
-EXECUTED: 103 targeted JavaScript tests across eight files passed under Bun1.4.5;
-log `evidence/CI-INVARIANT-002/owner-integration-unit.log`. Formal source pins pass.
-Earlier frozen-boundary/v1-v2 capsule tests passed17 targeted Python tests.
-No historical browsers or GPU workloads executed during this correction.
+Targeted unit evidence includes Flight37 JS/6 Python, Endurance33, generic28,
+small-fixture10, targeted-execution10 and capsule22 tests. These are separate
+commands, not a claimed total unique regression count. Complete Bun compatibility run:1612 tests/209files,1611pass/1fail in138.24s;
+the known HORIZON-004 exact road/contact golden differs under Bun/JSC and remains
+unblessed. Legacy source checker passed614JavaScriptfiles/87modules/2research
+contracts; documentation audit909links/167imports/13workflows passed. Later
+focused189tests/13files passed; the final pinned-only workflow/probe62tests also
+passed. Preserve the failed Bun log and do not claim native bun:test migration.
 
-Preserved original Flight inputs artifact14919427452 and complete reports
-artifact14919539148 unchanged, with authenticated API digests. All52 original
-checks across seven shards remain original evidence. Additional historical main
-artifacts and full job logs are under `owner-workload-history/`; these have been
-collected, not automatically admitted. Audit catalogue identifies19 active
-regressions and three measurement programmes, not22 frozen browser experiments.
-
-Still in progress: concrete owner historical admission records, Flight planning
-before browser provisioning, dependency-specific Endurance identity and historical
-hook, and classification/admission of the22 formerly blanket-blocked jobs.
-Agents may have coherent but uncommitted work in these files. Inspect `git status`
-and messages before editing. Do not claim PR1 complete until these are qualified.
-Next action: finish those source/evidence comparisons and regression negatives,
-wire accurate workflow outcomes, publish the revised PR, inspect CI and live
-rules, then continue BUN-002. PR2–PR6 remain unimplemented.
+Unfinished: actual hosted token qualification and3 authorized browser results;
+VOIDWARD shared Flight-assertion coverage consolidation passed9 independent
+tests and live LOCAL_CREDENTIAL_DOMAIN qualification (15 original assertions,
+zero cycles); record `owner-voidward-local-qualification.json`, SHA256
+`20eb3ff805079d58e606dfff61100cfc1e6f40c22b3b00e1a2e72405d347f638`. Automatic preserved-copy
+evaluation after expiry now remains unqualified metadata and stops before browser
+provisioning if admission fails. PR159 additionally fails before any Flight/Endurance provisioning on an
+admission miss (35 focused tests passed). Remaining: source-bound
+commit/push/CI evidence and live protection recheck. Do not mark PR1 complete yet.
+All new technical/owner records preserve original producer IDs, original reports
+and known trust limits. Future PR2–PR6 remain unimplemented. Once PR1 qualifies,
+resume native bun:test migration on a stacked BUN-002 branch, then the remaining
+four mission milestones. No empty placeholder PRs or fabricated green status.
 
 ## Earlier implementation observations
 

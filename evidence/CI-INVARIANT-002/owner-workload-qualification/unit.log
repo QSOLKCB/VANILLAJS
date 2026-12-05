@@ -1,0 +1,35 @@
+bun test v1.4.5 (a7733435c)
+
+tests/ci-historical-workload.test.js:
+(pass) historical unchanged admission reports REUSED and zero new cycles without altering original report [2.75ms]
+(pass) historical admission rejects relevant runtime, newly added asset and forged current manifest [0.85ms]
+(pass) historical independently bound host closure ignores unrelated repository source [0.20ms]
+(pass) historical changed harness or host fixture rejects even when package is identical [0.35ms]
+(pass) historical missing or duplicate host roots and changed producer source reject [0.52ms]
+(pass) historical environment and browser changes cannot qualify original pinned result [0.26ms]
+(pass) historical changed declared Node, Playwright, workflow or scope action rejects historical reuse [0.26ms]
+(pass) historical undeclared Node, timezone and browser executable overrides reject [0.25ms]
+(pass) historical missing evidence, forged report and wrong original package digest reject [0.32ms]
+(pass) historical failed original report cannot be admitted by repinning its digest [0.13ms]
+(pass) historical artifact expiry, wrong digest, repository and artifact substitution reject [0.33ms]
+(pass) historical explicit preserved owner archive survives remote expiry with exact original metadata and bytes [0.18ms]
+(pass) historical preserved archive exception rejects missing, forged or already-expired original evidence [0.52ms]
+(pass) historical wrong producer commit, tree, branch and workflow reject [0.39ms]
+(pass) historical success artifact cannot mask skipped, failed or duplicated execution step [0.32ms]
+(pass) historical owner governance still requires protected main and merged producer integration [0.30ms]
+(pass) historical PR run requires separately pinned exact tree-equal merged main integration [0.26ms]
+(pass) historical PR API head and actual synthetic merge checkout remain distinct identities [0.21ms]
+(pass) historical arbitrary PR cache, wrong PR, branch or integrated tree never qualifies [0.45ms]
+(pass) historical manual full dispatch only authorizes main in owner repository and never reports executed PASS [0.08ms]
+(pass) historical measurement scheduling distinguishes unobserved, archival and active missing obligations [0.04ms]
+(pass) historical measurement archive verifies original evidence without granting current acceptance [0.20ms]
+(pass) historical archival classification cannot hide an active functional workload or changed original report [0.22ms]
+(pass) historical small-input contract requires both an independent input qualifier and terminal-report validator [0.44ms]
+(pass) historical small-input qualification rejects stale fingerprints and transferred input proofs [0.68ms]
+(pass) historical small-input proof rejects missing fields and edges outside the exact admitted closure [0.31ms]
+(pass) historical package reader checks actual member bytes and new assets without browser execution [2.28ms]
+(pass) historical package reader rejects symlink substitution [0.58ms]
+
+ 28 pass
+ 0 fail
+Ran 28 tests across 1 file. [31.00ms]

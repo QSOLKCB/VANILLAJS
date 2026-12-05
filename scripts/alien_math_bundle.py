@@ -31,7 +31,8 @@ LIVE_TOOLING_SCOPES = {
 LIVE_TOOLING_PATHS = LIVE_TOOLING_SCOPES['qsol.alien-math-006.live-tooling.v2']
 # This helper was introduced after the original capsule. Include its exact path
 # when present in the selected Git revision; never discover arbitrary tooling.
-OPTIONAL_EXTRA = ('scripts/browser-producer-review.mjs',)
+OPTIONAL_EXTRA = ('scripts/browser-producer-review.mjs', 'scripts/browser-owner-admission.mjs',
+                  'scripts/public-documents.mjs', 'scripts/public-documents.json')
 PUBLIC = ('modules/', 'demos/', 'api/', 'offline/')
 EXTRA = (
     'LICENSE', 'NOTICE', 'AGENTS.md', 'README.md', 'ROADMAP.md', 'MODULES.json',

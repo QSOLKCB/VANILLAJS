@@ -1,0 +1,2123 @@
+{
+  "status": "REUSED",
+  "executed": false,
+  "cycles": 0,
+  "environmentScope": "HISTORICAL_PINNED",
+  "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+  "humanReview": false,
+  "domain": "qsol.vanillajs.endurance.functional-blocked-worker.v1",
+  "projectionFingerprint": "84b0cc5a71025d15543e3883591e93f46fd5649b52f0a12c4e867ca76798fd1d",
+  "originalProjection": {
+    "schema": 2,
+    "domain": "qsol.vanillajs.endurance.functional-blocked-worker.v1",
+    "plan": {
+      "group": "racing",
+      "labs": [
+        "horizon",
+        "racing"
+      ],
+      "iterations": 1000,
+      "seed": 7337
+    },
+    "packageManifestSHA256": "2237c78ae9fe73df2f352c20341543acae2f7a75900c76ffe70d31783243d998",
+    "manifestObservation": {
+      "schema": 1,
+      "responseStatus": 200,
+      "jsonFilesArray": true,
+      "serviceWorkerPresent": true,
+      "registration": "blocked-by-harness",
+      "registerSHA256": "9d17c57a7c03a5b05c36556b712c8f5b2990a6cae4e358d217e378405eb24db9"
+    },
+    "runtime": [
+      {
+        "path": "api/package/zip.js",
+        "sha256": "4c0c3ec13a1c4b628198c1001ecfbbd9825216d13f6aba7ff8fa52d6077589f3"
+      },
+      {
+        "path": "demos/horizon-lab/app.js",
+        "sha256": "ef5f797f95b57eff57800aa042372e70753d9b682f52947afadaf7a22b558413"
+      },
+      {
+        "path": "demos/horizon-lab/drive-app.js",
+        "sha256": "c4b5ff4e3005c0879a9e77809ba061f61215488b2678c94d6bb7b27044475c08"
+      },
+      {
+        "path": "demos/horizon-lab/drive-input.js",
+        "sha256": "88da0b34719a7f07d88deb826ff1db7236fd1d6d28987a76653a0559557792a8"
+      },
+      {
+        "path": "demos/horizon-lab/drive-project.js",
+        "sha256": "9909a8c717b6c47feecbc5778ac5da6deed760bf045bf47706317d0cf2c90eb2"
+      },
+      {
+        "path": "demos/horizon-lab/drive-start.js",
+        "sha256": "2d2873fd12fc39f04d11eddc3c079dc0661913671434ea6e082fff7adf537704"
+      },
+      {
+        "path": "demos/horizon-lab/drive-view.js",
+        "sha256": "26c0958141a68360d019b747d97bfe5a067354be7c2c95ba60e1979707f3c3c0"
+      },
+      {
+        "path": "demos/horizon-lab/drive-world.js",
+        "sha256": "eb15f13452feea227409d2285be4f3b9085c0cfce39d2031836622d957007adb"
+      },
+      {
+        "path": "demos/horizon-lab/drive.css",
+        "sha256": "74fca5c22c7fcd07404086f07d6b2be31117de246831b7342c06cb871762e264"
+      },
+      {
+        "path": "demos/horizon-lab/drive.html",
+        "sha256": "eecf93f267c4e31850df7fe0fd9e60762c9edfaacd810bdff38f1b001274bf83"
+      },
+      {
+        "path": "demos/horizon-lab/index.html",
+        "sha256": "6e6349420d0792bcb49f0dac77d9f9ceea1d3c8b185a301744054890d03b4a4a"
+      },
+      {
+        "path": "demos/horizon-lab/project.js",
+        "sha256": "a799a67bf0b519d5f44c4671f2b8069d28dea7e2f7d73b84a9fdeaf7aaeb9337"
+      },
+      {
+        "path": "demos/horizon-lab/race-app.js",
+        "sha256": "02cd568be66cf2cc9d682260b35ed33e1e37f0a1031f207259476fd49001f412"
+      },
+      {
+        "path": "demos/horizon-lab/race-assist.js",
+        "sha256": "442ce398a509197d03e320133d6760cda19cadf28f3206f96e32959e2343d212"
+      },
+      {
+        "path": "demos/horizon-lab/race-audio.js",
+        "sha256": "39badae195e22e68580f65e2e47da72ad4cef5c21e9b613b54b12b2c64d2b122"
+      },
+      {
+        "path": "demos/horizon-lab/race-contact.js",
+        "sha256": "f8c3ecfa3aadaf54c754c7e89462e0a791387bf72cd01b6adc1891966a74a75f"
+      },
+      {
+        "path": "demos/horizon-lab/race-course.js",
+        "sha256": "1c698c1efd9251540b2b4742114d629b4652587f1be289b4016618b5541e7dfc"
+      },
+      {
+        "path": "demos/horizon-lab/race-export.js",
+        "sha256": "d5b4ede64ba4de2ecbcdb274a30e9b7f97fa22179e26e85bad74512db08cebd3"
+      },
+      {
+        "path": "demos/horizon-lab/race-file-source.js",
+        "sha256": "2a1e8a35606f85b6e61a796cf7df6b89017dd8ce8f57a2ca20e7f95ecec26350"
+      },
+      {
+        "path": "demos/horizon-lab/race-file.js",
+        "sha256": "476560ecac64a4d0736f59cb908a99b753a17e1b4751229fc946c0b7e80841fb"
+      },
+      {
+        "path": "demos/horizon-lab/race-guardrails.js",
+        "sha256": "db37cbad2ee55a4c8d338465b4a6c4f4a2e7be856271d1e51f4fc9a7aa988f9d"
+      },
+      {
+        "path": "demos/horizon-lab/race-launch.js",
+        "sha256": "b60bc6545af935d5ff8d8393c73d57263114ebdf5cb38a1639538bdee7c1ceab"
+      },
+      {
+        "path": "demos/horizon-lab/race-model.js",
+        "sha256": "643021efe9879910f010e227998a50f66eeafa3cddfcc74f537faba43b5729bd"
+      },
+      {
+        "path": "demos/horizon-lab/race-player.js",
+        "sha256": "fc3179cd2af0b13184467c287481e636b4ef73eaf3499da7e8debe60dd90102d"
+      },
+      {
+        "path": "demos/horizon-lab/race-portable-shell.txt",
+        "sha256": "2db861c9d07d577edb62ac8194fe089bd97e4f971927cf159bd82982092fca01"
+      },
+      {
+        "path": "demos/horizon-lab/race-project.js",
+        "sha256": "cadb20c8c77b1747f1cc29633f113027ceb6625bb6f6bf0bdd74d61f9fa3b26c"
+      },
+      {
+        "path": "demos/horizon-lab/race-road-details.js",
+        "sha256": "8b5a54a09c9e0cdf0c5163861b921b91fdcdfd2007ae0e1b2ec30dcc01b296ee"
+      },
+      {
+        "path": "demos/horizon-lab/race-runtime.js",
+        "sha256": "e554d0f44503a2e8d5de72ae9b2922445b9ba1b4f2e782d44e6d3155de2bbf99"
+      },
+      {
+        "path": "demos/horizon-lab/race-shell.js",
+        "sha256": "2fbf9aef70f7fc5fd5b7ba540fb72a31f78fdf42fe1052898d4c8b3f6cfa3a59"
+      },
+      {
+        "path": "demos/horizon-lab/race-start.js",
+        "sha256": "30f8cbd27a368d524867100d7c2d8e10181c5fd0765ca1dc84ab169bb45f0335"
+      },
+      {
+        "path": "demos/horizon-lab/race-view.js",
+        "sha256": "e2a4d2a54ce6e56d26025f7cd7affa5ab0859c2b169976c729b950475fbcd219"
+      },
+      {
+        "path": "demos/horizon-lab/race-visibility.js",
+        "sha256": "bef81ba881613286927547ba3a73b70f5bc7d2322948ba7082b8a6700ce86148"
+      },
+      {
+        "path": "demos/horizon-lab/race.css",
+        "sha256": "4e0f7859fe074450c07f341a6396082d277b9367e9a43a50039878c8b544cb59"
+      },
+      {
+        "path": "demos/horizon-lab/race.html",
+        "sha256": "6e6349420d0792bcb49f0dac77d9f9ceea1d3c8b185a301744054890d03b4a4a"
+      },
+      {
+        "path": "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/api/package/zip.js",
+        "sha256": "4c0c3ec13a1c4b628198c1001ecfbbd9825216d13f6aba7ff8fa52d6077589f3"
+      },
+      {
+        "path": "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/app.js",
+        "sha256": "ef5f797f95b57eff57800aa042372e70753d9b682f52947afadaf7a22b558413"
+      },
+      {
+        "path": "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/drive-app.js",
+        "sha256": "c4b5ff4e3005c0879a9e77809ba061f61215488b2678c94d6bb7b27044475c08"
+      },
+      {
+        "path": "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/drive-input.js",
+        "sha256": "88da0b34719a7f07d88deb826ff1db7236fd1d6d28987a76653a0559557792a8"
+      },
+      {
+        "path": "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/drive-project.js",
+        "sha256": "9909a8c717b6c47feecbc5778ac5da6deed760bf045bf47706317d0cf2c90eb2"
+      },
+      {
+        "path": "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/drive-start.js",
+        "sha256": "2d2873fd12fc39f04d11eddc3c079dc0661913671434ea6e082fff7adf537704"
+      },
+      {
+        "path": "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/drive-view.js",
+        "sha256": "26c0958141a68360d019b747d97bfe5a067354be7c2c95ba60e1979707f3c3c0"
+      },
+      {
+        "path": "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/drive-world.js",
+        "sha256": "eb15f13452feea227409d2285be4f3b9085c0cfce39d2031836622d957007adb"
+      },
+      {
+        "path": "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/project.js",
+        "sha256": "a799a67bf0b519d5f44c4671f2b8069d28dea7e2f7d73b84a9fdeaf7aaeb9337"
+      },
+      {
+        "path": "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-app.js",
+        "sha256": "02cd568be66cf2cc9d682260b35ed33e1e37f0a1031f207259476fd49001f412"
+      },
+      {
+        "path": "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-assist.js",
+        "sha256": "442ce398a509197d03e320133d6760cda19cadf28f3206f96e32959e2343d212"
+      },
+      {
+        "path": "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-audio.js",
+        "sha256": "39badae195e22e68580f65e2e47da72ad4cef5c21e9b613b54b12b2c64d2b122"
+      },
+      {
+        "path": "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-contact.js",
+        "sha256": "f8c3ecfa3aadaf54c754c7e89462e0a791387bf72cd01b6adc1891966a74a75f"
+      },
+      {
+        "path": "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-course.js",
+        "sha256": "1c698c1efd9251540b2b4742114d629b4652587f1be289b4016618b5541e7dfc"
+      },
+      {
+        "path": "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-export.js",
+        "sha256": "d5b4ede64ba4de2ecbcdb274a30e9b7f97fa22179e26e85bad74512db08cebd3"
+      },
+      {
+        "path": "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-file-source.js",
+        "sha256": "2a1e8a35606f85b6e61a796cf7df6b89017dd8ce8f57a2ca20e7f95ecec26350"
+      },
+      {
+        "path": "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-guardrails.js",
+        "sha256": "db37cbad2ee55a4c8d338465b4a6c4f4a2e7be856271d1e51f4fc9a7aa988f9d"
+      },
+      {
+        "path": "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-model.js",
+        "sha256": "643021efe9879910f010e227998a50f66eeafa3cddfcc74f537faba43b5729bd"
+      },
+      {
+        "path": "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-player.js",
+        "sha256": "fc3179cd2af0b13184467c287481e636b4ef73eaf3499da7e8debe60dd90102d"
+      },
+      {
+        "path": "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-project.js",
+        "sha256": "cadb20c8c77b1747f1cc29633f113027ceb6625bb6f6bf0bdd74d61f9fa3b26c"
+      },
+      {
+        "path": "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-road-details.js",
+        "sha256": "8b5a54a09c9e0cdf0c5163861b921b91fdcdfd2007ae0e1b2ec30dcc01b296ee"
+      },
+      {
+        "path": "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-runtime.js",
+        "sha256": "e554d0f44503a2e8d5de72ae9b2922445b9ba1b4f2e782d44e6d3155de2bbf99"
+      },
+      {
+        "path": "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-start.js",
+        "sha256": "30f8cbd27a368d524867100d7c2d8e10181c5fd0765ca1dc84ab169bb45f0335"
+      },
+      {
+        "path": "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-view.js",
+        "sha256": "e2a4d2a54ce6e56d26025f7cd7affa5ab0859c2b169976c729b950475fbcd219"
+      },
+      {
+        "path": "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-visibility.js",
+        "sha256": "bef81ba881613286927547ba3a73b70f5bc7d2322948ba7082b8a6700ce86148"
+      },
+      {
+        "path": "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/scenery.js",
+        "sha256": "f6618721b2ad4365292300d0ff534f1ce2f47712ebc5c740381b250a32068acf"
+      },
+      {
+        "path": "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/start.js",
+        "sha256": "fd3f25ccb640cef88a5525c98f9ce27a8b2ee881aa05ff5f560b4cf4e2c08f27"
+      },
+      {
+        "path": "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/view.js",
+        "sha256": "6e4e475e39eb14c9270068b8c0e51616c9b50434bb3c370b78581215f331c024"
+      },
+      {
+        "path": "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/collision/index.js",
+        "sha256": "99c0f4bc106d4162fc5bea057a7108d7cf52526279b2a8ad4e4f27c1f0e6f5c1"
+      },
+      {
+        "path": "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/math/index.js",
+        "sha256": "4f4ebf0786b97342c11004b8830a535890b16693458a0436edb1fc581a411da7"
+      },
+      {
+        "path": "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/render-lit/index.js",
+        "sha256": "6f1fd13f577b41ada51242591661e80d55707b5152888655a25e79e0ea4b2a47"
+      },
+      {
+        "path": "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/scenic3d/index.js",
+        "sha256": "dfed00913da27f97806c39ddc5d472de1d9382994fed51101048b24d0775a30e"
+      },
+      {
+        "path": "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/terrain/index.js",
+        "sha256": "500756acf093f44e2e6c7e993a4b8f3f6f720abaf32db99fe0189d9b65fdc186"
+      },
+      {
+        "path": "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/time/index.js",
+        "sha256": "de94c0bc04e6a269504c5742455ce114f824c2c0d9d59a2fd94555df5d9bb4a2"
+      },
+      {
+        "path": "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/vehicle-audio/index.js",
+        "sha256": "fae1d9d8a9c68cffc02deb5233baf66e8ce94085d813c6e71111f8c456e0b283"
+      },
+      {
+        "path": "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/vehicle3d/index.js",
+        "sha256": "60e0bc1e11d44773af302ab8e76e8076aacd7b324461d2ea1f08ea86297797ad"
+      },
+      {
+        "path": "demos/horizon-lab/scenery.html",
+        "sha256": "6f91ccd5d3000427b9d481284d807cc90569b0565c386db73a343808fa75b6c2"
+      },
+      {
+        "path": "demos/horizon-lab/scenery.js",
+        "sha256": "f6618721b2ad4365292300d0ff534f1ce2f47712ebc5c740381b250a32068acf"
+      },
+      {
+        "path": "demos/horizon-lab/start.js",
+        "sha256": "fd3f25ccb640cef88a5525c98f9ce27a8b2ee881aa05ff5f560b4cf4e2c08f27"
+      },
+      {
+        "path": "demos/horizon-lab/style.css",
+        "sha256": "eb6be9e4ab60874473f15980fd157ad490ecc180643be68f7df24ae302a79b9d"
+      },
+      {
+        "path": "demos/horizon-lab/view.js",
+        "sha256": "6e4e475e39eb14c9270068b8c0e51616c9b50434bb3c370b78581215f331c024"
+      },
+      {
+        "path": "demos/racing-lab/app.js",
+        "sha256": "6d3605641a84307e4418e7a3c08ea253e9f2d486a9546379c221603d826f3bd5"
+      },
+      {
+        "path": "demos/racing-lab/geometry.js",
+        "sha256": "4c92c210b34624d336861c157bcaf1641a94597234705a1414e6408a49cbd2a1"
+      },
+      {
+        "path": "demos/racing-lab/index.html",
+        "sha256": "efca32d05fd4b3bc091ed365645cfdb541dd818faf694f54966c52b72eb9d936"
+      },
+      {
+        "path": "demos/racing-lab/run.js",
+        "sha256": "e07201b223c7baa16ffbb9217fdf9bdc2609d1e79350fa93744fd82170d8637d"
+      },
+      {
+        "path": "demos/racing-lab/style.css",
+        "sha256": "b45676483e20b4b59cd52ef1ca848357a209e22c06e50cd166ccecc0ff014545"
+      },
+      {
+        "path": "demos/racing-lab/track-editor.js",
+        "sha256": "033b344a41158c298a8338e2d4dbd8b8652e2f52bb5da6ea2e5757327b652f9f"
+      },
+      {
+        "path": "demos/racing-lab/track.js",
+        "sha256": "e81fdb79e3378273c1623daea58fbfb538d6d9da71a8a214ec4bf2eaa1c765f2"
+      },
+      {
+        "path": "demos/racing-lab/world.js",
+        "sha256": "d1294f343b6a939230831732b43331a6b3262724b15e86db18c12bd8ea979e75"
+      },
+      {
+        "path": "modules/collision/index.js",
+        "sha256": "99c0f4bc106d4162fc5bea057a7108d7cf52526279b2a8ad4e4f27c1f0e6f5c1"
+      },
+      {
+        "path": "modules/math/index.js",
+        "sha256": "4f4ebf0786b97342c11004b8830a535890b16693458a0436edb1fc581a411da7"
+      },
+      {
+        "path": "modules/render-lit/index.js",
+        "sha256": "6f1fd13f577b41ada51242591661e80d55707b5152888655a25e79e0ea4b2a47"
+      },
+      {
+        "path": "modules/render-webgl/index.js",
+        "sha256": "b23b2c427d3bf8b29c991e3cf676bcda13bdffa9dae88bbb9f0f4594088aba2d"
+      },
+      {
+        "path": "modules/scenic3d/index.js",
+        "sha256": "dfed00913da27f97806c39ddc5d472de1d9382994fed51101048b24d0775a30e"
+      },
+      {
+        "path": "modules/terrain/index.js",
+        "sha256": "500756acf093f44e2e6c7e993a4b8f3f6f720abaf32db99fe0189d9b65fdc186"
+      },
+      {
+        "path": "modules/time/index.js",
+        "sha256": "de94c0bc04e6a269504c5742455ce114f824c2c0d9d59a2fd94555df5d9bb4a2"
+      },
+      {
+        "path": "modules/vehicle-audio/index.js",
+        "sha256": "fae1d9d8a9c68cffc02deb5233baf66e8ce94085d813c6e71111f8c456e0b283"
+      },
+      {
+        "path": "modules/vehicle3d/index.js",
+        "sha256": "60e0bc1e11d44773af302ab8e76e8076aacd7b324461d2ea1f08ea86297797ad"
+      },
+      {
+        "path": "offline/register.js",
+        "sha256": "9d17c57a7c03a5b05c36556b712c8f5b2990a6cae4e358d217e378405eb24db9"
+      }
+    ],
+    "dependencyEdges": [
+      [
+        "demos/horizon-lab/app.js",
+        "demos/horizon-lab/project.js"
+      ],
+      [
+        "demos/horizon-lab/app.js",
+        "demos/horizon-lab/view.js"
+      ],
+      [
+        "demos/horizon-lab/app.js",
+        "modules/time/index.js"
+      ],
+      [
+        "demos/horizon-lab/drive-app.js",
+        "demos/horizon-lab/drive-input.js"
+      ],
+      [
+        "demos/horizon-lab/drive-app.js",
+        "demos/horizon-lab/drive-project.js"
+      ],
+      [
+        "demos/horizon-lab/drive-app.js",
+        "demos/horizon-lab/drive-view.js"
+      ],
+      [
+        "demos/horizon-lab/drive-app.js",
+        "demos/horizon-lab/drive-world.js"
+      ],
+      [
+        "demos/horizon-lab/drive-app.js",
+        "modules/time/index.js"
+      ],
+      [
+        "demos/horizon-lab/drive-app.js",
+        "modules/vehicle3d/index.js"
+      ],
+      [
+        "demos/horizon-lab/drive-input.js",
+        "modules/math/index.js"
+      ],
+      [
+        "demos/horizon-lab/drive-project.js",
+        "demos/horizon-lab/drive-world.js"
+      ],
+      [
+        "demos/horizon-lab/drive-project.js",
+        "modules/scenic3d/index.js"
+      ],
+      [
+        "demos/horizon-lab/drive-project.js",
+        "modules/vehicle3d/index.js"
+      ],
+      [
+        "demos/horizon-lab/drive-start.js",
+        "demos/horizon-lab/drive-app.js"
+      ],
+      [
+        "demos/horizon-lab/drive-view.js",
+        "modules/math/index.js"
+      ],
+      [
+        "demos/horizon-lab/drive-view.js",
+        "modules/render-lit/index.js"
+      ],
+      [
+        "demos/horizon-lab/drive-view.js",
+        "modules/scenic3d/index.js"
+      ],
+      [
+        "demos/horizon-lab/drive-world.js",
+        "demos/horizon-lab/scenery.js"
+      ],
+      [
+        "demos/horizon-lab/drive-world.js",
+        "modules/scenic3d/index.js"
+      ],
+      [
+        "demos/horizon-lab/drive.html",
+        "demos/horizon-lab/drive.css"
+      ],
+      [
+        "demos/horizon-lab/drive.html",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/drive-start.js"
+      ],
+      [
+        "demos/horizon-lab/drive.html",
+        "demos/horizon-lab/style.css"
+      ],
+      [
+        "demos/horizon-lab/drive.html",
+        "offline/register.js"
+      ],
+      [
+        "demos/horizon-lab/index.html",
+        "demos/horizon-lab/race-launch.js"
+      ],
+      [
+        "demos/horizon-lab/index.html",
+        "demos/horizon-lab/race.css"
+      ],
+      [
+        "demos/horizon-lab/index.html",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-start.js"
+      ],
+      [
+        "demos/horizon-lab/index.html",
+        "offline/register.js"
+      ],
+      [
+        "demos/horizon-lab/project.js",
+        "demos/horizon-lab/scenery.js"
+      ],
+      [
+        "demos/horizon-lab/project.js",
+        "modules/scenic3d/index.js"
+      ],
+      [
+        "demos/horizon-lab/race-app.js",
+        "demos/horizon-lab/race-export.js"
+      ],
+      [
+        "demos/horizon-lab/race-app.js",
+        "demos/horizon-lab/race-player.js"
+      ],
+      [
+        "demos/horizon-lab/race-app.js",
+        "demos/horizon-lab/race-project.js"
+      ],
+      [
+        "demos/horizon-lab/race-app.js",
+        "modules/vehicle3d/index.js"
+      ],
+      [
+        "demos/horizon-lab/race-assist.js",
+        "demos/horizon-lab/race-course.js"
+      ],
+      [
+        "demos/horizon-lab/race-assist.js",
+        "demos/horizon-lab/race-model.js"
+      ],
+      [
+        "demos/horizon-lab/race-audio.js",
+        "modules/vehicle-audio/index.js"
+      ],
+      [
+        "demos/horizon-lab/race-contact.js",
+        "modules/math/index.js"
+      ],
+      [
+        "demos/horizon-lab/race-course.js",
+        "modules/scenic3d/index.js"
+      ],
+      [
+        "demos/horizon-lab/race-export.js",
+        "api/package/zip.js"
+      ],
+      [
+        "demos/horizon-lab/race-export.js",
+        "demos/horizon-lab/race-file-source.js"
+      ],
+      [
+        "demos/horizon-lab/race-export.js",
+        "demos/horizon-lab/race-project.js"
+      ],
+      [
+        "demos/horizon-lab/race-export.js",
+        "demos/horizon-lab/race-runtime.js"
+      ],
+      [
+        "demos/horizon-lab/race-guardrails.js",
+        "modules/collision/index.js"
+      ],
+      [
+        "demos/horizon-lab/race-guardrails.js",
+        "modules/math/index.js"
+      ],
+      [
+        "demos/horizon-lab/race-guardrails.js",
+        "modules/scenic3d/index.js"
+      ],
+      [
+        "demos/horizon-lab/race-launch.js",
+        "demos/horizon-lab/index.html"
+      ],
+      [
+        "demos/horizon-lab/race-launch.js",
+        "demos/horizon-lab/race-file.js"
+      ],
+      [
+        "demos/horizon-lab/race-launch.js",
+        "demos/horizon-lab/race-start.js"
+      ],
+      [
+        "demos/horizon-lab/race-launch.js",
+        "demos/horizon-lab/race.html"
+      ],
+      [
+        "demos/horizon-lab/race-launch.js",
+        "offline/register.js"
+      ],
+      [
+        "demos/horizon-lab/race-model.js",
+        "demos/horizon-lab/drive-world.js"
+      ],
+      [
+        "demos/horizon-lab/race-model.js",
+        "demos/horizon-lab/race-contact.js"
+      ],
+      [
+        "demos/horizon-lab/race-model.js",
+        "demos/horizon-lab/race-course.js"
+      ],
+      [
+        "demos/horizon-lab/race-model.js",
+        "demos/horizon-lab/race-guardrails.js"
+      ],
+      [
+        "demos/horizon-lab/race-model.js",
+        "demos/horizon-lab/race-project.js"
+      ],
+      [
+        "demos/horizon-lab/race-model.js",
+        "modules/math/index.js"
+      ],
+      [
+        "demos/horizon-lab/race-model.js",
+        "modules/vehicle3d/index.js"
+      ],
+      [
+        "demos/horizon-lab/race-player.js",
+        "demos/horizon-lab/drive-input.js"
+      ],
+      [
+        "demos/horizon-lab/race-player.js",
+        "demos/horizon-lab/race-assist.js"
+      ],
+      [
+        "demos/horizon-lab/race-player.js",
+        "demos/horizon-lab/race-audio.js"
+      ],
+      [
+        "demos/horizon-lab/race-player.js",
+        "demos/horizon-lab/race-model.js"
+      ],
+      [
+        "demos/horizon-lab/race-player.js",
+        "demos/horizon-lab/race-project.js"
+      ],
+      [
+        "demos/horizon-lab/race-player.js",
+        "demos/horizon-lab/race-view.js"
+      ],
+      [
+        "demos/horizon-lab/race-player.js",
+        "modules/time/index.js"
+      ],
+      [
+        "demos/horizon-lab/race-player.js",
+        "modules/vehicle3d/index.js"
+      ],
+      [
+        "demos/horizon-lab/race-project.js",
+        "demos/horizon-lab/race-course.js"
+      ],
+      [
+        "demos/horizon-lab/race-project.js",
+        "modules/scenic3d/index.js"
+      ],
+      [
+        "demos/horizon-lab/race-project.js",
+        "modules/vehicle-audio/index.js"
+      ],
+      [
+        "demos/horizon-lab/race-project.js",
+        "modules/vehicle3d/index.js"
+      ],
+      [
+        "demos/horizon-lab/race-road-details.js",
+        "demos/horizon-lab/race-visibility.js"
+      ],
+      [
+        "demos/horizon-lab/race-road-details.js",
+        "modules/scenic3d/index.js"
+      ],
+      [
+        "demos/horizon-lab/race-start.js",
+        "demos/horizon-lab/race-app.js"
+      ],
+      [
+        "demos/horizon-lab/race-view.js",
+        "demos/horizon-lab/race-road-details.js"
+      ],
+      [
+        "demos/horizon-lab/race-view.js",
+        "demos/horizon-lab/race-visibility.js"
+      ],
+      [
+        "demos/horizon-lab/race-view.js",
+        "modules/math/index.js"
+      ],
+      [
+        "demos/horizon-lab/race-view.js",
+        "modules/render-lit/index.js"
+      ],
+      [
+        "demos/horizon-lab/race-view.js",
+        "modules/scenic3d/index.js"
+      ],
+      [
+        "demos/horizon-lab/race.html",
+        "demos/horizon-lab/race-launch.js"
+      ],
+      [
+        "demos/horizon-lab/race.html",
+        "demos/horizon-lab/race.css"
+      ],
+      [
+        "demos/horizon-lab/race.html",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-start.js"
+      ],
+      [
+        "demos/horizon-lab/race.html",
+        "offline/register.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/app.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/project.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/app.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/view.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/app.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/time/index.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/drive-app.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/drive-input.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/drive-app.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/drive-project.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/drive-app.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/drive-view.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/drive-app.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/drive-world.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/drive-app.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/time/index.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/drive-app.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/vehicle3d/index.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/drive-input.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/math/index.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/drive-project.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/drive-world.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/drive-project.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/scenic3d/index.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/drive-project.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/vehicle3d/index.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/drive-start.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/drive-app.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/drive-view.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/math/index.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/drive-view.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/render-lit/index.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/drive-view.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/scenic3d/index.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/drive-world.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/scenery.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/drive-world.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/scenic3d/index.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/project.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/scenery.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/project.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/scenic3d/index.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-app.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-export.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-app.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-player.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-app.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-project.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-app.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/vehicle3d/index.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-assist.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-course.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-assist.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-model.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-audio.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/vehicle-audio/index.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-contact.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/math/index.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-course.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/scenic3d/index.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-export.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/api/package/zip.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-export.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-file-source.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-export.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-project.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-export.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-runtime.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-guardrails.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/collision/index.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-guardrails.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/math/index.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-guardrails.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/scenic3d/index.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-model.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/drive-world.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-model.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-contact.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-model.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-course.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-model.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-guardrails.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-model.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-project.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-model.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/math/index.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-model.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/vehicle3d/index.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-player.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/drive-input.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-player.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-assist.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-player.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-audio.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-player.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-model.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-player.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-project.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-player.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-view.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-player.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/time/index.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-player.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/vehicle3d/index.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-project.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-course.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-project.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/scenic3d/index.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-project.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/vehicle-audio/index.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-project.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/vehicle3d/index.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-road-details.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-visibility.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-road-details.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/scenic3d/index.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-start.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-app.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-view.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-road-details.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-view.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-visibility.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-view.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/math/index.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-view.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/render-lit/index.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/race-view.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/scenic3d/index.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/scenery.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/scenic3d/index.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/start.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/app.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/view.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/math/index.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/view.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/render-lit/index.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/view.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/scenic3d/index.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/collision/index.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/math/index.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/render-lit/index.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/math/index.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/scenic3d/index.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/math/index.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/scenic3d/index.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/terrain/index.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/terrain/index.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/math/index.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/vehicle3d/index.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/collision/index.js"
+      ],
+      [
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/vehicle3d/index.js",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/modules/math/index.js"
+      ],
+      [
+        "demos/horizon-lab/scenery.html",
+        "demos/horizon-lab/runtime-afd6ced883917ffd2baeca55bf53317f988ad14363af2a8b0297748b4d99ef4c/demos/horizon-lab/start.js"
+      ],
+      [
+        "demos/horizon-lab/scenery.html",
+        "demos/horizon-lab/style.css"
+      ],
+      [
+        "demos/horizon-lab/scenery.html",
+        "offline/register.js"
+      ],
+      [
+        "demos/horizon-lab/scenery.js",
+        "modules/scenic3d/index.js"
+      ],
+      [
+        "demos/horizon-lab/start.js",
+        "demos/horizon-lab/app.js"
+      ],
+      [
+        "demos/horizon-lab/view.js",
+        "modules/math/index.js"
+      ],
+      [
+        "demos/horizon-lab/view.js",
+        "modules/render-lit/index.js"
+      ],
+      [
+        "demos/horizon-lab/view.js",
+        "modules/scenic3d/index.js"
+      ],
+      [
+        "demos/racing-lab/app.js",
+        "demos/racing-lab/geometry.js"
+      ],
+      [
+        "demos/racing-lab/app.js",
+        "demos/racing-lab/run.js"
+      ],
+      [
+        "demos/racing-lab/app.js",
+        "demos/racing-lab/track-editor.js"
+      ],
+      [
+        "demos/racing-lab/app.js",
+        "demos/racing-lab/track.js"
+      ],
+      [
+        "demos/racing-lab/app.js",
+        "demos/racing-lab/world.js"
+      ],
+      [
+        "demos/racing-lab/app.js",
+        "modules/math/index.js"
+      ],
+      [
+        "demos/racing-lab/app.js",
+        "modules/render-webgl/index.js"
+      ],
+      [
+        "demos/racing-lab/app.js",
+        "modules/time/index.js"
+      ],
+      [
+        "demos/racing-lab/geometry.js",
+        "demos/racing-lab/track.js"
+      ],
+      [
+        "demos/racing-lab/geometry.js",
+        "demos/racing-lab/world.js"
+      ],
+      [
+        "demos/racing-lab/geometry.js",
+        "modules/render-webgl/index.js"
+      ],
+      [
+        "demos/racing-lab/index.html",
+        "demos/racing-lab/app.js"
+      ],
+      [
+        "demos/racing-lab/index.html",
+        "demos/racing-lab/style.css"
+      ],
+      [
+        "demos/racing-lab/index.html",
+        "offline/register.js"
+      ],
+      [
+        "demos/racing-lab/run.js",
+        "demos/racing-lab/world.js"
+      ],
+      [
+        "demos/racing-lab/track-editor.js",
+        "demos/racing-lab/track.js"
+      ],
+      [
+        "demos/racing-lab/world.js",
+        "demos/racing-lab/track.js"
+      ],
+      [
+        "demos/racing-lab/world.js",
+        "modules/math/index.js"
+      ],
+      [
+        "modules/collision/index.js",
+        "modules/math/index.js"
+      ],
+      [
+        "modules/render-lit/index.js",
+        "modules/math/index.js"
+      ],
+      [
+        "modules/render-webgl/index.js",
+        "modules/math/index.js"
+      ],
+      [
+        "modules/scenic3d/index.js",
+        "modules/math/index.js"
+      ],
+      [
+        "modules/scenic3d/index.js",
+        "modules/terrain/index.js"
+      ],
+      [
+        "modules/terrain/index.js",
+        "modules/math/index.js"
+      ],
+      [
+        "modules/vehicle3d/index.js",
+        "modules/collision/index.js"
+      ],
+      [
+        "modules/vehicle3d/index.js",
+        "modules/math/index.js"
+      ]
+    ],
+    "dependencyAudits": [
+      {
+        "path": "api/package/zip.js",
+        "sha256": "4c0c3ec13a1c4b628198c1001ecfbbd9825216d13f6aba7ff8fa52d6077589f3"
+      },
+      {
+        "path": "demos/horizon-lab/app.js",
+        "sha256": "ef5f797f95b57eff57800aa042372e70753d9b682f52947afadaf7a22b558413"
+      },
+      {
+        "path": "demos/horizon-lab/drive-app.js",
+        "sha256": "c4b5ff4e3005c0879a9e77809ba061f61215488b2678c94d6bb7b27044475c08"
+      },
+      {
+        "path": "demos/horizon-lab/drive-input.js",
+        "sha256": "88da0b34719a7f07d88deb826ff1db7236fd1d6d28987a76653a0559557792a8"
+      },
+      {
+        "path": "demos/horizon-lab/drive-project.js",
+        "sha256": "9909a8c717b6c47feecbc5778ac5da6deed760bf045bf47706317d0cf2c90eb2"
+      },
+      {
+        "path": "demos/horizon-lab/drive-start.js",
+        "sha256": "2d2873fd12fc39f04d11eddc3c079dc0661913671434ea6e082fff7adf537704"
+      },
+      {
+        "path": "demos/horizon-lab/drive-view.js",
+        "sha256": "26c0958141a68360d019b747d97bfe5a067354be7c2c95ba60e1979707f3c3c0"
+      },
+      {
+        "path": "demos/horizon-lab/drive-world.js",
+        "sha256": "eb15f13452feea227409d2285be4f3b9085c0cfce39d2031836622d957007adb"
+      },
+      {
+        "path": "demos/horizon-lab/project.js",
+        "sha256": "a799a67bf0b519d5f44c4671f2b8069d28dea7e2f7d73b84a9fdeaf7aaeb9337"
+      },
+      {
+        "path": "demos/horizon-lab/race-app.js",
+        "sha256": "02cd568be66cf2cc9d682260b35ed33e1e37f0a1031f207259476fd49001f412"
+      },
+      {
+        "path": "demos/horizon-lab/race-assist.js",
+        "sha256": "442ce398a509197d03e320133d6760cda19cadf28f3206f96e32959e2343d212"
+      },
+      {
+        "path": "demos/horizon-lab/race-audio.js",
+        "sha256": "39badae195e22e68580f65e2e47da72ad4cef5c21e9b613b54b12b2c64d2b122"
+      },
+      {
+        "path": "demos/horizon-lab/race-contact.js",
+        "sha256": "f8c3ecfa3aadaf54c754c7e89462e0a791387bf72cd01b6adc1891966a74a75f"
+      },
+      {
+        "path": "demos/horizon-lab/race-course.js",
+        "sha256": "1c698c1efd9251540b2b4742114d629b4652587f1be289b4016618b5541e7dfc"
+      },
+      {
+        "path": "demos/horizon-lab/race-export.js",
+        "sha256": "d5b4ede64ba4de2ecbcdb274a30e9b7f97fa22179e26e85bad74512db08cebd3"
+      },
+      {
+        "path": "demos/horizon-lab/race-file-source.js",
+        "sha256": "2a1e8a35606f85b6e61a796cf7df6b89017dd8ce8f57a2ca20e7f95ecec26350"
+      },
+      {
+        "path": "demos/horizon-lab/race-file.js",
+        "sha256": "476560ecac64a4d0736f59cb908a99b753a17e1b4751229fc946c0b7e80841fb"
+      },
+      {
+        "path": "demos/horizon-lab/race-guardrails.js",
+        "sha256": "db37cbad2ee55a4c8d338465b4a6c4f4a2e7be856271d1e51f4fc9a7aa988f9d"
+      },
+      {
+        "path": "demos/horizon-lab/race-launch.js",
+        "sha256": "b60bc6545af935d5ff8d8393c73d57263114ebdf5cb38a1639538bdee7c1ceab",
+        "roots": [
+          "demos/horizon-lab/index.html",
+          "demos/horizon-lab/race.html",
+          "demos/horizon-lab/race-file.js",
+          "demos/horizon-lab/race-start.js",
+          "offline/register.js"
+        ],
+        "reason": "The two trusted entry templates supply the packaged native startup and optional worker on HTTP. File launch reads only the generated, source-checked sibling archive and installs its document-owned module URLs."
+      },
+      {
+        "path": "demos/horizon-lab/race-model.js",
+        "sha256": "643021efe9879910f010e227998a50f66eeafa3cddfcc74f537faba43b5729bd"
+      },
+      {
+        "path": "demos/horizon-lab/race-player.js",
+        "sha256": "fc3179cd2af0b13184467c287481e636b4ef73eaf3499da7e8debe60dd90102d"
+      },
+      {
+        "path": "demos/horizon-lab/race-project.js",
+        "sha256": "cadb20c8c77b1747f1cc29633f113027ceb6625bb6f6bf0bdd74d61f9fa3b26c"
+      },
+      {
+        "path": "demos/horizon-lab/race-road-details.js",
+        "sha256": "8b5a54a09c9e0cdf0c5163861b921b91fdcdfd2007ae0e1b2ec30dcc01b296ee"
+      },
+      {
+        "path": "demos/horizon-lab/race-runtime.js",
+        "sha256": "e554d0f44503a2e8d5de72ae9b2922445b9ba1b4f2e782d44e6d3155de2bbf99"
+      },
+      {
+        "path": "demos/horizon-lab/race-shell.js",
+        "sha256": "2fbf9aef70f7fc5fd5b7ba540fb72a31f78fdf42fe1052898d4c8b3f6cfa3a59"
+      },
+      {
+        "path": "demos/horizon-lab/race-start.js",
+        "sha256": "30f8cbd27a368d524867100d7c2d8e10181c5fd0765ca1dc84ab169bb45f0335"
+      },
+      {
+        "path": "demos/horizon-lab/race-view.js",
+        "sha256": "e2a4d2a54ce6e56d26025f7cd7affa5ab0859c2b169976c729b950475fbcd219"
+      },
+      {
+        "path": "demos/horizon-lab/race-visibility.js",
+        "sha256": "bef81ba881613286927547ba3a73b70f5bc7d2322948ba7082b8a6700ce86148"
+      },
+      {
+        "path": "demos/horizon-lab/scenery.js",
+        "sha256": "f6618721b2ad4365292300d0ff534f1ce2f47712ebc5c740381b250a32068acf"
+      },
+      {
+        "path": "demos/horizon-lab/start.js",
+        "sha256": "fd3f25ccb640cef88a5525c98f9ce27a8b2ee881aa05ff5f560b4cf4e2c08f27"
+      },
+      {
+        "path": "demos/horizon-lab/view.js",
+        "sha256": "6e4e475e39eb14c9270068b8c0e51616c9b50434bb3c370b78581215f331c024"
+      },
+      {
+        "path": "demos/racing-lab/app.js",
+        "sha256": "6d3605641a84307e4418e7a3c08ea253e9f2d486a9546379c221603d826f3bd5"
+      },
+      {
+        "path": "demos/racing-lab/geometry.js",
+        "sha256": "4c92c210b34624d336861c157bcaf1641a94597234705a1414e6408a49cbd2a1"
+      },
+      {
+        "path": "demos/racing-lab/run.js",
+        "sha256": "e07201b223c7baa16ffbb9217fdf9bdc2609d1e79350fa93744fd82170d8637d"
+      },
+      {
+        "path": "demos/racing-lab/track-editor.js",
+        "sha256": "033b344a41158c298a8338e2d4dbd8b8652e2f52bb5da6ea2e5757327b652f9f"
+      },
+      {
+        "path": "demos/racing-lab/track.js",
+        "sha256": "e81fdb79e3378273c1623daea58fbfb538d6d9da71a8a214ec4bf2eaa1c765f2"
+      },
+      {
+        "path": "demos/racing-lab/world.js",
+        "sha256": "d1294f343b6a939230831732b43331a6b3262724b15e86db18c12bd8ea979e75"
+      },
+      {
+        "path": "modules/collision/index.js",
+        "sha256": "99c0f4bc106d4162fc5bea057a7108d7cf52526279b2a8ad4e4f27c1f0e6f5c1"
+      },
+      {
+        "path": "modules/math/index.js",
+        "sha256": "4f4ebf0786b97342c11004b8830a535890b16693458a0436edb1fc581a411da7"
+      },
+      {
+        "path": "modules/render-lit/index.js",
+        "sha256": "6f1fd13f577b41ada51242591661e80d55707b5152888655a25e79e0ea4b2a47"
+      },
+      {
+        "path": "modules/render-webgl/index.js",
+        "sha256": "b23b2c427d3bf8b29c991e3cf676bcda13bdffa9dae88bbb9f0f4594088aba2d"
+      },
+      {
+        "path": "modules/scenic3d/index.js",
+        "sha256": "dfed00913da27f97806c39ddc5d472de1d9382994fed51101048b24d0775a30e"
+      },
+      {
+        "path": "modules/terrain/index.js",
+        "sha256": "500756acf093f44e2e6c7e993a4b8f3f6f720abaf32db99fe0189d9b65fdc186"
+      },
+      {
+        "path": "modules/time/index.js",
+        "sha256": "de94c0bc04e6a269504c5742455ce114f824c2c0d9d59a2fd94555df5d9bb4a2"
+      },
+      {
+        "path": "modules/vehicle-audio/index.js",
+        "sha256": "fae1d9d8a9c68cffc02deb5233baf66e8ce94085d813c6e71111f8c456e0b283"
+      },
+      {
+        "path": "modules/vehicle3d/index.js",
+        "sha256": "60e0bc1e11d44773af302ab8e76e8076aacd7b324461d2ea1f08ea86297797ad"
+      },
+      {
+        "path": "offline/register.js",
+        "sha256": "9d17c57a7c03a5b05c36556b712c8f5b2990a6cae4e358d217e378405eb24db9"
+      }
+    ],
+    "sourceBindings": [
+      {
+        "path": "api/package/zip.js",
+        "sha256": "4c0c3ec13a1c4b628198c1001ecfbbd9825216d13f6aba7ff8fa52d6077589f3",
+        "gitBlob": "b6f791f08a70ea94dc28282cda31df3503c06360"
+      },
+      {
+        "path": "demos/horizon-lab/app.js",
+        "sha256": "ef5f797f95b57eff57800aa042372e70753d9b682f52947afadaf7a22b558413",
+        "gitBlob": "3e2a5da0791ae5ecd14a9826ede6f56ccfede7e0"
+      },
+      {
+        "path": "demos/horizon-lab/drive-app.js",
+        "sha256": "c4b5ff4e3005c0879a9e77809ba061f61215488b2678c94d6bb7b27044475c08",
+        "gitBlob": "7a50051c16cba6917ad73478bdf2f17b17156b1e"
+      },
+      {
+        "path": "demos/horizon-lab/drive-input.js",
+        "sha256": "88da0b34719a7f07d88deb826ff1db7236fd1d6d28987a76653a0559557792a8",
+        "gitBlob": "5bf4a83b87aa65062fc0c715c781dbceded6c086"
+      },
+      {
+        "path": "demos/horizon-lab/drive-project.js",
+        "sha256": "9909a8c717b6c47feecbc5778ac5da6deed760bf045bf47706317d0cf2c90eb2",
+        "gitBlob": "36ea0eb59d0d2ca49f3a623d81a4832c27839b72"
+      },
+      {
+        "path": "demos/horizon-lab/drive-start.js",
+        "sha256": "2d2873fd12fc39f04d11eddc3c079dc0661913671434ea6e082fff7adf537704",
+        "gitBlob": "24329711003dd3b920452af53bf2ecc8abbed51b"
+      },
+      {
+        "path": "demos/horizon-lab/drive-view.js",
+        "sha256": "26c0958141a68360d019b747d97bfe5a067354be7c2c95ba60e1979707f3c3c0",
+        "gitBlob": "0fc030d6ae7dc5b6f6172669c7c9bbc6d1c18367"
+      },
+      {
+        "path": "demos/horizon-lab/drive-world.js",
+        "sha256": "eb15f13452feea227409d2285be4f3b9085c0cfce39d2031836622d957007adb",
+        "gitBlob": "774d2b9a2a0ab6ad8db21e5b4b6a50e96004975d"
+      },
+      {
+        "path": "demos/horizon-lab/drive.css",
+        "sha256": "74fca5c22c7fcd07404086f07d6b2be31117de246831b7342c06cb871762e264",
+        "gitBlob": "a1b22eea39312ccee41231ec7b8a479c83428eb9"
+      },
+      {
+        "path": "demos/horizon-lab/drive.html",
+        "sha256": "5c6cb08bb62a40b9ad6609a8ffcf07236d0aa2a5fbf49b70f66f9b9dd948cf93",
+        "gitBlob": "8f24d11d39d575495b759e575f5281f6a3b38c1c"
+      },
+      {
+        "path": "demos/horizon-lab/index.html",
+        "sha256": "37bc884d8f84b03fe5f951365f8d48708ef87c5855eb1ab3ccc54dcc676ea6b6",
+        "gitBlob": "dd2bcf1d5216990420dc0175d6b9b34e8ea2663c"
+      },
+      {
+        "path": "demos/horizon-lab/project.js",
+        "sha256": "a799a67bf0b519d5f44c4671f2b8069d28dea7e2f7d73b84a9fdeaf7aaeb9337",
+        "gitBlob": "13f1d22bcf3898d655b25c7476f8ebf47f65f6e4"
+      },
+      {
+        "path": "demos/horizon-lab/race-app.js",
+        "sha256": "02cd568be66cf2cc9d682260b35ed33e1e37f0a1031f207259476fd49001f412",
+        "gitBlob": "22a09d37fce6fd3028fa5054dd505725ed4c86dc"
+      },
+      {
+        "path": "demos/horizon-lab/race-assist.js",
+        "sha256": "442ce398a509197d03e320133d6760cda19cadf28f3206f96e32959e2343d212",
+        "gitBlob": "53dca7e7c29e4e4194107583d9175db36e4b0789"
+      },
+      {
+        "path": "demos/horizon-lab/race-audio.js",
+        "sha256": "39badae195e22e68580f65e2e47da72ad4cef5c21e9b613b54b12b2c64d2b122",
+        "gitBlob": "7f8f8c48a034d1839a4ce6c7d1982663201a7940"
+      },
+      {
+        "path": "demos/horizon-lab/race-contact.js",
+        "sha256": "f8c3ecfa3aadaf54c754c7e89462e0a791387bf72cd01b6adc1891966a74a75f",
+        "gitBlob": "afb7139f95470a07722c5a6325c43fa7ede29328"
+      },
+      {
+        "path": "demos/horizon-lab/race-course.js",
+        "sha256": "1c698c1efd9251540b2b4742114d629b4652587f1be289b4016618b5541e7dfc",
+        "gitBlob": "81cf0175895e0fe00d8f96554fdd23dd41d65bdf"
+      },
+      {
+        "path": "demos/horizon-lab/race-export.js",
+        "sha256": "d5b4ede64ba4de2ecbcdb274a30e9b7f97fa22179e26e85bad74512db08cebd3",
+        "gitBlob": "151743b15fef305590e5f5f4baac70c76066e5bd"
+      },
+      {
+        "path": "demos/horizon-lab/race-file-source.js",
+        "sha256": "2a1e8a35606f85b6e61a796cf7df6b89017dd8ce8f57a2ca20e7f95ecec26350",
+        "gitBlob": "43482e18ba9715ea4819b9efdc8576da51cb9540"
+      },
+      {
+        "path": "demos/horizon-lab/race-file.js",
+        "sha256": "476560ecac64a4d0736f59cb908a99b753a17e1b4751229fc946c0b7e80841fb",
+        "gitBlob": "71dbbcdac088c3ae8f4472d8c5e5f8048eb6f46d"
+      },
+      {
+        "path": "demos/horizon-lab/race-guardrails.js",
+        "sha256": "db37cbad2ee55a4c8d338465b4a6c4f4a2e7be856271d1e51f4fc9a7aa988f9d",
+        "gitBlob": "c39e4e674c9fbabb80ae4a3e653d257375d8ac5d"
+      },
+      {
+        "path": "demos/horizon-lab/race-launch.js",
+        "sha256": "b60bc6545af935d5ff8d8393c73d57263114ebdf5cb38a1639538bdee7c1ceab",
+        "gitBlob": "e57ca9b9b1fa55a2fc267c81bba8d9b69ad01b16"
+      },
+      {
+        "path": "demos/horizon-lab/race-model.js",
+        "sha256": "643021efe9879910f010e227998a50f66eeafa3cddfcc74f537faba43b5729bd",
+        "gitBlob": "c84c292e78ff2d561687986a4c0f179c6753b831"
+      },
+      {
+        "path": "demos/horizon-lab/race-player.js",
+        "sha256": "fc3179cd2af0b13184467c287481e636b4ef73eaf3499da7e8debe60dd90102d",
+        "gitBlob": "13dd6c5044b431f6e336001d67ecec2001cb5970"
+      },
+      {
+        "path": "demos/horizon-lab/race-portable-shell.txt",
+        "sha256": "2db861c9d07d577edb62ac8194fe089bd97e4f971927cf159bd82982092fca01",
+        "gitBlob": "c84b7ca95f048b39405d9af57109ae344220d266"
+      },
+      {
+        "path": "demos/horizon-lab/race-project.js",
+        "sha256": "cadb20c8c77b1747f1cc29633f113027ceb6625bb6f6bf0bdd74d61f9fa3b26c",
+        "gitBlob": "e448f63fcab8efd3ade064cf37919da4ebdec77f"
+      },
+      {
+        "path": "demos/horizon-lab/race-road-details.js",
+        "sha256": "8b5a54a09c9e0cdf0c5163861b921b91fdcdfd2007ae0e1b2ec30dcc01b296ee",
+        "gitBlob": "fc54020b5d25fb7cd7eb4f5c7f51a662bad04678"
+      },
+      {
+        "path": "demos/horizon-lab/race-runtime.js",
+        "sha256": "e554d0f44503a2e8d5de72ae9b2922445b9ba1b4f2e782d44e6d3155de2bbf99",
+        "gitBlob": "8069a226ce2a2daa6b1b33fe368a69491e277eb1"
+      },
+      {
+        "path": "demos/horizon-lab/race-shell.js",
+        "sha256": "2fbf9aef70f7fc5fd5b7ba540fb72a31f78fdf42fe1052898d4c8b3f6cfa3a59",
+        "gitBlob": "21feb9a09a0ea3d568c55a47b5323ed470f35e29"
+      },
+      {
+        "path": "demos/horizon-lab/race-start.js",
+        "sha256": "30f8cbd27a368d524867100d7c2d8e10181c5fd0765ca1dc84ab169bb45f0335",
+        "gitBlob": "ce6deaa7ab1e4664b83645dcb5b7da67a85ba2b5"
+      },
+      {
+        "path": "demos/horizon-lab/race-view.js",
+        "sha256": "e2a4d2a54ce6e56d26025f7cd7affa5ab0859c2b169976c729b950475fbcd219",
+        "gitBlob": "7d668680d639977b693fc9b95557b1d021065e4d"
+      },
+      {
+        "path": "demos/horizon-lab/race-visibility.js",
+        "sha256": "bef81ba881613286927547ba3a73b70f5bc7d2322948ba7082b8a6700ce86148",
+        "gitBlob": "c41a41ab47cc16fa7873d2c9d88a2d20fbdb5c09"
+      },
+      {
+        "path": "demos/horizon-lab/race.css",
+        "sha256": "4e0f7859fe074450c07f341a6396082d277b9367e9a43a50039878c8b544cb59",
+        "gitBlob": "220238a17ed223bf1924641cacd31a228a7c234d"
+      },
+      {
+        "path": "demos/horizon-lab/race.html",
+        "sha256": "37bc884d8f84b03fe5f951365f8d48708ef87c5855eb1ab3ccc54dcc676ea6b6",
+        "gitBlob": "dd2bcf1d5216990420dc0175d6b9b34e8ea2663c"
+      },
+      {
+        "path": "demos/horizon-lab/scenery.html",
+        "sha256": "a4e2301889052522cb72ecca3b4221005ae191ead59b3b037bc337a5ecea3be1",
+        "gitBlob": "97987d546f70ecc45ba31d869afef36d06e7db4e"
+      },
+      {
+        "path": "demos/horizon-lab/scenery.js",
+        "sha256": "f6618721b2ad4365292300d0ff534f1ce2f47712ebc5c740381b250a32068acf",
+        "gitBlob": "0439b3ebcc67dc765ff192b5775e5bc785edce3b"
+      },
+      {
+        "path": "demos/horizon-lab/start.js",
+        "sha256": "fd3f25ccb640cef88a5525c98f9ce27a8b2ee881aa05ff5f560b4cf4e2c08f27",
+        "gitBlob": "bab86ba7b659b4b323e7f83b92c8b341fec8fbef"
+      },
+      {
+        "path": "demos/horizon-lab/style.css",
+        "sha256": "eb6be9e4ab60874473f15980fd157ad490ecc180643be68f7df24ae302a79b9d",
+        "gitBlob": "401bc76f3b73a5cd050908cf9204344fe309e0b7"
+      },
+      {
+        "path": "demos/horizon-lab/view.js",
+        "sha256": "6e4e475e39eb14c9270068b8c0e51616c9b50434bb3c370b78581215f331c024",
+        "gitBlob": "e28dceaccff288111f10778afa95a78bca31ebff"
+      },
+      {
+        "path": "demos/racing-lab/app.js",
+        "sha256": "6d3605641a84307e4418e7a3c08ea253e9f2d486a9546379c221603d826f3bd5",
+        "gitBlob": "3340598f14dc56d16a33dc9be82af0b64c9056f6"
+      },
+      {
+        "path": "demos/racing-lab/geometry.js",
+        "sha256": "4c92c210b34624d336861c157bcaf1641a94597234705a1414e6408a49cbd2a1",
+        "gitBlob": "31e23a7a9fa1f0d94cf9ad8496e1f34d0400332a"
+      },
+      {
+        "path": "demos/racing-lab/index.html",
+        "sha256": "efca32d05fd4b3bc091ed365645cfdb541dd818faf694f54966c52b72eb9d936",
+        "gitBlob": "e0ea2459440eb7096647c1dbf6443ef74507ea13"
+      },
+      {
+        "path": "demos/racing-lab/run.js",
+        "sha256": "e07201b223c7baa16ffbb9217fdf9bdc2609d1e79350fa93744fd82170d8637d",
+        "gitBlob": "a8f4f48ce5ddf1a524717d23bde4e93e0a248680"
+      },
+      {
+        "path": "demos/racing-lab/style.css",
+        "sha256": "b45676483e20b4b59cd52ef1ca848357a209e22c06e50cd166ccecc0ff014545",
+        "gitBlob": "4092b9f3f95c381990ed3ad13aa733f6426b1c82"
+      },
+      {
+        "path": "demos/racing-lab/track-editor.js",
+        "sha256": "033b344a41158c298a8338e2d4dbd8b8652e2f52bb5da6ea2e5757327b652f9f",
+        "gitBlob": "de0535443f604e7b5e4542f0e391e46fc01b93f1"
+      },
+      {
+        "path": "demos/racing-lab/track.js",
+        "sha256": "e81fdb79e3378273c1623daea58fbfb538d6d9da71a8a214ec4bf2eaa1c765f2",
+        "gitBlob": "34c1075255a749be5ccc7f347746ec389bb53f69"
+      },
+      {
+        "path": "demos/racing-lab/world.js",
+        "sha256": "d1294f343b6a939230831732b43331a6b3262724b15e86db18c12bd8ea979e75",
+        "gitBlob": "c3baaca8b48a97ca9cc800091752bac7099ec82e"
+      },
+      {
+        "path": "modules/collision/index.js",
+        "sha256": "99c0f4bc106d4162fc5bea057a7108d7cf52526279b2a8ad4e4f27c1f0e6f5c1",
+        "gitBlob": "60975e1e1d5914f0610de2e3ed3cbb241ce7f571"
+      },
+      {
+        "path": "modules/math/index.js",
+        "sha256": "4f4ebf0786b97342c11004b8830a535890b16693458a0436edb1fc581a411da7",
+        "gitBlob": "45e5fc4d6c6daa472a89fa59c80e6fd70b2c1455"
+      },
+      {
+        "path": "modules/render-lit/index.js",
+        "sha256": "6f1fd13f577b41ada51242591661e80d55707b5152888655a25e79e0ea4b2a47",
+        "gitBlob": "def5f61785305de7335490a12fe15fef92f05929"
+      },
+      {
+        "path": "modules/render-webgl/index.js",
+        "sha256": "b23b2c427d3bf8b29c991e3cf676bcda13bdffa9dae88bbb9f0f4594088aba2d",
+        "gitBlob": "2403972b13838359c1e2ab50a9bce7749eae149c"
+      },
+      {
+        "path": "modules/scenic3d/index.js",
+        "sha256": "dfed00913da27f97806c39ddc5d472de1d9382994fed51101048b24d0775a30e",
+        "gitBlob": "1eaeb9ba5cf08aea3d3a4a21cc56dbd79f48d3f8"
+      },
+      {
+        "path": "modules/terrain/index.js",
+        "sha256": "500756acf093f44e2e6c7e993a4b8f3f6f720abaf32db99fe0189d9b65fdc186",
+        "gitBlob": "bf717a82272c69e16f58875d009da7b6567edbd2"
+      },
+      {
+        "path": "modules/time/index.js",
+        "sha256": "de94c0bc04e6a269504c5742455ce114f824c2c0d9d59a2fd94555df5d9bb4a2",
+        "gitBlob": "60c1532aaaac36beceb3e81f1a935c59478976b2"
+      },
+      {
+        "path": "modules/vehicle-audio/index.js",
+        "sha256": "fae1d9d8a9c68cffc02deb5233baf66e8ce94085d813c6e71111f8c456e0b283",
+        "gitBlob": "dbed558a9a85e6cd6a21a09417e1535b47ad61cd"
+      },
+      {
+        "path": "modules/vehicle3d/index.js",
+        "sha256": "60e0bc1e11d44773af302ab8e76e8076aacd7b324461d2ea1f08ea86297797ad",
+        "gitBlob": "46a87297ae456b250dcb9d8c92906a64607a4897"
+      },
+      {
+        "path": "offline/register.js",
+        "sha256": "9d17c57a7c03a5b05c36556b712c8f5b2990a6cae4e358d217e378405eb24db9",
+        "gitBlob": "2c0af52db3d6450449fcb93dc077e7dbca114f0b"
+      }
+    ],
+    "buildBindings": [
+      {
+        "path": "scripts/build.js",
+        "sha256": "3fae55d7a6855cf9e5727c6566e35e62a4fa43c90b90a64456b1c6953d7f0d1f",
+        "gitBlob": "4c19f36761e5a0c640f35757bc85f2b2a3f8cf8d"
+      },
+      {
+        "path": "scripts/pursuit-package.mjs",
+        "sha256": "b43a8932d588e85ec3d15c3c00973f36a8ab7b9ae716cf68bd22409499669c25",
+        "gitBlob": "5852806b6d01cf267d5ad5b7f53db94bab0aa948"
+      },
+      {
+        "path": "scripts/browser-dependencies.mjs",
+        "sha256": "0d7b95f30017874304d58750a40ffc8de5d80610b34cd639ffd3c46fbc7219ab",
+        "gitBlob": "53062117809cee04aaafc90b434f2d76a16e5779"
+      },
+      {
+        "path": "scripts/browser-package-provenance.mjs",
+        "sha256": "ee70ac276b0c4d49692c87a8fa5f2a8ecddde92fe2783a6650e343602dbcf012",
+        "gitBlob": "c6a7e3cbe39b9ddf12cc58f170d55f8a67c34fc4"
+      },
+      {
+        "path": "scripts/game-maker-runtime.mjs",
+        "sha256": "e3f7b3e4413df3ce7e288b522eba91d3c6e96c882aa35ef971718557b98871ad",
+        "gitBlob": "3780c59187fc3cb73a06047395d7c7543c5feca3"
+      },
+      {
+        "path": "scripts/horizon-race-runtime.mjs",
+        "sha256": "e9f16c0bbff1e15ddeeaf30ccf1677ea14ab93512e2120c3179356438a583377",
+        "gitBlob": "d8d11ea5ae944e565127598c7830db50897c3ecc"
+      }
+    ],
+    "requirements": [],
+    "catalogue": {
+      "schemaVersion": 1,
+      "modules": {
+        "math": {
+          "entry": "modules/math/index.js",
+          "depends": [],
+          "environment": "pure-js",
+          "status": "experimental",
+          "description": "Vectors, quaternions, matrices and seeded randomness"
+        },
+        "time": {
+          "entry": "modules/time/index.js",
+          "depends": [],
+          "environment": "pure-js",
+          "status": "experimental",
+          "description": "Fixed simulation ticks, interpolation and pause"
+        },
+        "collision": {
+          "entry": "modules/collision/index.js",
+          "depends": [
+            "math"
+          ],
+          "environment": "pure-js",
+          "status": "experimental",
+          "description": "Static and translating AABB sweeps, body sliding, finite shots and bounded kinematic contacts"
+        },
+        "render-webgl": {
+          "entry": "modules/render-webgl/index.js",
+          "depends": [
+            "math"
+          ],
+          "environment": "browser-webgl1",
+          "status": "experimental",
+          "description": "Minimal coloured geometry, lines, points and camera rendering"
+        },
+        "terrain": {
+          "entry": "modules/terrain/index.js",
+          "depends": [
+            "math"
+          ],
+          "environment": "pure-js",
+          "status": "experimental",
+          "description": "Bounded immutable triangulated heightfield, sampling and ridge-safe continuous segment crossings"
+        },
+        "render-lit": {
+          "entry": "modules/render-lit/index.js",
+          "depends": [
+            "math"
+          ],
+          "environment": "browser-webgl1",
+          "status": "experimental",
+          "description": "Optional owned normal/material lighting, procedural textures, atmosphere and bounded retained native WebGL1 rendering",
+          "demo": "demos/horizon-lab/scenery.html"
+        },
+        "scenic3d": {
+          "entry": "modules/scenic3d/index.js",
+          "depends": [
+            "math",
+            "terrain"
+          ],
+          "environment": "pure-js",
+          "status": "experimental",
+          "description": "Bounded versioned scenery, elevated/banked road surfaces, static batches and detailed original vehicle visual rigs",
+          "demo": "demos/horizon-lab/scenery.html"
+        },
+        "vehicle3d": {
+          "entry": "modules/vehicle3d/index.js",
+          "depends": [
+            "math",
+            "collision"
+          ],
+          "environment": "pure-js",
+          "status": "experimental",
+          "description": "Bounded fixed-step world-space vehicle dynamics, torque/gears, four-wheel suspension and friction with explicit surface and swept barrier contracts",
+          "demo": "demos/horizon-lab/drive.html"
+        },
+        "vehicle-audio": {
+          "entry": "modules/vehicle-audio/index.js",
+          "depends": [],
+          "environment": "pure-js",
+          "status": "experimental",
+          "description": "Bounded original engine, exhaust and tyre PCM synthesis from explicit vehicle telemetry and versioned sound profiles"
+        }
+      }
+    },
+    "harness": [
+      {
+        "path": "scripts/lab-endurance-plan.mjs",
+        "sha256": "27579628bfb188f53b7842196c7b7785f2bec27e853121dc18ff24cb625ff590",
+        "gitBlob": "509cef25312f706d4ec2e7d932b079039d6868a9"
+      },
+      {
+        "path": "scripts/lab-endurance.mjs",
+        "sha256": "2d526d34de59c44a1f25d78db70007969f4d5ddd27f3eb19ad8b3add5b9194d0",
+        "gitBlob": "a137589edf0ce1b669a015458d6a15b725f7cbb3"
+      }
+    ],
+    "environment": {
+      "arch": "x64",
+      "browserManifestSHA256": "2cfd419f71ac6475d81e1301fa86c34cf2a2a6bae2a0da4b5a2b18310216b6bf",
+      "chromium": "156.0.8078.4",
+      "imageVersion": "20261116.376.1",
+      "locale": "default",
+      "node": "v22.23.5",
+      "platform": "linux",
+      "playwright": "1.64.0",
+      "renderer": "headless-swiftshader",
+      "timezone": "system"
+    }
+  },
+  "reason": "Explicit owner admission: unchanged source observations in the original pinned endurance environment",
+  "limitations": [
+    "Original executions predate current owner admission and branch protection; no retroactive enforcement or independent human review is claimed.",
+    "Only bounded functional assertions are reused. Complete original reports, source attribution, package identities and elapsed observations remain unchanged.",
+    "Manifest projection applies only to exact pinned registration source and the original serviceWorkers:block harness. It does not establish equal timing, scheduling or memory cost.",
+    "The complete requested environment remains binding. Historical-domain inference is not a current browser or platform execution PASS.",
+    "Preserved original artifact digests authenticate local archival copies even after upstream retention ends; no unavailable remote artifact is newly admitted."
+  ],
+  "performance": "ARCHIVAL; no current timing, screenshot or current-platform PASS claim",
+  "artifact": 14919748776,
+  "artifactSHA256": "27e5b27ccba91d65a1a6ece75294be095d78cf51510ea06129d6bb9fb6c73251",
+  "inputArchiveSHA256": "197b6b0d6179684d42b929e7eb16fffb931cb0918cd575b3a5cb5d35c301b797",
+  "originalReceiptIdentity": "c85b6d467062cf3c1795397b404aee52bb58ee3b0c764cd71eb62d1cd049923d",
+  "originalReportIdentity": "1eb603fa12229fd1c571bac6fa84e23380de65718a06ff03696e3921562b82bb",
+  "producerTree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+  "producerURL": "https://github.com/QSOLKCB/VANILLAJS/actions/runs/45392966405",
+  "receipt": {
+    "kind": "qsol.vanillajs.lab-endurance-execution.v1",
+    "executed": true,
+    "repository": "QSOLKCB/VANILLAJS",
+    "ref": "refs/heads/main",
+    "event": "push",
+    "workflow": ".github/workflows/lab-endurance.yml",
+    "run": "45392966405",
+    "attempt": "1",
+    "sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+    "fingerprint": "b5dcf1bdbd9b1f8335676fbe78e0d9a4e670682bccc61c5d66cd2fd4afb7b06f",
+    "inputs": {
+      "schema": 1,
+      "plan": {
+        "group": "racing",
+        "labs": [
+          "horizon",
+          "racing"
+        ],
+        "iterations": 1000,
+        "seed": 7337
+      },
+      "packageManifestSHA256": "2237c78ae9fe73df2f352c20341543acae2f7a75900c76ffe70d31783243d998",
+      "harness": [
+        {
+          "path": ".github/workflows/lab-endurance.yml",
+          "sha256": "14e80cddedbec38345d4fd2e791816a4dea77e50cf35c4ca1c6a576232bdb132",
+          "gitBlob": "69cb28cf3092957b990847e018909069a8652083"
+        },
+        {
+          "path": "scripts/browser-dependencies.mjs",
+          "sha256": "0d7b95f30017874304d58750a40ffc8de5d80610b34cd639ffd3c46fbc7219ab",
+          "gitBlob": "53062117809cee04aaafc90b434f2d76a16e5779"
+        },
+        {
+          "path": "scripts/browser-package-provenance.mjs",
+          "sha256": "ee70ac276b0c4d49692c87a8fa5f2a8ecddde92fe2783a6650e343602dbcf012",
+          "gitBlob": "c6a7e3cbe39b9ddf12cc58f170d55f8a67c34fc4"
+        },
+        {
+          "path": "scripts/browser-receipt-authority.mjs",
+          "sha256": "251b5195651200c73df2b94554a29fa0275ddaa8145483995905485c5cb6c8ab",
+          "gitBlob": "9a9788ae27db7eb04923d64bdd167525840bad25"
+        },
+        {
+          "path": "scripts/browser-receipt-codec.mjs",
+          "sha256": "b523f25afbd2f4b528df722e990f084253670af636dfa74dda492d5df5405ea6",
+          "gitBlob": "703ab54c2427a45d12cccd038eaa8297c2cc1f9e"
+        },
+        {
+          "path": "scripts/flight-browser-preflight.mjs",
+          "sha256": "da7a334287d00d839f237645d7cdf9e1297d0481a7bed1f7f6f3ba814e09988d",
+          "gitBlob": "045414bce2d64495ecfe92e81f2ebaeddd2aecad"
+        },
+        {
+          "path": "scripts/lab-endurance-cache.mjs",
+          "sha256": "954c847ef489bb2c12aec3ebbb57b3fda30cfa18177e3bbdde189f20c0346bc3",
+          "gitBlob": "85a071286d4f7e94c631179c4874a193f745b663"
+        },
+        {
+          "path": "scripts/lab-endurance-plan.mjs",
+          "sha256": "27579628bfb188f53b7842196c7b7785f2bec27e853121dc18ff24cb625ff590",
+          "gitBlob": "509cef25312f706d4ec2e7d932b079039d6868a9"
+        },
+        {
+          "path": "scripts/lab-endurance.mjs",
+          "sha256": "2d526d34de59c44a1f25d78db70007969f4d5ddd27f3eb19ad8b3add5b9194d0",
+          "gitBlob": "a137589edf0ce1b669a015458d6a15b725f7cbb3"
+        },
+        {
+          "path": "scripts/pursuit-package.mjs",
+          "sha256": "b43a8932d588e85ec3d15c3c00973f36a8ab7b9ae716cf68bd22409499669c25",
+          "gitBlob": "5852806b6d01cf267d5ad5b7f53db94bab0aa948"
+        }
+      ],
+      "environment": {
+        "node": "v22.23.5",
+        "platform": "linux",
+        "arch": "x64",
+        "imageVersion": "20261116.376.1",
+        "playwright": "1.64.0",
+        "chromium": "156.0.8078.4",
+        "browserManifestSHA256": "2cfd419f71ac6475d81e1301fa86c34cf2a2a6bae2a0da4b5a2b18310216b6bf",
+        "renderer": "headless-swiftshader",
+        "locale": "default",
+        "timezone": "system"
+      }
+    },
+    "report": {
+      "kind": "qsol.vanillajs.lab-endurance.v1",
+      "group": "racing",
+      "sourceSHA": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+      "packageManifestSHA256": "2237c78ae9fe73df2f352c20341543acae2f7a75900c76ffe70d31783243d998",
+      "seed": 7337,
+      "requiredCyclesPerLab": 1000,
+      "browser": "headless Chromium / software SwiftShader (not physical GPU)",
+      "status": "PASS",
+      "labs": [
+        {
+          "lab": "horizon",
+          "required": 1000,
+          "completed": 1000,
+          "status": "PASS",
+          "sample": [
+            {
+              "index": 0,
+              "seed": 538957330,
+              "tag": "ready/1/0"
+            },
+            {
+              "index": 1,
+              "seed": 3546816256,
+              "tag": "ready/1/0"
+            },
+            {
+              "index": 2,
+              "seed": 2260092338,
+              "tag": "ready/1/0"
+            }
+          ],
+          "last": [
+            {
+              "index": 992,
+              "seed": 2672702364,
+              "tag": "ready/1/0"
+            },
+            {
+              "index": 993,
+              "seed": 2611744070,
+              "tag": "ready/1/0"
+            },
+            {
+              "index": 994,
+              "seed": 3884359377,
+              "tag": "ready/1/0"
+            },
+            {
+              "index": 995,
+              "seed": 2018506119,
+              "tag": "ready/1/0"
+            },
+            {
+              "index": 996,
+              "seed": 3124129909,
+              "tag": "ready/1/0"
+            },
+            {
+              "index": 997,
+              "seed": 417795367,
+              "tag": "ready/1/0"
+            },
+            {
+              "index": 998,
+              "seed": 2933836210,
+              "tag": "ready/1/0"
+            },
+            {
+              "index": 999,
+              "seed": 1763814244,
+              "tag": "ready/1/0"
+            }
+          ],
+          "startup": {
+            "physicalTicks": 514,
+            "gear": 1,
+            "velocity": [
+              -0.11881431904005733,
+              -0.04817562983722387,
+              -4.812843103225171
+            ]
+          },
+          "pixelProbes": [
+            {
+              "at": 1,
+              "width": 787,
+              "height": 528,
+              "rgba": [
+                61,
+                68,
+                69,
+                255
+              ],
+              "renderer": "webgl"
+            },
+            {
+              "at": 1000,
+              "width": 787,
+              "height": 528,
+              "rgba": [
+                61,
+                68,
+                69,
+                255
+              ],
+              "renderer": "webgl"
+            }
+          ],
+          "screenshots": [
+            "/home/runner/work/VANILLAJS/VANILLAJS/browser-artifacts/lab-endurance/racing-horizon-first.png",
+            "/home/runner/work/VANILLAJS/VANILLAJS/browser-artifacts/lab-endurance/racing-horizon-last.png"
+          ],
+          "digestSHA256": "cb00dcd11eb031ee5da56f93cca53088e4574de3659c4c6b0b4c53f088155fb7",
+          "elapsedMs": 572741
+        },
+        {
+          "lab": "racing",
+          "required": 1000,
+          "completed": 1000,
+          "status": "PASS",
+          "sample": [
+            {
+              "index": 0,
+              "seed": 538957330,
+              "tag": "Retro Tour / Horizon Drift"
+            },
+            {
+              "index": 1,
+              "seed": 3546816256,
+              "tag": "Retro Tour / Horizon Drift"
+            },
+            {
+              "index": 2,
+              "seed": 2260092338,
+              "tag": "Retro Tour / Horizon Drift"
+            }
+          ],
+          "last": [
+            {
+              "index": 992,
+              "seed": 2672702364,
+              "tag": "Retro Tour / Horizon Drift"
+            },
+            {
+              "index": 993,
+              "seed": 2611744070,
+              "tag": "Retro Tour / Horizon Drift"
+            },
+            {
+              "index": 994,
+              "seed": 3884359377,
+              "tag": "Retro Tour / Horizon Drift"
+            },
+            {
+              "index": 995,
+              "seed": 2018506119,
+              "tag": "Retro Tour / Horizon Drift"
+            },
+            {
+              "index": 996,
+              "seed": 3124129909,
+              "tag": "Retro Tour / Horizon Drift"
+            },
+            {
+              "index": 997,
+              "seed": 417795367,
+              "tag": "Retro Tour / Horizon Drift"
+            },
+            {
+              "index": 998,
+              "seed": 2933836210,
+              "tag": "Retro Tour / Horizon Drift"
+            },
+            {
+              "index": 999,
+              "seed": 1763814244,
+              "tag": "Retro Tour / Horizon Drift"
+            }
+          ],
+          "startup": {
+            "speed": "15 km/h"
+          },
+          "pixelProbes": [
+            {
+              "at": 1,
+              "width": 1078,
+              "height": 564,
+              "rgba": [
+                23,
+                38,
+                74,
+                255
+              ],
+              "renderer": "canvas2d"
+            },
+            {
+              "at": 1000,
+              "width": 1078,
+              "height": 564,
+              "rgba": [
+                23,
+                38,
+                74,
+                255
+              ],
+              "renderer": "canvas2d"
+            }
+          ],
+          "screenshots": [
+            "/home/runner/work/VANILLAJS/VANILLAJS/browser-artifacts/lab-endurance/racing-racing-first.png",
+            "/home/runner/work/VANILLAJS/VANILLAJS/browser-artifacts/lab-endurance/racing-racing-last.png"
+          ],
+          "digestSHA256": "c10c0f73dbbc9e919293adb747af45902de83b68ea03d972d6faae4398af028b",
+          "elapsedMs": 7522
+        }
+      ],
+      "chromium": "156.0.8078.4"
+    }
+  }
+}

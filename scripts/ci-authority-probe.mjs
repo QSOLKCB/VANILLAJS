@@ -32,10 +32,12 @@ export function reviewedRuleset(ruleset,rules,model=OWNER_CONTROLLED_MODEL){
 function eligible(run,workflow){return validId(run?.id)&&validId(run.run_attempt)&&sha.test(run.head_sha??'')&&
   run.repository?.full_name===REPOSITORY&&run.head_branch==='main'&&['push','workflow_dispatch'].includes(run.event)&&
   run.path===`.github/workflows/${workflow}`&&run.status==='completed'&&run.conclusion==='success';}
-function artifactMetadata(a,run,now){return validId(a?.id)&&a.expired===false&&
+function artifactIdentity(a,run){return validId(a?.id)&&typeof a.expired==='boolean'&&
+  typeof a.name==='string'&&a.name.length>0&&a.name.length<=256&&
   /^sha256:[0-9a-f]{64}$/.test(a.digest??'')&&Number.isSafeInteger(a.size_in_bytes)&&a.size_in_bytes>0&&
-  Number.isFinite(Date.parse(a.created_at))&&Number.isFinite(Date.parse(a.expires_at))&&Date.parse(a.expires_at)>now&&
+  Number.isFinite(Date.parse(a.created_at))&&Number.isFinite(Date.parse(a.expires_at))&&
   a.workflow_run?.id===run.id&&a.workflow_run?.head_sha===run.head_sha&&a.workflow_run?.head_branch==='main';}
+function artifactMetadata(a,run,now){return artifactIdentity(a,run)&&a.expired===false&&Date.parse(a.expires_at)>now;}
 function mergedPR(pr,run){return validId(pr?.number)&&pr.state==='closed'&&Number.isFinite(Date.parse(pr.merged_at))&&
   pr.merge_commit_sha===run.head_sha&&pr.base?.ref==='main'&&pr.base?.repo?.full_name===REPOSITORY;}
 
@@ -70,7 +72,7 @@ export async function probeAuthority({api,mode='workflow-token',now=Date.now(),c
       if(!Array.isArray(artifacts?.artifacts)||artifacts.artifacts.length>100){result.historicalEvidenceAbsentOnly=false;result.diagnostics.push({run:run.id,reason:'artifact inventory inaccessible or exceeds bound'});continue;}
       const available=artifacts.artifacts.filter(a=>artifactMetadata(a,run,now));
       if(!available.length){
-        if(!artifacts.artifacts.every(a=>a?.expired===true||Number.isFinite(Date.parse(a?.expires_at))&&Date.parse(a.expires_at)<=now))result.historicalEvidenceAbsentOnly=false;
+        if(!artifacts.artifacts.every(a=>artifactIdentity(a,run)&&(a.expired===true||Date.parse(a.expires_at)<=now)))result.historicalEvidenceAbsentOnly=false;
         result.diagnostics.push({run:run.id,reason:'no unexpired artifact with digest and exact producer binding in bounded inventory'});continue;
       }
       // Once an unexpired candidate exists, missing/invalid metadata is not the
@@ -110,15 +112,23 @@ export async function probeAuthority({api,mode='workflow-token',now=Date.now(),c
   const workflowContext=mode==='workflow-token'&&context.actions===true&&context.repository===REPOSITORY&&validId(context.runId);
   if(mode==='workflow-token'&&!workflowContext)issues.push('actual Actions workflow-token execution context not established');
   const ok=issues.length===0;
-  const manualExecutionAuthorized=workflowContext&&context.event==='workflow_dispatch'&&context.ref==='refs/heads/main'&&context.fullRun===true&&
-    authority.ok&&branch?.protected===true&&reviewedRuleset(ruleset,rules,governanceModel)&&
+  const readableAbsenceBoundary=authority.ok&&branch?.protected===true&&reviewedRuleset(ruleset,rules,governanceModel)&&
     workflows.every(workflow=>workflow.candidate!==null||workflow.historicalEvidenceAbsentOnly)&&
     !endpoints.some(item=>item.status==='INACCESSIBLE'&&item.path!==prefix+'branches/main/protection');
-  const executionGateSatisfied=workflowContext&&(ok||manualExecutionAuthorized);
+  const manualExecutionAuthorized=workflowContext&&context.event==='workflow_dispatch'&&context.ref==='refs/heads/main'&&context.fullRun===true&&readableAbsenceBoundary;
+  const preservedContext=context.event==='pull_request'&&/^refs\/pull\/[1-9][0-9]*\/merge$/.test(context.ref??'')||
+    ['push','workflow_dispatch'].includes(context.event)&&context.ref==='refs/heads/main';
+  // This only permits the next step to evaluate an explicitly pinned preserved
+  // copy. That step still establishes original provenance/inputs and rejects
+  // missing evidence; only the separate explicit manual gate permits execution.
+  const preservedEvidenceEvaluationAuthorized=workflowContext&&!ok&&governanceModel===OWNER_CONTROLLED_MODEL&&
+    preservedContext&&readableAbsenceBoundary;
+  const executionGateSatisfied=workflowContext&&(ok||manualExecutionAuthorized||preservedEvidenceEvaluationAuthorized);
   return {kind:'qsol.vanillajs.ci-authority-probe.v1',repository:REPOSITORY,status:'EXECUTED',mode,governanceModel,
     observedAt:new Date(now).toISOString(),ok,workflowTokenQualified:ok&&workflowContext,
-    manualExecutionAuthorized,executionGateSatisfied,
+    manualExecutionAuthorized,preservedEvidenceEvaluationAuthorized,executionGateSatisfied,
     executionGateReason:manualExecutionAuthorized&&!ok?'Explicit main full-run authorizes fresh execution despite absent/expired historical evidence; metadata qualification remains incomplete.':
+      preservedEvidenceEvaluationAuthorized?'Readable empty/expired inventories permit only evaluation of separately owner-pinned preserved copies; original metadata qualification remains incomplete and fresh browser execution is not authorized.':
       executionGateSatisfied?'Required metadata access qualified.':'Required metadata access or explicit safe main full-run authorization is outstanding.',
     bounds:{runsPerWorkflow:30,artifactsPerRun:100,endpointRequests:128},
     browser:{status:'NOT RUN',cycles:0},receiptAdmission:false,
@@ -127,6 +137,7 @@ export async function probeAuthority({api,mode='workflow-token',now=Date.now(),c
       'Ruleset bypass actors may be withheld by GitHub; omitted fields are NOT_EXPOSED, never an empty bypass policy.',
       'Owner-controlled provenance does not claim independent human review. The optional independent-review model requires separately qualified producer approval.',
       'An explicit main full-run may authorize fresh execution when history is absent or expired; it does not qualify unavailable artifact metadata or admit old receipts.',
+      'Preserved-copy evaluation is not receipt admission or permission to execute a browser; the exact owner-pinned original evidence must qualify independently.',
       'Local gh authentication cannot establish Actions workflow-token permissions.'],
     authority:{ok:authority.ok,reason:authority.reason,governanceModel,requiredApprovals:authority.requiredApprovals??null,
       configuredApprovalCount:authority.configuredApprovalCount??null,policyDigest:authority.policyDigest??null,ruleset:RULESET,
@@ -140,6 +151,10 @@ export function ghReadOnly(path){
   if(result.status!==0){const status=result.stderr?.match(/HTTP\s+(\d{3})/)?.[1];throw Error(`GitHub ${status??'unavailable'} ${path}`);}
   try{return JSON.parse(result.stdout);}catch{throw Error('invalid GitHub JSON response');}
 }
+export function pinnedEvidenceOnly(result){
+  return result?.executionGateSatisfied===true&&result.preservedEvidenceEvaluationAuthorized===true&&
+    result.workflowTokenQualified===false&&result.manualExecutionAuthorized===false;
+}
 async function main(){
   const args=process.argv.slice(2);let out='authority-probe.json',mode='workflow-token';
   while(args.length){const arg=args.shift();if(arg==='--out'&&args.length)out=args.shift();else if(arg==='--mode'&&args.length)mode=args.shift();else throw Error('usage: ci-authority-probe.mjs [--mode workflow-token|local-gh] [--out path]');}
@@ -150,7 +165,8 @@ async function main(){
     context:{actions:process.env.GITHUB_ACTIONS==='true',repository:process.env.GITHUB_REPOSITORY,runId:Number(process.env.GITHUB_RUN_ID),
     event:process.env.GITHUB_EVENT_NAME,ref:process.env.GITHUB_REF,fullRun:process.env.CI_AUTHORITY_FULL_RUN==='true'}});
   const path=resolve(out);await mkdir(dirname(path),{recursive:true});await writeFile(path,JSON.stringify(result,null,2)+'\n');
-  console.log(`Authority probe EXECUTED; metadata qualified=${result.ok}; workflow token qualified=${result.workflowTokenQualified}; manual execution authorized=${result.manualExecutionAuthorized}; execution gate satisfied=${result.executionGateSatisfied}; browser NOT RUN (0 cycles); report ${path}`);
+  if(process.env.GITHUB_OUTPUT)await writeFile(process.env.GITHUB_OUTPUT,'pinned-only='+pinnedEvidenceOnly(result)+'\n',{flag:'a'});
+  console.log(`Authority probe EXECUTED; metadata qualified=${result.ok}; workflow token qualified=${result.workflowTokenQualified}; preserved-copy evaluation authorized=${result.preservedEvidenceEvaluationAuthorized}; manual execution authorized=${result.manualExecutionAuthorized}; execution gate satisfied=${result.executionGateSatisfied}; browser NOT RUN (0 cycles); report ${path}`);
   if(mode==='local-gh'?!result.ok:!result.executionGateSatisfied)process.exitCode=1;
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href)main().catch(()=>{console.error('Authority probe failed before report completion; no browser executed');process.exitCode=1;});

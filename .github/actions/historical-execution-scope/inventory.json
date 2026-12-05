@@ -1,7 +1,7 @@
 {
-  "schema": 1,
-  "status": "NOT RUN",
-  "purpose": "Temporary blocking safety gate; no relevance, reuse or archival admission is claimed.",
+  "schema": 2,
+  "status": "EXPLICIT PER-WORKLOAD QUALIFICATION",
+  "purpose": "Owner-controlled source/evidence scope before browser tooling. Active unqualified checks fail; admitted reuse and manual measurement scheduling report their actual dispositions.",
   "guardedJobs": [
     {
       "workflow": "alien-math-freeze.yml",

@@ -1,0 +1,447 @@
+{
+  "observedAt": "2026-12-05 06:21:06 UTC",
+  "repository": "QSOLKCB/VANILLAJS",
+  "pr": 159,
+  "head": "3842d9fb020198aa675c4b7d161d10372963184f",
+  "mergeable": true,
+  "mergeableState": "blocked",
+  "draft": false,
+  "reviewDecision": "REVIEW_REQUIRED",
+  "reviewDecisionSource": "gh pr view 159 --repo QSOLKCB/VANILLAJS --json isDraft,mergeable,mergeStateStatus,reviewDecision,reviewRequests,latestReviews,statusCheckRollup,headRefOid",
+  "ruleset": {
+    "id": 28804290,
+    "name": "CI-INVARIANT-001 — Reviewed Main",
+    "target": "branch",
+    "source_type": "Repository",
+    "source": "QSOLKCB/VANILLAJS",
+    "enforcement": "active",
+    "conditions": {
+      "ref_name": {
+        "exclude": [],
+        "include": [
+          "~DEFAULT_BRANCH"
+        ]
+      }
+    },
+    "rules": [
+      {
+        "type": "deletion"
+      },
+      {
+        "type": "non_fast_forward"
+      },
+      {
+        "type": "pull_request",
+        "parameters": {
+          "required_approving_review_count": 1,
+          "dismiss_stale_reviews_on_push": true,
+          "required_reviewers": [],
+          "require_code_owner_review": false,
+          "dismissal_restriction": {
+            "enabled": false,
+            "allowed_actors": []
+          },
+          "require_last_push_approval": false,
+          "required_review_thread_resolution": false,
+          "require_extra_approval_for_unattributed_changes": false,
+          "allowed_merge_methods": [
+            "merge",
+            "squash",
+            "rebase"
+          ]
+        }
+      }
+    ],
+    "node_id": "RRS_lACqUmVwb3NpdG9yec5WAhRbzgG3hMI",
+    "created_at": "2026-12-05T15:34:00.276+10:30",
+    "updated_at": "2026-12-05T15:35:15.217+10:30",
+    "bypass_actors": [],
+    "current_user_can_bypass": "never",
+    "_links": {
+      "self": {
+        "href": "https://api.github.com/repos/QSOLKCB/VANILLAJS/rulesets/28804290"
+      },
+      "html": {
+        "href": "https://github.com/QSOLKCB/VANILLAJS/rules/28804290"
+      }
+    }
+  },
+  "reviews": [
+    {
+      "id": 6201027211,
+      "node_id": "PRR_kwDOVgIUW88AAAABcZwqiw",
+      "user": {
+        "login": "chatgpt-codex-connector[bot]",
+        "id": 199175422,
+        "node_id": "BOT_kgDOC98s_g",
+        "avatar_url": "https://avatars.githubusercontent.com/in/1144995?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D",
+        "html_url": "https://github.com/apps/chatgpt-codex-connector",
+        "followers_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/followers",
+        "following_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/following{/other_user}",
+        "gists_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/subscriptions",
+        "organizations_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/orgs",
+        "repos_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/repos",
+        "events_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/received_events",
+        "type": "Bot",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "<!-- codex-review-receipt:v1 -->\n\n\n### 💡 Codex Review\n\nHere are some automated review suggestions for this pull request.\n\n**Reviewed commit:** `3842d9fb02`\n    \n\n<details> <summary>ℹ️ About Codex in GitHub</summary>\n<br/>\n\n[Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when you\n- Open a pull request for review\n- Mark a draft as ready\n- Comment \"@codex review\".\n\nIf Codex has suggestions, it will comment; otherwise it will react with 👍.\n\n\n\n\nCodex can also answer questions or update the PR. Try commenting \"@codex address that feedback\".\n            \n</details>",
+      "state": "COMMENTED",
+      "html_url": "https://github.com/QSOLKCB/VANILLAJS/pull/159#pullrequestreview-6201027211",
+      "pull_request_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/pulls/159",
+      "author_association": "NONE",
+      "is_copilot_code_review": false,
+      "copilot_code_review_effort": null,
+      "_links": {
+        "html": {
+          "href": "https://github.com/QSOLKCB/VANILLAJS/pull/159#pullrequestreview-6201027211"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/QSOLKCB/VANILLAJS/pulls/159"
+        }
+      },
+      "submitted_at": "2026-12-05T06:18:13Z",
+      "commit_id": "3842d9fb020198aa675c4b7d161d10372963184f"
+    }
+  ],
+  "reviewComments": [
+    {
+      "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/pulls/comments/4809492404",
+      "pull_request_review_id": 6201027211,
+      "id": 4809492404,
+      "node_id": "PRRC_kwDOVgIUW88AAAABHqsHtA",
+      "diff_hunk": "@@ -0,0 +1,10 @@\n+// SPDX-License-Identifier: Apache-2.0\n+// A missing witness is an outstanding obligation, never permission to replay archives.\n+export function executionDisposition({reuse=false,fullRun=false,event,ref}={}){\n+  if(fullRun===true&&event==='workflow_dispatch'&&ref==='refs/heads/main')return 'EXECUTE';\n+  return reuse===true?'REUSED':'NOT RUN';",
+      "path": "scripts/ci-execution-scope.mjs",
+      "commit_id": "3842d9fb020198aa675c4b7d161d10372963184f",
+      "original_commit_id": "3842d9fb020198aa675c4b7d161d10372963184f",
+      "user": {
+        "login": "chatgpt-codex-connector[bot]",
+        "id": 199175422,
+        "node_id": "BOT_kgDOC98s_g",
+        "avatar_url": "https://avatars.githubusercontent.com/in/1144995?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D",
+        "html_url": "https://github.com/apps/chatgpt-codex-connector",
+        "followers_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/followers",
+        "following_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/following{/other_user}",
+        "gists_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/subscriptions",
+        "organizations_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/orgs",
+        "repos_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/repos",
+        "events_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/received_events",
+        "type": "Bot",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "**<sub><sub>![P1 Badge](https://img.shields.io/badge/P1-orange?style=flat)</sub></sub>  Restore browser execution for unresolved automatic checks**\n\nOn a pull request or main push with changed shared/browser inputs, an invalidated receipt now yields `NOT RUN` instead of executing Chromium. Both cache runners turn that disposition into an error, while the new historical-workflow action similarly rejects automatic execution outright. Consequently, these changes cannot obtain browser acceptance through their automatic workflows. Although documented as intentional, this contradicts the explicit AGENTS.md requirement that unknown/shared changes fail closed to the real browser. Retain strict receipt admission, but execute the affected checks when reuse cannot be established.\n\nAGENTS.md reference: [AGENTS.md:L20-L22](https://github.com/QSOLKCB/VANILLAJS/blob/3842d9fb020198aa675c4b7d161d10372963184f/AGENTS.md#L20-L22)\n\nUseful? React with 👍 / 👎.\n\n<!-- codex-code-review-finding:v1 -->",
+      "created_at": "2026-12-05T06:18:13Z",
+      "updated_at": "2026-12-05T06:18:13Z",
+      "html_url": "https://github.com/QSOLKCB/VANILLAJS/pull/159#discussion_r4809492404",
+      "pull_request_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/pulls/159",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/QSOLKCB/VANILLAJS/pulls/comments/4809492404"
+        },
+        "html": {
+          "href": "https://github.com/QSOLKCB/VANILLAJS/pull/159#discussion_r4809492404"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/QSOLKCB/VANILLAJS/pulls/159"
+        }
+      },
+      "reactions": {
+        "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/pulls/comments/4809492404/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "start_line": 4,
+      "original_start_line": 4,
+      "start_side": "RIGHT",
+      "line": 5,
+      "original_line": 5,
+      "side": "RIGHT",
+      "author_association": "NONE",
+      "original_position": 5,
+      "position": 5,
+      "subject_type": "line",
+      "is_copilot_code_review": false,
+      "copilot_code_review_severity": null,
+      "copilot_code_review_sources": []
+    },
+    {
+      "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/pulls/comments/4809492407",
+      "pull_request_review_id": 6201027211,
+      "id": 4809492407,
+      "node_id": "PRRC_kwDOVgIUW88AAAABHqsHtw",
+      "diff_hunk": "@@ -0,0 +1,138 @@\n+// SPDX-License-Identifier: Apache-2.0\n+// Read-only authority qualification. No artifact downloads, browser launches or receipts.\n+import {spawnSync} from 'node:child_process';\n+import {writeFile,mkdir} from 'node:fs/promises';\n+import {resolve,dirname} from 'node:path';\n+import {pathToFileURL} from 'node:url';\n+import {auditAuthority,githubJSON,producerReviewAuthority} from './browser-receipt-authority.mjs';\n+\n+export const REPOSITORY='QSOLKCB/VANILLAJS';\n+export const RULESET=28804290;\n+export const WORKFLOWS=Object.freeze(['flight-lab.yml','lab-endurance.yml']);\n+const prefix=`repos/${REPOSITORY}/`,sha=/^[0-9a-f]{40}$/;\n+const validId=n=>Number.isSafeInteger(n)&&n>0;\n+const endpoint=path=>typeof path==='string'&&/^repos\\/QSOLKCB\\/VANILLAJS\\/[a-zA-Z0-9_./?=&%-]+$/.test(path);\n+function failure(path,error){\n+  // Never serialize arbitrary exception messages: adapters might include credentials.\n+  const message=String(error?.message??'');\n+  const localReasons=['bounded endpoint request budget exhausted','workflow token unavailable'];\n+  const localReason=localReasons.includes(message)?message:null;\n+  const status=message.match(/(?:GitHub |HTTP |HTTP\\s*\\()(\\d{3})\\b/)?.[1]??null;\n+  return {path,status:'INACCESSIBLE',httpStatus:status===null?null:Number(status),\n+    reason:status?`GitHub ${status} ${path}`:localReason?`${localReason}: ${path}`:`Read unavailable for ${path}; no response status established`};\n+}\n+export function reviewedRuleset(ruleset,rules){\n+  const policy=ruleset?.rules,conditions=ruleset?.conditions?.ref_name;\n+  const guard=list=>Array.isArray(list)&&list.some(r=>r.type==='pull_request'&&\n+    Number.isInteger(r.parameters?.required_approving_review_count)&&r.parameters.required_approving_review_count>=1&&\n+    r.parameters.dismiss_stale_reviews_on_push===true)&&list.some(r=>r.type==='non_fast_forward')&&list.some(r=>r.type==='deletion');\n+  return ruleset?.id===RULESET&&ruleset.target==='branch'&&ruleset.enforcement==='active'&&\n+    (!Object.hasOwn(ruleset,'bypass_actors')||(Array.isArray(ruleset.bypass_actors)&&ruleset.bypass_actors.length===0))&&\n+    Array.isArray(conditions?.include)&&conditions.include.some(v=>['~DEFAULT_BRANCH','refs/heads/main'].includes(v))&&\n+    Array.isArray(conditions?.exclude)&&conditions.exclude.length===0&&guard(policy)&&guard(rules);\n+}\n+function eligible(run,workflow){return validId(run?.id)&&validId(run.run_attempt)&&sha.test(run.head_sha??'')&&\n+  run.repository?.full_name===REPOSITORY&&run.head_branch==='main'&&['push','workflow_dispatch'].includes(run.event)&&\n+  run.path===`.github/workflows/${workflow}`&&run.status==='completed'&&run.conclusion==='success';}\n+function artifactMetadata(a,run,now){return validId(a?.id)&&a.expired===false&&\n+  /^sha256:[0-9a-f]{64}$/.test(a.digest??'')&&Number.isSafeInteger(a.size_in_bytes)&&a.size_in_bytes>0&&\n+  Number.isFinite(Date.parse(a.created_at))&&Number.isFinite(Date.parse(a.expires_at))&&Date.parse(a.expires_at)>now&&\n+  a.workflow_run?.id===run.id&&a.workflow_run?.head_sha===run.head_sha&&a.workflow_run?.head_branch==='main';}\n+function mergedPR(pr,run){return validId(pr?.number)&&pr.state==='closed'&&Number.isFinite(Date.parse(pr.merged_at))&&\n+  pr.merge_commit_sha===run.head_sha&&pr.base?.ref==='main'&&pr.base?.repo?.full_name===REPOSITORY;}\n+\n+/** api is a trusted read-only adapter; returned evidence is diagnostic, never a reuse receipt. */\n+export async function probeAuthority({api,mode='workflow-token',now=Date.now(),context={}}={}){\n+  if(typeof api!=='function'||!['workflow-token','local-gh'].includes(mode)||!Number.isFinite(now))throw TypeError('invalid probe configuration');\n+  const endpoints=[],cache=new Map(),issues=[];let requests=0;\n+  const read=async path=>{\n+    if(!endpoint(path))throw Error('unapproved GitHub endpoint');\n+    if(cache.has(path))return cache.get(path);\n+    const pending=(async()=>{try{if(++requests>128)throw Error('bounded endpoint request budget exhausted');const data=await api(path);endpoints.push({path,status:'READABLE'});return data;}\n+      catch(e){const item=failure(path,e);endpoints.push(item);throw Error(item.reason);}})();\n+    cache.set(path,pending);return pending;\n+  };\n+  const optional=async path=>{try{return await read(path);}catch{return null;}};\n+  const authority=await auditAuthority(read);\n+  const branch=await optional(prefix+'branches/main');\n+  const rules=await optional(prefix+'rules/branches/main');\n+  await optional(prefix+'branches/main/protection');\n+  const ruleset=await optional(prefix+`rulesets/${RULESET}`);\n+  if(!authority.ok)issues.push(authority.reason);\n+  if(branch?.protected!==true)issues.push('main protection is absent or inaccessible; inspect endpoint records');\n+  if(!reviewedRuleset(ruleset,rules))issues.push('required visible active-main ruleset controls and effective branch rules not established');\n+  const workflows=[];\n+  for(const workflow of WORKFLOWS){\n+    const result={workflow,status:'NOT QUALIFIED',candidate:null,diagnostics:[]};\n+    const list=await optional(prefix+`actions/workflows/${workflow}/runs?branch=main&status=success&per_page=30`);\n+    if(!Array.isArray(list?.workflow_runs)||list.workflow_runs.length>30){result.diagnostics.push('successful main run inventory missing or exceeds bound');}\n+    else for(const run of list.workflow_runs){\n+      if(!eligible(run,workflow)){result.diagnostics.push({run:run?.id??null,reason:'ineligible producer branch/event/repository/workflow/outcome'});continue;}\n+      const artifacts=await optional(prefix+`actions/runs/${run.id}/artifacts?per_page=100`);\n+      if(!Array.isArray(artifacts?.artifacts)||artifacts.artifacts.length>100){result.diagnostics.push({run:run.id,reason:'artifact inventory inaccessible or exceeds bound'});continue;}\n+      const available=artifacts.artifacts.filter(a=>artifactMetadata(a,run,now));\n+      if(!available.length){result.diagnostics.push({run:run.id,reason:'no unexpired artifact with digest and exact producer binding in bounded inventory'});continue;}\n+      // A direct immutable-ID read tests the endpoint separately from list metadata.\n+      let artifact=null;\n+      for(const candidate of available){\n+        const item=await optional(prefix+`actions/artifacts/${candidate.id}`);\n+        if(item?.id===candidate.id&&artifactMetadata(item,run,now)&&item.digest===candidate.digest&&item.size_in_bytes===candidate.size_in_bytes){artifact=item;break;}\n+        result.diagnostics.push({run:run.id,artifact:candidate.id,reason:'artifact direct metadata unavailable or differs from listed identity'});\n+      }\n+      if(!artifact)continue;\n+      const prs=await optional(prefix+`commits/${run.head_sha}/pulls?per_page=100`);\n+      if(!Array.isArray(prs)||prs.length>100){result.diagnostics.push({run:run.id,reason:'associated merged PR records unavailable or exceed bound'});continue;}\n+      const pr=prs.find(p=>mergedPR(p,run));\n+      if(!pr){result.diagnostics.push({run:run.id,reason:'exact producer commit is not bound to a merged PR into this repository main'});continue;}\n+      let reviewed;\n+      try{reviewed=await producerReviewAuthority(read,pr,run,authority.requiredApprovals??1);}\n+      catch{result.diagnostics.push({run:run.id,reason:'direct producer PR or review records inaccessible or invalid; inspect endpoint inventory'});continue;}\n+      const commit=await optional(prefix+`git/commits/${run.head_sha}`);\n+      if(commit?.sha!==run.head_sha||!sha.test(commit.tree?.sha??'')){result.diagnostics.push({run:run.id,reason:'exact producer commit/tree unavailable or mismatched'});continue;}\n+      const tree=await optional(prefix+`git/trees/${commit.tree.sha}?recursive=1`);\n+      if(tree?.sha!==commit.tree.sha||tree.truncated!==false||!Array.isArray(tree.tree)){result.diagnostics.push({run:run.id,reason:'producer recursive tree unavailable, mismatched or truncated'});continue;}\n+      result.status='METADATA READABLE';result.candidate={run:run.id,attempt:run.run_attempt,event:run.event,\n+        commit:run.head_sha,tree:commit.tree.sha,mergedPR:pr.number,mergedAt:pr.merged_at,\n+        producerReview:{status:reviewed.qualification.ok?'QUALIFIED':'NOT QUALIFIED',\n+          reviewEndpoint:'READABLE',reviewCount:reviewed.reviewCount,qualification:reviewed.qualification,permissionReads:reviewed.permissionReads},\n+        artifact:{id:artifact.id,name:artifact.name,digest:artifact.digest,size:artifact.size_in_bytes,createdAt:artifact.created_at,expiresAt:artifact.expires_at}};\n+      break;\n+    }\n+    if(!result.candidate)issues.push(`${workflow}: no qualified metadata candidate within 30 runs / 100 artifacts per run`);",
+      "path": "scripts/ci-authority-probe.mjs",
+      "commit_id": "3842d9fb020198aa675c4b7d161d10372963184f",
+      "original_commit_id": "3842d9fb020198aa675c4b7d161d10372963184f",
+      "user": {
+        "login": "chatgpt-codex-connector[bot]",
+        "id": 199175422,
+        "node_id": "BOT_kgDOC98s_g",
+        "avatar_url": "https://avatars.githubusercontent.com/in/1144995?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D",
+        "html_url": "https://github.com/apps/chatgpt-codex-connector",
+        "followers_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/followers",
+        "following_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/following{/other_user}",
+        "gists_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/subscriptions",
+        "organizations_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/orgs",
+        "repos_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/repos",
+        "events_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/received_events",
+        "type": "Bot",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "**<sub><sub>![P1 Badge](https://img.shields.io/badge/P1-orange?style=flat)</sub></sub>  Allow manual full runs without surviving historical artifacts**\n\nIf either workflow has no eligible unexpired historical artifact, this adds an issue and makes the authority probe fail. Both Flight and Endurance require that probe before their execution jobs, including explicit main dispatches with `full_browser` or `full_run` enabled. After artifact expiration or deletion, neither workflow can produce replacement evidence because each requires existing evidence from both workflows first. Separate historical reuse qualification from authorization to execute a fresh manual run so the required full-browser override remains usable.\n\nAGENTS.md reference: [AGENTS.md:L20-L22](https://github.com/QSOLKCB/VANILLAJS/blob/3842d9fb020198aa675c4b7d161d10372963184f/AGENTS.md#L20-L22)\n\nUseful? React with 👍 / 👎.\n\n<!-- codex-code-review-finding:v1 -->",
+      "created_at": "2026-12-05T06:18:13Z",
+      "updated_at": "2026-12-05T06:18:13Z",
+      "html_url": "https://github.com/QSOLKCB/VANILLAJS/pull/159#discussion_r4809492407",
+      "pull_request_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/pulls/159",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/QSOLKCB/VANILLAJS/pulls/comments/4809492407"
+        },
+        "html": {
+          "href": "https://github.com/QSOLKCB/VANILLAJS/pull/159#discussion_r4809492407"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/QSOLKCB/VANILLAJS/pulls/159"
+        }
+      },
+      "reactions": {
+        "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/pulls/comments/4809492407/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": 101,
+      "original_line": 101,
+      "side": "RIGHT",
+      "author_association": "NONE",
+      "original_position": 101,
+      "position": 101,
+      "subject_type": "line",
+      "is_copilot_code_review": false,
+      "copilot_code_review_severity": null,
+      "copilot_code_review_sources": []
+    },
+    {
+      "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/pulls/comments/4809492409",
+      "pull_request_review_id": 6201027211,
+      "id": 4809492409,
+      "node_id": "PRRC_kwDOVgIUW88AAAABHqsHuQ",
+      "diff_hunk": "@@ -17,7 +17,29 @@ concurrency:\n   group: flight-lab-${{ github.ref }}\n   cancel-in-progress: true\n jobs:\n+  authority:\n+    name: Read-only authority qualification (zero browser workloads)\n+    runs-on: ubuntu-24.04\n+    timeout-minutes: 5\n+    steps:\n+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4\n+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4\n+        with:\n+          node-version: '22'\n+      - name: Qualify actual workflow token before any browser workload\n+        env:\n+          GITHUB_TOKEN: ${{ github.token }}\n+        run: node scripts/ci-authority-probe.mjs --out authority-probe.json\n+      - name: Preserve endpoint diagnostics including failures\n+        if: always()\n+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4\n+        with:\n+          name: authority-probe-${{ github.workflow }}-${{ github.run_id }}-${{ github.run_attempt }}\n+          path: authority-probe.json\n+          if-no-files-found: error\n+          retention-days: 90\n   prepare:\n+    needs: authority",
+      "path": ".github/workflows/flight-lab.yml",
+      "commit_id": "3842d9fb020198aa675c4b7d161d10372963184f",
+      "original_commit_id": "3842d9fb020198aa675c4b7d161d10372963184f",
+      "user": {
+        "login": "chatgpt-codex-connector[bot]",
+        "id": 199175422,
+        "node_id": "BOT_kgDOC98s_g",
+        "avatar_url": "https://avatars.githubusercontent.com/in/1144995?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D",
+        "html_url": "https://github.com/apps/chatgpt-codex-connector",
+        "followers_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/followers",
+        "following_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/following{/other_user}",
+        "gists_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/subscriptions",
+        "organizations_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/orgs",
+        "repos_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/repos",
+        "events_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/received_events",
+        "type": "Bot",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "**<sub><sub>![P1 Badge](https://img.shields.io/badge/P1-orange?style=flat)</sub></sub>  Keep offline verification independent of authority lookup success**\n\nWhen the authority probe fails—for example, because an API endpoint is inaccessible or historical artifacts have expired—this dependency skips the entire Flight preparation job. That job contains the Node test suite, package build/verification, and archived-evidence checks, so none of those independent offline checks run in this scenario. AGENTS.md explicitly requires them to always rerun; gate only browser admission/execution on authority qualification, rather than placing all verification behind it.\n\nAGENTS.md reference: [AGENTS.md:L20-L22](https://github.com/QSOLKCB/VANILLAJS/blob/3842d9fb020198aa675c4b7d161d10372963184f/AGENTS.md#L20-L22)\n\nUseful? React with 👍 / 👎.\n\n<!-- codex-code-review-finding:v1 -->",
+      "created_at": "2026-12-05T06:18:13Z",
+      "updated_at": "2026-12-05T06:18:13Z",
+      "html_url": "https://github.com/QSOLKCB/VANILLAJS/pull/159#discussion_r4809492409",
+      "pull_request_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/pulls/159",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/QSOLKCB/VANILLAJS/pulls/comments/4809492409"
+        },
+        "html": {
+          "href": "https://github.com/QSOLKCB/VANILLAJS/pull/159#discussion_r4809492409"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/QSOLKCB/VANILLAJS/pulls/159"
+        }
+      },
+      "reactions": {
+        "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/pulls/comments/4809492409/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": 42,
+      "original_line": 42,
+      "side": "RIGHT",
+      "author_association": "NONE",
+      "original_position": 26,
+      "position": 26,
+      "subject_type": "line",
+      "is_copilot_code_review": false,
+      "copilot_code_review_severity": null,
+      "copilot_code_review_sources": []
+    }
+  ],
+  "checks": {
+    "total_count": 1,
+    "check_runs": [
+      {
+        "id": 145574011721,
+        "name": "Sourcery review",
+        "node_id": "CR_kwDOVgIUW88AAAAh5OMjSQ",
+        "head_sha": "3842d9fb020198aa675c4b7d161d10372963184f",
+        "external_id": "",
+        "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/check-runs/145574011721",
+        "html_url": "https://github.com/QSOLKCB/VANILLAJS/runs/145574011721",
+        "details_url": "https://github.com/QSOLKCB/VANILLAJS/pull/159#issuecomment-7433220315",
+        "status": "completed",
+        "conclusion": "skipped",
+        "started_at": "2026-12-05T06:15:44Z",
+        "completed_at": "2026-12-05T06:15:44Z",
+        "output": {
+          "title": "⏭️ Skipped",
+          "summary": "Sourcery has reached its review limit for now, so it did not review this pull request.\n\n<!--\n<agent_instructions>\nSourcery did not review this pull request, for the reason given above. Tell the user that reason, including any wait or upgrade link it gives. Do not request a review yourself, and take no other action on it.\n</agent_instructions>\n-->",
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/check-runs/145574011721/annotations"
+        },
+        "check_suite": {
+          "id": 128412296025
+        },
+        "app": {
+          "id": 48477,
+          "client_id": "Iv1.25d1242251bb3f02",
+          "slug": "sourcery-ai",
+          "node_id": "MDM6QXBwNDg0Nzc=",
+          "owner": {
+            "login": "sourcery-ai",
+            "id": 36609879,
+            "node_id": "MDEyOk9yZ2FuaXphdGlvbjM2NjA5ODc5",
+            "avatar_url": "https://avatars.githubusercontent.com/u/36609879?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/sourcery-ai",
+            "html_url": "https://github.com/sourcery-ai",
+            "followers_url": "https://api.github.com/users/sourcery-ai/followers",
+            "following_url": "https://api.github.com/users/sourcery-ai/following{/other_user}",
+            "gists_url": "https://api.github.com/users/sourcery-ai/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/sourcery-ai/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/sourcery-ai/subscriptions",
+            "organizations_url": "https://api.github.com/users/sourcery-ai/orgs",
+            "repos_url": "https://api.github.com/users/sourcery-ai/repos",
+            "events_url": "https://api.github.com/users/sourcery-ai/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/sourcery-ai/received_events",
+            "type": "Organization",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "name": "Sourcery AI",
+          "description": "## Instant AI code reviews\r\n\r\n- Speed up your code review process\r\n- Improve your code quality and ensure high quality code\r\n- Spend less time on reviews\r\n- Accelerate development velocity",
+          "external_url": "https://sourcery.ai",
+          "html_url": "https://github.com/apps/sourcery-ai",
+          "created_at": "2019-12-06T13:02:12Z",
+          "updated_at": "2026-11-23T15:08:14Z",
+          "permissions": {
+            "actions": "write",
+            "checks": "write",
+            "contents": "write",
+            "emails": "read",
+            "issues": "write",
+            "members": "read",
+            "metadata": "read",
+            "pull_requests": "write",
+            "statuses": "write",
+            "workflows": "write"
+          },
+          "events": [
+            "issue_comment",
+            "member",
+            "membership",
+            "organization",
+            "pull_request",
+            "pull_request_review",
+            "pull_request_review_comment",
+            "push",
+            "repository"
+          ]
+        },
+        "pull_requests": [
+          {
+            "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/pulls/159",
+            "id": 5659419509,
+            "number": 159,
+            "head": {
+              "ref": "codex/ci-invariant-002",
+              "sha": "3842d9fb020198aa675c4b7d161d10372963184f",
+              "repo": {
+                "id": 1442976859,
+                "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS",
+                "name": "VANILLAJS"
+              }
+            },
+            "base": {
+              "ref": "main",
+              "sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+              "repo": {
+                "id": 1442976859,
+                "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS",
+                "name": "VANILLAJS"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "actionsTaken": {
+    "merge": false,
+    "approval": false,
+    "protectionChanges": false,
+    "historicalBrowserExecution": false
+  }
+}

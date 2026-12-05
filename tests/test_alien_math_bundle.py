@@ -94,7 +94,8 @@ class CapsuleTests(unittest.TestCase):
         }
         build_sources = ['demos/horizon-lab/race-file-source.js', 'scripts/build.js', 'scripts/pursuit-package.mjs', 'scripts/fps-source-identity.mjs',
                          'scripts/browser-dependencies.mjs', 'scripts/ci-execution-scope.mjs', 'scripts/service-worker.template.js',
-                         'scripts/verify-offline.js', 'scripts/game-maker-runtime.mjs', 'scripts/horizon-race-runtime.mjs']
+                         'scripts/verify-offline.js', 'scripts/game-maker-runtime.mjs', 'scripts/horizon-race-runtime.mjs',
+                         'scripts/public-documents.mjs', 'scripts/public-documents.json']
         # Derive the browser source fixture from the real capsule allowlist.
         # An omitted new import must fail inside the extracted package, rather
         # than pass merely because the developer checkout contains that file.
@@ -108,6 +109,9 @@ class CapsuleTests(unittest.TestCase):
         build_sources = list(dict.fromkeys(build_sources + browser_sources))
         for name in build_sources:
             fixture[name] = (bundle.ROOT / name).read_text()
+        fixture['scripts/public-documents.json'] = json.dumps({
+            'schema': 'qsol.vanillajs.public-documents.v1',
+            'files': ['docs/API.md', 'docs/CREATOR_GUIDE.md']}) + '\n'
         for name, text in fixture.items():
             target = cls.root / name
             target.parent.mkdir(parents=True, exist_ok=True)

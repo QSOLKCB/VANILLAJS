@@ -1,0 +1,2069 @@
+{
+  "schema": "qsol.vanillajs.local-voidward-qualification.v1",
+  "credentialDomain": "LOCAL_CREDENTIAL_DOMAIN",
+  "status": "EXECUTED",
+  "operation": "Read-only static/source/archive/authority qualification",
+  "started": "2026-12-05T07:12:31.436Z",
+  "finished": "2026-12-05T07:12:36.290Z",
+  "candidate": {
+    "head": "c12d6ae817b3c60f7762c5517953309dc39f4ce7",
+    "tree": "41d22c5a4e395b6bf9bf411eb3d804ec14511f6e",
+    "worktree": "Local candidate contains uncommitted mission changes; validated current files and package bound in inference"
+  },
+  "browser": {
+    "status": "NOT RUN",
+    "executed": false,
+    "cycles": 0
+  },
+  "workflowTokenQualified": false,
+  "authority": {
+    "ok": true,
+    "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+    "reason": "Protected main and mandatory PR controls observed under owner-controlled authority; no external review required by this evidence policy",
+    "policyDigest": "4ab0e51914de39361151157cd6b64da5915ef1f09811a3228b080e701bcda5ab",
+    "snapshot": {
+      "schema": 4,
+      "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+      "rules": [
+        {
+          "type": "deletion",
+          "ruleset_source_type": "Repository",
+          "ruleset_source": "QSOLKCB/VANILLAJS",
+          "ruleset_id": 28804290
+        },
+        {
+          "type": "non_fast_forward",
+          "ruleset_source_type": "Repository",
+          "ruleset_source": "QSOLKCB/VANILLAJS",
+          "ruleset_id": 28804290
+        },
+        {
+          "type": "pull_request",
+          "parameters": {
+            "required_approving_review_count": 0,
+            "dismiss_stale_reviews_on_push": true,
+            "required_reviewers": [],
+            "require_code_owner_review": false,
+            "dismissal_restriction": {
+              "enabled": false,
+              "allowed_actors": []
+            },
+            "require_last_push_approval": false,
+            "required_review_thread_resolution": false,
+            "require_extra_approval_for_unattributed_changes": false,
+            "allowed_merge_methods": [
+              "merge",
+              "squash",
+              "rebase"
+            ]
+          },
+          "ruleset_source_type": "Repository",
+          "ruleset_source": "QSOLKCB/VANILLAJS",
+          "ruleset_id": 28804290
+        }
+      ],
+      "classic": null,
+      "rulesets": [
+        {
+          "id": 28804290,
+          "name": "CI-INVARIANT-001 — Reviewed Main",
+          "target": "branch",
+          "source_type": "Repository",
+          "source": "QSOLKCB/VANILLAJS",
+          "enforcement": "active",
+          "conditions": {
+            "ref_name": {
+              "exclude": [],
+              "include": [
+                "~DEFAULT_BRANCH"
+              ]
+            }
+          },
+          "rules": [
+            {
+              "type": "deletion"
+            },
+            {
+              "type": "non_fast_forward"
+            },
+            {
+              "type": "pull_request",
+              "parameters": {
+                "required_approving_review_count": 0,
+                "dismiss_stale_reviews_on_push": true,
+                "required_reviewers": [],
+                "require_code_owner_review": false,
+                "dismissal_restriction": {
+                  "enabled": false,
+                  "allowed_actors": []
+                },
+                "require_last_push_approval": false,
+                "required_review_thread_resolution": false,
+                "require_extra_approval_for_unattributed_changes": false,
+                "allowed_merge_methods": [
+                  "merge",
+                  "squash",
+                  "rebase"
+                ]
+              }
+            }
+          ],
+          "node_id": "RRS_lACqUmVwb3NpdG9yec5WAhRbzgG3hMI",
+          "created_at": "2026-12-05T15:34:00.276+10:30",
+          "updated_at": "2026-12-05T17:05:25.442+10:30",
+          "bypass_actors": [],
+          "current_user_can_bypass": "never",
+          "_links": {
+            "self": {
+              "href": "https://api.github.com/repos/QSOLKCB/VANILLAJS/rulesets/28804290"
+            },
+            "html": {
+              "href": "https://github.com/QSOLKCB/VANILLAJS/rules/28804290"
+            }
+          }
+        }
+      ],
+      "visibility": [
+        {
+          "ruleset": 28804290,
+          "bypassActors": "OBSERVED_EMPTY"
+        }
+      ]
+    },
+    "requiredApprovals": 0,
+    "configuredApprovalCount": 0,
+    "trustLimitations": [
+      "Current policy observation does not establish historical enforcement.",
+      "Owner-controlled provenance is not independent human review; historical admission requires its own exact pinned decision."
+    ],
+    "endpoints": [
+      {
+        "path": "repos/QSOLKCB/VANILLAJS/branches/main",
+        "status": "READABLE"
+      },
+      {
+        "path": "repos/QSOLKCB/VANILLAJS/rules/branches/main",
+        "status": "READABLE"
+      },
+      {
+        "path": "repos/QSOLKCB/VANILLAJS/branches/main/protection",
+        "status": "INACCESSIBLE",
+        "reason": "GitHub 404 repos/QSOLKCB/VANILLAJS/branches/main/protection"
+      },
+      {
+        "path": "repos/QSOLKCB/VANILLAJS/rulesets/28804290",
+        "status": "READABLE"
+      }
+    ]
+  },
+  "endpointSummary": [
+    {
+      "endpoint": "repos/QSOLKCB/VANILLAJS/branches/main",
+      "method": "GET",
+      "exitCode": 0,
+      "httpStatus": 200,
+      "status": "READABLE"
+    },
+    {
+      "endpoint": "repos/QSOLKCB/VANILLAJS/rules/branches/main",
+      "method": "GET",
+      "exitCode": 0,
+      "httpStatus": 200,
+      "status": "READABLE"
+    },
+    {
+      "endpoint": "repos/QSOLKCB/VANILLAJS/branches/main/protection",
+      "method": "GET",
+      "exitCode": 1,
+      "httpStatus": 404,
+      "status": "INACCESSIBLE",
+      "error": "gh: Branch not protected (HTTP 404)"
+    },
+    {
+      "endpoint": "repos/QSOLKCB/VANILLAJS/rulesets/28804290",
+      "method": "GET",
+      "exitCode": 0,
+      "httpStatus": 200,
+      "status": "READABLE"
+    },
+    {
+      "endpoint": "repos/QSOLKCB/VANILLAJS/actions/artifacts/14919427452",
+      "method": "GET",
+      "exitCode": 0,
+      "httpStatus": 200,
+      "status": "READABLE"
+    },
+    {
+      "endpoint": "repos/QSOLKCB/VANILLAJS/actions/artifacts/14919539148",
+      "method": "GET",
+      "exitCode": 0,
+      "httpStatus": 200,
+      "status": "READABLE"
+    }
+  ],
+  "endpointResponses": [
+    {
+      "endpoint": "repos/QSOLKCB/VANILLAJS/branches/main",
+      "method": "GET",
+      "exitCode": 0,
+      "httpStatus": 200,
+      "status": "READABLE",
+      "response": {
+        "name": "main",
+        "commit": {
+          "sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+          "node_id": "C_kwDOVgIUW9oAKDNhODI1Y2ZiMWI0ZWI2NzRlMjk5YTZhZTRmMGZiZWNiNDdkYmRmZmY",
+          "commit": {
+            "author": {
+              "name": "Trent Slade",
+              "email": "73952179+EmergentMonk@users.noreply.github.com",
+              "date": "2026-11-24T12:22:57Z"
+            },
+            "committer": {
+              "name": "GitHub",
+              "email": "noreply@github.com",
+              "date": "2026-11-24T12:22:57Z"
+            },
+            "message": "Merge pull request #158 from QSOLKCB/copilot/fix-verify-job-failure\n\nStabilize Chromium checks and reuse verified endurance results",
+            "tree": {
+              "sha": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+              "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/git/trees/9544dfaf1eb59508136a1fc1c553e65f99d034f2"
+            },
+            "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/git/commits/3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+            "comment_count": 0,
+            "verification": {
+              "verified": true,
+              "reason": "valid",
+              "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrBYGhCRC1aQ7uu5UhlAAAzLAQAJ4AjU0dy15DZHXBiEnAMYJV\n1g8V3taGGUWS7bEm9fzRsoGh2GjgceMvHA+IU64Of1nIsW8qqBTnH8XTvRGkhonp\nhoDZ+2435vkQVtwlmlDWXnxs9gcqd7qf+DkRYLWPgBVQnx0dPc0QcUAlOSnn2LmH\nAt6L/tIFLunJPXAfqFBlTIeYQrt6hES+gd1GwnJJjF9ulPKWlUR0zZmwgE+Bi+8C\nZrrYYanBGvJMoDE4+WvS15td6rRlr9jXP8FO/6NyHkJVwdPQl4QICJGRDt9SkVR/\nnBKVGhcRxP5gBGkDWCVBkS94N+JKqxUNYv8T5l8S7Eqj7jbwPucuoNnihnRvdAhr\nvEbS4RyxpNBaiyLYRn+rYN7QVs4PwR0X7P5pBPEVXCA6WahbsWu/H/Jn5zAbZxzv\nOQFvp8xicBuln1yIKacpQRTN9v34sTRO7fRGz1T0N73Cokf0zc8oQUbni5ZLI+Nm\niEsZW6KO3FTo6gq8j+LZhYpkE0B3gStw5iOzZUPsBU6kiFQawL4iXKNzOI9oB1NV\nXnKpNQoyZ2RZtmgkGL7Sb97DIWpjsk9JNzPYEkxb1cNrTDaJCVxJMRaGtKmzdd7+\nNlJcz7rXjR+C/wnuhs4C/sQGyaAPVjorJaTswT9qsCCdLBd/IJpoiHr9xz3ggoA8\nvB7dggPeGGheheYYyvZP\n=JF2e\n-----END PGP SIGNATURE-----\n",
+              "payload": "tree 9544dfaf1eb59508136a1fc1c553e65f99d034f2\nparent aeddfea2f555822864456c75a2331e751b56fcc7\nparent b17a71064b98693f3ae26159668908f83ba29405\nauthor Trent Slade <73952179+EmergentMonk@users.noreply.github.com> 1795522977 +1030\ncommitter GitHub <noreply@github.com> 1795522977 +1030\n\nMerge pull request #158 from QSOLKCB/copilot/fix-verify-job-failure\n\nStabilize Chromium checks and reuse verified endurance results",
+              "verified_at": "2026-11-24T12:22:58Z"
+            }
+          },
+          "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/commits/3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+          "html_url": "https://github.com/QSOLKCB/VANILLAJS/commit/3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+          "comments_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/commits/3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff/comments",
+          "author": {
+            "login": "EmergentMonk",
+            "id": 73952179,
+            "node_id": "MDQ6VXNlcjczOTUyMTc5",
+            "avatar_url": "https://avatars.githubusercontent.com/u/73952179?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/EmergentMonk",
+            "html_url": "https://github.com/EmergentMonk",
+            "followers_url": "https://api.github.com/users/EmergentMonk/followers",
+            "following_url": "https://api.github.com/users/EmergentMonk/following{/other_user}",
+            "gists_url": "https://api.github.com/users/EmergentMonk/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/EmergentMonk/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/EmergentMonk/subscriptions",
+            "organizations_url": "https://api.github.com/users/EmergentMonk/orgs",
+            "repos_url": "https://api.github.com/users/EmergentMonk/repos",
+            "events_url": "https://api.github.com/users/EmergentMonk/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/EmergentMonk/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "committer": {
+            "login": "web-flow",
+            "id": 19864447,
+            "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+            "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/web-flow",
+            "html_url": "https://github.com/web-flow",
+            "followers_url": "https://api.github.com/users/web-flow/followers",
+            "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+            "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+            "organizations_url": "https://api.github.com/users/web-flow/orgs",
+            "repos_url": "https://api.github.com/users/web-flow/repos",
+            "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/web-flow/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "parents": [
+            {
+              "sha": "aeddfea2f555822864456c75a2331e751b56fcc7",
+              "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/commits/aeddfea2f555822864456c75a2331e751b56fcc7",
+              "html_url": "https://github.com/QSOLKCB/VANILLAJS/commit/aeddfea2f555822864456c75a2331e751b56fcc7"
+            },
+            {
+              "sha": "b17a71064b98693f3ae26159668908f83ba29405",
+              "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/commits/b17a71064b98693f3ae26159668908f83ba29405",
+              "html_url": "https://github.com/QSOLKCB/VANILLAJS/commit/b17a71064b98693f3ae26159668908f83ba29405"
+            }
+          ]
+        },
+        "_links": {
+          "self": "https://api.github.com/repos/QSOLKCB/VANILLAJS/branches/main",
+          "html": "https://github.com/QSOLKCB/VANILLAJS/tree/main"
+        },
+        "protected": true,
+        "protection": {
+          "enabled": false,
+          "required_status_checks": {
+            "enforcement_level": "off",
+            "contexts": [],
+            "checks": []
+          }
+        },
+        "protection_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/branches/main/protection"
+      }
+    },
+    {
+      "endpoint": "repos/QSOLKCB/VANILLAJS/rules/branches/main",
+      "method": "GET",
+      "exitCode": 0,
+      "httpStatus": 200,
+      "status": "READABLE",
+      "response": [
+        {
+          "type": "deletion",
+          "ruleset_source_type": "Repository",
+          "ruleset_source": "QSOLKCB/VANILLAJS",
+          "ruleset_id": 28804290
+        },
+        {
+          "type": "non_fast_forward",
+          "ruleset_source_type": "Repository",
+          "ruleset_source": "QSOLKCB/VANILLAJS",
+          "ruleset_id": 28804290
+        },
+        {
+          "type": "pull_request",
+          "parameters": {
+            "required_approving_review_count": 0,
+            "dismiss_stale_reviews_on_push": true,
+            "required_reviewers": [],
+            "require_code_owner_review": false,
+            "dismissal_restriction": {
+              "enabled": false,
+              "allowed_actors": []
+            },
+            "require_last_push_approval": false,
+            "required_review_thread_resolution": false,
+            "require_extra_approval_for_unattributed_changes": false,
+            "allowed_merge_methods": [
+              "merge",
+              "squash",
+              "rebase"
+            ]
+          },
+          "ruleset_source_type": "Repository",
+          "ruleset_source": "QSOLKCB/VANILLAJS",
+          "ruleset_id": 28804290
+        }
+      ]
+    },
+    {
+      "endpoint": "repos/QSOLKCB/VANILLAJS/branches/main/protection",
+      "method": "GET",
+      "exitCode": 1,
+      "httpStatus": 404,
+      "status": "INACCESSIBLE",
+      "response": {
+        "message": "Branch not protected",
+        "documentation_url": "https://docs.github.com/rest/branches/branch-protection#get-branch-protection",
+        "status": "404"
+      },
+      "error": "gh: Branch not protected (HTTP 404)"
+    },
+    {
+      "endpoint": "repos/QSOLKCB/VANILLAJS/rulesets/28804290",
+      "method": "GET",
+      "exitCode": 0,
+      "httpStatus": 200,
+      "status": "READABLE",
+      "response": {
+        "id": 28804290,
+        "name": "CI-INVARIANT-001 — Reviewed Main",
+        "target": "branch",
+        "source_type": "Repository",
+        "source": "QSOLKCB/VANILLAJS",
+        "enforcement": "active",
+        "conditions": {
+          "ref_name": {
+            "exclude": [],
+            "include": [
+              "~DEFAULT_BRANCH"
+            ]
+          }
+        },
+        "rules": [
+          {
+            "type": "deletion"
+          },
+          {
+            "type": "non_fast_forward"
+          },
+          {
+            "type": "pull_request",
+            "parameters": {
+              "required_approving_review_count": 0,
+              "dismiss_stale_reviews_on_push": true,
+              "required_reviewers": [],
+              "require_code_owner_review": false,
+              "dismissal_restriction": {
+                "enabled": false,
+                "allowed_actors": []
+              },
+              "require_last_push_approval": false,
+              "required_review_thread_resolution": false,
+              "require_extra_approval_for_unattributed_changes": false,
+              "allowed_merge_methods": [
+                "merge",
+                "squash",
+                "rebase"
+              ]
+            }
+          }
+        ],
+        "node_id": "RRS_lACqUmVwb3NpdG9yec5WAhRbzgG3hMI",
+        "created_at": "2026-12-05T15:34:00.276+10:30",
+        "updated_at": "2026-12-05T17:05:25.442+10:30",
+        "bypass_actors": [],
+        "current_user_can_bypass": "never",
+        "_links": {
+          "self": {
+            "href": "https://api.github.com/repos/QSOLKCB/VANILLAJS/rulesets/28804290"
+          },
+          "html": {
+            "href": "https://github.com/QSOLKCB/VANILLAJS/rules/28804290"
+          }
+        }
+      }
+    },
+    {
+      "endpoint": "repos/QSOLKCB/VANILLAJS/actions/artifacts/14919427452",
+      "method": "GET",
+      "exitCode": 0,
+      "httpStatus": 200,
+      "status": "READABLE",
+      "response": {
+        "id": 14919427452,
+        "node_id": "MDg6QXJ0aWZhY3QxNDkxOTQyNzQ1Mg==",
+        "name": "flight-inputs-1",
+        "size_in_bytes": 3601340,
+        "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/14919427452",
+        "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/14919427452/zip",
+        "expired": false,
+        "digest": "sha256:197b6b0d6179684d42b929e7eb16fffb931cb0918cd575b3a5cb5d35c301b797",
+        "created_at": "2026-11-24T12:25:22Z",
+        "updated_at": "2026-11-24T12:25:22Z",
+        "expires_at": "2026-12-08T12:25:21Z",
+        "workflow_run": {
+          "id": 45392966295,
+          "repository_id": 1442976859,
+          "head_repository_id": 1442976859,
+          "head_branch": "main",
+          "head_sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff"
+        }
+      }
+    },
+    {
+      "endpoint": "repos/QSOLKCB/VANILLAJS/actions/artifacts/14919539148",
+      "method": "GET",
+      "exitCode": 0,
+      "httpStatus": 200,
+      "status": "READABLE",
+      "response": {
+        "id": 14919539148,
+        "node_id": "MDg6QXJ0aWZhY3QxNDkxOTUzOTE0OA==",
+        "name": "flight-lab-evidence",
+        "size_in_bytes": 51859678,
+        "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/14919539148",
+        "archive_download_url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/actions/artifacts/14919539148/zip",
+        "expired": false,
+        "digest": "sha256:c162b2f56f7370641ccfc70e154fd8eb9e1e08a73b8b452e7a6a2b030b25908f",
+        "created_at": "2026-11-24T12:36:08Z",
+        "updated_at": "2026-11-24T12:36:08Z",
+        "expires_at": "2026-12-08T12:36:06Z",
+        "workflow_run": {
+          "id": 45392966295,
+          "repository_id": 1442976859,
+          "head_repository_id": 1442976859,
+          "head_branch": "main",
+          "head_sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff"
+        }
+      }
+    }
+  ],
+  "result": {
+    "schema": "qsol.vanillajs.voidward-coverage-inference.v1",
+    "status": "REUSED",
+    "ok": true,
+    "required": true,
+    "scopeSatisfied": true,
+    "execute": false,
+    "executed": false,
+    "reused": true,
+    "cycles": 0,
+    "humanReview": false,
+    "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+    "authorityDigest": "4ab0e51914de39361151157cd6b64da5915ef1f09811a3228b080e701bcda5ab",
+    "ownerDirective": "THIRD-DIMENSION-OWNER-CONTROLLED-2026-12-05",
+    "workflow": ".github/workflows/voidward-focused.yml",
+    "job": "acceptance",
+    "scope": "SHARED_VERIFY_VOIDWARD_LAB_FUNCTIONAL_ASSERTIONS_V1",
+    "originalChecks": 15,
+    "newChecks": 0,
+    "inputContract": "COMPLETE_FLIGHT_PACKAGE_AND_EXECUTOR_V1",
+    "environmentScope": "HISTORICAL_PINNED",
+    "environment": {
+      "kind": "ORIGINAL_PINNED_RUNTIME",
+      "environment": {
+        "arch": "x64",
+        "browserManifestSHA256": "2cfd419f71ac6475d81e1301fa86c34cf2a2a6bae2a0da4b5a2b18310216b6bf",
+        "chromium": "156.0.8078.4",
+        "imageVersion": "20261116.376.1",
+        "locale": "default",
+        "node": "v22.23.5",
+        "platform": "linux",
+        "playwright": "1.64.0",
+        "renderer": "headless-swiftshader",
+        "timezone": "system"
+      },
+      "executionTarget": {
+        "nodeMajor": 22,
+        "playwright": "1.64.0",
+        "chromium": "156.0.8078.4",
+        "runnerOS": "ubuntu-24.04",
+        "arch": "x64",
+        "browserArgs": [
+          "--use-angle=swiftshader",
+          "--enable-unsafe-swiftshader"
+        ],
+        "customExecutable": false
+      }
+    },
+    "originalProducer": {
+      "repository": "QSOLKCB/VANILLAJS",
+      "workflow": ".github/workflows/flight-lab.yml",
+      "run": "45392966295",
+      "attempt": "1",
+      "sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+      "tree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+      "mergedPR": 158
+    },
+    "originalArtifact": {
+      "id": 14919539148,
+      "sha256": "c162b2f56f7370641ccfc70e154fd8eb9e1e08a73b8b452e7a6a2b030b25908f"
+    },
+    "originalReports": [
+      {
+        "member": "VANILLAJS/VANILLAJS/browser-artifacts/flight-shard-1-worlds/voidward/expansion-result.json",
+        "sha256": "0d387282fd8a31dd6dbe3dd9a0d000767853f3d49dfdbaf21e7acbad23cd6f59",
+        "identity": "636fb0f59632f3ef780d470c0b124e061b4429d4fe9dfd129cfb1060966299a5"
+      },
+      {
+        "member": "VANILLAJS/VANILLAJS/browser-artifacts/flight-shard-1-worlds/voidward/offline-diagnostics.json",
+        "sha256": "c6cebee0b723962d989c322404af34732485cf714492134ee97dcb5c2911a438",
+        "identity": "84698bdbba43cca03879a82230c6d7c596134557595da7771720f9fe14a22c76"
+      },
+      {
+        "member": "VANILLAJS/VANILLAJS/browser-artifacts/flight-shard-1-worlds/voidward/performance-raw.json",
+        "sha256": "7f769ca940a3b3c532b5a65c41d2b601097fd1dfba3387954db013a447377227",
+        "identity": "74861fde1b30eb066cdeb0dbf0a18e085cdfa131cd2fd0253705d577d500b8f6"
+      }
+    ],
+    "originalReport": {
+      "status": "PASS",
+      "checks": {
+        "all-campaign-empires": {
+          "status": "PASS",
+          "elapsedMs": 61520
+        },
+        "editor-handoff-transaction": {
+          "status": "PASS",
+          "elapsedMs": 2054
+        },
+        "player-orders": {
+          "status": "PASS",
+          "elapsedMs": 3234
+        },
+        "group-orders": {
+          "status": "PASS",
+          "elapsedMs": 864
+        },
+        "ship-refit-construction": {
+          "status": "PASS",
+          "elapsedMs": 1243
+        },
+        "diplomacy-combat": {
+          "status": "PASS",
+          "elapsedMs": 6426
+        },
+        "creator-roundtrip": {
+          "status": "PASS",
+          "elapsedMs": 11046
+        },
+        "legacy-save-migration": {
+          "status": "PASS",
+          "elapsedMs": 2225
+        },
+        "large-save-roundtrip": {
+          "status": "PASS",
+          "elapsedMs": 2893
+        },
+        "campaign-progress": {
+          "status": "PASS",
+          "elapsedMs": 670
+        },
+        "large-list-filtering": {
+          "status": "PASS",
+          "elapsedMs": 5601
+        },
+        "audio-preferences": {
+          "status": "PASS",
+          "elapsedMs": 1384
+        },
+        "keyboard-responsive-touch": {
+          "status": "PASS",
+          "elapsedMs": 8319
+        },
+        "offline": {
+          "status": "PASS",
+          "elapsedMs": 423
+        },
+        "render-parity-performance": {
+          "status": "PASS",
+          "elapsedMs": 7998
+        }
+      },
+      "environment": {
+        "node": "v22.23.5",
+        "browser": "156.0.8078.4"
+      },
+      "coverage": {
+        "touch": "emulated",
+        "manualGameplay": "scripted UI actions",
+        "listening": "not assessed",
+        "hardwareAcceleration": "reported by owner runner separately"
+      },
+      "campaigns": [
+        {
+          "campaign": "frontier",
+          "player": 0,
+          "turn": 2
+        },
+        {
+          "campaign": "machine-dawn",
+          "player": 0,
+          "turn": 2
+        },
+        {
+          "campaign": "grand-frontier",
+          "player": 0,
+          "turn": 2
+        },
+        {
+          "campaign": "grand-frontier",
+          "player": 1,
+          "turn": 2
+        },
+        {
+          "campaign": "grand-frontier",
+          "player": 2,
+          "turn": 2
+        },
+        {
+          "campaign": "fallen-gates",
+          "player": 0,
+          "turn": 2
+        },
+        {
+          "campaign": "fallen-gates",
+          "player": 1,
+          "turn": 2
+        },
+        {
+          "campaign": "fallen-gates",
+          "player": 2,
+          "turn": 2
+        },
+        {
+          "campaign": "outer-rim",
+          "player": 0,
+          "turn": 2
+        },
+        {
+          "campaign": "helix-accord",
+          "player": 0,
+          "turn": 2
+        },
+        {
+          "campaign": "helix-accord",
+          "player": 1,
+          "turn": 2
+        },
+        {
+          "campaign": "helix-accord",
+          "player": 2,
+          "turn": 2
+        },
+        {
+          "campaign": "emberwake",
+          "player": 0,
+          "turn": 2
+        },
+        {
+          "campaign": "emberwake",
+          "player": 1,
+          "turn": 2
+        },
+        {
+          "campaign": "emberwake",
+          "player": 2,
+          "turn": 2
+        },
+        {
+          "campaign": "glass-meridian",
+          "player": 0,
+          "turn": 2
+        },
+        {
+          "campaign": "glass-meridian",
+          "player": 1,
+          "turn": 2
+        },
+        {
+          "campaign": "glass-meridian",
+          "player": 2,
+          "turn": 2
+        }
+      ],
+      "largeSave": {
+        "status": "PASS",
+        "fixtureBytes": 2429209,
+        "workload": "Generated validated synthetic boundary fixture with populated report history; not a played campaign; no turns simulated in browser",
+        "timingMeaning": "Single Node monotonic wall-time sample per UI transfer, including Playwright protocol, import completion or download/read; not pure simulation time",
+        "fixtureImportMs": 406.70543999999063,
+        "uiExportDownloadMs": 115.155998000002,
+        "exportedBytes": 2429209,
+        "exportedFile": "large-save-export.json",
+        "uiExportReimportMs": 791.4793499999796,
+        "stateParity": "Every authoritative state field and every pack file compared after import, UI export and reimport from a different active campaign"
+      },
+      "chartLabels": {
+        "buttons": 32,
+        "visible": 17,
+        "crowded": 15,
+        "overlaps": [],
+        "accessibleNamesComplete": true
+      },
+      "audioSignal": {
+        "meters": 1,
+        "peak": 0.028453245759010315,
+        "meaning": "Nonzero signal on nodes connected to the real audio destination; no human listening claim."
+      },
+      "performance": [
+        {
+          "campaign": "machine-dawn",
+          "render": [
+            {
+              "width": 600,
+              "height": 420,
+              "referenceMs": [
+                0.5,
+                0.29999999998835847,
+                0.20000000001164153,
+                0.29999999998835847,
+                0.40000000002328306
+              ],
+              "productionMs": [
+                0.40000000002328306,
+                0.29999999998835847,
+                0.29999999998835847,
+                0.20000000001164153,
+                0.19999999995343387
+              ],
+              "strategy": "reference",
+              "cache": {
+                "entries": 0,
+                "bytes": 0,
+                "mode": "reference"
+              }
+            },
+            {
+              "width": 900,
+              "height": 620,
+              "referenceMs": [
+                0.5,
+                0.29999999998835847,
+                0.3999999999650754,
+                0.29999999998835847,
+                0.40000000002328306
+              ],
+              "productionMs": [
+                0.40000000002328306,
+                0.20000000001164153,
+                0.20000000001164153,
+                0.29999999998835847,
+                0.29999999998835847
+              ],
+              "strategy": "reference",
+              "cache": {
+                "entries": 0,
+                "bytes": 0,
+                "mode": "reference"
+              }
+            }
+          ],
+          "failures": [],
+          "parity": {
+            "status": "PASS",
+            "comparison": "all RGBA bytes; three planet palettes; two map sizes; zero tolerance"
+          },
+          "approximateHeap": {
+            "usedJSHeapSize": 64000000,
+            "totalJSHeapSize": 103000000
+          },
+          "saveBytes": 11009,
+          "domNodes": 256,
+          "canvasCount": 6,
+          "dpr": 1,
+          "gpuTrace": {
+            "status": "NOT_RUN"
+          },
+          "commandToTwoAnimationFramesMs": [
+            30.79999999998836,
+            31,
+            31.79999999998836,
+            26.900000000023283,
+            29.600000000034925
+          ],
+          "latencyMeaning": "DOM click capture to second animation frame; includes simulation, persistence and rendering, not input device latency"
+        },
+        {
+          "campaign": "grand-frontier",
+          "render": [
+            {
+              "width": 600,
+              "height": 420,
+              "referenceMs": [
+                0.5999999999767169,
+                0.3999999999650754,
+                0.5,
+                0.3999999999650754,
+                0.6999999999534339
+              ],
+              "productionMs": [
+                0.40000000002328306,
+                0.6000000000349246,
+                0.29999999998835847,
+                0.30000000004656613,
+                0.5
+              ],
+              "strategy": "reference",
+              "cache": {
+                "entries": 0,
+                "bytes": 0,
+                "mode": "reference"
+              }
+            },
+            {
+              "width": 900,
+              "height": 620,
+              "referenceMs": [
+                0.5999999999767169,
+                0.40000000002328306,
+                0.3999999999650754,
+                0.40000000002328306,
+                0.40000000002328306
+              ],
+              "productionMs": [
+                0.29999999998835847,
+                0.20000000001164153,
+                0.20000000001164153,
+                0.3999999999650754,
+                0.29999999998835847
+              ],
+              "strategy": "reference",
+              "cache": {
+                "entries": 0,
+                "bytes": 0,
+                "mode": "reference"
+              }
+            }
+          ],
+          "failures": [],
+          "parity": {
+            "status": "PASS",
+            "comparison": "all RGBA bytes; three planet palettes; two map sizes; zero tolerance"
+          },
+          "approximateHeap": {
+            "usedJSHeapSize": 64000000,
+            "totalJSHeapSize": 103000000
+          },
+          "saveBytes": 34849,
+          "domNodes": 264,
+          "canvasCount": 6,
+          "dpr": 1,
+          "gpuTrace": {
+            "status": "NOT_RUN"
+          },
+          "commandToTwoAnimationFramesMs": [
+            30.29999999998836,
+            33.70000000001164,
+            39.899999999965075,
+            30.70000000001164,
+            29.70000000001164
+          ],
+          "latencyMeaning": "DOM click capture to second animation frame; includes simulation, persistence and rendering, not input device latency"
+        }
+      ],
+      "pageErrors": [],
+      "httpFailures": [],
+      "externalRequests": [],
+      "finished": "2026-11-24T12:31:25.332Z"
+    },
+    "originalOfflineReport": {
+      "kind": "qsol.voidward.offline-boot-diagnostics.v1",
+      "status": "PASS",
+      "phase": "offline-end-turn",
+      "events": [
+        {
+          "elapsedMs": 64,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/index.html",
+          "type": "document"
+        },
+        {
+          "elapsedMs": 66,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/index.html",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 78,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/style.css",
+          "type": "stylesheet"
+        },
+        {
+          "elapsedMs": 78,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/app.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 82,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/style.css",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 86,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/app.js",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 86,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/content.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 86,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/core.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 86,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/save-codec.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 86,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/render.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 86,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/workshop.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 86,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/workbench-bridge.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 87,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/audio.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 87,
+          "kind": "request",
+          "path": "/VANILLAJS/offline/register.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 87,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/registry.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 87,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/games/shared/qsol-input.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 91,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/content.js",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 93,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/core.js",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 94,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/save-codec.js",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 95,
+          "kind": "request",
+          "path": "/VANILLAJS/modules/integer-math/index.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 95,
+          "kind": "request",
+          "path": "/VANILLAJS/modules/exact-rational/index.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 95,
+          "kind": "request",
+          "path": "/VANILLAJS/modules/exact-graph/index.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 95,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/render.js",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 96,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/galaxy/data/uff-demo.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 96,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/galaxy/uff-physics.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 96,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/galaxy/galaxy-core.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 96,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/gluball/gluball-core.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 96,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/offline-games/shared/surface-detail.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 97,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/workshop.js",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 99,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/audio.js",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 99,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/workbench-bridge.js",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 99,
+          "kind": "request",
+          "path": "/VANILLAJS/modules/mod-sdk/index.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 99,
+          "kind": "request",
+          "path": "/VANILLAJS/modules/math/index.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 99,
+          "kind": "request",
+          "path": "/VANILLAJS/modules/audio2d/index.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 99,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/sonification/APP/js/namespace.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 99,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/sonification/APP/js/math64.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 99,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/sonification/APP/js/synthesis.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 99,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/editor/asset-foundry.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 99,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/editor/model.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 99,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/editor/components.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 99,
+          "kind": "response",
+          "path": "/VANILLAJS/offline/register.js",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 99,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/registry.js",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 99,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/machine-dawn/hooks.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 99,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/games/shared/qsol-input.js",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 104,
+          "kind": "response",
+          "path": "/VANILLAJS/modules/integer-math/index.js",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 104,
+          "kind": "response",
+          "path": "/VANILLAJS/modules/exact-rational/index.js",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 105,
+          "kind": "response",
+          "path": "/VANILLAJS/modules/exact-graph/index.js",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 105,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/galaxy/data/uff-demo.js",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 106,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/galaxy/uff-physics.js",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 107,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/galaxy/galaxy-core.js",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 108,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/gluball/gluball-core.js",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 108,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/offline-games/shared/surface-detail.js",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 109,
+          "kind": "response",
+          "path": "/VANILLAJS/modules/mod-sdk/index.js",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 110,
+          "kind": "response",
+          "path": "/VANILLAJS/modules/math/index.js",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 111,
+          "kind": "response",
+          "path": "/VANILLAJS/modules/audio2d/index.js",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 111,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/sonification/APP/js/namespace.js",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 113,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/sonification/APP/js/math64.js",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 113,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/sonification/APP/js/synthesis.js",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 113,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/editor/asset-foundry.js",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 113,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/editor/components.js",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 113,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/editor/model.js",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 114,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/machine-dawn/hooks.js",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 115,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/arcade/js/audio.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 116,
+          "kind": "request",
+          "path": "/VANILLAJS/manifest.json",
+          "type": "fetch"
+        },
+        {
+          "elapsedMs": 120,
+          "kind": "requestfailed",
+          "path": "/VANILLAJS/manifest.json",
+          "urlHasSearch": false,
+          "errorText": "net::ERR_INTERNET_DISCONNECTED"
+        },
+        {
+          "elapsedMs": 120,
+          "kind": "console-error",
+          "message": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+        },
+        {
+          "elapsedMs": 120,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/arcade/js/audio.js",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 125,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/campaign.txt",
+          "type": "fetch"
+        },
+        {
+          "elapsedMs": 125,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/rules.txt",
+          "type": "fetch"
+        },
+        {
+          "elapsedMs": 126,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/empire_names.txt",
+          "type": "fetch"
+        },
+        {
+          "elapsedMs": 126,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/empires.txt",
+          "type": "fetch"
+        },
+        {
+          "elapsedMs": 126,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/system_names.txt",
+          "type": "fetch"
+        },
+        {
+          "elapsedMs": 126,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/planet_names.txt",
+          "type": "fetch"
+        },
+        {
+          "elapsedMs": 127,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/planet_types.txt",
+          "type": "fetch"
+        },
+        {
+          "elapsedMs": 127,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/hulls.txt",
+          "type": "fetch"
+        },
+        {
+          "elapsedMs": 128,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/components.txt",
+          "type": "fetch"
+        },
+        {
+          "elapsedMs": 128,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/ships.txt",
+          "type": "fetch"
+        },
+        {
+          "elapsedMs": 128,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/buildings.txt",
+          "type": "fetch"
+        },
+        {
+          "elapsedMs": 129,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/research.txt",
+          "type": "fetch"
+        },
+        {
+          "elapsedMs": 129,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/map.txt",
+          "type": "fetch"
+        },
+        {
+          "elapsedMs": 129,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/music.txt",
+          "type": "fetch"
+        },
+        {
+          "elapsedMs": 129,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/campaign.txt",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 138,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/rules.txt",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 138,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/empire_names.txt",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 138,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/empires.txt",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 138,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/system_names.txt",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 138,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/planet_names.txt",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 138,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/planet_types.txt",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 139,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/hulls.txt",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 139,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/components.txt",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 139,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/ships.txt",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 139,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/buildings.txt",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 139,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/research.txt",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 140,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/map.txt",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 140,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/frontier/music.txt",
+          "status": 200,
+          "fromServiceWorker": true
+        }
+      ],
+      "firstEvents": [
+        {
+          "elapsedMs": 64,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/index.html",
+          "type": "document"
+        },
+        {
+          "elapsedMs": 66,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/index.html",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 78,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/style.css",
+          "type": "stylesheet"
+        },
+        {
+          "elapsedMs": 78,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/app.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 82,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/style.css",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 86,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/app.js",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 86,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/content.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 86,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/core.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 86,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/save-codec.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 86,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/render.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 86,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/workshop.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 86,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/workbench-bridge.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 87,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/audio.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 87,
+          "kind": "request",
+          "path": "/VANILLAJS/offline/register.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 87,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/mods/registry.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 87,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/games/shared/qsol-input.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 91,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/content.js",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 93,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/core.js",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 94,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/save-codec.js",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 95,
+          "kind": "request",
+          "path": "/VANILLAJS/modules/integer-math/index.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 95,
+          "kind": "request",
+          "path": "/VANILLAJS/modules/exact-rational/index.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 95,
+          "kind": "request",
+          "path": "/VANILLAJS/modules/exact-graph/index.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 95,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/render.js",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 96,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/galaxy/data/uff-demo.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 96,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/galaxy/uff-physics.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 96,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/galaxy/galaxy-core.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 96,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/gluball/gluball-core.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 96,
+          "kind": "request",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/vendor/offline-games/shared/surface-detail.js",
+          "type": "script"
+        },
+        {
+          "elapsedMs": 97,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/workshop.js",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 99,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/audio.js",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 99,
+          "kind": "response",
+          "path": "/VANILLAJS/demos/4x-game-lab/voidward/js/workbench-bridge.js",
+          "status": 200,
+          "fromServiceWorker": true
+        },
+        {
+          "elapsedMs": 99,
+          "kind": "request",
+          "path": "/VANILLAJS/modules/mod-sdk/index.js",
+          "type": "script"
+        }
+      ],
+      "discardedEvents": 0,
+      "before": {
+        "readyState": "complete",
+        "appLoading": false,
+        "hookReady": true,
+        "turn": 2,
+        "controllerPath": "/VANILLAJS/service-worker.js",
+        "activeWorkerPath": "/VANILLAJS/service-worker.js",
+        "activeWorkerState": "activated",
+        "cacheCount": 1,
+        "cacheNames": [
+          "qsol-vanillajs:http://127.0.0.1:33563/VANILLAJS/:b734e99384a05a0b89bb27e6f8468ab1c17606bb278791734a89afa03d220c1c"
+        ]
+      },
+      "cacheAdmission": {
+        "found": true,
+        "expected": 1106,
+        "present": 1106,
+        "missing": [],
+        "missingCount": 0
+      },
+      "expectedTurn": 2,
+      "after": {
+        "readyState": "complete",
+        "appLoading": false,
+        "hookReady": true,
+        "turn": 3,
+        "controllerPath": "/VANILLAJS/service-worker.js",
+        "activeWorkerPath": "/VANILLAJS/service-worker.js",
+        "activeWorkerState": "activated",
+        "cacheCount": 1,
+        "cacheNames": [
+          "qsol-vanillajs:http://127.0.0.1:33563/VANILLAJS/:b734e99384a05a0b89bb27e6f8468ab1c17606bb278791734a89afa03d220c1c"
+        ]
+      },
+      "elapsedMs": 419
+    },
+    "originalPerformance": {
+      "status": "ARCHIVAL",
+      "observations": [
+        {
+          "campaign": "machine-dawn",
+          "render": [
+            {
+              "width": 600,
+              "height": 420,
+              "referenceMs": [
+                0.5,
+                0.29999999998835847,
+                0.20000000001164153,
+                0.29999999998835847,
+                0.40000000002328306
+              ],
+              "productionMs": [
+                0.40000000002328306,
+                0.29999999998835847,
+                0.29999999998835847,
+                0.20000000001164153,
+                0.19999999995343387
+              ],
+              "strategy": "reference",
+              "cache": {
+                "entries": 0,
+                "bytes": 0,
+                "mode": "reference"
+              }
+            },
+            {
+              "width": 900,
+              "height": 620,
+              "referenceMs": [
+                0.5,
+                0.29999999998835847,
+                0.3999999999650754,
+                0.29999999998835847,
+                0.40000000002328306
+              ],
+              "productionMs": [
+                0.40000000002328306,
+                0.20000000001164153,
+                0.20000000001164153,
+                0.29999999998835847,
+                0.29999999998835847
+              ],
+              "strategy": "reference",
+              "cache": {
+                "entries": 0,
+                "bytes": 0,
+                "mode": "reference"
+              }
+            }
+          ],
+          "failures": [],
+          "parity": {
+            "status": "PASS",
+            "comparison": "all RGBA bytes; three planet palettes; two map sizes; zero tolerance"
+          },
+          "approximateHeap": {
+            "usedJSHeapSize": 64000000,
+            "totalJSHeapSize": 103000000
+          },
+          "saveBytes": 11009,
+          "domNodes": 256,
+          "canvasCount": 6,
+          "dpr": 1,
+          "gpuTrace": {
+            "status": "NOT_RUN"
+          },
+          "commandToTwoAnimationFramesMs": [
+            30.79999999998836,
+            31,
+            31.79999999998836,
+            26.900000000023283,
+            29.600000000034925
+          ],
+          "latencyMeaning": "DOM click capture to second animation frame; includes simulation, persistence and rendering, not input device latency"
+        },
+        {
+          "campaign": "grand-frontier",
+          "render": [
+            {
+              "width": 600,
+              "height": 420,
+              "referenceMs": [
+                0.5999999999767169,
+                0.3999999999650754,
+                0.5,
+                0.3999999999650754,
+                0.6999999999534339
+              ],
+              "productionMs": [
+                0.40000000002328306,
+                0.6000000000349246,
+                0.29999999998835847,
+                0.30000000004656613,
+                0.5
+              ],
+              "strategy": "reference",
+              "cache": {
+                "entries": 0,
+                "bytes": 0,
+                "mode": "reference"
+              }
+            },
+            {
+              "width": 900,
+              "height": 620,
+              "referenceMs": [
+                0.5999999999767169,
+                0.40000000002328306,
+                0.3999999999650754,
+                0.40000000002328306,
+                0.40000000002328306
+              ],
+              "productionMs": [
+                0.29999999998835847,
+                0.20000000001164153,
+                0.20000000001164153,
+                0.3999999999650754,
+                0.29999999998835847
+              ],
+              "strategy": "reference",
+              "cache": {
+                "entries": 0,
+                "bytes": 0,
+                "mode": "reference"
+              }
+            }
+          ],
+          "failures": [],
+          "parity": {
+            "status": "PASS",
+            "comparison": "all RGBA bytes; three planet palettes; two map sizes; zero tolerance"
+          },
+          "approximateHeap": {
+            "usedJSHeapSize": 64000000,
+            "totalJSHeapSize": 103000000
+          },
+          "saveBytes": 34849,
+          "domNodes": 264,
+          "canvasCount": 6,
+          "dpr": 1,
+          "gpuTrace": {
+            "status": "NOT_RUN"
+          },
+          "commandToTwoAnimationFramesMs": [
+            30.29999999998836,
+            33.70000000001164,
+            39.899999999965075,
+            30.70000000001164,
+            29.70000000001164
+          ],
+          "latencyMeaning": "DOM click capture to second animation frame; includes simulation, persistence and rendering, not input device latency"
+        }
+      ]
+    },
+    "flightAdmission": {
+      "kind": "qsol.vanillajs.owner-flight-inference.v1",
+      "status": "REUSED",
+      "reuse": true,
+      "executed": false,
+      "newCycles": 0,
+      "newChecks": 0,
+      "originalChecks": 52,
+      "governanceModel": "qsol.vanillajs.authority.owner-controlled-main.v1",
+      "humanReview": false,
+      "ownerDirective": "THIRD-DIMENSION-OWNER-CONTROLLED-2026-12-05",
+      "producer": {
+        "repository": "QSOLKCB/VANILLAJS",
+        "workflow": ".github/workflows/flight-lab.yml",
+        "run": "45392966295",
+        "attempt": "1",
+        "sha": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+        "tree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+        "mergedPR": 158
+      },
+      "authorityDigest": "4ab0e51914de39361151157cd6b64da5915ef1f09811a3228b080e701bcda5ab",
+      "domain": {
+        "kind": "ORIGINAL_PINNED_RUNTIME",
+        "environment": {
+          "arch": "x64",
+          "browserManifestSHA256": "2cfd419f71ac6475d81e1301fa86c34cf2a2a6bae2a0da4b5a2b18310216b6bf",
+          "chromium": "156.0.8078.4",
+          "imageVersion": "20261116.376.1",
+          "locale": "default",
+          "node": "v22.23.5",
+          "platform": "linux",
+          "playwright": "1.64.0",
+          "renderer": "headless-swiftshader",
+          "timezone": "system"
+        },
+        "executionTarget": {
+          "nodeMajor": 22,
+          "playwright": "1.64.0",
+          "chromium": "156.0.8078.4",
+          "runnerOS": "ubuntu-24.04",
+          "arch": "x64",
+          "browserArgs": [
+            "--use-angle=swiftshader",
+            "--enable-unsafe-swiftshader"
+          ],
+          "customExecutable": false
+        }
+      },
+      "artifacts": [
+        {
+          "id": 14919427452,
+          "sha256": "197b6b0d6179684d42b929e7eb16fffb931cb0918cd575b3a5cb5d35c301b797"
+        },
+        {
+          "id": 14919539148,
+          "sha256": "c162b2f56f7370641ccfc70e154fd8eb9e1e08a73b8b452e7a6a2b030b25908f"
+        }
+      ],
+      "fingerprints": {
+        "home": "7026ed2ffaec75cf02d2a853709632a1eb7e0f754e6b57e5fa3b98c6b86c878f",
+        "render": "2150b6c1827c81d54b4501ce90cbf229dd27b18e0d681f6a51aff389334ba873",
+        "play": "947e8e47ca4f7d90eab7c5d6b4da63676997ef2efe406819dad888e38ec21a39",
+        "worlds": "a2f7fa445c45dbcd6d6ac916b977ad2793f427299a32d106e279581783ff4df4",
+        "research": "3d60de8c560278fca8c713e58dd01bfcdc072e94e14d79bb7f61ba5342f6c11a",
+        "donor": "6adf066d4c032224e98285376fc3ca4f0738a6e29b990eacd21ff11414a4e7e4",
+        "editor": "3ccc62322282bf07428ac6df9f479dca591a239b611718bff3465aa2f68a99b6"
+      },
+      "limitations": [
+        "Original execution predates current branch protection and has no independent human approval.",
+        "No original reusable execution receipt was published; this is separately authorized inference from complete original reports.",
+        "Original timings remain archival; no present-day performance or environment observation is claimed.",
+        "Conditional scope is ORIGINAL_PINNED_RUNTIME; any changed requested execution domain rejects."
+      ],
+      "reason": "Owner-admitted original execution: exact package, executor, complete checks and declared historical runtime match; no new execution.",
+      "admissionRecordSHA256": "e0c6d2fea52665c6f620559038211d184dd9285c1f8096c7a7887cbbb0bf16c2",
+      "liveArtifactObservations": [
+        {
+          "artifact": 14919427452,
+          "status": "LIVE METADATA MATCH"
+        },
+        {
+          "artifact": 14919539148,
+          "status": "LIVE METADATA MATCH"
+        }
+      ]
+    },
+    "bridge": {
+      "origin": "/VANILLAJS/ on a fresh 127.0.0.1 port",
+      "browser": "Dedicated child Chromium; headless SwiftShader; no caller context reused",
+      "context": {
+        "viewport": {
+          "width": 1440,
+          "height": 1000
+        },
+        "reducedMotion": "reduce",
+        "acceptDownloads": true
+      },
+      "options": {
+        "launchOptions": "same default",
+        "traceGPU": false,
+        "originalOut": "browser-artifacts/voidward",
+        "focusedOut": "browser-artifacts/voidward-focused"
+      },
+      "out": "Write-only artifacts; downloads read Playwright temporary paths and fixtures read exact source/package files",
+      "serviceWorker": "Real service worker; entire package and manifest byte-equal, including all 1106 precached members",
+      "responseProjection": "Equal bytes/status for package members; equal MIME for consumed HTML/JS/CSS/JSON/TXT; unasserted favicon and unused precache MIME excluded"
+    },
+    "limitations": [
+      "The 15 original shared-function assertions are consolidated; the focused wrapper did not execute in this inference.",
+      "Standalone HTTP error bodies, nonfunctional MIME differences, output-directory availability and focused console formatting are NOT RUN browser observations outside this shared assertion scope.",
+      "Original timings, memory, screenshots and scheduling observations remain ARCHIVAL; no current-host performance, GPU or pixel claim.",
+      "Any package inventory/byte, executor closure, requested target, wrapper, function or admission policy change requires requalification."
+    ],
+    "standaloneWrapper": {
+      "status": "NOT RUN",
+      "executed": false,
+      "cycles": 0
+    },
+    "reason": "Owner-admitted Flight execution covers the identical shared VOIDWARD functional assertions; no new focused browser execution"
+  },
+  "limitations": [
+    "Local gh read access does not establish actual Actions workflow-token access.",
+    "No browser, historical suite or current-host graphical benchmark executed."
+  ]
+}
