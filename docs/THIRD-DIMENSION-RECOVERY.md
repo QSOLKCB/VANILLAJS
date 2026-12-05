@@ -1,3 +1,52 @@
+# PR160 targeted evidence-admission correction — 5 December 2026
+
+Working branch `codex/bun-002`, worktree `/home/trent/VANILLAJS-bun`.
+Published preceding candidate `06e6d6eb6e2baafd6966f009da1ef39da6888be2`,
+tree `3abed22959a17000fe51c856d8358a9eb0573abb`, passed the complete local
+1,672-test inventory with no Node/npm/npx on PATH. Logs and exact commands are
+now preserved in `evidence/BUN-002/local-06e6d6e/`. Hosted CI completed 29/32
+successfully; ALIEN, Racing and Dreamline failed in scope planning before any
+browser provisioning. New synthetic Bun orchestration passed seven checks in
+530.414 ms; original ZIP SHA256
+`42099e1221464bcfdaaff755de4cc28e846d021b6f83c5aab2a964b3c5cf5ac0`.
+Full hosted metadata, screenshot, trace and logs are in
+`evidence/BUN-002/hosted-06e6d6e/`.
+
+The owner merged PR159 as `0edc3033f8a081ca6e0defcf20675748ad5fd757`,
+tree `50dbf6682d29d23229861afb96987c312b4e0464`. The live API and fetched
+Git objects independently confirm it; PR160 now targets main. No agent merge,
+tag, release or protection change occurred. The effective main rules retain
+PR integration, zero approvals, no force pushes/deletion and no bypass actors.
+
+Correction changes: `scripts/ci-historical-workload.mjs` routes PR159 execution
+permission separately from later evidence reuse; new
+`scripts/ci-targeted-admission.mjs` and `scripts/ci-targeted-admissions.json`
+qualify the exact original three execution artifacts after protected-main
+promotion. New `tests/ci-targeted-admission.test.js` plus the routing regression
+cover rejection paths. Original producer30a435/tree4c594, synthetic checkout,
+artifacts and Node environments remain unchanged. Complete package and audited
+host input equality are required. Tests do not assume a full Git checkout;
+production verifies the raw immutable delivery parent even in depth-one clones.
+
+Final live local qualification produced three REUSED results and zero cycles;
+it is not a hosted-token observation. Evidence, exact source hashes, all commands
+and SHA256SUMS are in `evidence/BUN-002/targeted-admission-correction/`.
+Final targeted command `bun test --timeout 120000` on the five scope/admission
+test files passed 57 tests. `bun scripts/check.js`, `bun scripts/build.js` and
+`bun scripts/verify-offline.js` passed; the 1,107-file, 8,584,171-byte package
+is unchanged. The final live read validated the actual GitHub comparison API
+shape and original immutable artifact digests. Next: commit this coherent
+increment, publish PR160, and inspect hosted results. Do not run any old browser
+scenario to clear the gates.
+
+PR3 work remains preserved separately in `/home/trent/VANILLAJS-interop`, based
+on06e6d6e, with uncommitted vendor, adapter and lab work. Rebase it onto the
+corrected BUN prerequisite after preserving its edits. ASSET, ANIM/MATERIAL and
+PROC prototypes remain isolated under their `/tmp/vanillajs-*-implementation`
+directories. Do not mix those implementation sources into PR160.
+
+---
+
 # BUN-002 historical inference implementation boundary
 
 Branch `codex/bun-002`, worktree `/home/trent/VANILLAJS-bun`. Previous coherent

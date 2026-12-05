@@ -6,7 +6,19 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {hash,gitBlob,identity} from '../scripts/browser-dependencies.mjs';
 import {OWNER_CONTROLLED_MODEL} from '../scripts/browser-receipt-authority.mjs';
-import {scopeDisposition,qualifyHistoricalWorkload,qualifyArchivalMeasurement,readVerifiedPackage,PRESERVED_ARTIFACT_POLICY} from '../scripts/ci-historical-workload.mjs';
+import {scopeDisposition,targetedEvidenceRoute,qualifyHistoricalWorkload,qualifyArchivalMeasurement,readVerifiedPackage,PRESERVED_ARTIFACT_POLICY} from '../scripts/ci-historical-workload.mjs';
+
+test('later PRs qualify preserved targeted evidence without inheriting PR159 execution authorization',()=>{
+  for(const [workflow,job] of [['alien-math-freeze','browser-race'],['racing-lab','racing-browser'],['dreamline','dreamline']]){
+    const input={workflow:'.github/workflows/'+workflow+'.yml',job};
+    assert.equal(targetedEvidenceRoute({...input,context:{event:'pull_request',pullRequest:159}}),'PR159_EXECUTION_AUTHORIZATION');
+    for(const context of [{event:'pull_request',pullRequest:160},{event:'push'},{event:'workflow_dispatch'},{}])
+      assert.equal(targetedEvidenceRoute({...input,context}),'PROMOTED_TARGETED_EVIDENCE');
+    assert.equal(targetedEvidenceRoute({...input,job:'other',context:{event:'pull_request',pullRequest:159}}),'OTHER');
+  }
+  assert.equal(targetedEvidenceRoute({workflow:'.github/workflows/flight-lab.yml',job:'chromium',context:{event:'pull_request',pullRequest:159}}),'OTHER');
+  assert.equal(targetedEvidenceRoute(), 'OTHER');
+});
 
 const SHA='1'.repeat(40),TREE='2'.repeat(40),NOW=Date.parse('2026-12-05T00:00:00Z');
 function fixture(){

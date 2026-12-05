@@ -25,6 +25,19 @@ const same=(a,b,message)=>need(identity(a)===identity(b),message);
 const baseResult=(required=true)=>({schema:'qsol.vanillajs.historical-workload-decision.v1',status:'NOT RUN',
   execute:false,reused:false,archival:false,required,scopeSatisfied:!required,executed:false,cycles:0,humanReview:false});
 
+// Execution authorization belongs to its exact PR. Other consumers must qualify
+// the resulting evidence separately; they must never inherit permission to run.
+export function targetedEvidenceRoute({workflow,job,context}={}){
+  const jobs={
+    '.github/workflows/alien-math-freeze.yml':'browser-race',
+    '.github/workflows/racing-lab.yml':'racing-browser',
+    '.github/workflows/dreamline.yml':'dreamline'
+  };
+  if(!Object.hasOwn(jobs,workflow??'')||jobs[workflow]!==job)return 'OTHER';
+  return context?.event==='pull_request'&&context.pullRequest===159?
+    'PR159_EXECUTION_AUTHORIZATION':'PROMOTED_TARGETED_EVIDENCE';
+}
+
 export function scopeDisposition({event,ref,repository,classification='ACTIVE_REGRESSION',qualified=false}={}){
   const result=baseResult(classification!=='MEASUREMENT_PROGRAMME');
   if(repository!==REPOSITORY)return {...result,reason:'repository is outside the owner admission boundary'};
@@ -316,8 +329,14 @@ async function main(){
     try{
       const token=process.env.GITHUB_TOKEN;need(token,'workflow token unavailable for authority/immutable metadata qualification');
       const api=path=>githubJSON(path,token);
-      const scoped=context.event==='pull_request'?await targetedExecutionScope({root,workflow:entry.workflow,job:entry.job,context:await actionContext()}):null;
-      if(scoped){
+      const actualContext=await actionContext();
+      const route=targetedEvidenceRoute({workflow:entry.workflow,job:entry.job,context:actualContext});
+      const scoped=route==='PR159_EXECUTION_AUTHORIZATION'?
+        await targetedExecutionScope({root,workflow:entry.workflow,job:entry.job,context:actualContext}):null;
+      if(route==='PROMOTED_TARGETED_EVIDENCE'){
+        const {admittedTargetedWorkload}=await import('./ci-targeted-admission.mjs');
+        result=await admittedTargetedWorkload({root,workflow:entry.workflow,job:entry.job,api});
+      }else if(scoped){
         const authority=await auditAuthority(api,{model:OWNER_CONTROLLED_MODEL});
         need(authority.ok,'current owner-controlled protection qualification failed');
         result={...scoped,authority};

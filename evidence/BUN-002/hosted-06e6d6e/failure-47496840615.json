@@ -1,0 +1,7 @@
+{
+  "run": 47496840615,
+  "lines": [
+    "2026-12-05T08:00:27.6887231Z .github/workflows/alien-math-freeze.yml/browser-race: NOT RUN; 0 new browser cycles. targeted authorization applies only to PR159",
+    "2026-12-05T08:00:27.6907153Z ##[error]Process completed with exit code 1."
+  ]
+}

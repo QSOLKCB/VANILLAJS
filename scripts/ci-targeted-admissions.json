@@ -1,0 +1,410 @@
+{
+  "schema": "qsol.vanillajs.owner-promoted-targeted-admissions.v1",
+  "policy": "qsol.vanillajs.authority.owner-promoted-targeted-evidence.v1",
+  "status": "CONDITIONAL_ON_OWNER_PROMOTION",
+  "ownerDirective": "THIRD-DIMENSION-OWNER-CONTROLLED-2026-12-05",
+  "repository": "QSOLKCB/VANILLAJS",
+  "pullRequest": 159,
+  "producer": {
+    "sha": "30a435cfb66c30dc2dd1b160ce215c0a4294a998",
+    "tree": "4c594275a20729eddf6c11e01ad1b6d9f108d744",
+    "syntheticCheckout": "5dbfdcaa55d386e5d111d70128a266f237f27983",
+    "deliverySHA": "75c5ffce268632195692489bbb218eb71b8dd4dc"
+  },
+  "domain": "ORIGINAL_NODE_PROMOTED_TARGETED_EVIDENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1",
+  "promotionExcludedPaths": [
+    "README.md",
+    "ROADMAP.md",
+    "docs/CI_INVARIANT_002.md",
+    "docs/THIRD-DIMENSION-RECOVERY.md"
+  ],
+  "promotionExcludedPrefix": "evidence/",
+  "authorization": {
+    "path": "scripts/ci-targeted-browser-authorization.json",
+    "sha256": "063c2d121e9558e3044b6efcffbd0b210e400f4895ed7e6abe7b95ade75678ba"
+  },
+  "proposal": {
+    "path": "evidence/CI-INVARIANT-002/proposed-targeted-browser-scope.json",
+    "sha256": "3881d943a5545f4cc2eef47a1bb0338834158a3d685b1c01c6cea9cfb350988b"
+  },
+  "qualification": {
+    "path": "evidence/BUN-002/browser-orchestration-local-01/qualification.json",
+    "sha256": "0dbe731c142663bc0bea7beaa1b2a02e4956dc7f0d04382d4abf4a950730f4ea",
+    "checks": [
+      "project-relative module loading, events and selectors",
+      "Buffer/file upload protocol",
+      "independent Chromium/Bun crypto and typed-array transport",
+      "actual separate WebGL1 context and pixel readback",
+      "project-relative service-worker offline reload",
+      "rejected evaluate promise and page error reporting",
+      "three independent context creation/disposal cycles"
+    ],
+    "sourceBindings": [
+      {
+        "path": "scripts/qualify-bun-browser.mjs",
+        "sha256": "e200d46c34448125561e1ab3081b48aa985db2e9246495f3cf679d520e140bdc"
+      },
+      {
+        "path": "scripts/js-runtime.mjs",
+        "sha256": "35199e76ff11328a8bff6a3ba3120a3cb531270d842ce9b360cb5527939337b5"
+      },
+      {
+        "path": "scripts/ci-targeted-browser.mjs",
+        "sha256": "5327fb176f6fbf1aedb17c5e6a452ad7c23cf00ad8407330143bd89dee3fe1f3"
+      },
+      {
+        "path": "scripts/browser-tooling-pins.json",
+        "sha256": "c4ce818110f5c3a98e6008018fd3a8532a4866d785196f74de964c563b9d5307"
+      }
+    ]
+  },
+  "entries": [
+    {
+      "workflow": ".github/workflows/alien-math-freeze.yml",
+      "job": "browser-race",
+      "harness": "scripts/alien-math-browser-regression.mjs",
+      "run": 47493256563,
+      "attempt": 1,
+      "jobId": 145590543415,
+      "executionStep": {
+        "number": 9,
+        "name": "Real preflight and delayed-module negative controls (never reused)"
+      },
+      "artifact": {
+        "id": 15920859983,
+        "name": "alien-browser-47493256563-1",
+        "path": "evidence/CI-INVARIANT-002/owner-hosted-30a435c/targeted/15920859983.zip",
+        "sha256": "00c986bb0b4bbab866a7b0a66f49d01d46d063097774c817c2c34b9b69e98629"
+      },
+      "report": {
+        "member": "targeted-alien-math-freeze/execution.json",
+        "sha256": "a3ee0d396702be653bc7c8e7d7317c9ed733da7c3727a1c04d63e31c536c279b",
+        "inputIdentity": "dd28e705d695b8b119527427013c0fa92217ac71518f846d2550048cc0f2510a"
+      },
+      "metadata": {
+        "path": "evidence/CI-INVARIANT-002/owner-hosted-30a435c/targeted/15920859983-artifact-metadata.json",
+        "sha256": "061f0cb67023be5d62c70ffc06f33f22a901510f12befc7b131eafc036abf582"
+      },
+      "log": {
+        "path": "evidence/CI-INVARIANT-002/owner-hosted-30a435c/targeted/145590543415.log.gz",
+        "sha256": "370f77245595cc107e9df32c8b820b7d4ad00af1729ffa80647fdfae93be233a"
+      },
+      "environmentSHA256": "48b5b441bd251de05c93aa171a1ae8e349fdba6317776947e7a239d0e4a6d2fe",
+      "originalNode": "v22.23.5",
+      "packageManifestSHA256": "2237c78ae9fe73df2f352c20341543acae2f7a75900c76ffe70d31783243d998",
+      "closure": [
+        {
+          "path": "demos/ancient-machine/machine.js",
+          "sha256": "b3016aee35d810961778902fa286b87d632adb609aa9f212a0371c7dfd7a8c9b",
+          "gitBlob": "e5e56f58b93eb0e258c61dddaab2bcb3dd98f38e",
+          "imports": [
+            "../../experiments/arch-omi/index.js"
+          ],
+          "issues": []
+        },
+        {
+          "path": "experiments/arch-omi/index.js",
+          "sha256": "1b49eb986c72b108a7a5ca90480a2a70f65a9ee430937ee80af3e17a2f14dbf6",
+          "gitBlob": "1ebf8d7d12550195d8c426e7358b3a3e38a546de",
+          "imports": [],
+          "issues": []
+        },
+        {
+          "path": "scripts/alien-math-browser-regression.mjs",
+          "sha256": "6d45c6c4b6b2e930c11baa9bc42499b04f704aa95f4ad805ce8ecca78ffb8afd",
+          "gitBlob": "5901230626352803aa5400b1af3268d0a02e5bfe",
+          "imports": [
+            "./browser-machine.js",
+            "node:assert/strict",
+            "node:fs/promises",
+            "node:http",
+            "node:module",
+            "node:path"
+          ],
+          "issues": [
+            "unmodeled URL resource",
+            "unmodeled execution/resource require"
+          ]
+        },
+        {
+          "path": "scripts/browser-machine.js",
+          "sha256": "ca3fcb175f0c41525226fc45f920724354cdef428d92ee5d422cf697fc12a106",
+          "gitBlob": "580ad7f132a03951b0d074782e13614f0b21c7a9",
+          "imports": [
+            "../demos/ancient-machine/machine.js",
+            "node:assert/strict",
+            "node:fs/promises"
+          ],
+          "issues": []
+        }
+      ],
+      "targets": [
+        {
+          "path": ".github/workflows/alien-math-freeze.yml",
+          "sha256": "45eaaee395e17ce8e1c1ad7b879b8e6d5ff53c6292ad83eabe44a109b0008145"
+        },
+        {
+          "path": ".github/actions/historical-execution-scope/action.yml",
+          "sha256": "14a5d6df7c8b1427ab896286b02f9952bc517db7a30bc8f386a928f8159d9a71"
+        },
+        {
+          "path": "scripts/ci-targeted-browser.mjs",
+          "sha256": "5327fb176f6fbf1aedb17c5e6a452ad7c23cf00ad8407330143bd89dee3fe1f3"
+        },
+        {
+          "path": "scripts/browser-tooling.py",
+          "sha256": "d31cea7ef3151095f9be4416382acdd30cf176e2fb52e8f38c675f6b1141f4ff"
+        },
+        {
+          "path": "scripts/browser-tooling-pins.json",
+          "sha256": "c4ce818110f5c3a98e6008018fd3a8532a4866d785196f74de964c563b9d5307"
+        },
+        {
+          "path": "scripts/js-runtime.mjs",
+          "sha256": "35199e76ff11328a8bff6a3ba3120a3cb531270d842ce9b360cb5527939337b5"
+        },
+        {
+          "path": "scripts/flight-browser-preflight.mjs",
+          "sha256": "58ac429f8bb3fb5ac030d409ca6225db0630bd146448e79ef99d97bf2dbc2f62"
+        }
+      ],
+      "originalWorkflow": {
+        "sha256": "9f24b08ba9806e374fb4d89f78d4fffff2fa37965b304b1f66f05e978d3dcf46",
+        "gitBlob": "672e6a02f2a92b84b73faf63eff6d99c00951b83"
+      }
+    },
+    {
+      "workflow": ".github/workflows/racing-lab.yml",
+      "job": "racing-browser",
+      "harness": "scripts/racing-smoke.mjs",
+      "run": 47493256509,
+      "attempt": 1,
+      "jobId": 145590545282,
+      "executionStep": {
+        "number": 7,
+        "name": "Exercise all five packaged racing modes in Chromium"
+      },
+      "artifact": {
+        "id": 15920813519,
+        "name": "racing-001-chromium",
+        "path": "evidence/CI-INVARIANT-002/owner-hosted-30a435c/targeted/15920813519.zip",
+        "sha256": "461c1aae3d0dc5c61fc25a7ecb4bc1059c62bf6047e716afc86879a23a2b938c"
+      },
+      "report": {
+        "member": "browser-artifacts/targeted-racing-lab/execution.json",
+        "sha256": "61415b01c9315a7caed458ba8737adedbafab0e54c10829e4682764abb1ac580",
+        "inputIdentity": "48f1dc59dadd89c6ee3cefb24fee51be5fb4d3c6c1d083278a080a23c0ba36f4"
+      },
+      "metadata": {
+        "path": "evidence/CI-INVARIANT-002/owner-hosted-30a435c/targeted/15920813519-artifact-metadata.json",
+        "sha256": "a127174bb8910a03e791ee0afe38c3355c32a8cfb15a19ef33450e772f03a9a3"
+      },
+      "log": {
+        "path": "evidence/CI-INVARIANT-002/owner-hosted-30a435c/targeted/145590545282.log.gz",
+        "sha256": "af5f67aa83c1b8fb03e0821d1a5232a2b1de503078a58b854aaefa9ce4525a81"
+      },
+      "environmentSHA256": "78218c1950282e322cf61effb9f7e5b2dbbf604ba9b7056c7d2da10cb83b9671",
+      "originalNode": "v22.23.5",
+      "packageManifestSHA256": "2237c78ae9fe73df2f352c20341543acae2f7a75900c76ffe70d31783243d998",
+      "closure": [
+        {
+          "path": "demos/racing-lab/run.js",
+          "sha256": "e07201b223c7baa16ffbb9217fdf9bdc2609d1e79350fa93744fd82170d8637d",
+          "gitBlob": "a8f4f48ce5ddf1a524717d23bde4e93e0a248680",
+          "imports": [
+            "./world.js"
+          ],
+          "issues": []
+        },
+        {
+          "path": "demos/racing-lab/track.js",
+          "sha256": "e81fdb79e3378273c1623daea58fbfb538d6d9da71a8a214ec4bf2eaa1c765f2",
+          "gitBlob": "34c1075255a749be5ccc7f347746ec389bb53f69",
+          "imports": [],
+          "issues": []
+        },
+        {
+          "path": "demos/racing-lab/world.js",
+          "sha256": "d1294f343b6a939230831732b43331a6b3262724b15e86db18c12bd8ea979e75",
+          "gitBlob": "c3baaca8b48a97ca9cc800091752bac7099ec82e",
+          "imports": [
+            "../../modules/math/index.js",
+            "./track.js"
+          ],
+          "issues": []
+        },
+        {
+          "path": "modules/math/index.js",
+          "sha256": "4f4ebf0786b97342c11004b8830a535890b16693458a0436edb1fc581a411da7",
+          "gitBlob": "45e5fc4d6c6daa472a89fa59c80e6fd70b2c1455",
+          "imports": [],
+          "issues": []
+        },
+        {
+          "path": "scripts/racing-smoke.mjs",
+          "sha256": "31c2c267a20ffe9875a9dc90179284296fca9ab7e9a7be4ca77e3c12bca701af",
+          "gitBlob": "6755f841f178b1928c775f5d63b8cd12cf21cc47",
+          "imports": [
+            "../demos/racing-lab/run.js",
+            "node:assert/strict",
+            "node:fs/promises",
+            "node:http",
+            "node:module",
+            "node:path"
+          ],
+          "issues": [
+            "unmodeled URL resource",
+            "unmodeled execution/resource require"
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "path": ".github/workflows/racing-lab.yml",
+          "sha256": "263c029249d91f26256948d37861bb995648e87af874e4c72e6be8bef45c026b"
+        },
+        {
+          "path": ".github/actions/historical-execution-scope/action.yml",
+          "sha256": "14a5d6df7c8b1427ab896286b02f9952bc517db7a30bc8f386a928f8159d9a71"
+        },
+        {
+          "path": "scripts/ci-targeted-browser.mjs",
+          "sha256": "5327fb176f6fbf1aedb17c5e6a452ad7c23cf00ad8407330143bd89dee3fe1f3"
+        },
+        {
+          "path": "scripts/browser-tooling.py",
+          "sha256": "d31cea7ef3151095f9be4416382acdd30cf176e2fb52e8f38c675f6b1141f4ff"
+        },
+        {
+          "path": "scripts/browser-tooling-pins.json",
+          "sha256": "c4ce818110f5c3a98e6008018fd3a8532a4866d785196f74de964c563b9d5307"
+        },
+        {
+          "path": "scripts/js-runtime.mjs",
+          "sha256": "35199e76ff11328a8bff6a3ba3120a3cb531270d842ce9b360cb5527939337b5"
+        },
+        {
+          "path": "scripts/flight-browser-preflight.mjs",
+          "sha256": "58ac429f8bb3fb5ac030d409ca6225db0630bd146448e79ef99d97bf2dbc2f62"
+        }
+      ],
+      "originalWorkflow": {
+        "sha256": "cf1bd342d6a914ad013b385acb6e2e9cc4303d086ecef4c3bf6968234bf244b9",
+        "gitBlob": "2f0b024e497a37e944125890918b7a13bcef702d"
+      }
+    },
+    {
+      "workflow": ".github/workflows/dreamline.yml",
+      "job": "dreamline",
+      "harness": "scripts/dreamline/offline-play.mjs",
+      "run": 47493256432,
+      "attempt": 1,
+      "jobId": 145590543663,
+      "executionStep": {
+        "number": 8,
+        "name": "Play complete production in offline Chromium"
+      },
+      "artifact": {
+        "id": 15921267595,
+        "name": "dreamline-offline-chromium",
+        "path": "evidence/CI-INVARIANT-002/owner-hosted-30a435c/targeted/15921267595.zip",
+        "sha256": "e1eacf5a81f1b8278161ef3128c2e53f8268d525405d8f16601a7940ce875ce8"
+      },
+      "report": {
+        "member": "targeted-dreamline/execution.json",
+        "sha256": "0e4ca383ac6aa0f30a911fd3747ecda68a8c6085b2259251769704204af3fe6a",
+        "inputIdentity": "f380b7e3cf07253cd93a852bd88e882f9bb8b7b2b4d8ef01d50b675c3035eb8c"
+      },
+      "metadata": {
+        "path": "evidence/CI-INVARIANT-002/owner-hosted-30a435c/targeted/15921267595-artifact-metadata.json",
+        "sha256": "a9240f5b3a0329fc826d3bc916943174e7faa57c71d234fbdb14805647057851"
+      },
+      "log": {
+        "path": "evidence/CI-INVARIANT-002/owner-hosted-30a435c/targeted/145590543663.log.gz",
+        "sha256": "56200d9b6ebcb571bff429d697b3cd3a6018c484c660dd44b0077c28625dc1a2"
+      },
+      "environmentSHA256": "f2a35de29f42cbc2cfdf81a8ebf8b384c985383e3bf67cac415460fd95235186",
+      "originalNode": "v24.22.3",
+      "packageManifestSHA256": "2237c78ae9fe73df2f352c20341543acae2f7a75900c76ffe70d31783243d998",
+      "closure": [
+        {
+          "path": "demos/dreamline/music.js",
+          "sha256": "475f65709e127b2506414cc6ce8663f080564138d1e362193309c01b7ae198a0",
+          "gitBlob": "5bbda3b60472607c09944dbdd9c74607ed94e52c",
+          "imports": [
+            "../../modules/demo-timeline/index.js"
+          ],
+          "issues": []
+        },
+        {
+          "path": "demos/dreamline/production.js",
+          "sha256": "97b624f350cf0674188b33ab3faef66cfa067158f16fe31a8fddd9d4e98e9959",
+          "gitBlob": "20b38feb76161d273e553c002b3a0168344da4e9",
+          "imports": [],
+          "issues": []
+        },
+        {
+          "path": "modules/demo-timeline/index.js",
+          "sha256": "00efc76a9698aaac0f26c3ae32314dd7fd2c683a3f9e2d25108c8f9932d52229",
+          "gitBlob": "894883e4ab42db855c8cd8806ae5838c7ead0764",
+          "imports": [],
+          "issues": []
+        },
+        {
+          "path": "scripts/dreamline/offline-play.mjs",
+          "sha256": "d56a1c1d2410dfcb8276b8d677d111644d24b3a3ad8bc922b2b0b2497ffee329",
+          "gitBlob": "7d517d93348a4d2a7238a1495fb3f1f16ec39724",
+          "imports": [
+            "./music.js",
+            "./production.js",
+            "node:assert/strict",
+            "node:fs/promises",
+            "node:module"
+          ],
+          "issues": []
+        }
+      ],
+      "targets": [
+        {
+          "path": ".github/workflows/dreamline.yml",
+          "sha256": "fe6fdd1d41752d79e14581d88f8625cb38abaf7782a9e2ffaf320e9b44062e81"
+        },
+        {
+          "path": ".github/actions/historical-execution-scope/action.yml",
+          "sha256": "14a5d6df7c8b1427ab896286b02f9952bc517db7a30bc8f386a928f8159d9a71"
+        },
+        {
+          "path": "scripts/ci-targeted-browser.mjs",
+          "sha256": "5327fb176f6fbf1aedb17c5e6a452ad7c23cf00ad8407330143bd89dee3fe1f3"
+        },
+        {
+          "path": "scripts/browser-tooling.py",
+          "sha256": "d31cea7ef3151095f9be4416382acdd30cf176e2fb52e8f38c675f6b1141f4ff"
+        },
+        {
+          "path": "scripts/browser-tooling-pins.json",
+          "sha256": "c4ce818110f5c3a98e6008018fd3a8532a4866d785196f74de964c563b9d5307"
+        },
+        {
+          "path": "scripts/js-runtime.mjs",
+          "sha256": "35199e76ff11328a8bff6a3ba3120a3cb531270d842ce9b360cb5527939337b5"
+        },
+        {
+          "path": "scripts/flight-browser-preflight.mjs",
+          "sha256": "58ac429f8bb3fb5ac030d409ca6225db0630bd146448e79ef99d97bf2dbc2f62"
+        }
+      ],
+      "originalWorkflow": {
+        "sha256": "d43be7d190269b7ce262dc9eda1a0041cc4530d23317f59bf8f30977570fa6f9",
+        "gitBlob": "4a0d4b7239018a1d509b8fd9e2ae87109157b272"
+      }
+    }
+  ],
+  "limitations": [
+    "Admission requires authenticated owner promotion of PR159 to protected main; an open PR never qualifies.",
+    "Original PR executions remain PR executions; no protected-main execution receipt is minted.",
+    "Historical Node22/Node24 and hosted Chromium identity remains unchanged. Bun fixture is separately observed compatibility evidence, not full historical harness equivalence.",
+    "Only exact complete package and source-closed original workloads are inferred; any unadmitted change rejects.",
+    "Original timing observations are archival; zero new browser cycles and no current hardware performance claim."
+  ]
+}
