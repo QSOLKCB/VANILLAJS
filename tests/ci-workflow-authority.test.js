@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {readFile,mkdtemp,rm} from 'node:fs/promises';
 import {spawnSync} from 'node:child_process';
@@ -55,20 +55,20 @@ function shell(step){
     return line.slice(10);
   }).join('\n');
 }
-const tooling=/uses: \.\/\.github\/actions\/flight-tooling|PLAYWRIGHT_BROWSERS_PATH|npm install|flight-browser-preflight\.mjs|browser-suite-cache\.mjs prepare|node scripts\/lab-endurance-cache\.mjs/;
+const tooling=/uses: \.\/\.github\/actions\/flight-tooling|PLAYWRIGHT_BROWSERS_PATH|browser-tooling\.py|npm install|flight-browser-preflight\.mjs|browser-suite-cache\.mjs prepare|bun scripts\/lab-endurance-cache\.mjs/;
 const statusOverride=/\b(?:always|failure|cancelled)\s*\(/;
-const commonCPU=['node scripts/check.js','node scripts/build.js','node scripts/verify-offline.js'];
-const flightCPU=[...commonCPU,'node --test tests/*.test.js','python3 scripts/verify_alien_math_006.py --pins-only',
+const commonCPU=['bun scripts/check.js','bun scripts/build.js','bun scripts/verify-offline.js'];
+const flightCPU=[...commonCPU,'bun test --timeout 120000 ./tests/*.test.js','python3 scripts/verify_alien_math_006.py --pins-only',
   ...['verify-rtx-receipt','verify-rtx-adaptive-receipt','verify-rtx003-comment001','verify-rtx004-receipt','verify-rtx005-receipt']
     .map(name=>`python3 scripts/${name}.py`),
   ...['alien_math_004_oracle','alien_math_005_oracle','ci_invariant_oracle'].map(name=>`python3 scripts/${name}.py --check`),
-  'node --test tests/browser-suite-cache.test.js','node scripts/ci-invariant-workload.mjs',
-  ...['integer','omi','machine','vault'].map(name=>`node scripts/verify-${name}.js --check`),
+  'bun test --timeout 120000 ./tests/browser-suite-cache.test.js','bun scripts/ci-invariant-workload.mjs',
+  ...['integer','omi','machine','vault'].map(name=>`bun scripts/verify-${name}.js --check`),
   ...['adaptive-query','bloat-nexus-uff','donor-upgrade','navigation','navigation-pool','geometry-candidate','geometry-layer2',
-    'opt-render','geometry','geometry-batch'].map(name=>`node scripts/${name}-workload.js --check`)];
+    'opt-render','geometry','geometry-batch'].map(name=>`bun scripts/${name}-workload.js --check`)];
 const configurations=[
   ['flight-lab','prepare',flightCPU],
-  ['lab-endurance','headless-endurance',[...commonCPU,'node --test tests/lab-endurance-plan.test.js tests/lab-endurance-cache.test.js']]
+  ['lab-endurance','headless-endurance',[...commonCPU,'bun test --timeout 120000 ./tests/lab-endurance-plan.test.js ./tests/lab-endurance-cache.test.js']]
 ];
 function inspect(name,source){
   const [,jobName,cpu]=configurations.find(row=>row[0]===name),graph=jobs(source),job=graph[jobName];
@@ -76,7 +76,7 @@ function inspect(name,source){
   assert.deepEqual(dependencies(graph.authority.header),[],'authority is a root job');
   assert.match(graph.authority.block,/ci-authority-probe\.mjs/);
   assert.doesNotMatch(graph.authority.block,tooling,'probe must not install or launch browsers');
-  const probe=graph.authority.steps.filter(step=>step.includes('run: node scripts/ci-authority-probe.mjs'));
+  const probe=graph.authority.steps.filter(step=>step.includes('run: bun scripts/ci-authority-probe.mjs'));
   assert.equal(probe.length,1,'one actual-token authority probe');
   assert.equal(field(probe[0],'id',8),'probe','authority output binds the actual probe step');
   assert.equal(field(graph.authority.header,'pinned-only',6),'${{ steps.probe.outputs.pinned-only }}','preserved-copy-only restriction crosses the job boundary');
@@ -110,7 +110,7 @@ function inspect(name,source){
   assert.ok(history>index&&pinnedIndex>history,'pinned-copy decision follows actual historical admission');
   assert.equal(expression(field(pinnedGate,'if',8)),`needs.authority.outputs.pinned-only == 'true' && steps.historical.outputs.${reuseOutput} != 'true'`);
   shell(pinnedGate);
-  for(const row of job.steps.map((step,index)=>({step,index})).filter(({step})=>/uses: \.\/\.github\/actions\/flight-tooling|PLAYWRIGHT_BROWSERS_PATH|npm install|flight-browser-preflight\.mjs/.test(step)))
+  for(const row of job.steps.map((step,index)=>({step,index})).filter(({step})=>/uses: \.\/\.github\/actions\/flight-tooling|PLAYWRIGHT_BROWSERS_PATH|browser-tooling\.py|npm install|flight-browser-preflight\.mjs/.test(step)))
     assert.ok(row.index>pinnedIndex,'browser provisioning cannot precede the pinned-only gate');
   if(name==='flight-lab'){
     assert.deepEqual(dependencies(graph.chromium.header),['prepare'],'workers depend on gated preparation');
@@ -130,10 +130,10 @@ for(const [name] of configurations)test(`${name}: CPU/archive/package checks sur
 
 for(const [label,mutate] of [
   ['implicit success suppresses CPU work',source=>source.replace(/^    if: (?:\$\{\{ )?!cancelled\(\)(?: \}\})?\s*\n/m,'')],
-  ['CPU checks are conditional on authority',source=>source.replace('      - run: node --test tests/*.test.js',
-    "      - run: node --test tests/*.test.js\n        if: needs.authority.result == 'success'")],
-  ['browser tooling precedes the authority gate',source=>source.replace('      - run: node scripts/check.js',
-    '      - uses: ./.github/actions/flight-tooling\n      - run: node scripts/check.js')],
+  ['CPU checks are conditional on authority',source=>source.replace('      - run: bun test --timeout 120000 ./tests/*.test.js',
+    "      - run: bun test --timeout 120000 ./tests/*.test.js\n        if: needs.authority.result == 'success'")],
+  ['browser tooling precedes the authority gate',source=>source.replace('      - run: bun scripts/check.js',
+    '      - uses: ./.github/actions/flight-tooling\n      - run: bun scripts/check.js')],
   ['browser tooling ignores gate failure',source=>source.replace('      - uses: ./.github/actions/flight-tooling',
     '      - uses: ./.github/actions/flight-tooling\n        if: always()')],
   ['authority gate is allowed to fail green',source=>source.replace('        id: authority-gate',

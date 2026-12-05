@@ -38,7 +38,7 @@ class VideoTests(unittest.TestCase):
         cls.refs = cls.package / 'frames.rgb'
         cls.probes = cls.package / 'seeks.rgb'
         source = cls.root / 'whole.wav'
-        subprocess.run(['node', video.HERE/'pcm.mjs', '--fixture', source],
+        subprocess.run(['bun', video.HERE/'pcm.mjs', '--fixture', source],
                        check=True, stdout=subprocess.DEVNULL)
         cls.wav = cls.root / 'reference.wav'
         # Independent clip schedule expressed in seconds. No use of samples()

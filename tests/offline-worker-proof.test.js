@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Simulated, exact Service Worker install/activate/fetch behavior, no browser
 // dependency, outbound network or real CacheStorage. Real Chromium tests remain.
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFileSync} from 'node:fs';

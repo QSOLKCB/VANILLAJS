@@ -1,4 +1,4 @@
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {aabb,castSegment,castMovingSegment} from '../modules/collision/index.js';
 import {ProjectileSystem} from '../modules/projectiles/index.js';

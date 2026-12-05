@@ -1,4 +1,4 @@
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {createLab,stepLab,focusTarget} from '../demos/interaction-lab/recipes.js';
 import {FixedClock} from '../modules/time/index.js';

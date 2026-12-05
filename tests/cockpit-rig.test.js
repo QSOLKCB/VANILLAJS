@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {createBody} from '../modules/flight/index.js';
 import {createVehicle,vehiclePreset} from '../modules/vehicle3d/index.js';

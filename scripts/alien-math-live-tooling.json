@@ -1,20 +1,60 @@
 {
-  "schema": "qsol.alien-math-006.live-tooling.v2",
+  "schema": "qsol.alien-math-006.live-tooling.v3",
   "status": "REVIEW_CANDIDATE",
   "independentApproval": false,
   "frozenManifestSHA256": "740f59c0c2b2a2e56ac4e0e514577a8dbfb48c556b9474a9dd6727302f8d081f",
   "files": {
+    ".github/actions/flight-tooling/action.yml": {
+      "historicalSHA256": "418a15363b6fd7c50bdbae5e6c24d7ebad28bc4d908b7727915d5804f3f7337b",
+      "candidateSHA256": "682e9cb6131db5201a9b111985b950414061d6e14834a3badb7c244568169b99"
+    },
+    ".github/workflows/alien-math-formal.yml": {
+      "historicalSHA256": "bbe3beb8ca3df9eb90eac75b0ce237f704ce74b8c395518e35863a12354133cd",
+      "candidateSHA256": "a60bd7d12afbc695235bc9d6d7d9055ae792abc260cae28ea073962df10787b2"
+    },
     ".github/workflows/flight-lab.yml": {
       "historicalSHA256": "104b7bdc9956fa1c6ac93d99600a8a1e655bdeab69e5aa0c7a22785d98c9371f",
-      "candidateSHA256": "cd3700659b5d05eee971868fdf9f55334fa8dfb8139b704e45cb0f581f7fe6b7"
+      "candidateSHA256": "645e09b63f482d12141db2041c1f8e20fee0585c518d47fc38b1521e8413e9ab"
     },
-    "scripts/verify_alien_math_006.py": {
-      "historicalSHA256": "f2c7a92bb002bf0e7fcd7400699d5d178480b61f342f3d951457e328269042be",
-      "candidateSHA256": "12ce86f8c5cb2cc9708993546be0d26acdf63e34bc847eeba5b91527df35f584"
+    ".github/workflows/q16-formal.yml": {
+      "historicalSHA256": "7bc3e6b4043c6d5c140996e78abdf6c6b3520cd49d22c3bd1fa66957ece05b71",
+      "candidateSHA256": "3b744f2f86dab7f6888444d69e16de9ff480f2a60de188a7e6c19f957e32aa50"
     },
     "AGENTS.md": {
       "historicalSHA256": "57eb9dcab057bb1adbc5e019a1a37ffd9bfe1b1ad183930c5bba49f097640329",
-      "candidateSHA256": "95c1642877d4e3ffb7a6c1a5ca1f4e42e76efbe41b66176494a25aa00b6b079a"
+      "candidateSHA256": "654fef61addf093b3fbe858bf06c76dd37daa6ee79741b581456cb1f984268e9"
+    },
+    "scripts/verify_alien_math_006.py": {
+      "historicalSHA256": "f2c7a92bb002bf0e7fcd7400699d5d178480b61f342f3d951457e328269042be",
+      "candidateSHA256": "9e0eed83f5341454692bd1ebb27de2f288ec0a8b6be53661479f6a0b5d8698d4"
+    },
+    "tests/alien-math-006.test.js": {
+      "historicalSHA256": "0841d6664866ef1899f5f846176cbfa2eb3ef338e6b6e2ee6dc9c07709f081fe",
+      "candidateSHA256": "5619faddc22bcb6f67a7a6df07a8f111e124b5d335f530f44987a186d0cb614c"
+    },
+    "tests/exact-d4.test.js": {
+      "historicalSHA256": "aea4b6c684c8b8146cffeda9ae0838009186dacf2ec676e3340b2c2a8b33eed7",
+      "candidateSHA256": "5fc22b2f93300f2e092eaebcc59d9fbba42bab2172311696f9aafedae421ccb8"
+    },
+    "tests/exact-geometry.test.js": {
+      "historicalSHA256": "13722dcea7baf21d0217210858ff7033c2c36f85342adb017034b1ed1094f71c",
+      "candidateSHA256": "231f9e149935b0c24e9e2563f41cb8ae43254f972f5a39b790e06aee0e3b36aa"
+    },
+    "tests/exact-graph.test.js": {
+      "historicalSHA256": "491a02af4e296277026d75db41a4e3b641c794515810fcd33e0755eacc689d5a",
+      "candidateSHA256": "b179c129c0cbbe665fdfb541c566cbc02cabbb07197488b61fe96fc7a4da742d"
+    },
+    "tests/exact-rational.test.js": {
+      "historicalSHA256": "faa9ea88b4b1b0ca2c61a16c0b3575a0ef7b2333c80ec77891f6375f719c3a17",
+      "candidateSHA256": "4d72d6fc35df80e89c32e9ea1909feb03e07434fb5ff9c6cc86e3127dce3f430"
+    },
+    "tests/rational-q16.test.js": {
+      "historicalSHA256": "b2a7b7daa0b6b3a8ba2603ccfb112f18bed41676eff3cf25a1d94a2a780acbab",
+      "candidateSHA256": "29ce33fd013c47550b2efbc107c05a2695775709357a0d54941c2a26f1723669"
+    },
+    "tests/test_alien_math_006.py": {
+      "historicalSHA256": "f8d1d8bb0f7ed03ddfb97a55672c4c54bf1b23ee02fc54ab6d5027a2e5fdb6ae",
+      "candidateSHA256": "02678563d3065a4b565ca9b581184ef89bbd82a5bcae6ffbf16810aae9bec736"
     }
   }
 }

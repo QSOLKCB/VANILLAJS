@@ -1,4 +1,4 @@
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {createFpsLab,stepFpsLab,focusPlate} from '../demos/fps-lab/worlds.js';
 import {characterView} from '../modules/character/index.js';

@@ -1,0 +1,81 @@
+{
+  "schema": "qsol.vanillajs.bun-runtime-formal-observation.v1",
+  "scope": "CPU regression, exact finite bridge, source integrity; no Lean proof or browser execution",
+  "source": {
+    "head": "75c5ffce268632195692489bbb218eb71b8dd4dc",
+    "workingTreeModified": true
+  },
+  "runtime": {
+    "name": "Bun",
+    "version": "1.4.5",
+    "revision": "a7733435cf40429e3b35c36072769df2052b80f1",
+    "engine": "JavaScriptCore",
+    "engineRevision": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5"
+  },
+  "frozenManifestSHA256": "740f59c0c2b2a2e56ac4e0e514577a8dbfb48c556b9474a9dd6727302f8d081f",
+  "tests": [
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_alien_math*.py",
+        "-v"
+      ],
+      "startedAt": "2026-12-05T07:40:25.203487+00:00",
+      "durationSeconds": 16.415467746001013,
+      "exitCode": 0,
+      "status": "EXECUTED",
+      "log": "1-regression.log",
+      "sha256": "e4fbaa96815d2f9b0cca46c5a3c8060c6698ed678eae843d83642d7f2de521d1"
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_bun_tooling_runtime.py",
+        "-v"
+      ],
+      "startedAt": "2026-12-05T07:40:41.619020+00:00",
+      "durationSeconds": 0.3477599419984472,
+      "exitCode": 0,
+      "status": "EXECUTED",
+      "log": "2-regression.log",
+      "sha256": "2d606c69f9aeb48585e0f6778afa99a61211806694519f7a2fe05f8f6333bb26"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/verify_alien_math_006.py",
+        "--pins-only"
+      ],
+      "startedAt": "2026-12-05T07:40:41.966844+00:00",
+      "durationSeconds": 0.12553121999917494,
+      "exitCode": 0,
+      "status": "EXECUTED",
+      "log": "3-regression.log",
+      "sha256": "fcf2bdd54efa5f3dd39b52983543980668e2189603389f6eb4899f43a40cab69"
+    }
+  ],
+  "sources": {
+    "scripts/js-runtime.mjs": "35199e76ff11328a8bff6a3ba3120a3cb531270d842ce9b360cb5527939337b5",
+    "scripts/verify_alien_math_006.py": "9e0eed83f5341454692bd1ebb27de2f288ec0a8b6be53661479f6a0b5d8698d4",
+    "scripts/alien_math_bundle.py": "0c136e15d6e4bf65b899f43a622ba593f2f026129dc4739e33fbfb3bbc973d43",
+    "scripts/alien-math-live-tooling.json": "abf848c44d73e2bb0cf400c4cea76e3b458d7c9e71aaf094d7947f2958703c18",
+    "tests/test_alien_math_live_admission.py": "9f61482fe70fdbea2a6d10a0a6c610b61af984c8170697d3b57940a5f1b482d2",
+    "tests/test_bun_tooling_runtime.py": "3c6debe66182ab3ba5a8c4b7644fb867b41b1222a3bb2ef716861d8d081da28b",
+    ".github/actions/flight-tooling/action.yml": "682e9cb6131db5201a9b111985b950414061d6e14834a3badb7c244568169b99"
+  },
+  "sourcesUnchanged": true,
+  "browserWorkloadCycles": 0,
+  "lean": "NOT RUN in this qualification"
+}

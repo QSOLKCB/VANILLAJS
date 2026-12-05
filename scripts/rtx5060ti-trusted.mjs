@@ -1,3 +1,4 @@
+import {runtimeIdentity} from './js-runtime.mjs';
 // SPDX-License-Identifier: Apache-2.0
 // Explicitly activated, local headed RTX 5060 Ti evidence. No cloud dependency.
 // Never run unreviewed pull_request code on a self-hosted workstation.
@@ -142,7 +143,7 @@ async function main(){
         manifestSha256:sum(readFileSync(join(b,'dist','manifest.json')))},
       environment:{timeUtc:new Date().toISOString(),hostnameSha256:sum(hostname()),
         os:{platform:platform(),release:release(),arch:arch(),cpu:cpus()[0]?.model},
-        node:process.version,chromeVersion,playwright:playwrightVersion,
+        ...(runtimeIdentity().name==='Node.js'?{node:'v'+runtimeIdentity().version}:{runtime:runtimeIdentity()}),chromeVersion,playwright:playwrightVersion,
         gpu,nativeWebGL:proof.nativeRenderer},
       comparison:proof,
       trustBoundary:{

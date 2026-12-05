@@ -1,4 +1,4 @@
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {foundryFixture} from '../scripts/integer-fixture.js';
 import {createFoundry, stepFoundry, verifyFoundry, MAX_TICKS} from '../demos/integer-foundry/world.js';

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {createChipAudio,makeChipWave,PAULA_CLOCK,PAULA_PAN,isChipAudio,CHIP_AUDIO_RATE} from '../modules/chip-audio/index.js';
 const event=(id,channel,more={})=>({id,channel,start:0,duration:4800,gate:2400,period:124,volume:64,

@@ -1,3 +1,4 @@
+import {runtimeIdentity} from './js-runtime.mjs';
 // SPDX-License-Identifier: Apache-2.0
 // Measured suite decisions on real packaged inputs, not claimed wall-time savings.
 import assert from 'node:assert/strict';
@@ -54,6 +55,6 @@ export function runInvariantWorkload(inputs){
     runtimeMembers:Object.fromEntries(SUITES.map(g=>[g,before[g].inputs.runtime.length])),scenarios};
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
-  const inputs=await profileInputs({environment:{node:process.version,platform:process.platform,arch:process.arch,playwright:'qualification-fixture'}});
+  const inputs=await profileInputs({environment:{runtime:runtimeIdentity(),platform:process.platform,arch:process.arch,playwright:'qualification-fixture'}});
   console.log(JSON.stringify(runInvariantWorkload(inputs),null,2));
 }

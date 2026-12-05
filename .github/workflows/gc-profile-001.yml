@@ -20,16 +20,16 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # owner-approved immutable setup
         with:
-          node-version: '22'
+          bun-version: '1.4.5'
       - name: Verify source and standard offline contracts
         run: |
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          node --test tests/gc-profile.test.js
-          node scripts/check.js
-          node scripts/build.js
-          node scripts/verify-offline.js
+          bun test --timeout 120000 ./tests/gc-profile.test.js
+          bun scripts/check.js
+          bun scripts/build.js
+          bun scripts/verify-offline.js
       - name: Resolve historical browser execution scope before tooling
         id: historical-scope
         uses: ./.github/actions/historical-execution-scope
@@ -40,18 +40,15 @@ jobs:
           set -euo pipefail
           export PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/gc-profile/browsers"
           echo "PLAYWRIGHT_BROWSERS_PATH=$PLAYWRIGHT_BROWSERS_PATH" >> "$GITHUB_ENV"
-          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install \
-            --prefix "$RUNNER_TEMP/gc-profile" \
-            --ignore-scripts --no-save --package-lock=false --no-audit --no-fund \
-            playwright@1.64.0
-          node "$RUNNER_TEMP/gc-profile/node_modules/playwright/cli.js" install --only-shell chromium
+          python3 scripts/browser-tooling.py --root "$RUNNER_TEMP/gc-profile"
+          bun "$RUNNER_TEMP/gc-profile/node_modules/playwright/cli.js" install --only-shell chromium
       - name: Profile actual FPS gameplay and paired 64-512 visual boxes
         if: steps.historical-scope.outputs.execute == 'true'
         env:
           NODE_PATH: ${{ runner.temp }}/gc-profile/node_modules
           GITHUB_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          node scripts/gc-profile-browser.mjs --out gc-profile-evidence \
+          bun scripts/gc-profile-browser.mjs --out gc-profile-evidence \
             --frames 60 --warmup 20 --backend software
           (cd gc-profile-evidence && sha256sum -c SHA256SUMS)
       - name: Summarize observational evidence without native GPU claims

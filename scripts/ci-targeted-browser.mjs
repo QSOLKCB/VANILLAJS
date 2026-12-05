@@ -1,3 +1,4 @@
+import {runtimeIdentity} from './js-runtime.mjs';
 // SPDX-License-Identifier: Apache-2.0
 // Explicit owner-authorized PR159 scope. Does not authorize any other workload.
 import assert from 'node:assert/strict';
@@ -114,7 +115,7 @@ async function toolchain(){
     }
   }
   await walk(dirname(packagePath));await walk(dirname(corePath));
-  return {node:process.version,versions:process.versions,platform:process.platform,arch:process.arch,kernel:release(),
+  return {runtime:runtimeIdentity(),platform:process.platform,arch:process.arch,kernel:release(),
     runner:{environment:process.env.RUNNER_ENVIRONMENT,os:process.env.RUNNER_OS,arch:process.env.RUNNER_ARCH,imageOS:process.env.ImageOS,imageVersion:process.env.ImageVersion},
     playwright:metadata.version,chromium:version.stdout.trim(),chromiumSHA256:await fileDigest(binary),
     browserManifestSHA256:hash(browserManifest),browserRevision:headless.revision,toolFiles: libraries.sort((a,b)=>(a.package+'/'+a.path).localeCompare(b.package+'/'+b.path)),

@@ -116,7 +116,8 @@
   ],
   "separatelyGated": [
     "flight-lab.yml",
-    "lab-endurance.yml"
+    "lab-endurance.yml",
+    "bun-qualification.yml"
   ],
   "unmodifiedPersonalRunnerWorkflows": [
     {

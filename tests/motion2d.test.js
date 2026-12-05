@@ -1,4 +1,4 @@
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {createBody2D,stepBody2D,direction2D,MOTION2D_PROFILES,MOTION2D_SCALE}
   from '../modules/motion2d/index.js';

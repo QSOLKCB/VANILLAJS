@@ -1,3 +1,4 @@
+import {runtimeIdentity} from './js-runtime.mjs';
 // SPDX-License-Identifier: Apache-2.0
 // Reproducible isolated CPU geometry assembly benchmark, not a GPU/GC/FPS claim.
 import {performance} from 'node:perf_hooks';
@@ -49,7 +50,7 @@ for(const count of [64,256,512]){
     samplesMs:samples});
 }
 assert.ok(rows.every(r=>r.float32ByteParity&&r.streamRetainedBytes===r.boxes*BOX_STREAM_FLOATS*4));
-console.log(JSON.stringify({kind:'qsol.vanillajs.render-packing-workload.v1',node:process.version,
+console.log(JSON.stringify({kind:'qsol.vanillajs.render-packing-workload.v1',runtime:runtimeIdentity(),
   platform:process.platform,arch:process.arch,protocol:{warmupPairs:2,measuredPairs:7,
     order:'alternating',timingGate:false,scope:'CPU geometry assembly and Float32 conversion only; not browser GC, GPU completion or FPS'},
   rows},null,2));

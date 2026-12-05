@@ -1,0 +1,51 @@
+{
+  "path": "evidence/BUN-002/horizon-contact/qualification.json",
+  "status": "EXECUTED",
+  "qualified": true,
+  "profiles": [
+    {
+      "profile": "low",
+      "exactEquality": true,
+      "differingComponents": 48,
+      "maximumAbsoluteDelta": 4.440892098500626e-16,
+      "normalAbsoluteBound": 3.552713678800501e-15,
+      "domain": "Cape Aster seed7331 low/high contact records only"
+    },
+    {
+      "profile": "high",
+      "exactEquality": true,
+      "differingComponents": 48,
+      "maximumAbsoluteDelta": 4.440892098500626e-16,
+      "normalAbsoluteBound": 3.552713678800501e-15,
+      "domain": "Cape Aster seed7331 low/high contact records only"
+    }
+  ],
+  "independentNormalQualification": {
+    "schema": "qsol.horizon004.normal-qualification.v1",
+    "status": "EXECUTED",
+    "algorithm": "Independent exact-position cross product and Decimal square root at 100/160 digits",
+    "domain": "Cape Aster seed7331, low/high, 192 contact triangles; no universal runtime error claim",
+    "absoluteBound": 3.552713678800501e-15,
+    "boundMeaning": "Supplemental finite-fixture normal bound; exact same-runtime frozen-reference equality remains required",
+    "frames": [
+      {
+        "name": "Bun current low",
+        "triangles": 192,
+        "maximumAbsoluteError": 2.856567469687974e-16,
+        "maximumULPToRoundedIndependentNormal": 3
+      },
+      {
+        "name": "Archival Node22.18.0 low",
+        "triangles": 192,
+        "maximumAbsoluteError": 2.856567469687974e-16,
+        "maximumULPToRoundedIndependentNormal": 3
+      },
+      {
+        "name": "Bun current high",
+        "triangles": 192,
+        "maximumAbsoluteError": 2.856567469687974e-16,
+        "maximumULPToRoundedIndependentNormal": 3
+      }
+    ]
+  }
+}

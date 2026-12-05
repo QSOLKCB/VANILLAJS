@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // ALIEN-MATH-002: external Fraction oracle and separately stated exact properties.
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';

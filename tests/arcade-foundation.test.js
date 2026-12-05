@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {createCombatWorld,addCombatActors,stepCombat2D,combatSnapshot,overlaps2D,sweepContact2D,defineAttack2D} from '../modules/combat2d/index.js';
 import {validateArcadePack,ArcadePackSlot,canonicalArcadeJSON} from '../modules/mod-arcade/index.js';

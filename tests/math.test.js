@@ -1,4 +1,4 @@
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import * as m from '../modules/math/index.js';
 const close=(a,b,e=1e-10)=>a.forEach((x,i)=>assert.ok(Math.abs(x-b[i])<e,`${a} ≠ ${b}`));

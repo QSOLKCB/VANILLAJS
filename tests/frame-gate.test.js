@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {FrameGate} from '../modules/frame-gate/index.js';
 import {FixedClock} from '../modules/time/index.js';

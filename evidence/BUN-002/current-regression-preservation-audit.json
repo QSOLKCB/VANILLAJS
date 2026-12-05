@@ -1,0 +1,128 @@
+{
+  "schema": "qsol.vanillajs.bun-current-regression-preservation-audit.v1",
+  "baseSHA": "75c5ffce268632195692489bbb218eb71b8dd4dc",
+  "scope": "Static original registration-expression and assertion-text comparison. Dynamic executed-name multiset comparison remains pending the complete qualified Bun run. No inference of executed assertion counts.",
+  "originalFiles": 210,
+  "nativeBunOriginalFiles": 210,
+  "missingOriginalNameExpressions": 0,
+  "filesBeyondImportOnly": [
+    {
+      "path": "tests/browser-live-profile.test.js",
+      "missingOriginalNameExpressions": [],
+      "newNameExpressions": [
+        "'Bun runtime helper is a source-bound host dependency, with no browser resources or dynamic imports'"
+      ],
+      "removedAssertionTextSites": {},
+      "addedAssertionTextSites": {
+        "equal": 2,
+        "deepEqual": 2,
+        "ok": 2,
+        "doesNotMatch": 1
+      },
+      "originalSHA256": "449532aa82a37eebb8c13b69da62a13990b5966b447cdcac2ee82fed685dbab8",
+      "currentSHA256": "9c8f02a9e9dbe9606fadd3aa9322dcd0205ecfa0d07e78e5fdb424613df4d958"
+    },
+    {
+      "path": "tests/browser-receipt-codec.test.js",
+      "missingOriginalNameExpressions": [],
+      "newNameExpressions": [
+        "'runtime migration preserves old evidence and changes every affected execution fingerprint'"
+      ],
+      "removedAssertionTextSites": {},
+      "addedAssertionTextSites": {
+        "deepEqual": 1,
+        "equal": 1,
+        "throws": 1,
+        "notEqual": 1
+      },
+      "originalSHA256": "b897d70c073285e3f63a8a207a97a0dd7979374865ad112658d6d11f2652f5ec",
+      "currentSHA256": "fa820422613068fc87dc04bbc2e6a7812653530cf81fbe4d3c0ad93be12fdbf8"
+    },
+    {
+      "path": "tests/browser-shards.test.js",
+      "missingOriginalNameExpressions": [],
+      "newNameExpressions": [],
+      "removedAssertionTextSites": {},
+      "addedAssertionTextSites": {},
+      "originalSHA256": "0dd3d28030de946e4215debd421e721f6d3cdcdd0e31f366824526766ec2b81a",
+      "currentSHA256": "00137142361ab83fb7380b8edf93f6829f297146825fa096e535650a5b05c72a"
+    },
+    {
+      "path": "tests/browser-suite-cache.test.js",
+      "missingOriginalNameExpressions": [],
+      "newNameExpressions": [
+        "'Bun and JavaScriptCore identity changes reject Node execution reuse without rewriting historical inputs'"
+      ],
+      "removedAssertionTextSites": {},
+      "addedAssertionTextSites": {
+        "deepEqual": 2,
+        "equal": 2
+      },
+      "originalSHA256": "b957a06d3e650794c428ab6a76208a3302811d6879d0bdaf9850a188d49e5dcc",
+      "currentSHA256": "1cd2c88b3ff2e29e71d3bb6a0b36d5d14ef2f475f74d85d71ca5159e0476bd14"
+    },
+    {
+      "path": "tests/ci-workflow-authority.test.js",
+      "missingOriginalNameExpressions": [],
+      "newNameExpressions": [],
+      "removedAssertionTextSites": {},
+      "addedAssertionTextSites": {},
+      "originalSHA256": "a8ff45cda66294251ce317343c38bdc5e83dca6d5e0f657acbfc0f0ea8119c33",
+      "currentSHA256": "960abe3d389120b65da8ec8aa7f2113e2d537d7a292ac5bba4ab8ed34b206e72"
+    },
+    {
+      "path": "tests/flight-browser-preflight.test.js",
+      "missingOriginalNameExpressions": [],
+      "newNameExpressions": [
+        "'Bun preflight records JavaScriptCore honestly and rejects legacy or changed runtime environments'"
+      ],
+      "removedAssertionTextSites": {},
+      "addedAssertionTextSites": {
+        "equal": 3,
+        "throws": 2,
+        "deepEqual": 1
+      },
+      "originalSHA256": "edee38379d3f53a1f837145cd24e6fae0a9f80ea847070618c9ddf269d07f042",
+      "currentSHA256": "f3e9f3d55d1a00c0535bf3a99fbd0a28b708f09c9740223acd91fc6840730ca1"
+    },
+    {
+      "path": "tests/lab-endurance-cache.test.js",
+      "missingOriginalNameExpressions": [],
+      "newNameExpressions": [
+        "'Endurance cannot carry original Node execution evidence into a Bun or changed JavaScriptCore domain'"
+      ],
+      "removedAssertionTextSites": {},
+      "addedAssertionTextSites": {
+        "equal": 4
+      },
+      "originalSHA256": "4b513878964a69c4fb58dc403fbd5c9a8895f63baf5e81e515a9e4bb0bcbdedf",
+      "currentSHA256": "fdb389f864e71f50571618eccc10bb648d5a730c46ec00ecccceabeb20b84e52"
+    },
+    {
+      "path": "tests/rtx-playwright.test.js",
+      "missingOriginalNameExpressions": [],
+      "newNameExpressions": [],
+      "removedAssertionTextSites": {},
+      "addedAssertionTextSites": {},
+      "originalSHA256": "36d18508a25395a3c1466b5e8f78b1fbb59dc4a5d66d1fbdbc1ed1ba4871d05a",
+      "currentSHA256": "19cd09b4eaf0b4b605374fbba12b032b18e65e7977ce7cfc42184e2ecf6dc2e5"
+    },
+    {
+      "path": "tests/scenic3d-polish.test.js",
+      "missingOriginalNameExpressions": [],
+      "newNameExpressions": [],
+      "removedAssertionTextSites": {},
+      "addedAssertionTextSites": {
+        "equal": 2
+      },
+      "originalSHA256": "4761bc419b2e3039538025b6d25b66a484e7317cb4615c04068ab6d17cfc1f25",
+      "currentSHA256": "5e0e0b4b7a3abd6b904da6361be4988b8208c1531e01d21f0084e331644728b0"
+    }
+  ],
+  "newTestFiles": [
+    "tests/bun-assert-compat.test.js",
+    "tests/js-runtime.test.js",
+    "tests/js-syntax.test.js",
+    "tests/scenic3d-runtime-reference.test.js"
+  ]
+}

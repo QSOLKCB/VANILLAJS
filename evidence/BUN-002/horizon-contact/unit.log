@@ -1,0 +1,34 @@
+bun test v1.4.5 (a7733435c)
+
+tests/scenic3d-polish.test.js:
+(pass) sport/low: curved roof and tyre normals match independent analytic surfaces with continuous seams [71.26ms]
+(pass) sport/low: open wheel arches, original physical dimensions and fixed retained parts stay bounded [77.07ms]
+(pass) touring/low: curved roof and tyre normals match independent analytic surfaces with continuous seams [35.41ms]
+(pass) touring/low: open wheel arches, original physical dimensions and fixed retained parts stay bounded [69.89ms]
+(pass) utility/low: curved roof and tyre normals match independent analytic surfaces with continuous seams [35.35ms]
+(pass) utility/low: open wheel arches, original physical dimensions and fixed retained parts stay bounded [62.54ms]
+(pass) sport/high: curved roof and tyre normals match independent analytic surfaces with continuous seams [53.71ms]
+(pass) sport/high: open wheel arches, original physical dimensions and fixed retained parts stay bounded [80.50ms]
+(pass) touring/high: curved roof and tyre normals match independent analytic surfaces with continuous seams [36.16ms]
+(pass) touring/high: open wheel arches, original physical dimensions and fixed retained parts stay bounded [59.64ms]
+(pass) utility/high: curved roof and tyre normals match independent analytic surfaces with continuous seams [36.00ms]
+(pass) utility/high: open wheel arches, original physical dimensions and fixed retained parts stay bounded [79.14ms]
+(pass) HORIZON-004 preserves the exact reviewed road and terrain contact source values in both visual profiles [435.16ms]
+(pass) layered crowns, tunnel ribs and bridge rails use bounded retained material batches [265.53ms]
+(pass) terrain and layered foliage use shared incident-face visual normals, while flat-normal negative controls are rejected [522.01ms]
+(pass) sport bonnet centerline rises smoothly without transverse wheel-arch humps [86.27ms]
+(pass) maximum 32-knot ground, bridge and tunnel recipes retain the existing world vertex ceilings [912.48ms]
+
+tests/scenic3d-runtime-reference.test.js:
+(pass) frozen HORIZON reference binds every module and recipe to original SHA-1 commit/tree plus SHA-256 bytes [3.08ms]
+(pass) frozen source, math closure, recipe and provenance mutations reject before module execution [21.93ms]
+(pass) missing source, new dependency and symlink substitution cannot widen the frozen closure [8.29ms]
+(pass) both Bun profiles retain exact pre-change contact arrays while historical Node identities remain archival [313.80ms]
+(pass) even one ULP of current-reference normal drift fails exact equality below the supplemental bound [86.92ms]
+(pass) cross-runtime allowance applies only to bounded normals; every point, UV, identity and terrain cell stays exact [230.42ms]
+(pass) Decimal oracle independently qualifies both retained runtime observations and rejects changed geometry or normals [620.90ms]
+(pass) reference input profiles and independent-oracle frame counts are explicitly bounded [120.20ms]
+
+ 25 pass
+ 0 fail
+Ran 25 tests across 2 files. [4.34s]

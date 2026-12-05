@@ -1,0 +1,211 @@
+{
+  "schema": "qsol.vanillajs.horizon004.bun-qualification.v1",
+  "status": "EXECUTED",
+  "qualified": true,
+  "started": "2026-12-05T07:34:42.045Z",
+  "finished": "2026-12-05T07:34:42.422Z",
+  "candidate": {
+    "head": "75c5ffce268632195692489bbb218eb71b8dd4dc",
+    "tree": "50dbf6682d29d23229861afb96987c312b4e0464",
+    "worktree": "Source-bound BUN-002 worktree qualification; not yet a committed candidate"
+  },
+  "runtime": {
+    "name": "Bun",
+    "version": "1.4.5",
+    "revision": "a7733435cf40429e3b35c36072769df2052b80f1",
+    "engine": "JavaScriptCore",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "platform": "linux",
+    "arch": "x64",
+    "executableSHA256": "f05d28a3862f4b84395c7fa32480b835dd47482e80b7e7a49a115227f0c06083"
+  },
+  "python": "Python 3.14.4",
+  "frozenReference": {
+    "commit": "f263d43627970d8c3cfb2d54eed8fdeed2e7c457",
+    "tree": "36101a461469f39c4ba3af86c5f79579bc6c2aeb",
+    "objectFormat": "sha1",
+    "provenanceSHA256": "d52387e5083bf30cd1d0e9ca358376afdbcad7aef58c873ae9352189183f8fa7",
+    "files": [
+      {
+        "path": "modules/scenic3d/index.js",
+        "bytes": 28351,
+        "sha256": "ff7a8193648e807a72c4017d4b1f129f77d4e731646e0d29928e6db603d649c1",
+        "gitBlob": "6c450eb560fb080b32c1763bc7825993c2b17219"
+      },
+      {
+        "path": "modules/terrain/index.js",
+        "bytes": 5985,
+        "sha256": "500756acf093f44e2e6c7e993a4b8f3f6f720abaf32db99fe0189d9b65fdc186",
+        "gitBlob": "bf717a82272c69e16f58875d009da7b6567edbd2"
+      },
+      {
+        "path": "modules/math/index.js",
+        "bytes": 3042,
+        "sha256": "4f4ebf0786b97342c11004b8830a535890b16693458a0436edb1fc581a411da7",
+        "gitBlob": "45e5fc4d6c6daa472a89fa59c80e6fd70b2c1455"
+      },
+      {
+        "path": "demos/horizon-lab/scenery.js",
+        "bytes": 845,
+        "sha256": "f6618721b2ad4365292300d0ff534f1ce2f47712ebc5c740381b250a32068acf",
+        "gitBlob": "0439b3ebcc67dc765ff192b5775e5bc785edce3b"
+      }
+    ]
+  },
+  "historicalNodeObservation": {
+    "path": "evidence/CI-INVARIANT-002/bun-baseline/node-scenic.json",
+    "sha256": "bf528e175af39810effa4052d879c5c2ed8a8d3fb06781ea2e2f059e83d062a4",
+    "runtime": "Node 22.18.0 / V8; original archival execution, not a fresh Bun result",
+    "status": "ARCHIVAL",
+    "freshExecution": false
+  },
+  "sources": [
+    {
+      "path": "modules/scenic3d/index.js",
+      "sha256": "dfed00913da27f97806c39ddc5d472de1d9382994fed51101048b24d0775a30e",
+      "bytes": 38473
+    },
+    {
+      "path": "modules/terrain/index.js",
+      "sha256": "500756acf093f44e2e6c7e993a4b8f3f6f720abaf32db99fe0189d9b65fdc186",
+      "bytes": 5985
+    },
+    {
+      "path": "modules/math/index.js",
+      "sha256": "4f4ebf0786b97342c11004b8830a535890b16693458a0436edb1fc581a411da7",
+      "bytes": 3042
+    },
+    {
+      "path": "demos/horizon-lab/scenery.js",
+      "sha256": "f6618721b2ad4365292300d0ff534f1ce2f47712ebc5c740381b250a32068acf",
+      "bytes": 845
+    },
+    {
+      "path": "tests/scenic3d-polish.test.js",
+      "sha256": "5e0e0b4b7a3abd6b904da6361be4988b8208c1531e01d21f0084e331644728b0",
+      "bytes": 11046
+    },
+    {
+      "path": "tests/scenic3d-runtime-reference.test.js",
+      "sha256": "109ff73869fa6d3ddd23e23330cd8d5b921a2fdc2f6f237d0a9b73bae189b5c0",
+      "bytes": 6816
+    },
+    {
+      "path": "tests/helpers/horizon-contact-reference.js",
+      "sha256": "6d5f2be4bfe781b23a495d5d2e3685b1859ee09796c2148a1a6a84c08c0073e1",
+      "bytes": 9638
+    },
+    {
+      "path": "tests/helpers/horizon-normal-oracle.py",
+      "sha256": "b2a059f7eb5d81c2d4b9507f186289d70dc18de8186298c100a59a9d777f50c6",
+      "bytes": 4791
+    },
+    {
+      "path": "tests/helpers/qualify-horizon-contact.mjs",
+      "sha256": "cd0c695eb4e72edda597b8013ae06864cdb399b67b9073e215daeb07337f4cb2",
+      "bytes": 5427
+    }
+  ],
+  "profiles": [
+    {
+      "profile": "low",
+      "exactEquality": true,
+      "current": {
+        "path": "evidence/BUN-002/horizon-contact/contacts/8b5707a2b876ab5f03fabcdaee327f5dc87632780aa58e43925034b237c9cd50.json",
+        "sha256": "8b5707a2b876ab5f03fabcdaee327f5dc87632780aa58e43925034b237c9cd50",
+        "bytes": 579280
+      },
+      "frozenReference": {
+        "path": "evidence/BUN-002/horizon-contact/contacts/8b5707a2b876ab5f03fabcdaee327f5dc87632780aa58e43925034b237c9cd50.json",
+        "sha256": "8b5707a2b876ab5f03fabcdaee327f5dc87632780aa58e43925034b237c9cd50",
+        "bytes": 579280
+      },
+      "historicalComparison": {
+        "differingComponents": 48,
+        "maximumAbsoluteDelta": 4.440892098500626e-16,
+        "normalAbsoluteBound": 3.552713678800501e-15,
+        "domain": "Cape Aster seed7331 low/high contact records only"
+      },
+      "runtime": {
+        "name": "Bun",
+        "version": "1.4.5",
+        "revision": "a7733435cf40429e3b35c36072769df2052b80f1",
+        "engine": "JavaScriptCore",
+        "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+        "platform": "linux",
+        "arch": "x64"
+      }
+    },
+    {
+      "profile": "high",
+      "exactEquality": true,
+      "current": {
+        "path": "evidence/BUN-002/horizon-contact/contacts/8b5707a2b876ab5f03fabcdaee327f5dc87632780aa58e43925034b237c9cd50.json",
+        "sha256": "8b5707a2b876ab5f03fabcdaee327f5dc87632780aa58e43925034b237c9cd50",
+        "bytes": 579280
+      },
+      "frozenReference": {
+        "path": "evidence/BUN-002/horizon-contact/contacts/8b5707a2b876ab5f03fabcdaee327f5dc87632780aa58e43925034b237c9cd50.json",
+        "sha256": "8b5707a2b876ab5f03fabcdaee327f5dc87632780aa58e43925034b237c9cd50",
+        "bytes": 579280
+      },
+      "historicalComparison": {
+        "differingComponents": 48,
+        "maximumAbsoluteDelta": 4.440892098500626e-16,
+        "normalAbsoluteBound": 3.552713678800501e-15,
+        "domain": "Cape Aster seed7331 low/high contact records only"
+      },
+      "runtime": {
+        "name": "Bun",
+        "version": "1.4.5",
+        "revision": "a7733435cf40429e3b35c36072769df2052b80f1",
+        "engine": "JavaScriptCore",
+        "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+        "platform": "linux",
+        "arch": "x64"
+      }
+    }
+  ],
+  "normalQualification": {
+    "schema": "qsol.horizon004.normal-qualification.v1",
+    "status": "EXECUTED",
+    "algorithm": "Independent exact-position cross product and Decimal square root at 100/160 digits",
+    "domain": "Cape Aster seed7331, low/high, 192 contact triangles; no universal runtime error claim",
+    "absoluteBound": 3.552713678800501e-15,
+    "boundMeaning": "Supplemental finite-fixture normal bound; exact same-runtime frozen-reference equality remains required",
+    "frames": [
+      {
+        "name": "Bun current low",
+        "triangles": 192,
+        "maximumAbsoluteError": 2.856567469687974e-16,
+        "maximumULPToRoundedIndependentNormal": 3
+      },
+      {
+        "name": "Archival Node22.18.0 low",
+        "triangles": 192,
+        "maximumAbsoluteError": 2.856567469687974e-16,
+        "maximumULPToRoundedIndependentNormal": 3
+      },
+      {
+        "name": "Bun current high",
+        "triangles": 192,
+        "maximumAbsoluteError": 2.856567469687974e-16,
+        "maximumULPToRoundedIndependentNormal": 3
+      }
+    ]
+  },
+  "normalAbsoluteBound": 3.552713678800501e-15,
+  "browser": {
+    "status": "NOT RUN",
+    "cycles": 0
+  },
+  "nodeExecutable": {
+    "status": "NOT RUN",
+    "required": false
+  },
+  "limitations": [
+    "This finite fixture qualifies source invariance in the recorded Bun/JSC domain; it does not establish universal cross-runtime bit identity.",
+    "Cross-runtime normal tolerance is supplemental; any same-runtime current/reference mismatch fails exactly.",
+    "The full repository Bun regression inventory and browser harness migration require separate acceptance."
+  ]
+}

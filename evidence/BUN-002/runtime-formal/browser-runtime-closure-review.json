@@ -1,0 +1,144 @@
+{
+  "schema": "qsol.vanillajs.bun-browser-runtime-closure-review.v1",
+  "observedAt": "2026-12-05T07:41:32.637Z",
+  "classification": "STATIC_ANALYSIS",
+  "browserExecuted": false,
+  "browserWorkloadCycles": 0,
+  "runtime": {
+    "name": "Bun",
+    "version": "1.4.5",
+    "revision": "a7733435cf40429e3b35c36072769df2052b80f1",
+    "engine": "JavaScriptCore",
+    "engineRevision": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5"
+  },
+  "environmentSchema": "qsol.browser.environment.v2",
+  "receiptCompatibility": "Existing Flight v4 / Endurance v3 fingerprint every environment field. Historical Node evidence remains unchanged and cannot qualify a live Bun environment.",
+  "review": [
+    {
+      "path": "scripts/js-runtime.mjs",
+      "rationale": "Only node:path and node:url imports; no resources, timers, browser state, or dynamic imports. Exact Bun and JavaScriptCore revision admission precedes active preflight."
+    },
+    {
+      "path": "scripts/browser-voidward.js",
+      "rationale": "Inspected diff adds only runtimeIdentity import and honest host runtime output; page operations, assertions, launch arguments and all explicit browser resource roots are unchanged."
+    },
+    {
+      "path": "scripts/flight-browser-preflight.mjs",
+      "rationale": "Actual browser launch remains separate and unchanged; live environment construction now identifies exact Bun/JavaScriptCore and rejects Node compatibility fields."
+    }
+  ],
+  "sources": {
+    "scripts/js-runtime.mjs": {
+      "sha256": "35199e76ff11328a8bff6a3ba3120a3cb531270d842ce9b360cb5527939337b5",
+      "imports": [
+        "node:path",
+        "node:url"
+      ]
+    },
+    "scripts/flight-browser-preflight.mjs": {
+      "sha256": "58ac429f8bb3fb5ac030d409ca6225db0630bd146448e79ef99d97bf2dbc2f62",
+      "imports": [
+        "./js-runtime.mjs",
+        "node:assert/strict",
+        "node:crypto",
+        "node:fs",
+        "node:module",
+        "node:path",
+        "node:url"
+      ]
+    },
+    "scripts/browser-suite-cache.mjs": {
+      "sha256": "a15b91e5b8478a8db17aaf65ea450a1a5d342d5e6049e98284a710b7125ede5a",
+      "imports": [
+        "./browser-cache-profile.mjs",
+        "./browser-dependencies.mjs",
+        "./browser-owner-admission.mjs",
+        "./browser-package-provenance.mjs",
+        "./browser-receipt-authority.mjs",
+        "./browser-receipt-codec.mjs",
+        "./browser-shards.mjs",
+        "./ci-execution-scope.mjs",
+        "./flight-browser-preflight.mjs",
+        "./js-runtime.mjs",
+        "node:assert/strict",
+        "node:child_process",
+        "node:fs/promises",
+        "node:path",
+        "node:url"
+      ]
+    },
+    "scripts/lab-endurance-cache.mjs": {
+      "sha256": "36d413b3a47d5a524199df2ca30cffaa8c4df20eaaaf5f71bddd96ee5204239f",
+      "imports": [
+        "./browser-owner-admission.mjs",
+        "./browser-receipt-authority.mjs",
+        "./ci-execution-scope.mjs",
+        "./flight-browser-preflight.mjs",
+        "./lab-endurance-identity.mjs",
+        "./lab-endurance-owner-admission.mjs",
+        "./lab-endurance-plan.mjs",
+        "node:assert/strict",
+        "node:child_process",
+        "node:fs/promises",
+        "node:path",
+        "node:url"
+      ]
+    },
+    "scripts/browser-voidward.js": {
+      "sha256": "72e189b90e2653fc5b09e0cf58aef1472776b3cb543dee4cff527fbe1adf777c",
+      "imports": [
+        "../demos/4x-game-lab/voidward/js/content.js",
+        "../demos/4x-game-lab/voidward/js/save-codec.js",
+        "../demos/4x-game-lab/voidward/js/workshop.js",
+        "../demos/4x-game-lab/voidward/mods/registry.js",
+        "../tests/voidward-save-fixtures.js",
+        "./js-runtime.mjs",
+        "./js/core.js",
+        "./js/render.js",
+        "./vendor/offline-games/shared/surface-detail.js",
+        "node:assert/strict",
+        "node:fs/promises",
+        "node:path",
+        "node:util"
+      ]
+    },
+    "scripts/browser-cache-profile.json": {
+      "sha256": "c773b858e1271848a5ee922b87df5ff6918d54f41ff209d8c4b7172294302bc5"
+    }
+  },
+  "profiles": {
+    "home": {
+      "issues": [],
+      "fingerprint": "50bae3cc726652e54fca74721a8e1a8954f4fcf6b8723f47c9c9176a5afc692a"
+    },
+    "render": {
+      "issues": [],
+      "fingerprint": "5418c258722d76f28b78dc01f4d8be474f632b53322c9528f3004643a222480f"
+    },
+    "play": {
+      "issues": [],
+      "fingerprint": "20e446717b92e973e84cf910ca5b30724efdec40670d3eb0b044e8b1c69916c9"
+    },
+    "worlds": {
+      "issues": [],
+      "fingerprint": "2d5aaaf92cf02b9a2588e0ca2a2fada5202b70efaef0071245400cb3817251a0"
+    },
+    "research": {
+      "issues": [],
+      "fingerprint": "ae4e1d966a87ca291ac37f69855537a811d9d2454aa8cbe7f2e407a42b077ed3"
+    },
+    "donor": {
+      "issues": [],
+      "fingerprint": "1462d171e714ae83fe602b1bf84bf121083bb80c29ee83609a6ab0f4b33640b0"
+    },
+    "editor": {
+      "issues": [],
+      "fingerprint": "dd219a78cee4689b468508dac0e45dfc0e17928abc137b2e10fa207d46ed389d"
+    }
+  },
+  "limitations": [
+    "No browser was launched for this analysis.",
+    "Static source closure qualification does not authorize transferring Node execution evidence into Bun.",
+    "Working tree source hashes are recorded; candidate commit qualification remains separate."
+  ]
+}

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {createMissileRack,missileLock,launchMissile,stepMissiles,missileSummary,MISSILE_STEP,MISSILE_MAX_ACTIVE} from '../demos/cockpit-physics-lab/missiles.js';
 const pose=(options={})=>({position:[0,160,40],velocity:[0,0,-55],orientation:[0,0,0,1],...options});

@@ -1,3 +1,4 @@
+import {runtimeIdentity} from './js-runtime.mjs';
 // SPDX-License-Identifier: Apache-2.0
 // Observations, not performance promotion or mathematical proof.
 import {readFile} from 'node:fs/promises';
@@ -56,7 +57,7 @@ for(const preset of ['gentle','swift']){
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
 console.log(JSON.stringify({kind:'qsol.qgame-evidence.v1',gitCommit:git('rev-parse','HEAD'),
   dirty:git('status','--porcelain').length!==0,sourceHashes,
-  environment:{node:process.version,platform:platform(),architecture:arch(),kernel:release(),cpu:cpus()[0]?.model},
+  environment:{runtime:runtimeIdentity(),platform:platform(),architecture:arch(),kernel:release(),cpu:cpus()[0]?.model},
   reference:{finiteMatrices:81,invertibleMatrices:48,affineStates:3888,matrixProducts:6561,
     eventCount:32,pcmSHA256:fixture.pcmSHA256,numericalTolerance:fixture.tolerance,observedErrors:errors},
   workloads,claim:'Local bounded workload observations only; no baseline/candidate speedup, GPU, WASM, cross-runtime Float64 or quantum claim'},null,2));

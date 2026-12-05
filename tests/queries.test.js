@@ -1,4 +1,4 @@
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {aabb,castSegment,raycast} from '../modules/collision/index.js';
 const box=(id,min,max)=>({id,box:aabb(min,max)});

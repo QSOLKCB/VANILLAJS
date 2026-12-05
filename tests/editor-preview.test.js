@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {createScene,updateEntity,addEntity,serializeScene} from '../demos/editor/model.js';
 import {createPreview,stepPreview,PREVIEW_DT} from '../demos/editor/preview.js';

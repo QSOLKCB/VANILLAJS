@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // Node checks are conformance/admission evidence, never a replacement for Lean CI.
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';

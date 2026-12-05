@@ -1,3 +1,4 @@
+import {runtimeIdentity} from './js-runtime.mjs';
 // SPDX-License-Identifier: Apache-2.0
 // Ordinary development measurements; not a CI reuse witness or GPU benchmark.
 import assert from 'node:assert/strict';
@@ -23,4 +24,4 @@ const pack=new FPSSession(starterFPSPack()).pack,boxes=arenaVisuals(pack),refere
 const frames=120;let referenceMs,retainedMs;
 {const start=performance.now();for(let i=0;i<frames;i++)assert.equal(boxMeshBatch(boxes).length,batch.length);referenceMs=performance.now()-start;}
 {const start=performance.now(),retained=boxMeshBatch(boxes);for(let i=0;i<frames;i++)assert.equal(retained.length,batch.length);retainedMs=performance.now()-start;}
-console.log(JSON.stringify({kind:'qsol.vanillajs.fps-development-workload.v1',source:identity.source,node:process.version,platform:process.platform,arch:process.arch,simulation:rows,geometry:{boxes:boxes.length,vertices:batch.length/6,frames,referenceConstructions:frames,retainedConstructions:1,referenceMs,retainedMs,exactFloat32Parity:true},scope:'CPU observations on this host; excludes GPU, input sampling and audio; no frame-rate or speedup guarantee'},null,2));
+console.log(JSON.stringify({kind:'qsol.vanillajs.fps-development-workload.v1',source:identity.source,runtime:runtimeIdentity(),platform:process.platform,arch:process.arch,simulation:rows,geometry:{boxes:boxes.length,vertices:batch.length/6,frames,referenceConstructions:frames,retainedConstructions:1,referenceMs,retainedMs,exactFloat32Parity:true},scope:'CPU observations on this host; excludes GPU, input sampling and audio; no frame-rate or speedup guarantee'},null,2));

@@ -1,3 +1,4 @@
+import {runtimeIdentity} from './js-runtime.mjs';
 // SPDX-License-Identifier: Apache-2.0
 // REPLAY-AUDIT-001: host-only deterministic playthrough and CPU workload receipt.
 // Performance here is a hosted diagnostic, never a physical-GPU FPS certification.
@@ -28,7 +29,7 @@ for(const [name,source]of Object.entries(replays)){
 }
 const receipt={format:'qsol.vanillajs.replay-audit-001.host-workload.v1',
   checkoutSHA:process.env.GITHUB_SHA??null,runner:process.env.ImageVersion??'untrusted-local',
-  node:process.version,platform:process.platform,arch:process.arch,
+  runtime:runtimeIdentity(),platform:process.platform,arch:process.arch,
   kind:'untrusted-host-cpu-diagnostic',nativeGPUVerified:false,
   checks:['source-tape repeated execution equality','independent full tick verification',
     'trusted real FPS/air/vehicle/integer engine adapters'],models:measures};

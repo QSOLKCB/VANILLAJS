@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {createDisplayController} from '../api/display/index.js';
 function fixture(){const doc=new EventTarget();doc.fullscreenElement=null;const root={ownerDocument:doc};root.requestFullscreen=async()=>{doc.fullscreenElement=root;doc.dispatchEvent(new Event('fullscreenchange'));};doc.exitFullscreen=async()=>{doc.fullscreenElement=null;doc.dispatchEvent(new Event('fullscreenchange'));};return {doc,root};}

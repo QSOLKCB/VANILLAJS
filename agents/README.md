@@ -2,7 +2,7 @@
 
 Start with [AGENTS.md](../AGENTS.md) and [the guide](../docs/AGENT_GUIDE.md).
 `catalog.json` references the authoritative `MODULES.json`; it does not define APIs.
-Validate with `node scripts/validate-agent-catalog.mjs` from the repository root.
+Validate with `bun scripts/validate-agent-catalog.mjs` from the repository root.
 
 `catalog.schema.json` uses JSON Schema 2020-12. The dependency-free local validator
 implements exactly its bounded subset: type, const, enum, properties, required,

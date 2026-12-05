@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {executionDisposition,browserEnvironment} from '../scripts/ci-execution-scope.mjs';
 test('missing evidence records NOT RUN; only explicit main manual full-run authorizes history',()=>{

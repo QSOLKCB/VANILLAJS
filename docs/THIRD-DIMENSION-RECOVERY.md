@@ -1,3 +1,67 @@
+# Active BUN-002 continuation — 5 December 2026
+
+Working repository: `/home/trent/VANILLAJS-bun`, branch `codex/bun-002`, stacked
+on PR159 delivery `75c5ffce268632195692489bbb218eb71b8dd4dc`, tree
+`50dbf6682d29d23229861afb96987c312b4e0464`. PR159 implementation qualification
+is complete at `30a435cfb66c30dc2dd1b160ce215c0a4294a998` / tree
+`4c594275a20729eddf6c11e01ad1b6d9f108d744`; its final evidence-only delivery is
+NOT RUN. All 29 implementation workflows succeeded, original 1630 Node tests
+passed, the three authorized browser jobs passed, and Flight/Endurance had zero
+new cycles. Live main rules confirmed required PRs, zero approvals, no force
+push/delete and no bypass actors. PR159 is open and unmerged; owner controls
+promotion. Its description now contains final artifact identities and results.
+
+BUN implementation checkpoint (not a completed milestone): all 210 original
+active files use native bun:test; every original named execution and negative
+assertion is retained. Original Node inventory: 1630 executions. First complete
+native run: 1658 executions/215 files, 1647 passed, 11 failed, 117.40 seconds.
+Raw log, JUnit and name comparison are in `evidence/BUN-002/`. One failure was
+an in-flight formal tooling pin now corrected; ten expose the intentionally
+strict original-runtime historical admission boundary. A separately named,
+exactly bounded migration inference bridge is being implemented; do not merely
+repin old sources or label historical Node execution as Bun execution.
+
+Qualified local observations so far:
+
+- Bun1.4.5 exact revision/JSC identity helper; parser-only syntax boundary with
+  disabled macros; 30 targeted runtime/strict-assert/scenic tests passed outside
+  the sandbox. Original sandbox stdout denial is retained as a failed observation.
+- Source checker parsed722 JS/mjs files,87 module contracts,2 research kernels.
+  Build/offline verification preserved the exact1107-file original package,
+  manifest2237c78ae9fe73df2f352c20341543acae2f7a75900c76ffe70d31783243d998.
+- 23 existing offline CPU evidence/oracle commands passed; raw command lists,
+  durations and outputs are in `evidence/BUN-002/cpu-qualification/`.
+- New synthetic Bun/Playwright fixture:7 checks passed in570.79ms software
+  Chromium; original labs never loaded. Genuine screenshot/trace and observed
+  inputs are in `browser-orchestration-local-01/`. This does not establish full
+  historical harness equivalence.
+- Exact four-package bounded browser/film tooling admission,12 Python negative
+  tests passed; Bun imports/Skia pixel operation under PATH excluding Node/npm.
+  Dreamline12 original CPU film-tooling fixture tests passed in15.144s, no browser.
+- Formal/capsule Python34+4 tests passed;856 finite Bun/Python bridge outputs
+  match frozen oracle SHA964981f119a1e8372a6dd678663d443fe363eac05c1e5886a0003fc1b6070ed9.
+  Frozen manifest unchanged. Lean NOT RUN in that local capture. Exact candidate
+  capsule must be rebuilt after the implementation commit; working-tree captures
+  are not immutable candidate receipts.
+- HORIZON frozen-reference regression25/25 passed; same-Bun exact contact equality,
+  preserved historical Node golden checks and independent Decimal normal oracle.
+  No production geometry changed. See docs/BUN_002_HORIZON_CONTACT.md.
+
+Next actions: finish and independently test bounded original-domain inference;
+rerun affected negative controls, complete original suite under Node/npm-free
+PATH, capture clean candidate source/package/capsule identities, then create a
+stacked BUN PR. Hosted qualification must explicitly execute only the new small
+Bun orchestration fixture; no old browser workloads are authorized for this
+migration. No BUN PR is published yet. No personal runner, donor modification,
+merge, tag, release or administrative change occurred. Optional historical
+hardware workflows retain their12 original byte identities.
+
+INTEROP research/preparation may be found under `/tmp/vanillajs-interop-research`
+and `/tmp/vanillajs-interop-implementation`; it is not included in BUN-002 and
+is not an implemented or qualified PR3. PR3–PR6 remain outstanding.
+
+---
+
 # Third Dimension recovery
 
 ## PR1 hosted qualification complete — resume BUN-002

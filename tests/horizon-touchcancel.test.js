@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // Browser source contract is complemented by actual CDP multi-touch tests.
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {DriveInput} from '../demos/horizon-lab/drive-input.js';

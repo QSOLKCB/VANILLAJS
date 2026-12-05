@@ -1,4 +1,4 @@
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {createRtsLab,orderRtsLab,stopRtsLab,toggleRtsGate,stepRtsLab} from '../demos/rts-lab/worlds.js';
 import {FixedClock} from '../modules/time/index.js';

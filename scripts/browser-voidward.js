@@ -1,3 +1,4 @@
+import {runtimeIdentity} from './js-runtime.mjs';
 // SPDX-License-Identifier: Apache-2.0
 // Adapted from QSOLKCB/4XGAMES PR #2, commit 030859385ac8929e066702ef8af0518663480653.
 // Uses a dedicated Chromium process with the trusted caller's exact launch
@@ -42,7 +43,7 @@ const errors=[],httpFailures=[],externalRequests=[];
 // The shared generator validates it; no diagnostic browser state is mutated.
 const largeSaveFixture=await createLargeSaveFixture();
 let context,page,current;
-const receipt={status:'RUNNING',checks,environment:{node:process.version,browser:browser.version()},coverage:{touch:'emulated',manualGameplay:'scripted UI actions',listening:'not assessed',hardwareAcceleration:'reported by owner runner separately'}};
+const receipt={status:'RUNNING',checks,environment:{runtime:runtimeIdentity(),browser:browser.version()},coverage:{touch:'emulated',manualGameplay:'scripted UI actions',listening:'not assessed',hardwareAcceleration:'reported by owner runner separately'}};
 const snapshot=()=>page.evaluate(()=>globalThis.__voidward);
 const action=(name,extra='')=>page.locator(`[data-action="${name}"]${extra}`);
 const nav=name=>page.locator('.nav').getByRole('button',{name,exact:true});

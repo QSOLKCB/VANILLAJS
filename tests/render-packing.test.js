@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {BoxVertexStream,BOX_STREAM_FLOATS,BOX_STREAM_MAX_BOXES} from '../modules/render-packing/index.js';
 import {boxVertices} from '../modules/render-webgl/index.js';

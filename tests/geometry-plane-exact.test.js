@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Independent exact binary64 sign oracle: products and sums are computed in
 // BigInt dyadic rational form, not rounded through the production classifier.
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {classifyAABBPlane,classifyAABBFrustum} from '../modules/geometry/index.js';
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {SCALE} from '../modules/integer-math/index.js';
 import {FxGraphicsPipe,FX_PIPE_MAX_VERTICES,FX_PIPE_FORMAT} from '../modules/fx-pipe/index.js';

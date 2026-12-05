@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "sourcePins": {
+    "collision": "QSOLKCB/GAMES@7e0a9019d07b491cffc9b698fa51acdb843c49cc",
+    "cuboids": "QSOLKCB/CorpoWars3d@8e86066686a575402ee2818378f1ec9323fb9ee6"
+  },
+  "candidateFile": "modules/adaptive-circles/index.js",
+  "candidateSHA256": "47333bd2221ca928a594d5f66e01e4482d23c69c4c722243a782078f3dd99f03",
+  "environment": {
+    "runtime": {
+      "name": "Bun",
+      "version": "1.4.5",
+      "revision": "a7733435cf40429e3b35c36072769df2052b80f1",
+      "engine": "JavaScriptCore",
+      "engineRevision": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5"
+    },
+    "platform": "linux",
+    "arch": "x64",
+    "release": "7.0.0-44-generic",
+    "cpu": "AMD Ryzen 9 5950X 16-Core Processor"
+  },
+  "protocol": {
+    "warmupPairs": 2,
+    "measuredPairs": 7,
+    "queriesPerTrial": 400,
+    "order": "alternating",
+    "execution": "one serial Node process; no workers",
+    "timingGate": false,
+    "scope": "index construction plus query execution; no GPU or physical RTX measurement"
+  },
+  "records": [
+    {
+      "count": 14,
+      "queries": 400,
+      "paritySHA256": "0477c937fad1120d4b35fe0e15c7a2e5901c40309f8bfd20197dc34f9d787d2f",
+      "strategies": {
+        "brute": {
+          "medianMs": 0.9240910000000042,
+          "samplesMs": [
+            1.7861820000000002,
+            0.9733010000000029,
+            0.7573310000000006,
+            2.3062229999999992,
+            0.9240910000000042,
+            0.5391400000000033,
+            0.5565110000000004
+          ],
+          "testedCandidates": 5538,
+          "gridQueries": 0,
+          "bruteQueries": 400
+        },
+        "grid": {
+          "medianMs": 0.5579900000000002,
+          "samplesMs": [
+            0.9712609999999984,
+            1.4338519999999981,
+            0.7844599999999993,
+            0.5579900000000002,
+            0.5252499999999998,
+            0.43299100000000124,
+            0.43150999999999584
+          ],
+          "testedCandidates": 46,
+          "gridQueries": 400,
+          "bruteQueries": 0
+        },
+        "adaptive": {
+          "medianMs": 0.5771310000000014,
+          "samplesMs": [
+            0.7746710000000014,
+            0.7570200000000007,
+            0.6106209999999983,
+            0.5771310000000014,
+            0.5762110000000007,
+            0.5414700000000039,
+            0.530971000000001
+          ],
+          "testedCandidates": 5538,
+          "gridQueries": 0,
+          "bruteQueries": 400
+        }
+      }
+    },
+    {
+      "count": 26,
+      "queries": 400,
+      "paritySHA256": "1fef3ef949afe51bd408c3cc3db66cbcfdb8c0170fa320898368a111595ccd47",
+      "strategies": {
+        "brute": {
+          "medianMs": 0.8393510000000006,
+          "samplesMs": [
+            0.8555309999999992,
+            0.9221709999999987,
+            0.8993600000000015,
+            0.8393510000000006,
+            0.8282910000000001,
+            0.83202,
+            0.8157810000000012
+          ],
+          "testedCandidates": 10338,
+          "gridQueries": 0,
+          "bruteQueries": 400
+        },
+        "grid": {
+          "medianMs": 0.4047210000000021,
+          "samplesMs": [
+            0.42435099999999437,
+            1.0430510000000055,
+            0.41654100000000227,
+            0.40184,
+            0.3958200000000005,
+            0.3919609999999949,
+            0.4047210000000021
+          ],
+          "testedCandidates": 91,
+          "gridQueries": 400,
+          "bruteQueries": 0
+        },
+        "adaptive": {
+          "medianMs": 0.8553309999999996,
+          "samplesMs": [
+            0.8925610000000006,
+            0.8706409999999991,
+            0.8312209999999993,
+            0.8249610000000018,
+            0.8298010000000033,
+            0.8553309999999996,
+            0.8711500000000001
+          ],
+          "testedCandidates": 10338,
+          "gridQueries": 0,
+          "bruteQueries": 400
+        }
+      }
+    },
+    {
+      "count": 58,
+      "queries": 400,
+      "paritySHA256": "3ad5a6bf019bd2b3ac2172dca2daa2ad33be773113187416e247173ff30185be",
+      "strategies": {
+        "brute": {
+          "medianMs": 1.7374120000000062,
+          "samplesMs": [
+            1.7173209999999983,
+            1.7374120000000062,
+            1.7781120000000072,
+            1.7563720000000131,
+            1.7092209999999994,
+            1.694271999999998,
+            1.776612
+          ],
+          "testedCandidates": 23138,
+          "gridQueries": 0,
+          "bruteQueries": 400
+        },
+        "grid": {
+          "medianMs": 0.4767700000000019,
+          "samplesMs": [
+            0.43557099999999593,
+            0.44946000000000197,
+            0.45826999999999884,
+            0.48657099999999787,
+            1.1070920000000086,
+            0.4767700000000019,
+            0.5216399999999908
+          ],
+          "testedCandidates": 175,
+          "gridQueries": 400,
+          "bruteQueries": 0
+        },
+        "adaptive": {
+          "medianMs": 0.4733009999999922,
+          "samplesMs": [
+            0.4631300000000067,
+            0.44380099999999345,
+            0.4733009999999922,
+            0.43129000000000417,
+            0.5567199999999985,
+            0.5016410000000064,
+            0.5252609999999862
+          ],
+          "testedCandidates": 175,
+          "gridQueries": 400,
+          "bruteQueries": 0
+        }
+      }
+    },
+    {
+      "count": 128,
+      "queries": 400,
+      "paritySHA256": "63e5d29151112a9c6d2fb8635204317eaf66a5ada79ff3ac9430f6c625b519bc",
+      "strategies": {
+        "brute": {
+          "medianMs": 3.501933000000008,
+          "samplesMs": [
+            3.4908639999999878,
+            3.5031239999999997,
+            3.486823000000001,
+            3.5011829999999975,
+            3.5033439999999985,
+            3.7828740000000067,
+            3.501933000000008
+          ],
+          "testedCandidates": 51138,
+          "gridQueries": 0,
+          "bruteQueries": 400
+        },
+        "grid": {
+          "medianMs": 0.561671000000004,
+          "samplesMs": [
+            1.2458309999999955,
+            0.5437609999999893,
+            0.5364110000000011,
+            0.5175599999999889,
+            0.5922300000000007,
+            0.561671000000004,
+            0.5647710000000075
+          ],
+          "testedCandidates": 438,
+          "gridQueries": 400,
+          "bruteQueries": 0
+        },
+        "adaptive": {
+          "medianMs": 0.5678300000000007,
+          "samplesMs": [
+            0.6129310000000032,
+            0.5736100000000022,
+            0.5678300000000007,
+            0.5597510000000057,
+            0.561520999999999,
+            1.0519809999999978,
+            0.5607199999999892
+          ],
+          "testedCandidates": 438,
+          "gridQueries": 400,
+          "bruteQueries": 0
+        }
+      }
+    }
+  ],
+  "cuboids": {
+    "count": 256,
+    "capacity": 256,
+    "growths": 9,
+    "rotationEvaluations": 4,
+    "sha256": "b7c657726586545942885f6691d3d6ec5f4ec31e839a0e9ca93cc84675e56558"
+  }
+}

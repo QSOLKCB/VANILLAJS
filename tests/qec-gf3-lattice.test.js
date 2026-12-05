@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // QEC finite software-conformance fixture is MPL-2.0; see adjacent notice.
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {transformGF3} from '../modules/gf3-lattice/index.js';

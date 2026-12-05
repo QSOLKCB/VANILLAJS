@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {LitRenderer,LIT_PROFILES,validateLitMaterial,litNormalMatrix} from '../modules/render-lit/index.js';
 const identity=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];

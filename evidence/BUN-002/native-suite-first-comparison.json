@@ -1,0 +1,121 @@
+{
+  "schema": "qsol.vanillajs.bun-native-suite-inventory-comparison.v1",
+  "run": "FIRST_NATIVE_FULL_SUITE",
+  "runtime": "Bun1.4.5+a7733435c / JavaScriptCore",
+  "command": "bun test --timeout 120000 --reporter=junit --reporter-outfile=evidence/BUN-002/native-suite-first.xml ./tests/*.test.js",
+  "originalExecutedTests": 1630,
+  "actualExecutedTests": 1658,
+  "actualPass": 1647,
+  "actualFail": 11,
+  "missingOriginalNamedExecutions": [],
+  "newNamedExecutions": [
+    "Bun runtime helper is a source-bound host dependency, with no browser resources or dynamic imports",
+    "runtime migration preserves old evidence and changes every affected execution fingerprint",
+    "Bun and JavaScriptCore identity changes reject Node execution reuse without rewriting historical inputs",
+    "Bun strict assertions reject coercion and preserve SameValue number distinctions",
+    "Bun strict deep assertions reject prototype, collection and typed-array substitutions",
+    "Bun strict exception matching rejects wrong errors and missing synchronous failures",
+    "Bun strict promise assertions await rejection and reject fulfilled or mismatched promises",
+    "BUN-002 executes only its new bounded hosted fixture and preserves original suites",
+    "BUN-002 workflow rejects altered runtime, personal runner and historical execution",
+    "Bun preflight records JavaScriptCore honestly and rejects legacy or changed runtime environments",
+    "BUN-002 runtime identity names actual Bun and JavaScriptCore, never compatibility Node/V8",
+    "BUN-002 rejects absent, mismatched and unqualified runtime or engine revisions",
+    "BUN-002 strict assertions keep negative and asynchronous rejection semantics",
+    "BUN-002 Buffer views, crypto and atomic file replacement preserve actual bytes",
+    "BUN-002 VM and timing compatibility qualify CPU harness semantics without browser claims",
+    "BUN-002 process pipes and nested Bun execution work with Node and npm absent from bounded PATH",
+    "syntax boundary accepts native modules without resolving imports or running code",
+    "syntax boundary rejects invalid bodies, duplicate declarations and non-JavaScript",
+    "syntax boundary forbids macro loading and expansion",
+    "Endurance cannot carry original Node execution evidence into a Bun or changed JavaScriptCore domain",
+    "frozen HORIZON reference binds every module and recipe to original SHA-1 commit/tree plus SHA-256 bytes",
+    "frozen source, math closure, recipe and provenance mutations reject before module execution",
+    "missing source, new dependency and symlink substitution cannot widen the frozen closure",
+    "both Bun profiles retain exact pre-change contact arrays while historical Node identities remain archival",
+    "even one ULP of current-reference normal drift fails exact equality below the supplemental bound",
+    "cross-runtime allowance applies only to bounded normals; every point, UV, identity and terrain cell stays exact",
+    "Decimal oracle independently qualifies both retained runtime observations and rejects changed geometry or normals",
+    "reference input profiles and independent-oracle frame counts are explicitly bounded"
+  ],
+  "originalDuplicateNames": {
+    "portable source archive exactly matches its native module closure and notices": 2,
+    "complete game package preserves exact data, source, licences and scoped digest worker": 2,
+    "downloaded ZIP passes Python standard-library CRC/inventory validation": 2,
+    "portable export refuses incomplete/malicious data; text cannot escape the data module": 2,
+    "Node export creates a new complete folder and never overwrites an existing one": 2,
+    "runtime collector rejects missing, external, computed and symlinked dependencies": 2,
+    "portable shell and stylesheet cannot introduce undeclared or remote runtime resources": 2
+  },
+  "failed": [
+    {
+      "name": "ALIEN-MATH-006 source-bound admission and adversarial audit tests",
+      "class": "",
+      "message": "Command failed: python3 -m unittest discover -s tests -p test_alien_math_006.py\n.EE.E\n======================================================================\nERROR: test_exact_fetch_restores_admission_without_unshallowing_checkout (test_alien_math_006.BoundaryTests.test_exact_fetch_restores_admission_without_unshallowing_checkout)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/home/trent/VANILLAJS-bun/tests/test_alien_math_006.py"
+    },
+    {
+      "name": "declared domain validates tooling and worker configuration without launching Chromium",
+      "class": "",
+      "message": "admission input changed: .github/actions/flight-tooling/action.yml\n+ actual - expected\n\n+ '682e9cb6131db5201a9b111985b950414061d6e14834a3badb7c244568169b99'\n- '418a15363b6fd7c50bdbae5e6c24d7ebad28bc4d908b7727915d5804f3f7337b'\n"
+    },
+    {
+      "name": "each unchanged closed fixture qualifies with stable fingerprints and no browser execution fields",
+      "class": "",
+      "message": "closed host input changed: tests/blit.test.js"
+    },
+    {
+      "name": "original small evidence reaches only REUSED with zero cycles through the final owner gate",
+      "class": "",
+      "message": "closed host input changed: tests/blit.test.js"
+    },
+    {
+      "name": "relevant source and actual packaged bytes reject independently",
+      "class": "",
+      "message": "The input did not match the regular expression /source\\/packaged bytes changed/. Input:\n\n'Error: closed host input changed: tests/blit.test.js'\n"
+    },
+    {
+      "name": "browser, runtime, declared flags and catalogue contract changes reject",
+      "class": "",
+      "message": "The input did not match the regular expression /module contract changed/. Input:\n\n'Error: closed host input changed: tests/blit.test.js'\n"
+    },
+    {
+      "name": "new source assets, new packaged assets and symlink substitution cannot silently qualify",
+      "class": "",
+      "message": "The input did not match the regular expression /new or missing/. Input:\n\n'Error: closed host input changed: tests/blit.test.js'\n"
+    },
+    {
+      "name": "computed imports and static imports escaping admitted roots reject even in a repinned synthetic producer",
+      "class": "",
+      "message": "The input did not match the regular expression /unknown closed dependency|escapes closed roots/. Input:\n\n'Error: closed host input changed: tests/blit.test.js'\n"
+    },
+    {
+      "name": "unrelated documentation and out-of-closure assets do not invalidate an independently closed fixture",
+      "class": "",
+      "message": "closed host input changed: tests/blit.test.js"
+    },
+    {
+      "name": "the current shared scenario isolates Chromium and reads downloads/fixtures independently from the artifact sink",
+      "class": "",
+      "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ '72e189b90e2653fc5b09e0cf58aef1472776b3cb543dee4cff527fbe1adf777c'\n- 'a96f63b6a5ef8407dc668fe84c2f9e0a35e7bd098f4d132e6ec699901fcdbe60'\n"
+    },
+    {
+      "name": "declared Endurance target rejects runtime, browser, operating-system and custom executable changes",
+      "class": "",
+      "message": "Endurance harness runtime target changed"
+    }
+  ],
+  "junitSHA256": "c7ae61da5fa9e28d7c9a9b948049883163749399fa94638a71b0f1d0d95af05f",
+  "logSHA256": "6b05e072fb291247a474ecdd15a4f949ddbd92aaede0243d29401e8e0785583a",
+  "limitations": [
+    "First run intentionally retains concurrent source-admission drift and known pending historical-domain bridges; it is not a passing acceptance result.",
+    "JUnit assertions=0 measures Bun expect calls, not retained node:assert/strict operations. No executed assertion-count claim.",
+    "No historical browser workloads or local Chromium launches were performed by this regression command.",
+    "Original Node TAP escapes the literal # in one test name as \\#; XML reports the literal #. The comparison decodes TAP punctuation escaping, independently checked against the unchanged original test source."
+  ],
+  "nameEncodingNormalization": [
+    {
+      "originalNodeTAPDisplay": "ARCADE executable assets are restricted to immutable merged PR \\#16",
+      "canonicalTestName": "ARCADE executable assets are restricted to immutable merged PR #16"
+    }
+  ]
+}

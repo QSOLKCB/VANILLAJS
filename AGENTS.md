@@ -20,19 +20,28 @@
   browser ES modules, Python standard library, uv/uvx and Git. Do not introduce
   mandatory npm execution, bundlers, containers or cloud services; do not remove
   Node or modify global system configuration.
-- BUN-002 migration is incomplete; see docs/THIRD-DIMENSION-BUN-AUDIT.md.
-  The current compatibility-suite command is
-  `bun test --timeout 120000 ./tests/*.test.js`; explicit `./` paths exclude
-  incidental frozen-archive test discovery. Preserve every original named test
-  and negative assertion, report failures, and do not claim native `bun:test`
-  migration or Node independence before qualification. Never substitute Bun's
-  `--check` for Node's syntax-only check: Bun can execute the checked source.
-- Implementation changes still require the complete applicable regression
-  inventory, source checks, package build, offline verification and archived
-  evidence integrity checks. Until their Bun replacements are qualified,
-  retained `node scripts/check.js`, `node scripts/build.js` and
-  `node scripts/verify-offline.js` remain explicit migration obligations, not
-  permission to omit these checks. Preserve historical Node/V8 attribution.
+- JavaScript regression tooling targets Bun 1.4.5, exact revision
+  `a7733435cf40429e3b35c36072769df2052b80f1` and JavaScriptCore/WebKit
+  `d6375c72affe0f70222cdcb45012b10f0bf3a9d5`. Qualification status and
+  remaining obligations are recorded in docs/BUN_002.md; a pin alone is not
+  evidence of successful execution. Use native `bun:test`, retained qualified
+  `node:assert/strict`, and `bun test --timeout 120000 ./tests/*.test.js`.
+  Explicit `./` test paths prevent incidental frozen-archive discovery.
+- Use `bun scripts/check.js`, `bun scripts/build.js`, and
+  `bun scripts/verify-offline.js` for source and offline package checks.
+  `scripts/js-syntax.mjs` uses Bun's parser with macros disabled and never
+  executes checked source. Do not use Bun's `--check` as a syntax-only check.
+- Preserve every original named test and negative assertion. Implementation
+  changes require the complete applicable regression inventory, source checks,
+  package/offline verification and archived-evidence integrity checks. Report
+  failures and unavailable verification honestly. Preserve original Node/V8
+  evidence and distinguish it from Bun/JavaScriptCore observations; Bun's
+  compatibility `process.version` and V8 fields are not its engine identity.
+- Browser automation is bounded development tooling. Admit only the pinned
+  file inventory in scripts/browser-tooling-pins.json, with no dependency
+  resolution or lifecycle scripts. Chromium remains a separate runtime. Old
+  hardware workflows are preserved archival/manual execution boundaries;
+  never run them on PR code or infer new hardware qualification from Bun tests.
 - Incremental Chromium reuse requires source/environment-bound executed PASS
   evidence authenticated from protected main under an explicit named, versioned
   authority policy. The owner-authorized OWNER-CONTROLLED policy

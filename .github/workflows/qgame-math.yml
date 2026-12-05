@@ -11,10 +11,10 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # owner-approved immutable setup
         with:
-          node-version: '22'
+          bun-version: '1.4.5'
       - name: Independently regenerate finite, event, PCM and Decimal expectations
         run: python3 scripts/qgame_math_001_oracle.py --check
       - name: Compare JavaScript outputs and adversarial admission
-        run: node --test tests/qgame-math-001.test.js
+        run: bun test --timeout 120000 ./tests/qgame-math-001.test.js

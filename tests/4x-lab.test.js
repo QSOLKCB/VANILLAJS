@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {Game,REPLAY_KIND,MAX_COMMANDS} from '../demos/4x-game-lab/world.js';
 import {ExactGraph,breadthFirst} from '../modules/exact-graph/index.js';

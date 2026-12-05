@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "environment": {
+    "runtime": {
+      "name": "Bun",
+      "version": "1.4.5",
+      "revision": "a7733435cf40429e3b35c36072769df2052b80f1",
+      "engine": "JavaScriptCore",
+      "engineRevision": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5"
+    },
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "source": "VANILLAJS geometry-layer2; OPT/RUNE/GALAXY/QNTOY adaptation",
+  "contract": {
+    "exactFloat32Bytes": true,
+    "exactCastReceipts": true,
+    "timingGate": false,
+    "samples": 7,
+    "warmupPairs": 2,
+    "scope": "CPU static scene setup and pure static-ray queries; no GPU or FPS claim"
+  },
+  "shapes": {
+    "boxes": 480,
+    "verticesPerBox": 36,
+    "sha256": "2efe845600be6f4ca4b3e49c64dd4471678b06a23d448acec86c3446cc3cc88b",
+    "timing": {
+      "samplesMs": {
+        "baseline": [
+          47.399099000000035,
+          51.629324,
+          51.64804300000003,
+          48.695970999999986,
+          51.35957300000001,
+          45.66951800000004,
+          44.57172600000001
+        ],
+        "optimized": [
+          12.74377400000003,
+          12.647843000000023,
+          12.81570400000004,
+          12.344482000000028,
+          11.875631999999996,
+          11.49224199999992,
+          11.24452199999996
+        ]
+      },
+      "medianMs": {
+        "baseline": 48.695970999999986,
+        "optimized": 12.344482000000028
+      }
+    }
+  },
+  "spatial": {
+    "colliders": 480,
+    "rays": 128,
+    "averageCandidates": 3.5859375,
+    "sha256": "65cb3e70a35d763f42f8fd60e6ac523cbe3f67829cbfcdc98e9e1b564dd18cfd",
+    "timingIncludingIndexBuild": {
+      "samplesMs": {
+        "baseline": [
+          53.736095999999975,
+          58.56012099999998,
+          52.001554000000056,
+          52.24463400000002,
+          52.56545499999993,
+          52.35116500000004,
+          52.413994
+        ],
+        "optimized": [
+          4.081934000000047,
+          3.9515840000000253,
+          4.457265000000007,
+          3.9117939999999862,
+          3.953074000000015,
+          4.439014000000043,
+          3.970454000000018
+        ]
+      },
+      "medianMs": {
+        "baseline": 52.413994,
+        "optimized": 3.970454000000018
+      }
+    }
+  },
+  "proceduralE8": {
+    "roots": 240,
+    "pointBytes": 5760,
+    "sha256": "b894dea8f22828011908d405ed05c90422955176d8659d14fa80ce8889836ea9"
+  }
+}

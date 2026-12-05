@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {starterFPSPack} from '../demos/block-arena-lab/packs.js';
 import {FPSSession,verifyFPSReplay,FPS_REPLAY_BYTES} from '../demos/block-arena-lab/replay.js';

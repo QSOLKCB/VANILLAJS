@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Finite source-constrained ECMAScript Number boundary conformance.
 // This is NOT a universal runtime refinement theorem.
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {int32, uint32, nextRandom, INT_MIN, INT_MAX} from '../modules/integer-math/index.js';

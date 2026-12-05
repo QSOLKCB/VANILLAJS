@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {create,step,chooseUpgrade,stats,reload,cancelInput,waveSize,leadPoint} from '../demos/skyguard-lab/js/sim.js';

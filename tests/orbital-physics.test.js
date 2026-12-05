@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {GRAVITATIONAL_CONSTANT_SI as G,centralAccelerationSI,circularSpeedSI,
   specificOrbitalEnergySI,KeplerOrbit} from '../modules/orbital-physics/index.js';

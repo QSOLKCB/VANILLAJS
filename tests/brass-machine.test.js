@@ -1,4 +1,4 @@
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {BrassMachine, MAX_DETENTS, MOTOR_RATES, STAGES} from '../demos/ancient-machine/machine.js';
 import {delta16} from '../experiments/arch-omi/index.js';

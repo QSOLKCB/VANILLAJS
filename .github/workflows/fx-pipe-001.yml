@@ -22,20 +22,20 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # owner-approved immutable setup
         with:
-          node-version: '22'
+          bun-version: '1.4.5'
       - name: Verify exact checkout, numerical oracle and packaged source
         run: |
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          node --check scripts/fx-pipe-workload.mjs
-          node --check scripts/fx-pipe-browser.mjs
-          node --test tests/fx-pipe.test.js
-          node scripts/check.js
-          node scripts/build.js
-          node scripts/verify-offline.js
+          bun scripts/js-syntax.mjs scripts/fx-pipe-workload.mjs
+          bun scripts/js-syntax.mjs scripts/fx-pipe-browser.mjs
+          bun test --timeout 120000 ./tests/fx-pipe.test.js
+          bun scripts/check.js
+          bun scripts/build.js
+          bun scripts/verify-offline.js
       - name: Record paired CPU graphics preparation observations
-        run: node scripts/fx-pipe-workload.mjs > fx-pipe-001-workload.json
+        run: bun scripts/fx-pipe-workload.mjs > fx-pipe-001-workload.json
       - name: Resolve historical browser execution scope before tooling
         id: historical-scope
         uses: ./.github/actions/historical-execution-scope
@@ -46,17 +46,14 @@ jobs:
           set -euo pipefail
           export PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/fx-pipe/browsers"
           echo "PLAYWRIGHT_BROWSERS_PATH=$PLAYWRIGHT_BROWSERS_PATH" >> "$GITHUB_ENV"
-          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install \
-            --prefix "$RUNNER_TEMP/fx-pipe" \
-            --ignore-scripts --no-save --package-lock=false --no-audit --no-fund \
-            playwright@1.64.0
-          node "$RUNNER_TEMP/fx-pipe/node_modules/playwright/cli.js" install --only-shell chromium
+          python3 scripts/browser-tooling.py --root "$RUNNER_TEMP/fx-pipe"
+          bun "$RUNNER_TEMP/fx-pipe/node_modules/playwright/cli.js" install --only-shell chromium
       - name: Verify actual packaged WebGL1 draw pixels
         if: steps.historical-scope.outputs.execute == 'true'
         env:
           NODE_PATH: ${{ runner.temp }}/fx-pipe/node_modules
         run: |
-          node scripts/fx-pipe-browser.mjs fx-pipe-evidence
+          bun scripts/fx-pipe-browser.mjs fx-pipe-evidence
           (cd fx-pipe-evidence && sha256sum -c SHA256SUMS)
       - name: Summarize scope-limited evidence
         if: steps.historical-scope.outputs.execute == 'true' && (success())

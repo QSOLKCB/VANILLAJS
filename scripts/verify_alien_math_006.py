@@ -23,9 +23,16 @@ LIVE_TOOLING_SCOPES={
     'qsol.alien-math-006.live-tooling.v1':frozenset(('.github/workflows/flight-lab.yml','scripts/verify_alien_math_006.py')),
     'qsol.alien-math-006.live-tooling.v2':frozenset(('.github/workflows/flight-lab.yml','scripts/verify_alien_math_006.py','AGENTS.md')),
 }
-LIVE_TOOLING_PATHS=LIVE_TOOLING_SCOPES['qsol.alien-math-006.live-tooling.v2']
+RUNNER_TESTS=frozenset('tests/'+name+'.test.js' for name in
+ ('exact-rational','rational-q16','exact-geometry','exact-d4','exact-graph','alien-math-006'))
+LIVE_TOOLING_SCOPES['qsol.alien-math-006.live-tooling.v3']=LIVE_TOOLING_SCOPES['qsol.alien-math-006.live-tooling.v2']|RUNNER_TESTS|frozenset((
+ '.github/workflows/alien-math-formal.yml','.github/workflows/q16-formal.yml','.github/actions/flight-tooling/action.yml',
+ 'tests/test_alien_math_006.py'))
+LIVE_TOOLING_PATHS=LIVE_TOOLING_SCOPES['qsol.alien-math-006.live-tooling.v3']
 LEAN_VERSION='4.35.0'
 LEAN_COMMIT='eb6cafb7290e8bd5f2937522d8d804f58f02bafc'
+QUALIFIED_BUN={'name':'Bun','version':'1.4.5','revision':'a7733435cf40429e3b35c36072769df2052b80f1',
+ 'engine':'JavaScriptCore','engineRevision':'d6375c72affe0f70222cdcb45012b10f0bf3a9d5'}
 ALLOWED={'propext','Classical.choice','Quot.sound'}
 THEOREMS=['rational_add_comm','rational_add_assoc','rational_mul_comm','rational_distributive',
  'normalization_certificate','q16_floor_certificate','q16_exact_magnitude','interval_reflection',
@@ -74,13 +81,36 @@ def run(args,cwd=ROOT,env=None):
 
 def load_manifest(root=ROOT):return json.loads((root/MANIFEST).read_bytes())
 
+def bun_runtime(root=ROOT):
+    observed=json.loads(run(['bun','scripts/js-runtime.mjs','--require-qualified'],cwd=root))
+    if observed!=QUALIFIED_BUN:raise ValueError('qualified Bun/JavaScriptCore identity mismatch')
+    executable=shutil.which('bun')
+    if not executable:raise ValueError('qualified Bun executable unavailable')
+    return {**observed,'executableSHA256':sha(Path(executable).resolve().read_bytes())}
+
+def unchanged_test_body(name,raw,historical):
+    """Only the native test-runner import / exact CLI vectors may differ."""
+    if name in RUNNER_TESTS:
+        before=b"import test from 'node:test';"
+        after=b"import {test} from 'bun:test';"
+        if raw.count(after)!=1:raise ValueError('native runner import inventory mismatch: '+name)
+        raw=raw.replace(after,before,1)
+    elif name=='tests/test_alien_math_006.py':
+        for before,after in [(b"node_step=b'      - run: node --test tests/*.test.js\\n'",b"node_step=b'      - run: bun test --timeout 120000 ./tests/*.test.js\\n'"),
+                             (b"b'run: node scripts/check.js'",b"b'run: bun scripts/check.js'")]:
+            if raw.count(after)!=1:raise ValueError('active CLI negative-control inventory mismatch')
+            raw=raw.replace(after,before,1)
+    else:return
+    if sha(raw)!=historical:raise ValueError('original test body or negative assertions changed: '+name)
+
 def live_tooling(root=ROOT,manifest=None):
     """Admit exact candidate tooling bytes while retaining immutable historical pins.
 
     This is source admission for tests, not independent review or permission to
     reuse execution evidence. V1 retains its original two-path boundary; V2 adds
-    only owner engineering instructions in AGENTS.md. Mathematical, oracle,
-    test and proof paths cannot be overridden. Historical AGENTS bytes remain
+    only owner engineering instructions in AGENTS.md. V3 admits named Bun
+    workflow/tooling changes and mechanically reversible test-runner/CLI edits.
+    Mathematical, oracle, proof and test-body changes remain prohibited. Historical AGENTS bytes remain
     separately verified by verify_baseline. The owner controls promotion.
     """
     path=root/LIVE_TOOLING
@@ -109,6 +139,8 @@ def live_tooling(root=ROOT,manifest=None):
         target=root/name
         if target.is_symlink() or not target.is_file() or sha(target.read_bytes())!=digest:
             raise ValueError('live tooling candidate mismatch: '+name)
+        if policy['schema']=='qsol.alien-math-006.live-tooling.v3':
+            unchanged_test_body(name,target.read_bytes(),entry['historicalSHA256'])
         admitted[name]=digest
     return admitted
 
@@ -225,8 +257,7 @@ def main():
         qualification='; historical manifest preserved; live tooling REVIEW_CANDIDATE, owner acceptance outstanding; no independent approval claimed' if live_tooling() else ''
         print('SOURCE PINS ONLY verified'+qualification+'; Lean proof and conformance NOT RUN');return
     if sys.version_info<(3,10):raise ValueError('Python 3.10+ required')
-    node=run(['node','--version']).decode().strip()
-    if not node.startswith('v22.'):raise ValueError('Node 22 required')
+    runtime=bun_runtime()
     launcher=shutil.which(args.lean)
     if not launcher:raise ValueError('pinned Lean unavailable; proof NOT RUN')
     # Resolve elan in the checkout, then use the real compiler in every temporary
@@ -240,15 +271,15 @@ def main():
     run([sys.executable,'scripts/alien_math_006_oracle.py','--check'])
     expected=json.loads((ROOT/'tests/fixtures/alien-math-006-oracle.json').read_bytes())
     if expected['inputSHA256']!=sha((ROOT/'tests/fixtures/alien-math-006-input.json').read_bytes()):raise ValueError('fixture domain mismatch')
-    streams={'Lean':lean_stream,'JavaScript':run(['node','scripts/alien-math-006-bridge.mjs']),'Python':run([sys.executable,'scripts/alien_math_006_oracle.py','--stream'])}
+    streams={'Lean':lean_stream,'JavaScript':run(['bun','scripts/alien-math-006-bridge.mjs']),'Python':run([sys.executable,'scripts/alien_math_006_oracle.py','--stream'])}
     verify_streams(expected,streams)
     negatives=negative_controls(lean,*texts,expected) if args.negative_controls else []
     # Detect source changes during the run. This is not protection against a hostile host.
     verify_pins(ROOT,manifest)
     if (ROOT/MANIFEST).read_bytes()!=manifest_raw:raise ValueError('manifest changed during verification')
-    report={'schema':'qsol.alien-math-006.observation.v1','claims':['LEAN_MODEL_THEOREMS','FINITE_SOURCE_CONFORMANCE'],'javascriptRefinement':'OPEN',
+    report={'schema':'qsol.alien-math-006.observation.v2','claims':['LEAN_MODEL_THEOREMS','FINITE_SOURCE_CONFORMANCE'],'javascriptRefinement':'OPEN',
       'gitCommit':run(['git','rev-parse','HEAD']).decode().strip(),'baseline':BASE,'manifestSHA256':sha(manifest_raw),
-      'lean':version,'leanLauncherSHA256':sha(Path(launcher).resolve().read_bytes()),'leanCompilerSHA256':sha(Path(lean).read_bytes()),'node':node,'python':sys.version.split()[0],
+      'lean':version,'leanLauncherSHA256':sha(Path(launcher).resolve().read_bytes()),'leanCompilerSHA256':sha(Path(lean).read_bytes()),'runtime':runtime,'python':sys.version.split()[0],
       'theorems':axioms,'observations':expected['observations'],'streamSHA256':expected['sha256'],'negativeControls':negatives}
     if live_tooling():report['liveTooling']={'status':'REVIEW_CANDIDATE','independentApproval':False,
       'policySHA256':sha((ROOT/LIVE_TOOLING).read_bytes()),'files':live_tooling()}

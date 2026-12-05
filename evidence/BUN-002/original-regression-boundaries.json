@@ -1,0 +1,27 @@
+{
+  "assertionTextSitesTotal": 8079,
+  "childProcessImportFiles": [
+    "tests/alien-course.test.js",
+    "tests/alien-math-006.test.js",
+    "tests/alien-math-final.test.js",
+    "tests/browser-owner-admission.test.js",
+    "tests/browser-shards.test.js",
+    "tests/browser-suite-cache.test.js",
+    "tests/ci-small-workload-admission.test.js",
+    "tests/ci-voidward-admission.test.js",
+    "tests/ci-workflow-authority.test.js",
+    "tests/demoscene.test.js",
+    "tests/game-maker-export.test.js",
+    "tests/horizon-race-export.test.js",
+    "tests/lab-endurance-owner-admission.test.js",
+    "tests/mod-sdk-002.test.js",
+    "tests/mod-sdk.test.js",
+    "tests/obj-to-mesh.test.js",
+    "tests/q16-ecma.test.js",
+    "tests/qfloat-freeze.test.js",
+    "tests/rtx-baseline-allowlist.test.js"
+  ],
+  "workerThreadImportFiles": [],
+  "directAssertTextSites": 0,
+  "timingCallTextSites": {}
+}

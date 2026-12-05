@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {partitionRaceWorld,raceBatchBounds,raceTileVisible} from '../demos/horizon-lab/race-visibility.js';
 import {starterRaceProject} from '../demos/horizon-lab/race-project.js';

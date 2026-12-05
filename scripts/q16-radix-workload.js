@@ -1,3 +1,4 @@
+import {runtimeIdentity} from './js-runtime.mjs';
 // SPDX-License-Identifier: Apache-2.0
 // Paired deterministic microbench, using the merged PR #46 kernel as the
 // explicitly frozen before-state. No GPU or whole-engine performance claims.
@@ -98,7 +99,7 @@ for (const [name, data, previous, candidate, single] of workloads) {
 console.log(JSON.stringify({
   schema: 'qsol.q16-radix-bench.v1',
   baseline_commit: '199ee112d5f54c640cdd06dec352c4b1c9f6ee7e',
-  node: process.version,
+  runtime:runtimeIdentity(),
   platform: process.platform,
   arch: process.arch,
   repeats: 5,

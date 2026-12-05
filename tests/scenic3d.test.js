@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {SCENIC_FORMAT,SCENIC_BYTES,SCENIC_PROFILES,validateScenery,parseScenery,serializeScenery,ScenicRoad,buildScenicWorld,buildVehicleVisual,vehicleDraws,createRoadShadow} from '../modules/scenic3d/index.js';

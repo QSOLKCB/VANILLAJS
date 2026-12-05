@@ -1,4 +1,4 @@
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {createFpsLab,stepFpsLab,focusPlate} from '../demos/fps-lab/worlds.js';
 import {FixedClock} from '../modules/time/index.js';

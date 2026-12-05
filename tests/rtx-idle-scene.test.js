@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // The RTX benchmark exercises a no-input tracking scene for 90 warm-up + 240 sample frames.
 // Verify the application physics cannot legitimately pause or complete in that recipe.
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {createFpsLab,stepFpsLab} from '../demos/fps-lab/worlds.js';
 

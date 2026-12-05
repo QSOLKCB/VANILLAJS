@@ -6,6 +6,8 @@ import assert from 'node:assert/strict';
 import {SUITES,selectedChecks,activeShards} from './browser-shards.mjs';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
+import {assertQualifiedBun} from './js-runtime.mjs';
+import {assertLiveBrowserEnvironment,ENVIRONMENT_SCHEMA} from './flight-browser-preflight.mjs';
 import {hash,gitBlob,identity,closures,jsDependencies,resolveLocal} from './browser-dependencies.mjs';
 import {encodeReceipt} from './browser-receipt-codec.mjs';
 import {applyLiveProfile,LIVE_PROFILE} from './browser-cache-profile.mjs';
@@ -71,8 +73,8 @@ export async function profileInputs({environment}={}){
   let env=environment;
   if(!env){
     try{env=JSON.parse(await readFile(join(process.env.RUNNER_TEMP??'', 'flight-browser-environment.json'),'utf8'));}
-    catch{env={node:process.version,platform:process.platform,arch:process.arch,unverified:true};extra.issues.push('pinned real browser preflight environment missing');}
-    if(env.node!==process.version||env.platform!==process.platform||env.arch!==process.arch||env.imageVersion!==(process.env.ImageVersion??'local-untrusted'))extra.issues.push('preflight environment mismatch');
+    catch{env={schema:ENVIRONMENT_SCHEMA,runtime:assertQualifiedBun(),platform:process.platform,arch:process.arch,unverified:true};extra.issues.push('pinned real browser preflight environment missing');}
+    try{assertLiveBrowserEnvironment(env);}catch(error){extra.issues.push('preflight environment mismatch: '+error.message);}
   }
   const provenance=await packageProvenance({root:ROOT,files});
   for(const row of provenance.sources)if(!extra.shared.some(existing=>existing.path===row.path))extra.shared.push(row);

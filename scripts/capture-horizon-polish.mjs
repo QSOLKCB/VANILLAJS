@@ -1,3 +1,4 @@
+import {runtimeIdentity} from './js-runtime.mjs';
 // SPDX-License-Identifier: Apache-2.0
 // Development-only visual evidence. Uses the existing externally provisioned Chromium.
 // Reference captures pin only camera pose/FOV; no simulation state is injected.
@@ -17,7 +18,7 @@ const server=createServer(async(req,res)=>{try{const url=decodeURIComponent(new 
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const base=`http://127.0.0.1:${server.address().port}/VANILLAJS/`;
 const {chromium}=createRequire(import.meta.url)('playwright');
 const browser=await chromium.launch({...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE}:{}),args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
-const evidence={kind:'qsol.horizon.polish-capture.v1',source:execFileSync('git',['-C',resolve(root,'..'),'rev-parse','HEAD'],{encoding:'utf8'}).trim(),sourceDirty:execFileSync('git',['-C',resolve(root,'..'),'status','--porcelain'],{encoding:'utf8'}).trim().length>0,manifestSHA256:hash(manifest),browser:browser.version(),node:process.version,viewport:{width:1440,height:1100},rendering:'Chromium / SwiftShader; frame samples include submission and synchronous one-pixel readback, not physical GPU FPS',referenceManifest:reference?.manifestSHA256??null,captures:{}};
+const evidence={kind:'qsol.horizon.polish-capture.v1',source:execFileSync('git',['-C',resolve(root,'..'),'rev-parse','HEAD'],{encoding:'utf8'}).trim(),sourceDirty:execFileSync('git',['-C',resolve(root,'..'),'status','--porcelain'],{encoding:'utf8'}).trim().length>0,manifestSHA256:hash(manifest),browser:browser.version(),runtime:runtimeIdentity(),viewport:{width:1440,height:1100},rendering:'Chromium / SwiftShader; frame samples include submission and synchronous one-pixel readback, not physical GPU FPS',referenceManifest:reference?.manifestSHA256??null,captures:{}};
 async function instrument(page,race){
   await page.evaluate(async race=>{
     globalThis.__captureNow=performance.now.bind(performance);

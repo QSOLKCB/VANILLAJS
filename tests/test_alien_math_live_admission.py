@@ -95,7 +95,7 @@ class LiveToolingTests(unittest.TestCase):
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes((ROOT / name).read_bytes())
         policy = json.loads((root / v.LIVE_TOOLING).read_bytes())
-        self.assertEqual(policy['schema'], 'qsol.alien-math-006.live-tooling.v2')
+        self.assertEqual(policy['schema'], 'qsol.alien-math-006.live-tooling.v3')
         self.assertTrue(v.verify_pins(root, manifest))
         historical = v.run(['git', 'show', v.BASE + ':AGENTS.md'])
         self.assertEqual(v.sha(historical), manifest['files']['AGENTS.md'])
@@ -104,6 +104,15 @@ class LiveToolingTests(unittest.TestCase):
         bad['files']['AGENTS.md'] = v.sha((ROOT / 'AGENTS.md').read_bytes())
         with self.assertRaisesRegex(ValueError, 'historical baseline drift: AGENTS.md'):
             v.verify_baseline(ROOT, bad)
+        # Preserve the independent v2 boundary: its extra files still use the
+        # original frozen bytes, not the newly admitted native runner imports.
+        policy['schema'] = 'qsol.alien-math-006.live-tooling.v2'
+        scope = v.LIVE_TOOLING_SCOPES[policy['schema']]
+        policy['files'] = {name: value for name, value in policy['files'].items() if name in scope}
+        for name in v.LIVE_TOOLING_PATHS - scope:
+            (root / name).write_bytes(v.run(['git', 'show', '3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff:' + name]))
+        (root / v.LIVE_TOOLING).write_text(json.dumps(policy))
+        self.assertTrue(v.verify_pins(root, manifest))
         policy['schema'] = 'qsol.alien-math-006.live-tooling.v1'
         (root / v.LIVE_TOOLING).write_text(json.dumps(policy))
         with self.assertRaisesRegex(ValueError, 'boundary mismatch'):
@@ -119,7 +128,7 @@ class LiveToolingTests(unittest.TestCase):
     def test_versioned_scopes_reject_missing_agents_unknown_versions_and_extra_paths(self):
         good = json.loads((ROOT / v.LIVE_TOOLING).read_bytes())
         for mutate in [
-            lambda p: p.update(schema='qsol.alien-math-006.live-tooling.v3'),
+            lambda p: p.update(schema='qsol.alien-math-006.live-tooling.v4'),
             lambda p: p.update(schema=[]),
             lambda p: p['files'].pop('AGENTS.md'),
             lambda p: p['files'].update({'README.md': p['files']['AGENTS.md']}),
@@ -131,6 +140,24 @@ class LiveToolingTests(unittest.TestCase):
             (root / v.LIVE_TOOLING).write_text(json.dumps(policy))
             with self.assertRaisesRegex(ValueError, 'boundary mismatch'):
                 v.live_tooling(root)
+
+    def test_v3_cannot_repin_changed_named_tests_assertions_or_negative_controls(self):
+        for name, replacement in [
+            ('tests/exact-rational.test.js', lambda raw: raw + b'\n// changed test body\n'),
+            ('tests/exact-rational.test.js', lambda raw: raw.replace(b"import {test} from 'bun:test';", b"import test from 'node:test';")),
+            ('tests/test_alien_math_006.py', lambda raw: raw.replace(b"'permission':", b"'weakened permission check':")),
+        ]:
+            with self.subTest(path=name):
+                root = self.fixture()
+                path = root / name
+                raw = replacement(path.read_bytes())
+                self.assertNotEqual(raw, path.read_bytes())
+                path.write_bytes(raw)
+                policy = json.loads((root / v.LIVE_TOOLING).read_bytes())
+                policy['files'][name]['candidateSHA256'] = v.sha(raw)
+                (root / v.LIVE_TOOLING).write_text(json.dumps(policy))
+                with self.assertRaisesRegex(ValueError, 'test body|runner import'):
+                    v.live_tooling(root)
 
 
 if __name__ == '__main__':

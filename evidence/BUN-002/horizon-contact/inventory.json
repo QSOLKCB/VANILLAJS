@@ -1,0 +1,35 @@
+{
+  "schema": "qsol.horizon004.bun-evidence-inventory.v1",
+  "files": [
+    {
+      "path": "evidence/BUN-002/horizon-contact/contacts/8b5707a2b876ab5f03fabcdaee327f5dc87632780aa58e43925034b237c9cd50.json",
+      "bytes": 579280,
+      "sha256": "8b5707a2b876ab5f03fabcdaee327f5dc87632780aa58e43925034b237c9cd50"
+    },
+    {
+      "path": "evidence/BUN-002/horizon-contact/node-free-environment.json",
+      "bytes": 520,
+      "sha256": "13ef6a148b9b9e1816dda8a268d9dfe36eb9dbfdc4b2d2a6e979e80df1306b2d"
+    },
+    {
+      "path": "evidence/BUN-002/horizon-contact/preservation.json",
+      "bytes": 1783,
+      "sha256": "b1745a3f25fc2d76d5dac1ae7195cc50e407b6822d599c20123e643ba716869c"
+    },
+    {
+      "path": "evidence/BUN-002/horizon-contact/qualification.json",
+      "bytes": 7854,
+      "sha256": "d857f9f2b635424482bfc7544be2138a2bee1f2b6215b941b9e3a021692bc49f"
+    },
+    {
+      "path": "evidence/BUN-002/horizon-contact/qualification.log",
+      "bytes": 1762,
+      "sha256": "bd074be20bf41580e5e821034f8c9b1d21315e549b30d9a703cd3c15dc87b7e8"
+    },
+    {
+      "path": "evidence/BUN-002/horizon-contact/unit.log",
+      "bytes": 3050,
+      "sha256": "1c79d460afecc808808f01ea8e4e792b03b5f9ddb1d2b905bf928f4686435a5c"
+    }
+  ]
+}

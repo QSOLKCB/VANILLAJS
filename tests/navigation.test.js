@@ -1,4 +1,4 @@
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {NavigationGrid,findPath,formationSlots} from '../modules/navigation/index.js';
 import {seededRandom} from '../modules/math/index.js';

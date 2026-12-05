@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import {test} from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {COPPER_FORMAT,COPPER_LIMITS,createCopperProgram,CopperDisplay} from '../modules/copper/index.js';
 function palette(){return Array.from({length:16},(_,i)=>[(i*17)&255,(i*29)&255,(255-i*13)&255,255]);}

@@ -1,3 +1,4 @@
+import {runtimeIdentity} from './js-runtime.mjs';
 // Development-only exhaustive evidence; never packaged into the runtime.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -21,14 +22,15 @@ for(const seed of [0x1234,0x1477,0x0063,0x0005])for(const rate of MOTOR_RATES)fo
   assert.deepEqual(restored.snapshot(),machine.snapshot());replayCases++;
 }
 const {version}=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8'));
-const report={schemaVersion:1,version,runtime:process.version,experiment:'ARCH-OMI-001 / Brass Engine',
+const report={schemaVersion:1,version,runtime:runtimeIdentity(),experiment:'ARCH-OMI-001 / Brass Engine',
   attribution:"Brian Thorne's ARCH OMI; independently authored mechanical presentation",
   domain:65536,preLatchWordChecks:held,stagedOracleMatches:oracleMatches,reverseRoundTrips:reverseMatches,
   partialReplayCases:replayCases,simulationHz:120,ticksPerDetent:[...MOTOR_RATES],maxDetents:MAX_DETENTS,
   transitionTable:{encoding:'ascending input; uint16 little-endian outputs',bytes:table.length,sha256:createHash('sha256').update(table).digest('hex')},
-  scope:'Executed finite-domain checks in the recorded Node runtime; no historical reconstruction, physical analog solver or full OMI protocol claim.'};
+  scope:'Executed finite-domain checks in the identified JavaScript runtime; no historical reconstruction, physical analog solver or full OMI protocol claim.'};
 if(process.argv.includes('--check')){
   const expected=JSON.parse(await readFile(new URL('../docs/OMI_MACHINE_EVIDENCE.json',import.meta.url),'utf8'));
-  const withoutRuntime=({runtime,...rest})=>rest;assert.deepEqual(withoutRuntime(report),withoutRuntime(expected));
+  assert.equal(expected.scope,'Executed finite-domain checks in the recorded Node runtime; no historical reconstruction, physical analog solver or full OMI protocol claim.');
+  const withoutRuntime=({runtime,scope,...rest})=>rest;assert.deepEqual(withoutRuntime(report),withoutRuntime(expected));
 }
 console.log(JSON.stringify(report,null,2));

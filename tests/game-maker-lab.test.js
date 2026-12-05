@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {starterProject,emptyProject,gardenSprite} from '../demos/game-maker-lab/starter.js';
 import {validateProject,parseProject,serializeProject,assertPlayable,projectIssues,GameRuntime,GAME_MAKER_BYTES} from '../demos/game-maker-lab/game.js';

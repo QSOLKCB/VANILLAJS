@@ -1,4 +1,4 @@
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {aabb,sweepBox,moveAndSlide} from '../modules/collision/index.js';
 const wall=aabb([5,-20,-20],[5.02,20,20]);

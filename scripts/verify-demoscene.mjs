@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import {readFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
+import {runtimeIdentity} from './js-runtime.mjs';
 import {machineRemembers} from '../demos/demoscene-lab/preset.js';
 import {DemoWorld} from '../demos/demoscene-lab/world.js';
 import {portableDemo,demoHash} from './demoscene-package.mjs';
@@ -8,7 +9,8 @@ const evidence=JSON.parse(await readFile(new URL('../evidence/DEMOSCENE-001/exec
 const project=machineRemembers(),world=new DemoWorld(project),{receipt,report}=await portableDemo(project);
 assert.deepEqual(receipt,evidence.source,'Demoscene source/audio receipt is stale; reproduce evidence for the changed production');
 assert.equal(report.totalUncompressedBytes,evidence.byteBudget.totalUncompressedBytes);
-const sameRuntime=evidence.runtime.node===process.version&&evidence.runtime.platform===process.platform&&evidence.runtime.arch===process.arch;
+const observed=runtimeIdentity();
+const sameRuntime=observed.name==='Node.js'&&evidence.runtime.node==='v'+observed.version&&evidence.runtime.platform===process.platform&&evidence.runtime.arch===process.arch;
 for(const cut of evidence.fullTimeline.cuts){
   const actual=world.commands(cut.sample);
   assert.deepEqual(actual,new DemoWorld(project).commands(cut.sample));

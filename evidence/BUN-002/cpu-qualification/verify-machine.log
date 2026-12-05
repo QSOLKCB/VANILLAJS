@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "runtime": {
+    "name": "Bun",
+    "version": "1.4.5",
+    "revision": "a7733435cf40429e3b35c36072769df2052b80f1",
+    "engine": "JavaScriptCore",
+    "engineRevision": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5"
+  },
+  "experiment": "ARCH-OMI-001 / Brass Engine",
+  "attribution": "Brian Thorne's ARCH OMI; independently authored mechanical presentation",
+  "domain": 65536,
+  "preLatchWordChecks": 458752,
+  "stagedOracleMatches": 65536,
+  "reverseRoundTrips": 65536,
+  "partialReplayCases": 96,
+  "simulationHz": 120,
+  "ticksPerDetent": [
+    60,
+    30,
+    15
+  ],
+  "maxDetents": 524280,
+  "transitionTable": {
+    "encoding": "ascending input; uint16 little-endian outputs",
+    "bytes": 131072,
+    "sha256": "a0bb32b98090680604ff561e02db2d576194b767bd75bef7284a3d3877fa7c1a"
+  },
+  "scope": "Executed finite-domain checks in the identified JavaScript runtime; no historical reconstruction, physical analog solver or full OMI protocol claim."
+}

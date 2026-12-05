@@ -1,3 +1,4 @@
+import {runtimeIdentity} from './js-runtime.mjs';
 // Development-only, reproducible search-work comparison. Not a frame-rate test.
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -20,7 +21,7 @@ for(const size of [32,64]){
   }
 }
 const {version}=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8'));
-const report={schemaVersion:1,version,runtime:process.version,metric:'Settled search cells; excludes setup, heap, sampling, traffic and rendering work.',
+const report={schemaVersion:1,version,runtime:runtimeIdentity(),metric:'Settled search cells; excludes setup, heap, sampling, traffic and rendering work.',
   scenario:'Uniform cardinal grid; walls every eight columns with alternating gaps at rows 2 and size-3; row-major starts; common goal at size-2,size-2; build budget 64.',scenarios};
 if(process.argv.includes('--check')){
   const recorded=JSON.parse(await readFile(new URL('../docs/NAVIGATION_WORKLOAD.json',import.meta.url),'utf8'));

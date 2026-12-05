@@ -17,24 +17,24 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # owner-approved immutable setup
         with:
-          node-version: '22'
+          bun-version: '1.4.5'
       - name: Assert exact checkout
         run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - name: Verify full-output oracle, negative controls, cache failures and paid-API dry-run
         run: |
-          node --test tests/proof-speed.test.js tests/offline-worker-proof.test.js
+          bun test --timeout 120000 ./tests/proof-speed.test.js ./tests/offline-worker-proof.test.js
           python3 -m unittest discover -s tests -p 'test_proof_speed_research.py' -v
-          node scripts/proof-speed.mjs --check > proof-speed-preflight.json
+          bun scripts/proof-speed.mjs --check > proof-speed-preflight.json
       - name: Verify package and SHA-256 offline inventory
         run: |
-          node scripts/check.js
-          node scripts/build.js
-          node scripts/verify-offline.js
+          bun scripts/check.js
+          bun scripts/build.js
+          bun scripts/verify-offline.js
       - name: Record alternating, paired CPU observations including regressions
         run: |
-          node scripts/proof-speed.mjs --measure --out proof-speed.json
+          bun scripts/proof-speed.mjs --measure --out proof-speed.json
           sha256sum -c proof-speed.SHA256SUMS
       - name: Summarise without claiming GPU FPS
         run: |

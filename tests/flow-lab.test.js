@@ -1,4 +1,4 @@
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {createFlowLab,stepFlowLab,orderFlowLab,toggleFlowGate,toggleFlowExit,setFlowBudget} from '../demos/rts-lab/flow-worlds.js';
 import {FixedClock} from '../modules/time/index.js';

@@ -1,3 +1,4 @@
+import {runtimeIdentity} from './js-runtime.mjs';
 // SPDX-License-Identifier: Apache-2.0
 // OPT paired workload: old per-query A* versus a pinned-grid pooled workspace.
 // The run measures cold workspace creation separately; all paths and expanded
@@ -69,7 +70,7 @@ const report={
   schemaVersion:1,kind:'qsol.vanillajs.qwaketf-navigation-pool.workload.v1',
   sourcePins:{donor:SOURCE_Q,reference:SOURCE_V,
     candidateModuleSHA256:createHash('sha256').update(moduleBytes).digest('hex')},
-  environment:{node:process.version,platform:platform(),arch:arch(),
+  environment:{runtime:runtimeIdentity(),platform:platform(),arch:arch(),
     release:release(),cpu:cpus()[0]?.model},
   protocol:{warmups,repeats,alternatingOrder:true,
     scope:'serial A* path queries; cold mask-build timing shown separately',

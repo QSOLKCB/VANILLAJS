@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {WeaponFeel,validateWeaponFeel,exportWeaponFeel,WEAPON_FEEL_BYTES} from '../modules/weapon-feel/index.js';
 import {WeaponTimer} from '../modules/weapons/index.js';

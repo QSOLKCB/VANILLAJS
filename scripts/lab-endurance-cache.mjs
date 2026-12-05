@@ -6,6 +6,7 @@ import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
+import {assertLiveBrowserEnvironment} from './flight-browser-preflight.mjs';
 import {githubJSON,downloadArtifact,unpackArtifact,producerAllowed,auditAuthority,mergedPRForRun,producerAuthority} from './browser-receipt-authority.mjs';
 import {endurancePlan} from './lab-endurance-plan.mjs';
 import {executionDisposition,browserEnvironment} from './ci-execution-scope.mjs';
@@ -31,7 +32,7 @@ export const HARNESS=Object.freeze([
   'scripts/pursuit-package.mjs'
   ,'scripts/ci-execution-scope.mjs','scripts/browser-producer-review.mjs',
   'scripts/lab-endurance-identity.mjs','scripts/lab-endurance-owner-admission.mjs','scripts/browser-cache-profile.mjs',
-  'scripts/browser-owner-admission.mjs','scripts/browser-shards.mjs'
+  'scripts/browser-owner-admission.mjs','scripts/browser-shards.mjs','scripts/js-runtime.mjs'
 ].sort());
 const sha256=/^[a-f0-9]{64}$/;
 export const artifactName=(group,run,attempt)=>`lab-endurance-main-${group}-${run}-${attempt}`;
@@ -151,9 +152,7 @@ async function main(){
   const temp=process.env.RUNNER_TEMP;
   assert.ok(temp,'RUNNER_TEMP required for verified browser environment');
   const environment=JSON.parse(await readFile(join(temp,'flight-browser-environment.json'),'utf8'));
-  assert.equal(environment.node,process.version);assert.equal(environment.platform,process.platform);
-  assert.equal(environment.arch,process.arch);assert.equal(environment.imageVersion,process.env.ImageVersion??'local-untrusted');
-  assert.equal(environment.playwright,'1.64.0');assert.match(environment.browserManifestSHA256,sha256);
+  assertLiveBrowserEnvironment(environment);
   const inputs=await executionInputs(ROOT,plan,environment);
   const decision=await findExecution({inputs,token:process.env.GITHUB_TOKEN,
     forceFull:process.env.LAB_ENDURANCE_FORCE_FULL==='true'});

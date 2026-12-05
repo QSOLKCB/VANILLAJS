@@ -35,9 +35,9 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # owner-approved immutable setup
         with:
-          node-version: '22'
+          bun-version: '1.4.5'
       - name: Verify exact main and independent replay gates before API call
         shell: bash
         run: |
@@ -45,11 +45,11 @@ jobs:
           test "$(git branch --show-current)" = main
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test -z "$(git status --porcelain)"
-          node --test tests/motion2d.test.js tests/lab2d.test.js \
-            tests/audio2d.test.js tests/ternary-store2d.test.js
-          node scripts/check.js
+          bun test --timeout 120000 ./tests/motion2d.test.js ./tests/lab2d.test.js \
+            ./tests/audio2d.test.js ./tests/ternary-store2d.test.js
+          bun scripts/check.js
           python3 -m unittest discover -s tests -p 'test_sol_lab2d_policy.py' -v
-          node scripts/lab2d-evidence.js --check > "$RUNNER_TEMP/lab2d-source.json"
+          bun scripts/lab2d-evidence.js --check > "$RUNNER_TEMP/lab2d-source.json"
       - name: Run two read-only GPT-6.1 Sol reviewers with conservative spend reservations
         shell: bash
         env:

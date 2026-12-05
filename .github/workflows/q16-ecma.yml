@@ -39,11 +39,11 @@ jobs:
           lake build Q16ECMA
           lake env lean Q16ECMAAudit.lean | tee q16-ecma-axioms.txt
           python3 scripts/verify-q16-ecma-axioms.py q16-ecma-axioms.txt
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # owner-approved immutable setup
         with:
-          node-version: '22'
+          bun-version: '1.4.5'
       - name: Check exact production blob and finite JS Number semantics
-        run: node --test tests/q16-ecma.test.js
+        run: bun test --timeout 120000 ./tests/q16-ecma.test.js
       - name: Save proof audit output, not a universal source-proof claim
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

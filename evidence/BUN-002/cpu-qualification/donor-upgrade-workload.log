@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "kind": "qsol.vanillajs.donor-upgrade.cpu.v1",
+  "baseline": "e82d51be222d99951d70509468eaae8f3efc9fcd",
+  "sourceSHA256": {
+    "modules/time/index.js": "de94c0bc04e6a269504c5742455ce114f824c2c0d9d59a2fd94555df5d9bb4a2",
+    "modules/lead-solver/index.js": "e0ed0b67ebbf972f4e1bcf900f24cf56048252bc853073ed0f89cc7328bb06c1"
+  },
+  "protocol": {
+    "execution": "serial single Node process",
+    "warmups": 2,
+    "samples": 7,
+    "gpu": "not measured",
+    "timingGate": false
+  },
+  "workloads": [
+    {
+      "name": "frame-pacing",
+      "sha256": "25983258095ce019394737d4b1d892367507d1184c5b2f7ee5d497dfd15dcbfd",
+      "samplesMs": [
+        2.4359029999999997,
+        1.6456610000000005,
+        1.4119419999999998,
+        1.8278719999999993,
+        1.3601710000000011,
+        0.7289010000000005,
+        0.9150009999999966
+      ],
+      "medianMs": 1.4119419999999998,
+      "tickCounts": [
+        [
+          30,
+          7200
+        ],
+        [
+          59,
+          7200
+        ],
+        [
+          60,
+          7200
+        ],
+        [
+          61,
+          7200
+        ],
+        [
+          75,
+          7200
+        ],
+        [
+          120,
+          7200
+        ],
+        [
+          144,
+          7200
+        ]
+      ],
+      "roundedTicks": 3600
+    },
+    {
+      "name": "moving-target-intercept",
+      "sha256": "fff3ace16b4b003d97ab1115c0c0c56529b79fea1fb8316996520e70299c3a58",
+      "samplesMs": [
+        4.780765000000002,
+        5.089535999999995,
+        6.2365759999999995,
+        7.890737999999999,
+        5.252486000000005,
+        4.633224999999996,
+        9.052649000000002
+      ],
+      "medianMs": 5.252486000000005,
+      "solutions": 3200,
+      "abstentions": 800,
+      "maxRelativeResidual": 4.531940546144736e-16
+    }
+  ]
+}

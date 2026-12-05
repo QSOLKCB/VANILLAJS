@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Real LitRenderer admission/lifecycle over a resource spy; native pixels remain
 // the packaged Chromium suite's responsibility.
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {HorizonView} from '../demos/horizon-lab/view.js';
 import {DriveView} from '../demos/horizon-lab/drive-view.js';

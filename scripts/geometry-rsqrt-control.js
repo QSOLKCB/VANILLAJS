@@ -1,3 +1,4 @@
+import {runtimeIdentity} from './js-runtime.mjs';
 // SPDX-License-Identifier: Apache-2.0
 // Research-only negative control, NOT a renderer or collision dependency.
 // Evaluates historical Quake-style inverse sqrt for positive finite float32.
@@ -39,7 +40,7 @@ console.log(JSON.stringify({
   schemaVersion:1,kind:'research-negative-control',
   baseline:'1/Math.sqrt(x)',candidate:'Quake 0x5f3759df + one Newton step',
   input:'50,000 positive finite Float32 values, fixed arithmetic sequence',
-  environment:{runtime:process.version,platform:process.platform,arch:process.arch},
+  environment:{runtime:runtimeIdentity(),platform:process.platform,arch:process.arch},
   protocol:{warmupPairs:3,measuredPairs:7,order:'alternating',timingGate:false,scope:'isolated JS numerical kernel'},
   maxRelativeError,samplesMs:samples,medianMs:{native:median(samples.native),quake:median(samples.quake)},
   verdict:'Neither method is a drop-in replacement for exact geometry or robust Math.hypot'

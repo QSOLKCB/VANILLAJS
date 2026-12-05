@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {createSceneGraph,sceneNode,validateSceneGraph,serializeSceneGraph,sampleSceneGraph,localToWorld,worldToLocal,transformMatrix,inverseSceneMatrix,transformPoint,SceneGraph} from '../modules/scene-graph/index.js';
 import {createScene,createForgeScene,addEntity,updateEntity,serializeScene} from '../demos/editor/model.js';

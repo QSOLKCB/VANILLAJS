@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {createGamepadMapper,defaultGamepadProfile,validateGamepadProfile,captureGamepadBinding,gamepadReleased} from '../modules/gamepad/index.js';
 const sample=()=>({connected:true,axes:[0,0],buttons:Array.from({length:16},()=>({pressed:false}))});

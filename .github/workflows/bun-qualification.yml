@@ -1,0 +1,51 @@
+name: BUN-002 bounded browser orchestration
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/bun-qualification.yml'
+      - '.github/actions/flight-tooling/**'
+      - 'scripts/qualify-bun-browser.mjs'
+      - 'scripts/js-runtime.mjs'
+      - 'scripts/browser-tooling*'
+      - 'scripts/flight-browser-preflight.mjs'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/bun-qualification.yml'
+      - '.github/actions/flight-tooling/**'
+      - 'scripts/qualify-bun-browser.mjs'
+      - 'scripts/js-runtime.mjs'
+      - 'scripts/browser-tooling*'
+      - 'scripts/flight-browser-preflight.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic-orchestration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: '1.4.5'
+      - name: Qualify exact runtime and bounded tooling admission
+        run: |
+          bun scripts/js-runtime.mjs --require-qualified
+          bun test --timeout 120000 ./tests/js-runtime.test.js ./tests/js-syntax.test.js ./tests/bun-assert-compat.test.js
+          python3 -m unittest discover -s tests -p 'test_browser_tooling.py' -v
+      - uses: ./.github/actions/flight-tooling
+      - name: Execute only the new synthetic orchestration fixture
+        run: bun scripts/qualify-bun-browser.mjs "$RUNNER_TEMP/bun-browser-qualification"
+      - name: Retain exact observations including failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bun-browser-qualification-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/bun-browser-qualification/
+            ${{ runner.temp }}/flight-browser-environment.json
+          if-no-files-found: error
+          retention-days: 90

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {applyLiveProfile,LIVE_PROFILE} from '../scripts/browser-cache-profile.mjs';
@@ -26,4 +26,14 @@ test('CI-INVARIANT-002 refreshed harness reviews bind browser-relative imports a
     }
     if(review?.imports)assert.deepEqual([...review.imports].sort(),parsed.imports,path+' reviewed import inventory');
   }
+});
+test('Bun runtime helper is a source-bound host dependency, with no browser resources or dynamic imports',async()=>{
+  const policy=applyLiveProfile(baseBytes,live),path='scripts/js-runtime.mjs';
+  const source=await readFile(new URL(path,root),'utf8'),parsed=jsDependencies(source);
+  assert.ok(policy.shared.includes(path));assert.equal(policy.auditedHarnesses[path],hash(source));
+  assert.deepEqual(parsed.issues,[]);assert.deepEqual(parsed.imports,['node:path','node:url']);
+  assert.doesNotMatch(source,/\b(?:fetch|eval|setInterval|setTimeout)\s*\(/);
+  const voidward=await readFile(new URL('scripts/browser-voidward.js',root),'utf8');
+  assert.ok(jsDependencies(voidward).imports.includes('./js-runtime.mjs'));
+  assert.equal(policy.opaqueHarness['scripts/browser-voidward.js'].sha256,hash(voidward));
 });

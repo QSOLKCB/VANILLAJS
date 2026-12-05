@@ -9,13 +9,13 @@
     "docs/API.md"
   ],
   "validation": [
-    "node --test tests/*.test.js",
-    "node scripts/check.js",
-    "node scripts/build.js",
-    "node scripts/verify-offline.js",
-    "node scripts/validate-agent-catalog.mjs",
-    "node scripts/audit-docs.mjs",
-    "node scripts/browser-check.js"
+    "bun test --timeout 120000 ./tests/*.test.js",
+    "bun scripts/check.js",
+    "bun scripts/build.js",
+    "bun scripts/verify-offline.js",
+    "bun scripts/validate-agent-catalog.mjs",
+    "bun scripts/audit-docs.mjs",
+    "bun scripts/browser-check.js"
   ],
   "workflows": [
     {
@@ -26,11 +26,11 @@
       "examples": ["demos/material-lab/index.html"],
       "docs": ["docs/MATERIAL_001.md"],
       "validation": [
-        "node --test tests/*.test.js",
-        "node scripts/check.js",
-        "node scripts/build.js",
-        "node scripts/verify-offline.js",
-        "node scripts/material-browser-smoke.mjs"
+        "bun test --timeout 120000 ./tests/*.test.js",
+        "bun scripts/check.js",
+        "bun scripts/build.js",
+        "bun scripts/verify-offline.js",
+        "bun scripts/material-browser-smoke.mjs"
       ],
       "limitations": ["Discrete cells use integer ticks and closed borders. A snapshot resumes the saved state. It contains no command history."],
       "experimental": true
@@ -56,13 +56,13 @@
         "docs/HOW_TO_EXPORT_A_GAME.md"
       ],
       "validation": [
-        "node --test tests/*.test.js",
-        "node scripts/check.js",
-        "node scripts/build.js",
-        "node scripts/verify-offline.js",
-        "node scripts/validate-agent-catalog.mjs",
-        "node scripts/audit-docs.mjs",
-        "node scripts/browser-check.js --suites=editor"
+        "bun test --timeout 120000 ./tests/*.test.js",
+        "bun scripts/check.js",
+        "bun scripts/build.js",
+        "bun scripts/verify-offline.js",
+        "bun scripts/validate-agent-catalog.mjs",
+        "bun scripts/audit-docs.mjs",
+        "bun scripts/browser-check.js --suites=editor"
       ],
       "limitations": [
         "The project download is data, not a game.",
@@ -114,13 +114,13 @@
         "docs/VEHICLE_AUDIO_API.md"
       ],
       "validation": [
-        "node --test tests/*.test.js",
-        "node scripts/check.js",
-        "node scripts/build.js",
-        "node scripts/verify-offline.js",
-        "node scripts/validate-agent-catalog.mjs",
-        "node scripts/audit-docs.mjs",
-        "node scripts/browser-check.js"
+        "bun test --timeout 120000 ./tests/*.test.js",
+        "bun scripts/check.js",
+        "bun scripts/build.js",
+        "bun scripts/verify-offline.js",
+        "bun scripts/validate-agent-catalog.mjs",
+        "bun scripts/audit-docs.mjs",
+        "bun scripts/browser-check.js"
       ],
       "limitations": [
         "HORIZON-001/002/003 are merged. HORIZON-004 visual and reverse-driving polish is the final v2.9.0 review gate; publication requires owner approval.",
@@ -167,13 +167,13 @@
         "docs/GAME_MAKER_001.md"
       ],
       "validation": [
-        "node --test tests/*.test.js",
-        "node scripts/check.js",
-        "node scripts/build.js",
-        "node scripts/verify-offline.js",
-        "node scripts/validate-agent-catalog.mjs",
-        "node scripts/audit-docs.mjs",
-        "node scripts/browser-check.js --suites=editor"
+        "bun test --timeout 120000 ./tests/*.test.js",
+        "bun scripts/check.js",
+        "bun scripts/build.js",
+        "bun scripts/verify-offline.js",
+        "bun scripts/validate-agent-catalog.mjs",
+        "bun scripts/audit-docs.mjs",
+        "bun scripts/browser-check.js --suites=editor"
       ],
       "limitations": [
         "Game Maker ZIP exports the fixed original platform-game rules; it does not compile arbitrary imported code.",
@@ -206,13 +206,13 @@
         "docs/HOW_TO_BUILD_A_GAME.md"
       ],
       "validation": [
-        "node --test tests/*.test.js",
-        "node scripts/check.js",
-        "node scripts/build.js",
-        "node scripts/verify-offline.js",
-        "node scripts/validate-agent-catalog.mjs",
-        "node scripts/audit-docs.mjs",
-        "node scripts/browser-check.js --suites=worlds"
+        "bun test --timeout 120000 ./tests/*.test.js",
+        "bun scripts/check.js",
+        "bun scripts/build.js",
+        "bun scripts/verify-offline.js",
+        "bun scripts/validate-agent-catalog.mjs",
+        "bun scripts/audit-docs.mjs",
+        "bun scripts/browser-check.js --suites=worlds"
       ],
       "limitations": [
         "Levels, scoring and progression remain game-owned."
@@ -242,13 +242,13 @@
         "docs/FPS_FOUNDATION_001.md"
       ],
       "validation": [
-        "node --test tests/*.test.js",
-        "node scripts/check.js",
-        "node scripts/build.js",
-        "node scripts/verify-offline.js",
-        "node scripts/validate-agent-catalog.mjs",
-        "node scripts/audit-docs.mjs",
-        "node scripts/browser-check.js --suites=play,worlds"
+        "bun test --timeout 120000 ./tests/*.test.js",
+        "bun scripts/check.js",
+        "bun scripts/build.js",
+        "bun scripts/verify-offline.js",
+        "bun scripts/validate-agent-catalog.mjs",
+        "bun scripts/audit-docs.mjs",
+        "bun scripts/browser-check.js --suites=play,worlds"
       ],
       "limitations": [
         "FPS packs require a compatible runtime.",
@@ -275,13 +275,13 @@
         "docs/SPRITE_FEEL_001.md"
       ],
       "validation": [
-        "node --test tests/*.test.js",
-        "node scripts/check.js",
-        "node scripts/build.js",
-        "node scripts/verify-offline.js",
-        "node scripts/validate-agent-catalog.mjs",
-        "node scripts/audit-docs.mjs",
-        "node scripts/browser-check.js --suites=editor"
+        "bun test --timeout 120000 ./tests/*.test.js",
+        "bun scripts/check.js",
+        "bun scripts/build.js",
+        "bun scripts/verify-offline.js",
+        "bun scripts/validate-agent-catalog.mjs",
+        "bun scripts/audit-docs.mjs",
+        "bun scripts/browser-check.js --suites=editor"
       ],
       "limitations": [
         "Exact identity applies to validated source RGBA, not browser-encoded PNG bytes.",
@@ -315,13 +315,13 @@
         "docs/AFTER_ZERO_GAME_FEEL_AUDIT.md"
       ],
       "validation": [
-        "node --test tests/*.test.js",
-        "node scripts/check.js",
-        "node scripts/build.js",
-        "node scripts/verify-offline.js",
-        "node scripts/validate-agent-catalog.mjs",
-        "node scripts/audit-docs.mjs",
-        "node scripts/browser-check.js --suites=play,worlds"
+        "bun test --timeout 120000 ./tests/*.test.js",
+        "bun scripts/check.js",
+        "bun scripts/build.js",
+        "bun scripts/verify-offline.js",
+        "bun scripts/validate-agent-catalog.mjs",
+        "bun scripts/audit-docs.mjs",
+        "bun scripts/browser-check.js --suites=play,worlds"
       ],
       "limitations": [
         "Cosmetic weapon motion is separate from the canonical combat ray.",
@@ -350,13 +350,13 @@
         "docs/SCENE_NARRATIVE_001.md"
       ],
       "validation": [
-        "node --test tests/*.test.js",
-        "node scripts/check.js",
-        "node scripts/build.js",
-        "node scripts/verify-offline.js",
-        "node scripts/validate-agent-catalog.mjs",
-        "node scripts/audit-docs.mjs",
-        "node scripts/browser-check.js --suites=editor"
+        "bun test --timeout 120000 ./tests/*.test.js",
+        "bun scripts/check.js",
+        "bun scripts/build.js",
+        "bun scripts/verify-offline.js",
+        "bun scripts/validate-agent-catalog.mjs",
+        "bun scripts/audit-docs.mjs",
+        "bun scripts/browser-check.js --suites=editor"
       ],
       "limitations": [
         "The scene-graph sidecar is separate from existing Workbench v1/v2 project data; it does not migrate physics or compile a complete game.",
@@ -386,13 +386,13 @@
         "docs/SCENE_NARRATIVE_001.md"
       ],
       "validation": [
-        "node --test tests/*.test.js",
-        "node scripts/check.js",
-        "node scripts/build.js",
-        "node scripts/verify-offline.js",
-        "node scripts/validate-agent-catalog.mjs",
-        "node scripts/audit-docs.mjs",
-        "node scripts/browser-check.js --suites=editor"
+        "bun test --timeout 120000 ./tests/*.test.js",
+        "bun scripts/check.js",
+        "bun scripts/build.js",
+        "bun scripts/verify-offline.js",
+        "bun scripts/validate-agent-catalog.mjs",
+        "bun scripts/audit-docs.mjs",
+        "bun scripts/browser-check.js --suites=editor"
       ],
       "limitations": [
         "Stories contain inert data, never scripts or agent instructions.",
@@ -422,13 +422,13 @@
         "docs/DEMOSCENE_001.md"
       ],
       "validation": [
-        "node --test tests/*.test.js",
-        "node scripts/check.js",
-        "node scripts/build.js",
-        "node scripts/verify-offline.js",
-        "node scripts/validate-agent-catalog.mjs",
-        "node scripts/audit-docs.mjs",
-        "node scripts/browser-check.js --suites=worlds,editor"
+        "bun test --timeout 120000 ./tests/*.test.js",
+        "bun scripts/check.js",
+        "bun scripts/build.js",
+        "bun scripts/verify-offline.js",
+        "bun scripts/validate-agent-catalog.mjs",
+        "bun scripts/audit-docs.mjs",
+        "bun scripts/browser-check.js --suites=worlds,editor"
       ],
       "limitations": [
         "Composition data does not embed all scene or asset files."
@@ -455,13 +455,13 @@
         "docs/MOD_SDK_002.md"
       ],
       "validation": [
-        "node --test tests/*.test.js",
-        "node scripts/check.js",
-        "node scripts/build.js",
-        "node scripts/verify-offline.js",
-        "node scripts/validate-agent-catalog.mjs",
-        "node scripts/audit-docs.mjs",
-        "node scripts/browser-check.js --suites=research,editor"
+        "bun test --timeout 120000 ./tests/*.test.js",
+        "bun scripts/check.js",
+        "bun scripts/build.js",
+        "bun scripts/verify-offline.js",
+        "bun scripts/validate-agent-catalog.mjs",
+        "bun scripts/audit-docs.mjs",
+        "bun scripts/browser-check.js --suites=research,editor"
       ],
       "limitations": [
         "Adapters are format-specific; inert JSON never executes instructions."
@@ -488,13 +488,13 @@
         "docs/AGENT_GUIDE.md"
       ],
       "validation": [
-        "node --test tests/*.test.js",
-        "node scripts/check.js",
-        "node scripts/build.js",
-        "node scripts/verify-offline.js",
-        "node scripts/validate-agent-catalog.mjs",
-        "node scripts/audit-docs.mjs",
-        "node scripts/browser-check.js"
+        "bun test --timeout 120000 ./tests/*.test.js",
+        "bun scripts/check.js",
+        "bun scripts/build.js",
+        "bun scripts/verify-offline.js",
+        "bun scripts/validate-agent-catalog.mjs",
+        "bun scripts/audit-docs.mjs",
+        "bun scripts/browser-check.js"
       ],
       "limitations": [
         "Read-only review; separate owner approval and PR required for promotion.",

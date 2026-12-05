@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {generateSprite} from '../modules/sprite2d/index.js';
 import {createBody2D,stepBody2D} from '../modules/motion2d/index.js';

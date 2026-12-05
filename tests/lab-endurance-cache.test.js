@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {mkdtemp,mkdir,readFile,writeFile,rm,symlink} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
@@ -8,6 +8,7 @@ import {hash,identity,jsDependencies,resolveLocal} from '../scripts/browser-depe
 import {endurancePlan} from '../scripts/lab-endurance-plan.mjs';
 import {ENDURANCE_DOMAIN,EXECUTION_PINS} from '../scripts/lab-endurance-identity.mjs';
 import {OWNER_CONTROLLED_MODEL} from '../scripts/browser-receipt-authority.mjs';
+import {QUALIFIED_BUN} from '../scripts/js-runtime.mjs';
 import {HARNESS,KIND,ARCHIVAL_KIND,REPOSITORY,WORKFLOW,artifactName,executionInputs,reportComplete,
   eligibleRun,mergedPRForRun,validateExecution,findExecution,executionFingerprint} from '../scripts/lab-endurance-cache.mjs';
 
@@ -106,6 +107,18 @@ test('any source, environment, lab inventory, seed or cycle-count difference inv
   const f=fixture(),short=structuredClone(f.inputs);short.plan.iterations=10;
   assert.equal(reportComplete(f.report,short,f.run.head_sha),false);
 });
+test('Endurance cannot carry original Node execution evidence into a Bun or changed JavaScriptCore domain',()=>{
+  const f=fixture(),original=JSON.stringify(f.receipt),current=structuredClone(f.inputs);
+  delete current.environment.node;current.environment.schema='qsol.browser.environment.v2';current.environment.runtime=QUALIFIED_BUN;
+  assert.equal(validateExecution(f.receipt,f.run,current,f.tree,f.authority),false);
+  const migrated=structuredClone(f.receipt);migrated.inputs=current;migrated.fingerprint=executionFingerprint(current);
+  assert.equal(validateExecution(migrated,f.run,current,f.tree,f.authority),true,'synthetic receipt binds its exact declared environment');
+  for(const key of Object.keys(QUALIFIED_BUN)){
+    const changed=structuredClone(current);changed.environment.runtime[key]='changed';
+    assert.equal(validateExecution(migrated,f.run,changed,f.tree,f.authority),false);
+  }
+  assert.equal(JSON.stringify(f.receipt),original);
+});
 
 test('PR runs, wrong workflows, failed runs and direct pushes without a merged PR are rejected',async()=>{
   for(const patch of [{event:'pull_request'},{head_branch:'topic'},{conclusion:'failure'},
@@ -176,8 +189,8 @@ test('the pinned harness inventory covers every local import and workflow retain
       assert.ok(HARNESS.includes(resolveLocal(path,dependency)),path+' imports unbound '+dependency);
   }
   const workflow=await readFile(new URL('../'+WORKFLOW,import.meta.url),'utf8');
-  for(const gate of ['node scripts/check.js','node scripts/build.js','node scripts/verify-offline.js',
-    'node scripts/flight-browser-preflight.mjs','--iterations=1000','full_run:',
+  for(const gate of ['bun scripts/check.js','bun scripts/build.js','bun scripts/verify-offline.js',
+    'bun scripts/flight-browser-preflight.mjs','--iterations=1000','full_run:',
     "github.ref == 'refs/heads/main' && steps.endurance.outputs.publish == 'true'"])
     assert.ok(workflow.includes(gate),gate);
   assert.doesNotMatch(workflow,/continue-on-error:|restore-keys:/);

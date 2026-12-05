@@ -1,4 +1,4 @@
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {createLab2D,stepLab2D,snapshotLab2D,rtsRoute2D,
   LAB2D_MODES,RTS2D_GRID} from '../demos/2d-lab/world.js';

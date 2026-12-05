@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {VEHICLE_FORMAT,VEHICLE_STEP,VEHICLE_BYTES,vehiclePreset,validateVehicle,parseVehicle,serializeVehicle,createVehicle,vehiclePose} from '../modules/vehicle3d/index.js';
 import {rotate} from '../modules/math/index.js';

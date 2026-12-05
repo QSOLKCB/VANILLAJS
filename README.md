@@ -201,10 +201,10 @@ The Tutorial Lab downloads an editable `.vproject.json`, not a complete game.
 It uses the same supported project format as the Workbench. Open it there to
 play with WASD and Space and add more scene pieces.
 
-With Node 22+, package a saved project into a **new** folder:
+With pinned Bun 1.4.5, package a saved project into a **new** folder:
 
 ```sh
-node scripts/export-game.js /path/to/first-scene.vproject.json --out /path/to/new-game
+bun scripts/export-game.js /path/to/first-scene.vproject.json --out /path/to/new-game
 cd /path/to/new-game
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
@@ -229,8 +229,8 @@ validated against [its schema](agents/catalog.schema.json) and `MODULES.json`.
 It references the authoritative catalogue instead of duplicating engine contracts.
 
 ```sh
-node scripts/validate-agent-catalog.mjs
-node scripts/audit-docs.mjs
+bun scripts/validate-agent-catalog.mjs
+bun scripts/audit-docs.mjs
 ```
 
 Example assignment: “Build an original 2D platformer. Read AGENTS.md and the
@@ -270,11 +270,11 @@ adapter. [MOD-SDK-001](docs/MOD_SDK_001.md) provides bounded registry admission
 and transactional activation; each adapter defines its own content schema.
 It is not an executable plugin system.
 
-Build the entire lab site using standard Node tooling:
+Build the entire lab site using pinned Bun tooling:
 
 ```sh
-node scripts/build.js
-node scripts/verify-offline.js
+bun scripts/build.js
+bun scripts/verify-offline.js
 python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
@@ -306,14 +306,14 @@ source attribution, proof boundaries and evidence links.
 
 ## Development and verification
 
-Use Node 22+ for repository tools. No runtime dependency installation is needed.
+Use Bun 1.4.5 for repository tools. See [BUN-002](docs/BUN_002.md) for qualification and historical runtime boundaries. No production dependency installation is needed.
 
 ```sh
-node --test tests/*.test.js
-node scripts/check.js
-node scripts/build.js
-node scripts/verify-offline.js
-node scripts/audit-docs.mjs
+bun test --timeout 120000 ./tests/*.test.js
+bun scripts/check.js
+bun scripts/build.js
+bun scripts/verify-offline.js
+bun scripts/audit-docs.mjs
 git diff --check
 ```
 
@@ -321,7 +321,7 @@ Changed browser surfaces require packaged Chromium interactions and offline
 startup checks. With the existing external Playwright tooling configured:
 
 ```sh
-node scripts/browser-check.js --suites=editor
+bun scripts/browser-check.js --suites=editor
 ```
 
 The source-bound browser CI policy remains in force. Unknown changes force real

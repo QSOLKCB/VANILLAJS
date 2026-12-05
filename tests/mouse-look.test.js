@@ -1,4 +1,4 @@
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {attachMouseLook,flightBindings,Actions,attachKeyboard} from '../modules/input/index.js';
 import {createBody,lookFlight,stepFlight,flightConfig} from '../modules/flight/index.js';

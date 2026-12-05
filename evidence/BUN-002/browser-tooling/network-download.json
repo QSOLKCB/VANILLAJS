@@ -1,0 +1,11 @@
+{
+  "status": "EXECUTED",
+  "operation": "bounded HTTPS download and archive admission only",
+  "url": "https://registry.npmjs.org/@napi-rs/canvas/-/canvas-0.1.100.tgz",
+  "bytes": 32310,
+  "sha256": "ec7dc504d4ade7fd36846d16643e50eed5c914335f3a86b6a2a8d632391e5bfa",
+  "files": 10,
+  "browserLaunched": false,
+  "installed": false,
+  "scriptsExecuted": false
+}

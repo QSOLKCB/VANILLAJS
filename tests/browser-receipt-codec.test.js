@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {identity} from '../scripts/browser-dependencies.mjs';
 import {encodeReceipt,decodeReceipt} from '../scripts/browser-receipt-codec.mjs';
+import {QUALIFIED_BUN} from '../scripts/js-runtime.mjs';
 
 function receipt(){
   const runtime=Array.from({length:800},(_,i)=>({path:`modules/example-${i}/index.js`,sha256:'a'.repeat(64),gitBlob:'b'.repeat(40)}));
@@ -49,4 +50,17 @@ test('legacy compact evidence preserves historical schema and never acquires own
   const e=encodeReceipt(receipt());e.kind='qsol.browser.execution.compact.v1';e.receipt.kind='qsol.browser.execution.v3';delete e.receipt.governanceModel;
   const old=decodeReceipt(e);assert.equal(old.kind,'qsol.browser.execution.v3');assert.equal(Object.hasOwn(old,'governanceModel'),false);
   assert.throws(()=>encodeReceipt(old),/execution kind/);
+});
+test('runtime migration preserves old evidence and changes every affected execution fingerprint',()=>{
+  const original=receipt(),legacy=JSON.stringify(original),migrated=structuredClone(original);
+  for(const [group,row] of Object.entries(migrated.results)){
+    row.inputs.environment={schema:'qsol.browser.environment.v2',runtime:QUALIFIED_BUN,browser:'fixture'};
+    row.fingerprint=identity(row.inputs);
+    assert.notEqual(row.fingerprint,original.results[group].fingerprint);
+  }
+  assert.deepEqual(decodeReceipt(encodeReceipt(migrated)),migrated);
+  assert.equal(JSON.stringify(decodeReceipt(encodeReceipt(original))),legacy);
+  const forged=encodeReceipt(original),environmentId=forged.receipt.results.home.inputRefs.environment;
+  forged.blocks[environmentId]={schema:'qsol.browser.environment.v2',runtime:QUALIFIED_BUN};
+  assert.throws(()=>decodeReceipt(forged),/block digest/);
 });

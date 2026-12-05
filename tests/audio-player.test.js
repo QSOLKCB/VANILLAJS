@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {createSoundtrack} from '../modules/soundtrack/index.js';
 import {createSoundtrackPlayer} from '../api/audio/index.js';

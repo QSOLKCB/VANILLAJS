@@ -1,4 +1,4 @@
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {PUZZLES,VaultLock,MAX_COMMANDS,PuzzleSearch,solvePuzzle,applyCommand} from '../demos/clockwork-vault/puzzles.js';
 import {createVault,stepVault,consoleAccess,openConsole,closeConsole,operateLock,engageSeal,progress,

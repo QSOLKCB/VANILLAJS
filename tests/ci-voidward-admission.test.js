@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // Independent static/fixture qualification only. No Chromium or HTTP listener.
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {join,resolve,extname,sep} from 'node:path';

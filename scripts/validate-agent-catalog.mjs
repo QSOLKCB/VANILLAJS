@@ -58,9 +58,9 @@ export async function validateCatalogue(catalogue,schema,base=root){
     for(const entry of workflow.entryPoints)assert.match(entry,/\.(?:html|js|md)$/,'unknown entry type');
   }
   for(const command of new Set([...catalogue.validation,...catalogue.workflows.flatMap(w=>w.validation)])){
-    const script=/^node (scripts\/[^ ]+)/.exec(command)?.[1];
+    const script=/^bun (scripts\/[^ ]+)/.exec(command)?.[1];
     if(script)await localFile(script,base);
-    else assert.equal(command,'node --test tests/*.test.js');
+    else assert.equal(command,'bun test --timeout 120000 ./tests/*.test.js');
   }
   return catalogue.workflows.length;
 }

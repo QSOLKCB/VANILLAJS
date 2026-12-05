@@ -28,11 +28,17 @@ LIVE_TOOLING_SCOPES = {
     'qsol.alien-math-006.live-tooling.v1': frozenset(('.github/workflows/flight-lab.yml', 'scripts/verify_alien_math_006.py')),
     'qsol.alien-math-006.live-tooling.v2': frozenset(('.github/workflows/flight-lab.yml', 'scripts/verify_alien_math_006.py', 'AGENTS.md')),
 }
-LIVE_TOOLING_PATHS = LIVE_TOOLING_SCOPES['qsol.alien-math-006.live-tooling.v2']
+RUNNER_TESTS = frozenset('tests/' + name + '.test.js' for name in
+                       ('exact-rational', 'rational-q16', 'exact-geometry', 'exact-d4', 'exact-graph', 'alien-math-006'))
+LIVE_TOOLING_SCOPES['qsol.alien-math-006.live-tooling.v3'] = LIVE_TOOLING_SCOPES['qsol.alien-math-006.live-tooling.v2'] | RUNNER_TESTS | frozenset((
+    '.github/workflows/alien-math-formal.yml', '.github/workflows/q16-formal.yml', '.github/actions/flight-tooling/action.yml',
+    'tests/test_alien_math_006.py'))
+LIVE_TOOLING_PATHS = LIVE_TOOLING_SCOPES['qsol.alien-math-006.live-tooling.v3']
 # This helper was introduced after the original capsule. Include its exact path
 # when present in the selected Git revision; never discover arbitrary tooling.
 OPTIONAL_EXTRA = ('scripts/browser-producer-review.mjs', 'scripts/browser-owner-admission.mjs',
-                  'scripts/public-documents.mjs', 'scripts/public-documents.json')
+                  'scripts/public-documents.mjs', 'scripts/public-documents.json',
+                  'scripts/js-runtime.mjs', 'scripts/js-syntax.mjs', '.bun-version')
 PUBLIC = ('modules/', 'demos/', 'api/', 'offline/')
 EXTRA = (
     'LICENSE', 'NOTICE', 'AGENTS.md', 'README.md', 'ROADMAP.md', 'MODULES.json',
@@ -171,6 +177,12 @@ def scope(objects, revision):
     manifest = json.loads(formal)
     need(manifest['baseline'] == BASE, 'formal baseline mismatch')
     optional = {path for path in OPTIONAL_EXTRA if objects.lookup(revision, path) is not None}
+    # Only the new Bun dispatcher imports the inert preflight validators.
+    # Preserve the exact inventory of older capsules where this helper is absent.
+    if 'scripts/js-runtime.mjs' in optional:
+        need(objects.lookup(revision, 'scripts/flight-browser-preflight.mjs') is not None,
+             'Bun capsule missing preflight validation dependency')
+        optional.add('scripts/flight-browser-preflight.mjs')
     paths = sorted(set(EXTRA) | optional | set(manifest['files']) | {FORMAL} | set(objects.public_paths(revision)))
     for path in paths:
         safe(path)
@@ -206,6 +218,22 @@ def write_archive(payload, revision, target):
                     info = tarfile.TarInfo(path)
                     info.size, info.mode, info.mtime = len(raw), 0o644, 0
                     archive.addfile(info, io.BytesIO(raw))
+
+
+def unchanged_test_body(name, raw, historical):
+    """Inert independent check: Bun migration cannot repin changed assertions."""
+    if name in RUNNER_TESTS:
+        before, after = b"import test from 'node:test';", b"import {test} from 'bun:test';"
+        need(raw.count(after) == 1, 'native runner import inventory mismatch: ' + name)
+        raw = raw.replace(after, before, 1)
+    elif name == 'tests/test_alien_math_006.py':
+        for before, after in [(b"node_step=b'      - run: node --test tests/*.test.js\\n'", b"node_step=b'      - run: bun test --timeout 120000 ./tests/*.test.js\\n'"),
+                              (b"b'run: node scripts/check.js'", b"b'run: bun scripts/check.js'")]:
+            need(raw.count(after) == 1, 'active CLI negative-control inventory mismatch')
+            raw = raw.replace(after, before, 1)
+    else:
+        return
+    need(sha(raw) == historical, 'original test body or negative assertions changed: ' + name)
 
 
 def live_tooling_pins(members, formal):
@@ -247,6 +275,8 @@ def live_tooling_pins(members, formal):
              'invalid live tooling candidate digest')
         need('source/' + path in members and sha(members['source/' + path]) == digest,
              'live tooling candidate mismatch: ' + path)
+        if policy['schema'] == 'qsol.alien-math-006.live-tooling.v3':
+            unchanged_test_body(path, members['source/' + path], entry['historicalSHA256'])
         admitted[path] = digest
     return admitted
 
@@ -320,13 +350,16 @@ def extract(archive_path, revision, destination):
 
 def reproduce(root, lean):
     # No package installers, network calls, caches or claimed receipt reuse.
-    commands = [['node', '--test', *['tests/' + name + '.test.js' for name in
+    need((root / 'scripts/js-runtime.mjs').is_file(),
+         'historical capsule has no qualified Bun tooling; integrity/extraction remain available, runtime reproduction NOT RUN')
+    commands = [['bun', 'scripts/js-runtime.mjs', '--require-qualified'],
+                ['bun', 'test', '--timeout', '120000', *['./tests/' + name + '.test.js' for name in
                  ('exact-rational', 'rational-q16', 'exact-geometry', 'exact-d4', 'exact-graph', 'alien-math-006',
                   'browser-suite-cache', 'browser-cache-profile', 'browser-package-provenance', 'browser-receipt-codec', 'browser-shards')]]]
     commands += [[sys.executable, f'scripts/alien_math_00{i}_oracle.py', '--check'] for i in range(1, 7)]
     commands += [[sys.executable, 'scripts/ci_invariant_oracle.py', '--check'],
                  [sys.executable, 'scripts/verify_alien_math_006.py', '--lean', lean, '--negative-controls', '--output', '../formal-result.json'],
-                 ['node', 'scripts/build.js'], ['node', 'scripts/verify-offline.js']]
+                 ['bun', 'scripts/build.js'], ['bun', 'scripts/verify-offline.js']]
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1')
     for cmd in commands:
         print('+ ' + ' '.join(cmd), flush=True)

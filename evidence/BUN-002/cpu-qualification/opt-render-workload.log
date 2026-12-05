@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "source": "QSOLKCB/OPT@7556dd36acd53ed3ed538fd03b1db44e5c1ec869",
+  "baseline": "QSOLKCB/VANILLAJS@a9d40685135a3480b4ccaad4e03607be833b05ec",
+  "environment": {
+    "runtime": {
+      "name": "Bun",
+      "version": "1.4.5",
+      "revision": "a7733435cf40429e3b35c36072769df2052b80f1",
+      "engine": "JavaScriptCore",
+      "engineRevision": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5"
+    },
+    "platform": "linux",
+    "arch": "x64",
+    "release": "7.0.0-44-generic",
+    "cpu": "AMD Ryzen 9 5950X 16-Core Processor"
+  },
+  "protocol": {
+    "frames": 240,
+    "warmupPairs": 2,
+    "measuredPairs": 7,
+    "order": "alternating",
+    "timingGate": false,
+    "scope": "CPU model creation, signatures, geometry construction, Float32 conversion; no GPU or frame-rate claim"
+  },
+  "workloads": [
+    {
+      "name": "idle",
+      "outputSha256": "941a311e3ebd8494593ab9b0abb17c0bca0c2ce02b0515dd73dd1c36c5ab47cf",
+      "baseline": {
+        "frames": 240,
+        "builds": 240,
+        "uploads": 480,
+        "floatValues": 7093440,
+        "storageAllocations": 480,
+        "capacityBytes": 118224
+      },
+      "optimized": {
+        "frames": 240,
+        "builds": 2,
+        "uploads": 4,
+        "floatValues": 29556,
+        "storageAllocations": 4,
+        "capacityBytes": 118224
+      },
+      "samplesMs": {
+        "baseline": [
+          166.899273,
+          188.58574599999997,
+          175.6074920000001,
+          186.03810299999986,
+          172.90973999999983,
+          171.99278900000013,
+          171.74920799999995
+        ],
+        "optimized": [
+          13.117384000000015,
+          12.8397030000001,
+          13.556844000000183,
+          12.415463000000045,
+          12.98530299999993,
+          16.396617000000106,
+          12.876784000000043
+        ]
+      },
+      "medianMs": {
+        "baseline": 172.90973999999983,
+        "optimized": 12.98530299999993
+      }
+    },
+    {
+      "name": "opening-gate",
+      "outputSha256": "23c74259b517ef1d5f7fd7f645781d18115dca4ead85f1c8d18b378ae5b2afe3",
+      "baseline": {
+        "frames": 240,
+        "builds": 240,
+        "uploads": 480,
+        "floatValues": 7093440,
+        "storageAllocations": 480,
+        "capacityBytes": 118224
+      },
+      "optimized": {
+        "frames": 240,
+        "builds": 182,
+        "uploads": 364,
+        "floatValues": 1200276,
+        "storageAllocations": 4,
+        "capacityBytes": 118224
+      },
+      "samplesMs": {
+        "baseline": [
+          172.52149899999995,
+          169.62719600000037,
+          174.22487099999944,
+          179.95757700000013,
+          177.26218400000016,
+          168.70413499999995,
+          176.2846330000002
+        ],
+        "optimized": [
+          295.70411699999977,
+          284.9660759999997,
+          299.747891,
+          305.0160169999999,
+          304.45264599999973,
+          299.438811,
+          300.528722
+        ]
+      },
+      "medianMs": {
+        "baseline": 174.22487099999944,
+        "optimized": 299.747891
+      }
+    },
+    {
+      "name": "working-console",
+      "outputSha256": "eff0a0fe599c9e7b8c033ea910ee2714e05a730f96eb4e83ad47c872e4d14422",
+      "baseline": {
+        "frames": 240,
+        "builds": 240,
+        "uploads": 480,
+        "floatValues": 7093440,
+        "storageAllocations": 480,
+        "capacityBytes": 118224
+      },
+      "optimized": {
+        "frames": 240,
+        "builds": 10,
+        "uploads": 20,
+        "floatValues": 213972,
+        "storageAllocations": 4,
+        "capacityBytes": 118224
+      },
+      "samplesMs": {
+        "baseline": [
+          168.31072500000028,
+          173.3772799999988,
+          164.90034100000048,
+          160.26350699999966,
+          169.46414499999992,
+          173.28741000000082,
+          176.20358300000044
+        ],
+        "optimized": [
+          65.05826800000068,
+          62.175703999999314,
+          63.3984760000003,
+          61.28754300000037,
+          63.640167000001384,
+          62.61096399999951,
+          77.06115999999929
+        ]
+      },
+      "medianMs": {
+        "baseline": 169.46414499999992,
+        "optimized": 63.3984760000003
+      }
+    },
+    {
+      "name": "cycling-lift",
+      "outputSha256": "1ffa1a8039ddb2010377654f42fc46bbf3fb57dcaf08aff53d6d1b8f27468039",
+      "baseline": {
+        "frames": 240,
+        "builds": 240,
+        "uploads": 480,
+        "floatValues": 7093440,
+        "storageAllocations": 480,
+        "capacityBytes": 118224
+      },
+      "optimized": {
+        "frames": 240,
+        "builds": 121,
+        "uploads": 242,
+        "floatValues": 803532,
+        "storageAllocations": 4,
+        "capacityBytes": 118224
+      },
+      "samplesMs": {
+        "baseline": [
+          161.287918,
+          161.08177700000124,
+          159.1436560000002,
+          170.9121070000001,
+          166.97977400000127,
+          164.18786999999975,
+          160.35107699999935
+        ],
+        "optimized": [
+          191.8123489999998,
+          186.94018399999914,
+          200.5212479999991,
+          210.70310900000004,
+          204.18840199999977,
+          206.15291399999842,
+          206.49131399999897
+        ]
+      },
+      "medianMs": {
+        "baseline": 161.287918,
+        "optimized": 204.18840199999977
+      }
+    },
+    {
+      "name": "changing-both",
+      "outputSha256": "f3a5aa130a7357a5052297c82191115113a5fa0e74c0d4f5b254f0116f307973",
+      "baseline": {
+        "frames": 240,
+        "builds": 240,
+        "uploads": 480,
+        "floatValues": 7093440,
+        "storageAllocations": 480,
+        "capacityBytes": 118224
+      },
+      "optimized": {
+        "frames": 240,
+        "builds": 368,
+        "uploads": 736,
+        "floatValues": 4511616,
+        "storageAllocations": 4,
+        "capacityBytes": 118224
+      },
+      "samplesMs": {
+        "baseline": [
+          175.12921199999982,
+          171.3623869999974,
+          162.08095899999898,
+          161.51339799999914,
+          157.9553139999989,
+          157.9265039999991,
+          157.04300299999886
+        ],
+        "optimized": [
+          1215.937962,
+          1175.1736210000017,
+          1168.748093000002,
+          1158.3306430000011,
+          1204.4009409999999,
+          1191.5202969999991,
+          1239.9957579999973
+        ]
+      },
+      "medianMs": {
+        "baseline": 161.51339799999914,
+        "optimized": 1191.5202969999991
+      }
+    }
+  ]
+}

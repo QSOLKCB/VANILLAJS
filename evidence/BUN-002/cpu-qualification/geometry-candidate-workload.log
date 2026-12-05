@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "kind": "qsol.vanillajs.qwaketf-geometry-candidate-workload.v1",
+  "sourcePins": {
+    "donor": "QSOLKCB/QwakeTF@46367b7b946b0254aa7cbdbb4a454735b81e3052",
+    "reference": "QSOLKCB/VANILLAJS@88c72367391286f8fcd95c6ded078144e84f1e43",
+    "candidateSHA256": "186c7e4a930deece17a7b6f739f796ab75b0e0381631364ce6f7928a0544c8e2"
+  },
+  "environment": {
+    "runtime": {
+      "name": "Bun",
+      "version": "1.4.5",
+      "revision": "a7733435cf40429e3b35c36072769df2052b80f1",
+      "engine": "JavaScriptCore",
+      "engineRevision": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5"
+    },
+    "platform": "linux",
+    "arch": "x64",
+    "release": "7.0.0-44-generic",
+    "cpu": "AMD Ryzen 9 5950X 16-Core Processor"
+  },
+  "protocol": {
+    "warmups": 2,
+    "pairedTrials": 7,
+    "order": "alternating",
+    "execution": "serial single-threaded Node",
+    "scope": "index built once per scene, candidate traversal and digest included",
+    "timingGate": false,
+    "gpu": "not measured"
+  },
+  "report": [
+    {
+      "colliders": 14,
+      "queries": 240,
+      "sha256": "4e849c96c653096690d694ecb181ee1f5b67c37196136d86bf7bf8390276e17a",
+      "candidateCount": 0,
+      "strategies": {
+        "allocating": {
+          "medianMs": 0.28829999999999956,
+          "samplesMs": [
+            0.573831000000002,
+            0.46178000000000097,
+            0.5513510000000004,
+            0.21381999999999834,
+            0.28829999999999956,
+            0.2578499999999977,
+            0.22256000000000142
+          ]
+        },
+        "retained": {
+          "medianMs": 0.24943000000000026,
+          "samplesMs": [
+            0.5889600000000002,
+            0.5329510000000006,
+            0.5814409999999981,
+            0.24943000000000026,
+            0.22401999999999944,
+            0.22712100000000035,
+            0.2323599999999999
+          ]
+        }
+      }
+    },
+    {
+      "colliders": 128,
+      "queries": 240,
+      "sha256": "424560f68c1d200f3e76b65dd0a6efe3e5f718748679fa7189b2f814b6fe8308",
+      "candidateCount": 9,
+      "strategies": {
+        "allocating": {
+          "medianMs": 0.459461000000001,
+          "samplesMs": [
+            0.48627999999999716,
+            0.5182199999999995,
+            0.4647110000000012,
+            0.45467000000000013,
+            0.45271100000000075,
+            0.45735999999999777,
+            0.459461000000001
+          ]
+        },
+        "retained": {
+          "medianMs": 0.4557299999999991,
+          "samplesMs": [
+            1.5022219999999997,
+            0.565020999999998,
+            0.45985999999999905,
+            0.45119100000000145,
+            0.4557299999999991,
+            0.45447099999999807,
+            0.44406999999999996
+          ]
+        }
+      }
+    },
+    {
+      "colliders": 480,
+      "queries": 240,
+      "sha256": "a8d47074ac4f8f70d2e960be3e8a2d4d25578af28859f3c840d3952d905d2b67",
+      "candidateCount": 21,
+      "strategies": {
+        "allocating": {
+          "medianMs": 0.9987599999999972,
+          "samplesMs": [
+            2.2128720000000044,
+            1.0540610000000044,
+            1.0211910000000017,
+            0.9987599999999972,
+            0.9703710000000001,
+            0.7129300000000001,
+            0.6102509999999981
+          ]
+        },
+        "retained": {
+          "medianMs": 1.0168409999999994,
+          "samplesMs": [
+            1.1475310000000007,
+            0.9940809999999942,
+            1.0168409999999994,
+            1.023861999999994,
+            1.123111999999999,
+            0.8943110000000019,
+            0.5920309999999986
+          ]
+        }
+      }
+    }
+  ]
+}

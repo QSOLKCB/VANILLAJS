@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {spawnSync} from 'node:child_process';
+import {QUALIFIED_BUN} from '../scripts/js-runtime.mjs';
 import {hash,gitBlob,identity,jsDependencies,assetDependencies,closures,resolveLocal,validateInventory} from '../scripts/browser-dependencies.mjs';
 import {sourceProfile,SUITES,executionReceipt,executionPlan} from '../scripts/browser-suite-cache.mjs';
 import {decide,producerAllowed,validateExecution,sourceBoundToTree,unpackArtifact,auditAuthority,loadMainExecutions,RECEIPT_KIND,ARTIFACT_PREFIX,OWNER_CONTROLLED_MODEL,INDEPENDENT_REVIEW_MODEL} from '../scripts/browser-receipt-authority.mjs';
@@ -18,6 +19,18 @@ function compute(f,env=environment){return closures({files:Object.entries(f.file
 const changed=(a,b)=>SUITES.filter(g=>a[g].fingerprint!==b[g].fingerprint);
 const trusted={ok:true,reason:'fixture authority, not live GitHub'};
 const qualify=p=>[1,2,3].map(run=>({run,fingerprint:p.fingerprint}));
+test('Bun and JavaScriptCore identity changes reject Node execution reuse without rewriting historical inputs',()=>{
+  const original=compute(fixture()),oldBytes=JSON.stringify(original);
+  const currentEnvironment={...environment,schema:'qsol.browser.environment.v2',runtime:QUALIFIED_BUN};delete currentEnvironment.node;
+  const current=compute(fixture(),currentEnvironment);
+  assert.deepEqual(changed(original,current),SUITES);
+  for(const group of SUITES)assert.equal(decide({profile:current[group],authority:trusted,executions:qualify(original[group])}).reuse,false);
+  for(const key of Object.keys(QUALIFIED_BUN)){
+    const altered=structuredClone(currentEnvironment);altered.runtime[key]='changed';
+    assert.deepEqual(changed(current,compute(fixture(),altered)),SUITES);
+  }
+  assert.equal(JSON.stringify(original),oldBytes);
+});
 test('A/K: three distinct qualified executions reuse; retries and reuse never add evidence',()=>{
   const p=compute(fixture()).worlds;assert.equal(decide({profile:p,authority:trusted,executions:qualify(p)}).reuse,true);
   for(const runs of [[],[1],[1,2],[1,1,1]])assert.equal(decide({profile:p,authority:trusted,executions:runs.map(run=>({run,fingerprint:p.fingerprint}))}).reuse,false);
@@ -228,8 +241,8 @@ test('L: manual full-browser selects all seven regardless of qualification',()=>
 test('workflow retains mandatory gates, main-only artifact publication and no PR-scoped witness restore',async()=>{
   const yaml=await readFile(new URL('../.github/workflows/flight-lab.yml',import.meta.url),'utf8');
   const tooling=await readFile(new URL('../.github/actions/flight-tooling/action.yml',import.meta.url),'utf8');
-  for(const command of ['node --test tests/*.test.js','node scripts/check.js','node scripts/build.js','node scripts/verify-offline.js','scripts/ci_invariant_oracle.py --check','full_browser:'])assert.ok(yaml.includes(command),command);
-  assert.match(tooling,/run: node scripts\/flight-browser-preflight\.mjs/);
+  for(const command of ['bun test --timeout 120000 ./tests/*.test.js','bun scripts/check.js','bun scripts/build.js','bun scripts/verify-offline.js','scripts/ci_invariant_oracle.py --check','full_browser:'])assert.ok(yaml.includes(command),command);
+  assert.match(tooling,/run: bun scripts\/flight-browser-preflight\.mjs/);
   assert.equal(yaml.split('uses: ./.github/actions/flight-tooling').length-1,2);
   assert.doesNotMatch(yaml+tooling,/actions\/cache\/(restore|save)@/);
   assert.match(yaml,/github.ref == 'refs\/heads\/main'.*BROWSER_PUBLISH_EXECUTION/);
@@ -242,9 +255,9 @@ test('seven hosted workers retain timeout headroom and only a complete plan can 
   const deploy=yaml.split('\n  deploy:\n')[1];
   assert.match(browser,/timeout-minutes: 45/);
   assert.match(browser,/fail-fast: false\n      max-parallel: 7/);
-  assert.match(browser,/run: node scripts\/browser-suite-cache\.mjs worker "\$SHARD"/);
+  assert.match(browser,/run: bun scripts\/browser-suite-cache\.mjs worker "\$SHARD"/);
   assert.match(verify,/needs: \[prepare, chromium\]\n    if: always\(\)/);
-  assert.match(verify,/run: node scripts\/browser-suite-cache\.mjs finish/);
+  assert.match(verify,/run: bun scripts\/browser-suite-cache\.mjs finish/);
   const gate=verify.split('        run: |\n')[1].split('\n      - uses:')[0];
   for(const prepared of ['success','failure','cancelled','skipped'])
     for(const workers of ['success','failure','cancelled','skipped'])

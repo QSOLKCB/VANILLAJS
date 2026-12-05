@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {createRoadVehicle,createRoadCurve} from '../modules/road-arcade/index.js';
 const rest=()=>({offset:0,speed:0,lateralSpeed:0,steering:0,slip:0});

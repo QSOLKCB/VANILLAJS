@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {starterHorizonProject,validateHorizonProject,parseHorizonProject,serializeHorizonProject,HORIZON_PROJECT_BYTES} from '../demos/horizon-lab/project.js';
 test('HORIZON authoring project roundtrips original scenery and supplied visual rig as inert owned data',()=>{

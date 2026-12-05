@@ -1,0 +1,3047 @@
+{
+  "schema": "qsol.vanillajs.bun-original-regression-inventory.v1",
+  "baseSHA": "75c5ffce268632195692489bbb218eb71b8dd4dc",
+  "baseTree": "50dbf6682d29d23229861afb96987c312b4e0464",
+  "scope": "Only exact active tests/*.test.js paths, frozen evidence directories excluded. Static text sites are not executed assertion counts; regex can include fixture text and is not an AST proof. Dynamic named execution inventory comes from retained original hosted Node run and actual Bun JUnit results.",
+  "fileCount": 210,
+  "testRegistrationTextSites": 1581,
+  "assertionTextSites": {
+    "deepEqual": 1233,
+    "deepStrictEqual": 9,
+    "doesNotMatch": 29,
+    "doesNotThrow": 10,
+    "equal": 3874,
+    "fail": 3,
+    "ifError": 2,
+    "match": 152,
+    "notDeepEqual": 49,
+    "notEqual": 87,
+    "notStrictEqual": 2,
+    "ok": 1193,
+    "rejects": 93,
+    "strictEqual": 3,
+    "throws": 1340
+  },
+  "nodeContextAfterTextSites": 4,
+  "files": [
+    {
+      "path": "tests/4x-lab.test.js",
+      "sha256": "783e9fc5f9681dafef57df2caf9ff5785ee3c30e119d8e67b5b735800caffe90",
+      "bytes": 9569,
+      "testRegistrationTextSites": 10,
+      "assertionTextSites": {
+        "deepEqual": 15,
+        "equal": 37,
+        "match": 4,
+        "notDeepEqual": 1,
+        "ok": 4,
+        "throws": 5
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/adaptive-circles.test.js",
+      "sha256": "da7f5440819724408ce04febcb65928503fa6884fa4f9363389884730a4e4ce6",
+      "bytes": 7979,
+      "testRegistrationTextSites": 7,
+      "assertionTextSites": {
+        "deepEqual": 4,
+        "equal": 16,
+        "ok": 4,
+        "throws": 10
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/airframe.test.js",
+      "sha256": "db1d1ea4d77e2f8b0dc3ddd83b70ee1a3fa62d616aa1a25cb234095edaab0f19",
+      "bytes": 3668,
+      "testRegistrationTextSites": 7,
+      "assertionTextSites": {
+        "deepEqual": 4,
+        "equal": 5,
+        "ok": 12,
+        "throws": 7
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/alien-course.test.js",
+      "sha256": "a956558940df479a332f8434882ac187f128ba10ea41132b6cc2d928ef1bd57c",
+      "bytes": 3958,
+      "testRegistrationTextSites": 7,
+      "assertionTextSites": {
+        "deepEqual": 6,
+        "doesNotMatch": 1,
+        "equal": 8,
+        "match": 1,
+        "ok": 1,
+        "throws": 11
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/alien-math-006.test.js",
+      "sha256": "0841d6664866ef1899f5f846176cbfa2eb3ef338e6b6e2ee6dc9c07709f081fe",
+      "bytes": 1232,
+      "testRegistrationTextSites": 2,
+      "assertionTextSites": {
+        "equal": 3
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/alien-math-final.test.js",
+      "sha256": "8a39ac4163f17a534c2e0a4a09fcf2466b94e9c7a6b52f561ae31c79c94e0472",
+      "bytes": 1455,
+      "testRegistrationTextSites": 2,
+      "assertionTextSites": {
+        "equal": 9
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/appearance.test.js",
+      "sha256": "9c17445fda9e737462a7b83395c90f6918ce4f98618b7ded7dc96b61d1f9c92c",
+      "bytes": 6812,
+      "testRegistrationTextSites": 8,
+      "assertionTextSites": {
+        "deepEqual": 8,
+        "doesNotMatch": 1,
+        "equal": 15,
+        "ok": 12,
+        "throws": 6
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/arcade-foundation.test.js",
+      "sha256": "075edfff9f006b6be720008529b1c1ab0d6fa58db22cb7af1f0ed4ea08ed5090",
+      "bytes": 19772,
+      "testRegistrationTextSites": 26,
+      "assertionTextSites": {
+        "deepEqual": 13,
+        "equal": 62,
+        "notStrictEqual": 1,
+        "ok": 23,
+        "strictEqual": 1,
+        "throws": 13
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/asset-foundry.test.js",
+      "sha256": "2fc0ae00dc3e59a946cd826939fd753ea53ed78fa5bdc50d3d93b0bdcf31761c",
+      "bytes": 7703,
+      "testRegistrationTextSites": 9,
+      "assertionTextSites": {
+        "deepEqual": 7,
+        "equal": 19,
+        "notDeepEqual": 1,
+        "ok": 6,
+        "throws": 8
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/audio-effects.test.js",
+      "sha256": "a02561bb8d79b6bde89d1155ea0abef0676070d46e7fbb01a6839d7320798f9d",
+      "bytes": 3078,
+      "testRegistrationTextSites": 4,
+      "assertionTextSites": {
+        "equal": 17,
+        "ok": 5,
+        "throws": 5
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/audio-player.test.js",
+      "sha256": "9a8ce40f079000a57920f861d5930632ef3ea83acce73fd226fc6e2c2ab95728",
+      "bytes": 2740,
+      "testRegistrationTextSites": 4,
+      "assertionTextSites": {
+        "equal": 12,
+        "ok": 4,
+        "throws": 5
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/audio2d.test.js",
+      "sha256": "226565a40539c22248485fbc1069000b81b7008a2f5df3da4f9f46593691f657",
+      "bytes": 3386,
+      "testRegistrationTextSites": 5,
+      "assertionTextSites": {
+        "deepEqual": 6,
+        "equal": 13,
+        "notDeepEqual": 2,
+        "notEqual": 1,
+        "throws": 4
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/ballistics.test.js",
+      "sha256": "ec2776e69a675989694e5a685656f633d23f4fa544f05772f3fe5e528cc6fd52",
+      "bytes": 2476,
+      "testRegistrationTextSites": 4,
+      "assertionTextSites": {
+        "deepEqual": 5,
+        "ok": 4,
+        "throws": 1
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/blit.test.js",
+      "sha256": "3f2c2ebe6a5af68efded6c0d8f32b61c1ef6d67651716f9faaa984a79181763d",
+      "bytes": 5505,
+      "testRegistrationTextSites": 7,
+      "assertionTextSites": {
+        "deepEqual": 9,
+        "equal": 16,
+        "ok": 1,
+        "throws": 2
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/block-arena.test.js",
+      "sha256": "ce7af13c732c215db9a8a9adfa0d00852f4822f1caf0d7b688360596371d459d",
+      "bytes": 7478,
+      "testRegistrationTextSites": 10,
+      "assertionTextSites": {
+        "deepEqual": 5,
+        "equal": 15,
+        "match": 1,
+        "notDeepEqual": 1,
+        "ok": 12,
+        "throws": 5
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/brass-machine.test.js",
+      "sha256": "8ea9e509e9e617f9a66030f8ad66c729265bbf3df02e8b81abb58edfbbbffbc0",
+      "bytes": 8831,
+      "testRegistrationTextSites": 14,
+      "assertionTextSites": {
+        "deepEqual": 19,
+        "equal": 48,
+        "notEqual": 1,
+        "ok": 6,
+        "throws": 8
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/browser-cache-profile.test.js",
+      "sha256": "a0979ad2663b7497ad62c02009369eb610542e720359d6fcb17b9237ce0fa6d4",
+      "bytes": 15738,
+      "testRegistrationTextSites": 11,
+      "assertionTextSites": {
+        "deepEqual": 10,
+        "equal": 32,
+        "match": 2,
+        "notEqual": 3,
+        "ok": 12,
+        "throws": 5
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/browser-donor-labs.test.js",
+      "sha256": "c8e9f2aba92334eb637819939facb5b9a5b01e6cc524ea20573d586fc06301a6",
+      "bytes": 2968,
+      "testRegistrationTextSites": 2,
+      "assertionTextSites": {
+        "deepEqual": 4,
+        "equal": 2,
+        "ok": 1,
+        "rejects": 1
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/browser-live-profile.test.js",
+      "sha256": "449532aa82a37eebb8c13b69da62a13990b5966b447cdcac2ee82fed685dbab8",
+      "bytes": 1928,
+      "testRegistrationTextSites": 1,
+      "assertionTextSites": {
+        "deepEqual": 2,
+        "equal": 2,
+        "ok": 1
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/browser-owner-admission.test.js",
+      "sha256": "a9439f416ea7b4ec4b246caa9c439ae48054509993d5f018f419f8fe2334879d",
+      "bytes": 11976,
+      "testRegistrationTextSites": 9,
+      "assertionTextSites": {
+        "deepEqual": 3,
+        "equal": 21,
+        "match": 1,
+        "rejects": 5,
+        "throws": 6
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/browser-owner-authority.test.js",
+      "sha256": "bf90febd244c5e7d56c2ec382d66eda20471c7be29a58fd4c161089df4e38dc7",
+      "bytes": 6322,
+      "testRegistrationTextSites": 6,
+      "assertionTextSites": {
+        "deepEqual": 2,
+        "equal": 24,
+        "notEqual": 1,
+        "ok": 2,
+        "rejects": 2
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/browser-package-provenance.test.js",
+      "sha256": "d57cde983d90eaea22973af918c2cda544e82c2b2f57701164a3b6aee0540498",
+      "bytes": 8671,
+      "testRegistrationTextSites": 2,
+      "assertionTextSites": {
+        "equal": 7,
+        "rejects": 3
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/browser-producer-review.test.js",
+      "sha256": "10412b130a2a16fd01fdefe8af3d402274f2ffc75d08371f44040f639d5ad2b6",
+      "bytes": 6218,
+      "testRegistrationTextSites": 7,
+      "assertionTextSites": {
+        "deepEqual": 6,
+        "equal": 23,
+        "ok": 1
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/browser-receipt-codec.test.js",
+      "sha256": "b897d70c073285e3f63a8a207a97a0dd7979374865ad112658d6d11f2652f5ec",
+      "bytes": 3415,
+      "testRegistrationTextSites": 4,
+      "assertionTextSites": {
+        "deepEqual": 1,
+        "equal": 3,
+        "ok": 2,
+        "throws": 4
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/browser-shards.test.js",
+      "sha256": "0dd3d28030de946e4215debd421e721f6d3cdcdd0e31f366824526766ec2b81a",
+      "bytes": 5390,
+      "testRegistrationTextSites": 4,
+      "assertionTextSites": {
+        "deepEqual": 3,
+        "equal": 7,
+        "notEqual": 1,
+        "rejects": 1,
+        "throws": 3
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 1
+    },
+    {
+      "path": "tests/browser-subhunt.test.js",
+      "sha256": "dc8a95b803918b408d8b7df368d94445b087fe5d859e7ef8aa8a6b62a9a9c9ac",
+      "bytes": 3385,
+      "testRegistrationTextSites": 4,
+      "assertionTextSites": {
+        "deepEqual": 7,
+        "equal": 6,
+        "rejects": 3
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/browser-suite-cache.test.js",
+      "sha256": "b957a06d3e650794c428ab6a76208a3302811d6879d0bdaf9850a188d49e5dcc",
+      "bytes": 24641,
+      "testRegistrationTextSites": 28,
+      "assertionTextSites": {
+        "deepEqual": 19,
+        "doesNotMatch": 3,
+        "equal": 47,
+        "match": 16,
+        "notEqual": 1,
+        "ok": 8,
+        "throws": 7
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/cad-forge.test.js",
+      "sha256": "c8a4e641405d235047ded8b828ab836752b73b28ba98de591ec4726ec19c6140",
+      "bytes": 10670,
+      "testRegistrationTextSites": 10,
+      "assertionTextSites": {
+        "deepEqual": 5,
+        "equal": 34,
+        "ok": 13,
+        "throws": 15
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/cad-geometry.test.js",
+      "sha256": "2278b08240d10f2ee68fb233e78fc1fadde7212246252a7e44031f189c8e8e24",
+      "bytes": 6961,
+      "testRegistrationTextSites": 8,
+      "assertionTextSites": {
+        "deepEqual": 4,
+        "equal": 16,
+        "match": 1,
+        "ok": 16,
+        "throws": 16
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/cad-profile.test.js",
+      "sha256": "24f570ea4b9d53c37a8e064bd1acbb72f2c9222ceccd25d7c9661ec696cd5914",
+      "bytes": 12460,
+      "testRegistrationTextSites": 11,
+      "assertionTextSites": {
+        "deepEqual": 10,
+        "equal": 28,
+        "notDeepEqual": 2,
+        "notEqual": 2,
+        "ok": 7,
+        "throws": 25
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/character.test.js",
+      "sha256": "e21879d82ddd11a5302e74c2fa55ccf61cbb68e88de460205b60475bd11b178d",
+      "bytes": 6090,
+      "testRegistrationTextSites": 12,
+      "assertionTextSites": {
+        "deepEqual": 5,
+        "equal": 6,
+        "ok": 18,
+        "throws": 7
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/chip-audio.test.js",
+      "sha256": "9c02bf8b154cfa66c873aa15ad70b7a19c1bf4c86c7e356fc73b1c761d19c9f4",
+      "bytes": 6403,
+      "testRegistrationTextSites": 9,
+      "assertionTextSites": {
+        "deepEqual": 5,
+        "equal": 20,
+        "notDeepEqual": 1,
+        "ok": 13,
+        "throws": 12
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/ci-authority-probe.test.js",
+      "sha256": "3475050a03eedaa704f56d2a9c9a2c4f6e36e3b4dbd94aa27a858482c80479c2",
+      "bytes": 21212,
+      "testRegistrationTextSites": 32,
+      "assertionTextSites": {
+        "deepEqual": 3,
+        "equal": 81,
+        "match": 2,
+        "ok": 24,
+        "throws": 2
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/ci-execution-scope.test.js",
+      "sha256": "f60ad331186bf07a93c31fa76ab35fa71951749619ea9aaff97f54a234951e8a",
+      "bytes": 1245,
+      "testRegistrationTextSites": 2,
+      "assertionTextSites": {
+        "deepEqual": 1,
+        "equal": 6
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/ci-historical-workload.test.js",
+      "sha256": "3669e1cb2d895ab0bd3a67fa9b21786e5104f39137f12bd88aa20b30f5fe4505",
+      "bytes": 18624,
+      "testRegistrationTextSites": 28,
+      "assertionTextSites": {
+        "deepEqual": 3,
+        "equal": 34,
+        "notEqual": 1,
+        "rejects": 3,
+        "throws": 25
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/ci-invariant-workload.test.js",
+      "sha256": "4342681b9f1b2d1249298a393e1da12c8e23144bd3946ea02b2f4991f928efec",
+      "bytes": 4851,
+      "testRegistrationTextSites": 4,
+      "assertionTextSites": {
+        "deepEqual": 13,
+        "equal": 1,
+        "ok": 3
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/ci-small-workload-admission.test.js",
+      "sha256": "0efeb1d627b2ec8a11e98313bd3fa60b651a0a4cb6a4398e4ed275a31bd3daca",
+      "bytes": 11889,
+      "testRegistrationTextSites": 10,
+      "assertionTextSites": {
+        "deepEqual": 3,
+        "equal": 19,
+        "match": 1,
+        "notEqual": 1,
+        "rejects": 8,
+        "throws": 4
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/ci-targeted-browser.test.js",
+      "sha256": "7ea64b864765cc2284ca702f4162d57997b0ddb9be191ac0506d29601f7b5557",
+      "bytes": 8962,
+      "testRegistrationTextSites": 11,
+      "assertionTextSites": {
+        "deepEqual": 1,
+        "equal": 36,
+        "rejects": 4,
+        "throws": 3
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/ci-voidward-admission.test.js",
+      "sha256": "170b236f7e29783d266fe196899abca2d872ff56e2c6ba338d8911e6f4f69577",
+      "bytes": 12755,
+      "testRegistrationTextSites": 9,
+      "assertionTextSites": {
+        "deepEqual": 5,
+        "doesNotMatch": 1,
+        "equal": 31,
+        "match": 8,
+        "notEqual": 1,
+        "ok": 7,
+        "throws": 4
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/ci-workflow-authority.test.js",
+      "sha256": "a8ff45cda66294251ce317343c38bdc5e83dca6d5e0f657acbfc0f0ea8119c33",
+      "bytes": 15274,
+      "testRegistrationTextSites": 13,
+      "assertionTextSites": {
+        "deepEqual": 4,
+        "doesNotMatch": 4,
+        "equal": 29,
+        "ifError": 1,
+        "match": 5,
+        "notEqual": 1,
+        "ok": 16,
+        "throws": 1
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/cockpit-missiles.test.js",
+      "sha256": "0e33cd5939fd0c53171e1e8a01f343597b14b7907b83d93a7db48e1b4931c12e",
+      "bytes": 3776,
+      "testRegistrationTextSites": 7,
+      "assertionTextSites": {
+        "deepEqual": 6,
+        "equal": 17,
+        "ok": 3,
+        "throws": 5
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/cockpit-rig.test.js",
+      "sha256": "a2d99923d1235efa14131084f8ba4a1c8f5021c23da9491890e6e5ea1276d08b",
+      "bytes": 4747,
+      "testRegistrationTextSites": 8,
+      "assertionTextSites": {
+        "deepEqual": 8,
+        "equal": 9,
+        "ok": 9,
+        "throws": 7
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/collision.test.js",
+      "sha256": "62080d2891ae7192510ee299ad930f517cb1bb47898e0606600ec6ca0900c38f",
+      "bytes": 1977,
+      "testRegistrationTextSites": 8,
+      "assertionTextSites": {
+        "deepEqual": 2,
+        "equal": 9,
+        "ok": 7,
+        "throws": 2
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/combat3d.test.js",
+      "sha256": "1e925ea98cac1157cb92b7d22591e0bd39ba8a09e520e8fffe195950d719e8e5",
+      "bytes": 8646,
+      "testRegistrationTextSites": 12,
+      "assertionTextSites": {
+        "deepEqual": 5,
+        "equal": 42,
+        "ok": 2,
+        "throws": 9
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/component-forge.test.js",
+      "sha256": "1df1f96e3131d1aebb6469cffee7aa9778d4ca475adbd81cbf3ca0d16a3dbb0d",
+      "bytes": 6682,
+      "testRegistrationTextSites": 8,
+      "assertionTextSites": {
+        "deepEqual": 10,
+        "equal": 22,
+        "ok": 4,
+        "throws": 2
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/copper.test.js",
+      "sha256": "62bcce94d7d16c8286e8e14f3ada56c918cadb359080461ead1188d7db20333e",
+      "bytes": 6364,
+      "testRegistrationTextSites": 7,
+      "assertionTextSites": {
+        "deepEqual": 9,
+        "equal": 6,
+        "ok": 1,
+        "throws": 7
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/creator-gateway.test.js",
+      "sha256": "251b3b6002ea70b6b2ad5d918575011a3b7dbc3d2f5171ca7f6dc2bdaef7a05e",
+      "bytes": 3566,
+      "testRegistrationTextSites": 4,
+      "assertionTextSites": {
+        "deepEqual": 2,
+        "equal": 4,
+        "ok": 2,
+        "rejects": 3,
+        "throws": 4
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/creator-interop.test.js",
+      "sha256": "94d06acb56c9cdab01881149e44ce92b6a4915bf080a72a1369c7e57c0d98708",
+      "bytes": 5680,
+      "testRegistrationTextSites": 7,
+      "assertionTextSites": {
+        "deepEqual": 3,
+        "equal": 10,
+        "match": 1,
+        "ok": 3,
+        "rejects": 4,
+        "throws": 11
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/creator-package.test.js",
+      "sha256": "fc15df8782de4b3ccac202499b12ce8f8976a8647e57ff2b9ddfb81ee3c67332",
+      "bytes": 3961,
+      "testRegistrationTextSites": 4,
+      "assertionTextSites": {
+        "equal": 9,
+        "match": 1,
+        "ok": 5,
+        "rejects": 3,
+        "throws": 1
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/crouch.test.js",
+      "sha256": "d27b5766c36f730bce61734fc0d856bcd416d6895d572e44387b22fbd6c40b6e",
+      "bytes": 4468,
+      "testRegistrationTextSites": 7,
+      "assertionTextSites": {
+        "deepEqual": 5,
+        "equal": 15,
+        "ok": 4,
+        "throws": 4
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/cuboid-stream.test.js",
+      "sha256": "ab82285896abbc7801d6d9b68647c0461a283ebf18a1ec174cbb6d2a262d116d",
+      "bytes": 4154,
+      "testRegistrationTextSites": 5,
+      "assertionTextSites": {
+        "deepEqual": 4,
+        "equal": 23,
+        "notEqual": 1,
+        "ok": 3,
+        "throws": 10
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/demoscene.test.js",
+      "sha256": "73a8b8a630364b9df2f8a6b3a797dde3b0a6680f672dc5c7f7548b1dc2437711",
+      "bytes": 12621,
+      "testRegistrationTextSites": 10,
+      "assertionTextSites": {
+        "deepEqual": 8,
+        "equal": 53,
+        "notDeepEqual": 1,
+        "notEqual": 1,
+        "ok": 10,
+        "rejects": 1,
+        "throws": 15
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/display.test.js",
+      "sha256": "19264837d2fdd64c366cd017b0fc94ee31efa1f4e781eed176e31d8f0d87f33d",
+      "bytes": 2576,
+      "testRegistrationTextSites": 4,
+      "assertionTextSites": {
+        "deepEqual": 1,
+        "equal": 13,
+        "match": 1,
+        "notEqual": 1,
+        "ok": 1,
+        "rejects": 1
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/donor-labs.test.js",
+      "sha256": "1d7790e519c9bd791f1f6b59cf771ee14960796a85822fe4960b5e564969299d",
+      "bytes": 2950,
+      "testRegistrationTextSites": 5,
+      "assertionTextSites": {
+        "deepEqual": 2,
+        "equal": 4,
+        "ok": 8,
+        "throws": 4
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/dreamline.test.js",
+      "sha256": "8dd2e13bc972bbe150ec665640bb811db249900c30115597c711ee405f045be3",
+      "bytes": 2408,
+      "testRegistrationTextSites": 4,
+      "assertionTextSites": {
+        "deepEqual": 1,
+        "equal": 10,
+        "ok": 8,
+        "throws": 4
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/e8-geometry.test.js",
+      "sha256": "b4015c866c7a6ad1849599fb424bdf0aaf03bef8900e0576b20db640630c7311",
+      "bytes": 1465,
+      "testRegistrationTextSites": 2,
+      "assertionTextSites": {
+        "deepEqual": 2,
+        "equal": 6,
+        "match": 1,
+        "notDeepEqual": 1,
+        "ok": 3,
+        "throws": 3
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/editor-4x.test.js",
+      "sha256": "98fb74630532bb890f08cc3d9927a1a491ba4cf6ca21f80a6e1501a6ead8e6f1",
+      "bytes": 6046,
+      "testRegistrationTextSites": 4,
+      "assertionTextSites": {
+        "deepEqual": 8,
+        "equal": 13,
+        "ok": 4,
+        "throws": 4
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/editor-authoring-math.test.js",
+      "sha256": "df5fd8a02d482bf230d9387ea85cd44a19e6aa885d84775736065b125cf90914",
+      "bytes": 6918,
+      "testRegistrationTextSites": 9,
+      "assertionTextSites": {
+        "deepEqual": 18,
+        "equal": 22,
+        "throws": 12
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/editor-creator.test.js",
+      "sha256": "8beebb370d4d6ea8db6f06c0902b44142773fef542848adacd656b3c32b73213",
+      "bytes": 5702,
+      "testRegistrationTextSites": 8,
+      "assertionTextSites": {
+        "deepEqual": 3,
+        "equal": 15,
+        "notEqual": 1,
+        "ok": 7,
+        "throws": 6
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/editor-gizmos.test.js",
+      "sha256": "a714993f32cb1721ef2a24d0881a0bb2b9030852707c6b3092e6167beda5ae2f",
+      "bytes": 2821,
+      "testRegistrationTextSites": 4,
+      "assertionTextSites": {
+        "deepEqual": 2,
+        "equal": 5,
+        "ok": 7,
+        "throws": 4
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/editor-model.test.js",
+      "sha256": "78a2ef8ef6ebfb52b64ac4aebba466dd70a4acddff27c3ec924ee57fee2a0812",
+      "bytes": 5173,
+      "testRegistrationTextSites": 9,
+      "assertionTextSites": {
+        "deepEqual": 6,
+        "equal": 17,
+        "notEqual": 1,
+        "ok": 2,
+        "throws": 9
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/editor-preview.test.js",
+      "sha256": "5d1b0ed27017701828462cff73f879be1a0f70f55571269cce2271633bfdf706",
+      "bytes": 1923,
+      "testRegistrationTextSites": 4,
+      "assertionTextSites": {
+        "deepEqual": 2,
+        "equal": 3,
+        "ok": 2,
+        "throws": 2
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/editor-viewport-qol.test.js",
+      "sha256": "2bc3480f01ce2030f28bb73c6a6a278d1534d9e747db732f27a20ea9e43360b4",
+      "bytes": 4742,
+      "testRegistrationTextSites": 5,
+      "assertionTextSites": {
+        "deepEqual": 10,
+        "equal": 3,
+        "notDeepEqual": 1,
+        "notEqual": 1,
+        "ok": 3,
+        "throws": 3
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/editor-viewport.test.js",
+      "sha256": "b07aab4e0eb3474a088e1ba091948905ffb177b0caf4c84cf6be2a482738078c",
+      "bytes": 2548,
+      "testRegistrationTextSites": 4,
+      "assertionTextSites": {
+        "deepEqual": 6,
+        "equal": 8,
+        "notDeepEqual": 1,
+        "ok": 3,
+        "throws": 2
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/editor-workflows.test.js",
+      "sha256": "ebc5e6e17425b0d03a409a07e66e22550e737271ec3d5cf284500d89f7f09bd0",
+      "bytes": 1531,
+      "testRegistrationTextSites": 3,
+      "assertionTextSites": {
+        "deepEqual": 4,
+        "equal": 5
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/editor.test.js",
+      "sha256": "1539f028c49aba03adc14c57ad6e437cb7f6a8d2631246e14567837e2df6a2ab",
+      "bytes": 6529,
+      "testRegistrationTextSites": 9,
+      "assertionTextSites": {
+        "deepEqual": 7,
+        "equal": 26,
+        "ok": 10,
+        "throws": 11
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/exact-d4.test.js",
+      "sha256": "aea4b6c684c8b8146cffeda9ae0838009186dacf2ec676e3340b2c2a8b33eed7",
+      "bytes": 7357,
+      "testRegistrationTextSites": 6,
+      "assertionTextSites": {
+        "deepEqual": 6,
+        "equal": 27,
+        "notEqual": 2,
+        "ok": 4,
+        "throws": 7
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/exact-geometry.test.js",
+      "sha256": "13722dcea7baf21d0217210858ff7033c2c36f85342adb017034b1ed1094f71c",
+      "bytes": 12324,
+      "testRegistrationTextSites": 8,
+      "assertionTextSites": {
+        "deepEqual": 3,
+        "doesNotMatch": 2,
+        "equal": 57,
+        "match": 4,
+        "ok": 3,
+        "throws": 21
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/exact-graph.test.js",
+      "sha256": "491a02af4e296277026d75db41a4e3b641c794515810fcd33e0755eacc689d5a",
+      "bytes": 9121,
+      "testRegistrationTextSites": 8,
+      "assertionTextSites": {
+        "deepEqual": 24,
+        "equal": 16,
+        "notDeepEqual": 2,
+        "ok": 5,
+        "throws": 9
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/exact-rational.test.js",
+      "sha256": "faa9ea88b4b1b0ca2c61a16c0b3575a0ef7b2333c80ec77891f6375f719c3a17",
+      "bytes": 7938,
+      "testRegistrationTextSites": 9,
+      "assertionTextSites": {
+        "deepEqual": 1,
+        "equal": 41,
+        "ok": 4,
+        "throws": 22
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/flight-browser-preflight.test.js",
+      "sha256": "edee38379d3f53a1f837145cd24e6fae0a9f80ea847070618c9ddf269d07f042",
+      "bytes": 2692,
+      "testRegistrationTextSites": 5,
+      "assertionTextSites": {
+        "equal": 2,
+        "throws": 5
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 2
+    },
+    {
+      "path": "tests/flight.test.js",
+      "sha256": "197fac3e17959a0f70b3df2d3d01660f2cc6837ea8aae4ad83b20bfa963ef2b7",
+      "bytes": 3197,
+      "testRegistrationTextSites": 10,
+      "assertionTextSites": {
+        "deepEqual": 3,
+        "ok": 4,
+        "throws": 4
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/flow-fields.test.js",
+      "sha256": "bd8a6751a8ae1a90fec2a22ccc6434021862763fc90a82fcad761f7be83a1edf",
+      "bytes": 5966,
+      "testRegistrationTextSites": 10,
+      "assertionTextSites": {
+        "deepEqual": 12,
+        "equal": 37,
+        "notEqual": 1,
+        "ok": 4,
+        "throws": 6
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/flow-lab.test.js",
+      "sha256": "04c76d488d8af79b4187e4b87151dd83b61910e376fe70d7b58c43a35430838b",
+      "bytes": 5599,
+      "testRegistrationTextSites": 9,
+      "assertionTextSites": {
+        "deepEqual": 8,
+        "equal": 37,
+        "notEqual": 1,
+        "ok": 10,
+        "throws": 2
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/football.test.js",
+      "sha256": "725ae106ed3286a84cf801ec461e20fec227defbb598b9d2226c0362199821a3",
+      "bytes": 18661,
+      "testRegistrationTextSites": 20,
+      "assertionTextSites": {
+        "deepEqual": 10,
+        "doesNotThrow": 3,
+        "equal": 52,
+        "notEqual": 3,
+        "ok": 19,
+        "throws": 26
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/fps-lab.test.js",
+      "sha256": "38e0056ac69757a58b6044eb1dcdfef9eeba43eaceafbf2c02b3c2479f287189",
+      "bytes": 4085,
+      "testRegistrationTextSites": 6,
+      "assertionTextSites": {
+        "deepEqual": 7,
+        "equal": 24,
+        "ok": 1,
+        "throws": 3
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/fps-motion.test.js",
+      "sha256": "9874ee5e62ffeeac4c9202ce6890c4d4ca90f7d20ab200b44b78c2e45ff4ef4d",
+      "bytes": 4660,
+      "testRegistrationTextSites": 6,
+      "assertionTextSites": {
+        "deepEqual": 5,
+        "equal": 21,
+        "ok": 5
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/frame-gate.test.js",
+      "sha256": "f78e95dbfc1d0ade1a165e1b632d9abd79d3fcb370e0e6065ee5f96b13b6294c",
+      "bytes": 5690,
+      "testRegistrationTextSites": 7,
+      "assertionTextSites": {
+        "deepEqual": 4,
+        "equal": 25,
+        "ok": 2,
+        "throws": 5
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/fx-pipe.test.js",
+      "sha256": "1f8634dc9e89211bac2bb7b899d2878c21d84d72dd00f579be19ef4a5db75f51",
+      "bytes": 5982,
+      "testRegistrationTextSites": 7,
+      "assertionTextSites": {
+        "deepEqual": 6,
+        "equal": 16,
+        "throws": 7
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/game-maker-export.test.js",
+      "sha256": "6238114566f8fbdaebe1597269255bab2fc758d64114ef257859bdd8ad2245a7",
+      "bytes": 7717,
+      "testRegistrationTextSites": 9,
+      "assertionTextSites": {
+        "deepEqual": 5,
+        "equal": 8,
+        "match": 2,
+        "notDeepEqual": 1,
+        "ok": 10,
+        "rejects": 7,
+        "throws": 1
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/game-maker-lab.test.js",
+      "sha256": "c16437c0316730ef2cbb3df55ac0a54527076b508c1a6ccda9fcc3635b479b15",
+      "bytes": 4826,
+      "testRegistrationTextSites": 6,
+      "assertionTextSites": {
+        "deepEqual": 7,
+        "equal": 20,
+        "notDeepEqual": 1,
+        "ok": 2,
+        "throws": 8
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/game-maker.test.js",
+      "sha256": "58ebc7e13aaad2efe61c8d91d69aafcf76584d04e4029bcbdb4e0255f01d91b9",
+      "bytes": 12527,
+      "testRegistrationTextSites": 10,
+      "assertionTextSites": {
+        "deepEqual": 19,
+        "equal": 46,
+        "fail": 2,
+        "notDeepEqual": 4,
+        "ok": 8,
+        "throws": 21
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/gamepad.test.js",
+      "sha256": "7a5cd6a6e7e9b5c27cd5bc0546d397fa5835419cd974ed2ea18d042f15134fbd",
+      "bytes": 2945,
+      "testRegistrationTextSites": 4,
+      "assertionTextSites": {
+        "deepEqual": 4,
+        "equal": 12,
+        "ok": 1,
+        "throws": 4
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/gc-profile.test.js",
+      "sha256": "22ace070bd0d4e59c429e29da5bda4dabf0a7102a3419f5781a0e89fddd60e39",
+      "bytes": 3507,
+      "testRegistrationTextSites": 5,
+      "assertionTextSites": {
+        "deepEqual": 6,
+        "equal": 11,
+        "match": 1,
+        "throws": 9
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/geometry-batch.test.js",
+      "sha256": "4b313b470801c0b5a5bf731c7682d6c30e1d54173eff08addb8759a9a9952077",
+      "bytes": 2755,
+      "testRegistrationTextSites": 3,
+      "assertionTextSites": {
+        "deepStrictEqual": 7,
+        "equal": 4
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/geometry-layer2.test.js",
+      "sha256": "4f18a46740e24ad76c25a50cf1f1eeb0bfca5244d6841c8d781928ae4048e61a",
+      "bytes": 8240,
+      "testRegistrationTextSites": 5,
+      "assertionTextSites": {
+        "deepEqual": 15,
+        "equal": 18,
+        "ok": 3,
+        "throws": 9
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/geometry-opt.test.js",
+      "sha256": "d815f03e12d15421a9138715aa11d0fd3ac955a1285f214be22f6151e378a6c8",
+      "bytes": 3191,
+      "testRegistrationTextSites": 3,
+      "assertionTextSites": {
+        "deepStrictEqual": 2
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/geometry-plane-exact.test.js",
+      "sha256": "dd49c45bcbebe838bb604ccb17c1131857a571b32b6e4acaa54ebc2cd6abf008",
+      "bytes": 3366,
+      "testRegistrationTextSites": 2,
+      "assertionTextSites": {
+        "equal": 2,
+        "ok": 4
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/historical-execution-scope.test.js",
+      "sha256": "67291f9c58bc95390b3f3a9cb848383b2cff128fd51d89590ed845ae4ef1a911",
+      "bytes": 3773,
+      "testRegistrationTextSites": 6,
+      "assertionTextSites": {
+        "deepEqual": 1,
+        "doesNotMatch": 3,
+        "equal": 4,
+        "match": 12,
+        "ok": 2
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/horizon-bridge.test.js",
+      "sha256": "4f734f793bf531a8848cfd42c8019249f00b91b7395c5fb14a8fe005db8b9db1",
+      "bytes": 7104,
+      "testRegistrationTextSites": 8,
+      "assertionTextSites": {
+        "deepEqual": 5,
+        "equal": 10,
+        "ok": 11
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/horizon-contact-assist.test.js",
+      "sha256": "287e0e17d01e53eb335fd9716a5f108ae2e818c8e8c2235a9c0778142846138e",
+      "bytes": 5563,
+      "testRegistrationTextSites": 7,
+      "assertionTextSites": {
+        "deepEqual": 5,
+        "equal": 19,
+        "ok": 17,
+        "throws": 1
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/horizon-drive.test.js",
+      "sha256": "cd767f8b70c1f845785452479a6cc1686dca7f7fb08ca876050a8e54eb57c5c5",
+      "bytes": 5721,
+      "testRegistrationTextSites": 7,
+      "assertionTextSites": {
+        "deepEqual": 7,
+        "equal": 19,
+        "notEqual": 3,
+        "ok": 6,
+        "throws": 5
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/horizon-lab.test.js",
+      "sha256": "11e65d851b73998fc1f89dac8fcda3e213fd59f544a2463de8de100a31301f52",
+      "bytes": 2956,
+      "testRegistrationTextSites": 4,
+      "assertionTextSites": {
+        "deepEqual": 2,
+        "equal": 5,
+        "notEqual": 3,
+        "throws": 9
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/horizon-race-audio.test.js",
+      "sha256": "b8e119739e6f3f768660a3e9f55fde5b1bb56e55982d3d0cd719067c19d6f8c9",
+      "bytes": 8504,
+      "testRegistrationTextSites": 8,
+      "assertionTextSites": {
+        "deepEqual": 4,
+        "equal": 38,
+        "ok": 13,
+        "throws": 3
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/horizon-race-export.test.js",
+      "sha256": "ee4e1fcd74768373718d1381e09f8970d2f05e1f014e5fcbedd4d1d5c338c96c",
+      "bytes": 7848,
+      "testRegistrationTextSites": 8,
+      "assertionTextSites": {
+        "deepEqual": 4,
+        "equal": 8,
+        "match": 2,
+        "notDeepEqual": 1,
+        "ok": 9,
+        "rejects": 10,
+        "throws": 1
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/horizon-race-view.test.js",
+      "sha256": "fef1df0747a7cd2ee7af102b8d5eeb49c3b59f7aea337414061530edbfa4631b",
+      "bytes": 18015,
+      "testRegistrationTextSites": 13,
+      "assertionTextSites": {
+        "deepEqual": 24,
+        "equal": 32,
+        "notDeepEqual": 3,
+        "notEqual": 1,
+        "ok": 20,
+        "throws": 1
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/horizon-race.test.js",
+      "sha256": "7f2745706491fdc27596e458d8c36794448b35c19bae53a631301412e9ad9ab9",
+      "bytes": 13179,
+      "testRegistrationTextSites": 10,
+      "assertionTextSites": {
+        "deepEqual": 9,
+        "equal": 66,
+        "ok": 29,
+        "throws": 12
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/horizon-reverse.test.js",
+      "sha256": "f6d190e1109721247b8301e61d6e2b129a4c0ba7845e5e2f049cdc3aa2644e8b",
+      "bytes": 9496,
+      "testRegistrationTextSites": 7,
+      "assertionTextSites": {
+        "deepEqual": 14,
+        "equal": 29,
+        "ok": 23,
+        "throws": 4
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/horizon-road-details.test.js",
+      "sha256": "165a4a1d294af6c74c8195fb9a20b9615cb78c7c56e04507c40f670cf8308b13",
+      "bytes": 6939,
+      "testRegistrationTextSites": 6,
+      "assertionTextSites": {
+        "deepEqual": 7,
+        "doesNotThrow": 1,
+        "equal": 4,
+        "ok": 21,
+        "strictEqual": 1,
+        "throws": 3
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/horizon-touchcancel.test.js",
+      "sha256": "73032fc0c89c870aa29d8ca5d3d8a04dd97c9712d20e3be7cb183cb73182c80e",
+      "bytes": 1872,
+      "testRegistrationTextSites": 2,
+      "assertionTextSites": {
+        "deepEqual": 3,
+        "equal": 3,
+        "match": 7
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/horizon-view-resources.test.js",
+      "sha256": "d8f6d6eb8f71c245d114bb170dc898bbeaf8739593ad9c523402edb257fff3d1",
+      "bytes": 5674,
+      "testRegistrationTextSites": 2,
+      "assertionTextSites": {
+        "deepEqual": 4,
+        "doesNotThrow": 1,
+        "equal": 16,
+        "notEqual": 1,
+        "ok": 9,
+        "throws": 1
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/horizon-visibility.test.js",
+      "sha256": "4d48c78934d34f69fbd56b89b0ed7fe96aa598d022fc9386407eb5b743dd2a7f",
+      "bytes": 3806,
+      "testRegistrationTextSites": 3,
+      "assertionTextSites": {
+        "deepEqual": 3,
+        "equal": 12,
+        "ok": 5,
+        "strictEqual": 1,
+        "throws": 5
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/horizon-world-safety.test.js",
+      "sha256": "3de78cf6f7642069a58547bd4841d822e5079db7652b1000941c2b0848d9f489",
+      "bytes": 4257,
+      "testRegistrationTextSites": 5,
+      "assertionTextSites": {
+        "deepEqual": 2,
+        "equal": 14,
+        "ok": 3,
+        "throws": 2
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/input.test.js",
+      "sha256": "d963e2380721e8dccc885af62f741d5032ae96b891353160095390de0d78dd1f",
+      "bytes": 5072,
+      "testRegistrationTextSites": 10,
+      "assertionTextSites": {
+        "deepEqual": 2,
+        "equal": 38
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/integer-engine.test.js",
+      "sha256": "8d18b0fd057a857b5320e8539f03914f5a3b78d22e69aea67698ca337bca08a8",
+      "bytes": 6812,
+      "testRegistrationTextSites": 8,
+      "assertionTextSites": {
+        "deepEqual": 8,
+        "equal": 20,
+        "fail": 1,
+        "throws": 14
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/integer-foundry.test.js",
+      "sha256": "9ba9f493d320a3bfe9f121290ab2b0630f15f701fb844e6bbd45b0c62db3fae2",
+      "bytes": 1559,
+      "testRegistrationTextSites": 2,
+      "assertionTextSites": {
+        "deepEqual": 1,
+        "equal": 12,
+        "throws": 1
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/integer-math.test.js",
+      "sha256": "19f41292e4b34e72ce0e43a98d3bddd9b7f30a6e9486d77830796a00cbecd772",
+      "bytes": 2388,
+      "testRegistrationTextSites": 4,
+      "assertionTextSites": {
+        "deepEqual": 1,
+        "equal": 10,
+        "ok": 1,
+        "throws": 9
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/integer-replay.test.js",
+      "sha256": "ffda5ad297d1c93dd24ee8929ed2ed326a6d6298060ddb22222480d2a6001b88",
+      "bytes": 5091,
+      "testRegistrationTextSites": 7,
+      "assertionTextSites": {
+        "deepEqual": 4,
+        "equal": 15,
+        "throws": 8
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/integer-vector.test.js",
+      "sha256": "5207c38c6e16e8a66d3a3f9d9b912c893f86351fc7c645d6a624db4361d8103b",
+      "bytes": 4756,
+      "testRegistrationTextSites": 6,
+      "assertionTextSites": {
+        "deepEqual": 19,
+        "equal": 10,
+        "throws": 15
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/interaction-lab.test.js",
+      "sha256": "8998c5cfc84f663831a64b107f24fb5d6e56dfd4268d56905bc8398d89ca730b",
+      "bytes": 4591,
+      "testRegistrationTextSites": 8,
+      "assertionTextSites": {
+        "deepEqual": 5,
+        "equal": 30,
+        "ok": 2,
+        "throws": 2
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/interactions.test.js",
+      "sha256": "8e9910ba03f9ce69dc62763892b1497d47bf9023c03a88fd9733e6322710962c",
+      "bytes": 3627,
+      "testRegistrationTextSites": 7,
+      "assertionTextSites": {
+        "deepEqual": 4,
+        "equal": 13,
+        "throws": 3
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/lab-endurance-cache.test.js",
+      "sha256": "4b513878964a69c4fb58dc403fbd5c9a8895f63baf5e81e515a9e4bb0bcbdedf",
+      "bytes": 14067,
+      "testRegistrationTextSites": 13,
+      "assertionTextSites": {
+        "deepEqual": 1,
+        "doesNotMatch": 1,
+        "equal": 30,
+        "match": 1,
+        "ok": 5,
+        "rejects": 3
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/lab-endurance-identity.test.js",
+      "sha256": "d0f048416d1706071167035bd76811d3ef42d21c3082f49d1633528fb0da448c",
+      "bytes": 9398,
+      "testRegistrationTextSites": 9,
+      "assertionTextSites": {
+        "deepEqual": 5,
+        "equal": 5,
+        "match": 5,
+        "notDeepEqual": 2,
+        "notEqual": 3,
+        "ok": 5,
+        "throws": 8
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/lab-endurance-owner-admission.test.js",
+      "sha256": "f42152b0e41e6d517a642de52944ecc67f3e01700efc587a87919879fcb261dd",
+      "bytes": 12883,
+      "testRegistrationTextSites": 7,
+      "assertionTextSites": {
+        "deepEqual": 1,
+        "doesNotMatch": 1,
+        "equal": 12,
+        "ifError": 1,
+        "match": 2,
+        "notEqual": 2,
+        "ok": 1,
+        "throws": 8
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/lab-endurance-plan.test.js",
+      "sha256": "3717635f6daa076a29b03352120601a1c2adf046515df1899508d563716c6394",
+      "bytes": 2238,
+      "testRegistrationTextSites": 4,
+      "assertionTextSites": {
+        "deepEqual": 3,
+        "equal": 10,
+        "ok": 1,
+        "throws": 2
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/lab-scenes.test.js",
+      "sha256": "80da387929049ef2872dd66c189c4dd7e12b24c8ea6c57395099efcb77b6540b",
+      "bytes": 3352,
+      "testRegistrationTextSites": 5,
+      "assertionTextSites": {
+        "deepEqual": 4,
+        "equal": 17,
+        "notDeepEqual": 4,
+        "ok": 6,
+        "throws": 3
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/lab2d.test.js",
+      "sha256": "0f34f776c4ce382582ff7f4e46c99bbb783cb7861e8f7d5d0a10a8bc843d696a",
+      "bytes": 2550,
+      "testRegistrationTextSites": 5,
+      "assertionTextSites": {
+        "deepEqual": 6,
+        "equal": 7,
+        "ok": 7,
+        "throws": 2
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/lead-solver.test.js",
+      "sha256": "4297be90a92ab2836b2a7ac9086f1aa281a94d1efd72b90b8b39d49304326da7",
+      "bytes": 2676,
+      "testRegistrationTextSites": 5,
+      "assertionTextSites": {
+        "deepEqual": 3,
+        "equal": 4,
+        "ok": 2,
+        "throws": 1
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/logical-sampling.test.js",
+      "sha256": "f13ecbba4971f09e64f870f15591d539c60d9682105701cea9b896c6319f20df",
+      "bytes": 2224,
+      "testRegistrationTextSites": 4,
+      "assertionTextSites": {
+        "equal": 9,
+        "notDeepEqual": 1,
+        "ok": 3,
+        "throws": 7
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/material-grid.test.js",
+      "sha256": "0bc18b366a35264006bab0a33a84b3fcb0980b4f80e1ee5dc42014b902faaa4f",
+      "bytes": 7529,
+      "testRegistrationTextSites": 6,
+      "assertionTextSites": {
+        "deepEqual": 2,
+        "equal": 27,
+        "notEqual": 1,
+        "ok": 3,
+        "throws": 6
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/math.test.js",
+      "sha256": "7770cf24b6b548538c097b368ecf776ef3fa647acfd93faf1e40d16946379cf2",
+      "bytes": 1359,
+      "testRegistrationTextSites": 5,
+      "assertionTextSites": {
+        "equal": 1,
+        "ok": 2,
+        "throws": 2
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/mod-fps.test.js",
+      "sha256": "043dcbf705bb5f4ca7d10fa674fc52f5b8c45791061eb78ffbf7d0e661db65d7",
+      "bytes": 2323,
+      "testRegistrationTextSites": 3,
+      "assertionTextSites": {
+        "deepEqual": 1,
+        "equal": 4,
+        "ok": 1,
+        "throws": 4
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/mod-sdk-002.test.js",
+      "sha256": "a742c06d09a35f60ae7d508348467bac55b87f7d6bc7a11daef26731d3865192",
+      "bytes": 10327,
+      "testRegistrationTextSites": 12,
+      "assertionTextSites": {
+        "deepEqual": 13,
+        "equal": 37,
+        "ok": 9,
+        "throws": 10
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/mod-sdk.test.js",
+      "sha256": "c26e634e87cedd151d87f169022cf805b0c770e81515b8f5b37c581874cd89ce",
+      "bytes": 8631,
+      "testRegistrationTextSites": 13,
+      "assertionTextSites": {
+        "deepEqual": 8,
+        "equal": 17,
+        "ok": 4,
+        "throws": 28
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/motion2d.test.js",
+      "sha256": "2702e3c0ed964b06ded2e2b0346a2bd8c1b87c65b72d9cdcb5dce224f97eb324",
+      "bytes": 4232,
+      "testRegistrationTextSites": 7,
+      "assertionTextSites": {
+        "deepEqual": 7,
+        "doesNotThrow": 1,
+        "equal": 11,
+        "ok": 5,
+        "throws": 7
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/mouse-look.test.js",
+      "sha256": "fbd13ebe1685acf01282ce47aeda088e13d07953ca4e8acfe9cd1f42b78f6011",
+      "bytes": 7936,
+      "testRegistrationTextSites": 13,
+      "assertionTextSites": {
+        "deepEqual": 20,
+        "equal": 14,
+        "ok": 2,
+        "throws": 2
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/moving-collision.test.js",
+      "sha256": "8b859f3d31a4bc99cf2b4fe1784a6dc0ea15954f82e7aacf201999bc7ef5b294",
+      "bytes": 5561,
+      "testRegistrationTextSites": 8,
+      "assertionTextSites": {
+        "deepEqual": 12,
+        "equal": 16,
+        "ok": 2,
+        "throws": 4
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/narrative.test.js",
+      "sha256": "bad478cd7aa7bec0e72f9591d9ab243523b93fe7610221eb057f4906afdd0a7c",
+      "bytes": 14362,
+      "testRegistrationTextSites": 13,
+      "assertionTextSites": {
+        "deepEqual": 23,
+        "equal": 24,
+        "ok": 6,
+        "throws": 23
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/navigation-pool.test.js",
+      "sha256": "e2142d7f4973a91ff2c37bac53c97fc9277a1496a6a27c1bae629f1789d3ba93",
+      "bytes": 5692,
+      "testRegistrationTextSites": 6,
+      "assertionTextSites": {
+        "deepEqual": 9,
+        "equal": 11,
+        "throws": 4
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/navigation.test.js",
+      "sha256": "5a06217bee8dd5bf437dede1c649b0b7ba83399fca7d1e1389e6d56a5459585e",
+      "bytes": 5544,
+      "testRegistrationTextSites": 9,
+      "assertionTextSites": {
+        "deepEqual": 13,
+        "equal": 26,
+        "ok": 4,
+        "throws": 11
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/nexus-lattice.test.js",
+      "sha256": "99e978c543039f8d9e47198b43c478a0f5d1088854d5ab663f49e17f32989c63",
+      "bytes": 4653,
+      "testRegistrationTextSites": 6,
+      "assertionTextSites": {
+        "deepEqual": 6,
+        "equal": 12,
+        "notDeepEqual": 1,
+        "ok": 3,
+        "throws": 7
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/obj-to-mesh.test.js",
+      "sha256": "3a9747853e2321cd358cbc65d65e4e81bd667125c5b484294ceeb1913261f656",
+      "bytes": 2547,
+      "testRegistrationTextSites": 4,
+      "assertionTextSites": {
+        "deepEqual": 4,
+        "equal": 7,
+        "match": 1,
+        "throws": 3
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/offline-worker-proof.test.js",
+      "sha256": "ce4e45e13ab267fafb8d16fe8e778b065bead6bd9fe42a5cd28d52529798f58d",
+      "bytes": 6921,
+      "testRegistrationTextSites": 7,
+      "assertionTextSites": {
+        "equal": 27,
+        "rejects": 2
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/omi-lab.test.js",
+      "sha256": "7afc37887fefed0d89ca028d815d635e9aa042b255118f0d97f5cc318313c4c4",
+      "bytes": 3493,
+      "testRegistrationTextSites": 5,
+      "assertionTextSites": {
+        "deepEqual": 5,
+        "equal": 22,
+        "notEqual": 1,
+        "ok": 2,
+        "throws": 4
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/omi.test.js",
+      "sha256": "d8f8a6eed35f39d716fa26233ac93a4c501fa652e6b9252b5a1e411bf4654d13",
+      "bytes": 4286,
+      "testRegistrationTextSites": 6,
+      "assertionTextSites": {
+        "deepEqual": 11,
+        "equal": 13,
+        "notDeepEqual": 1,
+        "ok": 2,
+        "throws": 9
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/orbital-physics.test.js",
+      "sha256": "5913e64e4699a6cdf6b6c1779447ce5ccd898e9c0b3add40ad62dcc1fff01b86",
+      "bytes": 5594,
+      "testRegistrationTextSites": 5,
+      "assertionTextSites": {
+        "deepEqual": 12,
+        "doesNotThrow": 1,
+        "equal": 2,
+        "ok": 6,
+        "throws": 10
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/platform-lab.test.js",
+      "sha256": "2434c5d999997c34fd820ca57a31b25321d1d0835b50ccb272f5ef48de28437a",
+      "bytes": 3515,
+      "testRegistrationTextSites": 6,
+      "assertionTextSites": {
+        "deepEqual": 4,
+        "equal": 17,
+        "ok": 8
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/platforms.test.js",
+      "sha256": "eae1fd68bfb6d1bc61f4cef0c8be2f0c817bce3d6e2dea334ddf97ffc48d05ae",
+      "bytes": 6446,
+      "testRegistrationTextSites": 11,
+      "assertionTextSites": {
+        "deepEqual": 7,
+        "equal": 24,
+        "ok": 8,
+        "throws": 5
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/projectiles.test.js",
+      "sha256": "b41e830d6da94282e53e6814521fefb6c81ba48432f2efb997b505e89502c52e",
+      "bytes": 3449,
+      "testRegistrationTextSites": 8,
+      "assertionTextSites": {
+        "deepEqual": 8,
+        "equal": 16,
+        "ok": 1,
+        "throws": 4
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/projection25d.test.js",
+      "sha256": "79df0ddbd2baa86fc34e88315aa16e300aa58d26d7cefbeb47dcb7ec44b80bb2",
+      "bytes": 2875,
+      "testRegistrationTextSites": 4,
+      "assertionTextSites": {
+        "deepEqual": 14,
+        "equal": 1,
+        "ok": 2,
+        "throws": 8
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/proof-speed.test.js",
+      "sha256": "6c3c441d50da4514fb8354631224e8fd04ff339a16a6421cf4f265052e1a581f",
+      "bytes": 3163,
+      "testRegistrationTextSites": 7,
+      "assertionTextSites": {
+        "deepEqual": 3,
+        "equal": 9,
+        "match": 3,
+        "ok": 1,
+        "throws": 6
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/public-documents.test.js",
+      "sha256": "39e7ce2608dd3f2c26257104c7a7f17bbd1ee5c407a55b453ffd1c72100169dc",
+      "bytes": 1191,
+      "testRegistrationTextSites": 3,
+      "assertionTextSites": {
+        "ok": 4,
+        "throws": 1
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/pursuit-audio.test.js",
+      "sha256": "e36aa34f04a228215820dc0a41c08b557e99269b03ebaa1a7f4b4bc954acacc1",
+      "bytes": 2548,
+      "testRegistrationTextSites": 2,
+      "assertionTextSites": {
+        "equal": 11,
+        "notEqual": 1,
+        "ok": 1
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/pursuit-package.test.js",
+      "sha256": "aada150b254bba8450a7e8c3c3e6be41d2c4a0293c8d77ef16cc622c3b29b24e",
+      "bytes": 10112,
+      "testRegistrationTextSites": 8,
+      "assertionTextSites": {
+        "deepEqual": 1,
+        "equal": 15,
+        "notEqual": 4,
+        "ok": 10,
+        "rejects": 3
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/pursuit.test.js",
+      "sha256": "f907765c96fc65d78aa3c3e8880f4a35be5e9e1334061e1ce8689813abd130ba",
+      "bytes": 3528,
+      "testRegistrationTextSites": 5,
+      "assertionTextSites": {
+        "deepEqual": 2,
+        "equal": 22,
+        "match": 1,
+        "notEqual": 1,
+        "ok": 5,
+        "throws": 2
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/q16-ecma.test.js",
+      "sha256": "9508bb84fc41558b83a99947c44e24d76493d8335a75923c1fe2a0ab584346bf",
+      "bytes": 2718,
+      "testRegistrationTextSites": 5,
+      "assertionTextSites": {
+        "equal": 11,
+        "throws": 7
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/q16-independent.test.js",
+      "sha256": "e2c8a7c78135acef0f474af7b02988db55f20241867378ac97f8d8ebf257dcda",
+      "bytes": 8835,
+      "testRegistrationTextSites": 9,
+      "assertionTextSites": {
+        "deepEqual": 13,
+        "doesNotMatch": 2,
+        "equal": 30,
+        "match": 2,
+        "ok": 2,
+        "throws": 22
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/q16-radix.test.js",
+      "sha256": "cd1965298780a71514fec63e05cf164d0c0c31219a503d2d508217b4ae5338e0",
+      "bytes": 3253,
+      "testRegistrationTextSites": 4,
+      "assertionTextSites": {
+        "doesNotMatch": 1,
+        "equal": 8,
+        "match": 2,
+        "ok": 2,
+        "throws": 4
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/qec-gf3-lattice.test.js",
+      "sha256": "c140e931b57bfd857035e53477e7112cc3d621df228bd293f536a2c0e8c5a442",
+      "bytes": 4368,
+      "testRegistrationTextSites": 4,
+      "assertionTextSites": {
+        "deepEqual": 5,
+        "equal": 9,
+        "throws": 5
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/qfloat-arcade-witness.test.js",
+      "sha256": "5c4a9cb05392001ec562732635d20bd40db0c33067546f50ee7a16384a7c369e",
+      "bytes": 3868,
+      "testRegistrationTextSites": 6,
+      "assertionTextSites": {
+        "deepEqual": 3,
+        "doesNotMatch": 2,
+        "equal": 9,
+        "match": 10,
+        "throws": 3
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/qfloat-freeze.test.js",
+      "sha256": "7bff13b415f47b6dc1cb73a927ab59781029d4d53d056e6b247a2d499aa09cc7",
+      "bytes": 3116,
+      "testRegistrationTextSites": 4,
+      "assertionTextSites": {
+        "deepEqual": 2,
+        "equal": 9,
+        "match": 3,
+        "ok": 1
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/qfloat.test.js",
+      "sha256": "67e767bebdf574a1f6e8c2bef4bd9344b040707e3988a1f7a00faddd7dbba598",
+      "bytes": 3583,
+      "testRegistrationTextSites": 5,
+      "assertionTextSites": {
+        "deepEqual": 3,
+        "equal": 27,
+        "ok": 2,
+        "throws": 12
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/qgame-math-001.test.js",
+      "sha256": "6f16dbee4b8074dab0bc696d9ca0e44862896e0035572c6ad28f5e1917d6be31",
+      "bytes": 12624,
+      "testRegistrationTextSites": 12,
+      "assertionTextSites": {
+        "deepEqual": 19,
+        "equal": 30,
+        "ok": 7,
+        "throws": 27
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/queries.test.js",
+      "sha256": "0f8b32cafad82da8581aec1b0eb0705e6e726ea6ac20739ceeb27fb2d8afbdac",
+      "bytes": 2666,
+      "testRegistrationTextSites": 7,
+      "assertionTextSites": {
+        "deepEqual": 4,
+        "equal": 16,
+        "throws": 1
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/racing-lab.test.js",
+      "sha256": "86b934d382fb289ea4c7dfa48f2535a6e034ecca823a2bed6865ff9c45b3735f",
+      "bytes": 19599,
+      "testRegistrationTextSites": 27,
+      "assertionTextSites": {
+        "deepEqual": 10,
+        "equal": 62,
+        "match": 5,
+        "notEqual": 6,
+        "ok": 46,
+        "throws": 13
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/range2d.test.js",
+      "sha256": "bd1d76226f1c5326ea7d897767dc704ea1baecf8d7ec4e0935d1c65b020894a6",
+      "bytes": 2271,
+      "testRegistrationTextSites": 4,
+      "assertionTextSites": {
+        "equal": 12,
+        "throws": 3
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/rational-q16.test.js",
+      "sha256": "b2a7b7daa0b6b3a8ba2603ccfb112f18bed41676eff3cf25a1d94a2a780acbab",
+      "bytes": 11282,
+      "testRegistrationTextSites": 10,
+      "assertionTextSites": {
+        "equal": 33,
+        "match": 2,
+        "ok": 7,
+        "throws": 18
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/render-lit.test.js",
+      "sha256": "746018807baee3b9d8e01225972968dbd294866e02069fc24a287966779c3a6d",
+      "bytes": 8670,
+      "testRegistrationTextSites": 6,
+      "assertionTextSites": {
+        "deepEqual": 2,
+        "equal": 27,
+        "ok": 8,
+        "throws": 24
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/render-optional.test.js",
+      "sha256": "eb6c609eaf4b0d98e3bcbe5fcb8f6ccb21b11f8aeac076f88d17d1d4a60b6515",
+      "bytes": 3841,
+      "testRegistrationTextSites": 5,
+      "assertionTextSites": {
+        "deepEqual": 2,
+        "doesNotMatch": 1,
+        "equal": 10,
+        "match": 2,
+        "notDeepEqual": 1,
+        "ok": 3,
+        "throws": 8
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/render-packing.test.js",
+      "sha256": "0ec727b60a410a3fc039c5387871ca6da25abc48ea3b1df3a745ecbfdca7cdcd",
+      "bytes": 3963,
+      "testRegistrationTextSites": 4,
+      "assertionTextSites": {
+        "deepEqual": 5,
+        "equal": 13,
+        "throws": 4
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/render-webgl.test.js",
+      "sha256": "ea9432668f33a7530a2884dd39cae9b437413ef11f29112bcda58bd6fc8adf08",
+      "bytes": 5692,
+      "testRegistrationTextSites": 5,
+      "assertionTextSites": {
+        "deepEqual": 6,
+        "equal": 18,
+        "notEqual": 1,
+        "ok": 3,
+        "throws": 7
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/replay-audit.test.js",
+      "sha256": "14344cf4ee4f4f24c0070722f50f304dee07afc8f0faff9b50d10729900fb5e8",
+      "bytes": 7319,
+      "testRegistrationTextSites": 8,
+      "assertionTextSites": {
+        "deepEqual": 5,
+        "equal": 24,
+        "notEqual": 2,
+        "ok": 6,
+        "rejects": 12,
+        "throws": 8
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/replay-transport.test.js",
+      "sha256": "31d7b86c0fa24d073cfc53238c84e681e91a0a4d4c115db6dedb7b12dac82424",
+      "bytes": 5809,
+      "testRegistrationTextSites": 6,
+      "assertionTextSites": {
+        "deepEqual": 2,
+        "equal": 17,
+        "notEqual": 1,
+        "ok": 1,
+        "rejects": 8,
+        "throws": 5
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/road-arcade.test.js",
+      "sha256": "a77b1bc5348a7f9a51a54e0a8f4763e9112e8ba96b8c5451af6253c93a4fab4c",
+      "bytes": 2698,
+      "testRegistrationTextSites": 4,
+      "assertionTextSites": {
+        "deepEqual": 2,
+        "equal": 9,
+        "ok": 9,
+        "throws": 7
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/rts-lab.test.js",
+      "sha256": "3acd38fb08fde81d964d63e42a5f62ef98b344900936d768d372b0659cdb8bfc",
+      "bytes": 5339,
+      "testRegistrationTextSites": 10,
+      "assertionTextSites": {
+        "deepEqual": 16,
+        "equal": 20,
+        "ok": 5,
+        "throws": 2
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/rtx-baseline-allowlist.test.js",
+      "sha256": "7dbb8c9d0b9cd4a4d570060dfe57808f75a0e5972c925fe201ed68b394f2c404",
+      "bytes": 799,
+      "testRegistrationTextSites": 1,
+      "assertionTextSites": {
+        "equal": 1,
+        "match": 2,
+        "notEqual": 1
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/rtx-gpu-collector.test.js",
+      "sha256": "3baee87f1447bc07afe2d2b70dbd320e1e3e4ea05717580e031b56fe68d70f10",
+      "bytes": 4137,
+      "testRegistrationTextSites": 4,
+      "assertionTextSites": {
+        "deepEqual": 2,
+        "equal": 16,
+        "match": 1,
+        "ok": 2
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/rtx-idle-scene.test.js",
+      "sha256": "3cfd0424166969606a6cbe81a18e1b8dc152d56e23698369a8c4f0cc5b1edee1",
+      "bytes": 968,
+      "testRegistrationTextSites": 1,
+      "assertionTextSites": {
+        "equal": 4
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/rtx-playwright.test.js",
+      "sha256": "36d18508a25395a3c1466b5e8f78b1fbb59dc4a5d66d1fbdbc1ed1ba4871d05a",
+      "bytes": 3127,
+      "testRegistrationTextSites": 6,
+      "assertionTextSites": {
+        "deepEqual": 1,
+        "equal": 5,
+        "ok": 2,
+        "throws": 4
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 1
+    },
+    {
+      "path": "tests/scene-graph.test.js",
+      "sha256": "2048bcca02a2c022a1478b4e8311cdcd7505d3115e119f1b84d6af127f039c99",
+      "bytes": 9792,
+      "testRegistrationTextSites": 11,
+      "assertionTextSites": {
+        "deepEqual": 10,
+        "equal": 16,
+        "notDeepEqual": 1,
+        "ok": 5,
+        "throws": 16
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/scene-meshes.test.js",
+      "sha256": "fb721f95de75019ba9abdb6ea5853fea8eeb558fda7712cd43ba1ee16f0b7ed7",
+      "bytes": 1519,
+      "testRegistrationTextSites": 1,
+      "assertionTextSites": {
+        "deepEqual": 2,
+        "equal": 7,
+        "ok": 1,
+        "throws": 2
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/scenic3d-polish.test.js",
+      "sha256": "4761bc419b2e3039538025b6d25b66a484e7317cb4615c04068ab6d17cfc1f25",
+      "bytes": 9988,
+      "testRegistrationTextSites": 7,
+      "assertionTextSites": {
+        "deepEqual": 2,
+        "equal": 9,
+        "ok": 16,
+        "throws": 4
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/scenic3d-regressions.test.js",
+      "sha256": "6b948bdc18e306dca7d5de102cbb2d9e5fe0b375dcd1588d7cc78507af69a29c",
+      "bytes": 10606,
+      "testRegistrationTextSites": 9,
+      "assertionTextSites": {
+        "deepEqual": 1,
+        "ok": 17,
+        "throws": 6
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/scenic3d.test.js",
+      "sha256": "ecbf862e5be4bbc048345a7f80c9cde72915e40e65407c6ae1d984bc61d7729e",
+      "bytes": 11948,
+      "testRegistrationTextSites": 9,
+      "assertionTextSites": {
+        "deepEqual": 9,
+        "equal": 15,
+        "notDeepEqual": 1,
+        "notEqual": 3,
+        "ok": 37,
+        "throws": 18
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/sensing-mission.test.js",
+      "sha256": "559bdc69af30dc1c61f345d2eaa17857627bdc1b1798d5a8f906961cabcb6371",
+      "bytes": 4232,
+      "testRegistrationTextSites": 6,
+      "assertionTextSites": {
+        "deepEqual": 5,
+        "equal": 31,
+        "notDeepEqual": 1,
+        "notEqual": 1,
+        "ok": 2,
+        "throws": 4
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/sensing.test.js",
+      "sha256": "b69a6e3a174e807eb05767d1643c1ed5cebd336c4c4c1fbb498c2b9ea89d273a",
+      "bytes": 7366,
+      "testRegistrationTextSites": 8,
+      "assertionTextSites": {
+        "deepEqual": 5,
+        "equal": 14,
+        "ok": 3,
+        "throws": 16
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/skyguard.test.js",
+      "sha256": "01463480fd65f510dda26345584f91f520e7ecdeec541912df69896f5e70a637",
+      "bytes": 8454,
+      "testRegistrationTextSites": 14,
+      "assertionTextSites": {
+        "deepEqual": 8,
+        "equal": 38,
+        "notEqual": 1,
+        "ok": 20,
+        "throws": 4
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/soundtrack-sequence.test.js",
+      "sha256": "c18d88104fcd4063526f4e06b08c08288c4927f5d155791275bc518c137287b4",
+      "bytes": 2709,
+      "testRegistrationTextSites": 3,
+      "assertionTextSites": {
+        "deepEqual": 4,
+        "equal": 9,
+        "throws": 5
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/soundtrack.test.js",
+      "sha256": "55ee943412f4f534dd78da205326d38a20e2e70574d122ff264bdd3e9d045cc1",
+      "bytes": 5787,
+      "testRegistrationTextSites": 6,
+      "assertionTextSites": {
+        "deepEqual": 14,
+        "equal": 10,
+        "notDeepEqual": 1,
+        "ok": 6,
+        "throws": 6
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/sprite2d.test.js",
+      "sha256": "8620c93663be45734433328b47ba3625a9598bf76163ec9685af52a0f5067a4e",
+      "bytes": 10604,
+      "testRegistrationTextSites": 11,
+      "assertionTextSites": {
+        "deepEqual": 20,
+        "equal": 37,
+        "notEqual": 3,
+        "notStrictEqual": 1,
+        "ok": 4,
+        "throws": 22
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/subhunt-controller.test.js",
+      "sha256": "5b3a4cf336c424c9e7541e8442deccd3c37ab356d54e586cf023b71a99a4c433",
+      "bytes": 4337,
+      "testRegistrationTextSites": 8,
+      "assertionTextSites": {
+        "deepEqual": 2,
+        "equal": 39,
+        "ok": 3
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/subhunt-sim.test.js",
+      "sha256": "bbac1da8322199a7a1a2e0e9b0200cf2f8661b4b4033306fc27c969676132e5f",
+      "bytes": 6714,
+      "testRegistrationTextSites": 13,
+      "assertionTextSites": {
+        "deepEqual": 1,
+        "equal": 38,
+        "ok": 14,
+        "throws": 1
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/subhunt-upgrades.test.js",
+      "sha256": "86251d47fc0b08f57106fccb2a84cfcefbeff3520a3bd20973e35eef60b6e86f",
+      "bytes": 7143,
+      "testRegistrationTextSites": 12,
+      "assertionTextSites": {
+        "deepEqual": 2,
+        "equal": 42,
+        "notEqual": 1,
+        "ok": 11,
+        "throws": 2
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/tactics.test.js",
+      "sha256": "731cd86a1355d22d6dcf19c9f65f8af17deeb129abb5b99a0c26b375a8cb3c2d",
+      "bytes": 12480,
+      "testRegistrationTextSites": 11,
+      "assertionTextSites": {
+        "deepEqual": 8,
+        "equal": 58,
+        "notEqual": 1,
+        "ok": 9,
+        "throws": 21
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/ternary-store2d.test.js",
+      "sha256": "59307b0944dbcac236eccf370a589bca65c077652b83b41f91b7081ceed856d0",
+      "bytes": 6027,
+      "testRegistrationTextSites": 9,
+      "assertionTextSites": {
+        "deepEqual": 12,
+        "equal": 25,
+        "notDeepEqual": 1,
+        "ok": 1,
+        "throws": 9
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/terrain.test.js",
+      "sha256": "d1bcf1d2c742e70eaa27fba58b1ece93cffa482444cf415b092ad7f3b3869b75",
+      "bytes": 6113,
+      "testRegistrationTextSites": 7,
+      "assertionTextSites": {
+        "deepEqual": 3,
+        "equal": 11,
+        "notEqual": 1,
+        "ok": 12,
+        "throws": 9
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/tilemap.test.js",
+      "sha256": "40e5c5be78c73589e33d51be3fc0a55502d0bd2a13c95cd616025245b023a4fe",
+      "bytes": 12137,
+      "testRegistrationTextSites": 10,
+      "assertionTextSites": {
+        "deepEqual": 24,
+        "equal": 35,
+        "notDeepEqual": 1,
+        "ok": 1,
+        "throws": 20
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/time-domains.test.js",
+      "sha256": "0735e3ff4774096e44efec1973d5861b55d6b0f06728f2de9404fffb0625d52c",
+      "bytes": 1586,
+      "testRegistrationTextSites": 3,
+      "assertionTextSites": {
+        "deepEqual": 2,
+        "equal": 3,
+        "ok": 4,
+        "throws": 3
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/time.test.js",
+      "sha256": "0a308889391ebdc259dee1f016225a734edf758db17825fc9344334e44a34a2e",
+      "bytes": 3735,
+      "testRegistrationTextSites": 9,
+      "assertionTextSites": {
+        "deepEqual": 3,
+        "equal": 14,
+        "notEqual": 2,
+        "ok": 5,
+        "throws": 5
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/track-foundry.test.js",
+      "sha256": "9a039c10c4db3672fdc51ea77da2767800892f428433f250da959c7e9dcd0cce",
+      "bytes": 10234,
+      "testRegistrationTextSites": 13,
+      "assertionTextSites": {
+        "deepEqual": 5,
+        "doesNotMatch": 1,
+        "equal": 25,
+        "match": 7,
+        "notDeepEqual": 1,
+        "notEqual": 1,
+        "ok": 12,
+        "throws": 17
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/trajectory.test.js",
+      "sha256": "cdc8cef65531c101e5dd9fe490def6e7f85ebb2f256a0789c8be5d44fd9f1cac",
+      "bytes": 3355,
+      "testRegistrationTextSites": 5,
+      "assertionTextSites": {
+        "deepEqual": 2,
+        "equal": 15,
+        "ok": 1,
+        "throws": 7
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/vault-render.test.js",
+      "sha256": "78c9362c84c7ea0c81a7c24498c6875ba9889a945e263d3fdeff7d13e7a5ffed",
+      "bytes": 4312,
+      "testRegistrationTextSites": 6,
+      "assertionTextSites": {
+        "deepEqual": 6,
+        "equal": 8,
+        "notDeepEqual": 1,
+        "notEqual": 8,
+        "throws": 5
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/vault.test.js",
+      "sha256": "1e5163eb8b00bc419ff367280ac651169db2a3f82029ac279fe3e8f666b4a50d",
+      "bytes": 12702,
+      "testRegistrationTextSites": 19,
+      "assertionTextSites": {
+        "deepEqual": 24,
+        "equal": 57,
+        "ok": 9,
+        "throws": 10
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/vehicle-audio.test.js",
+      "sha256": "3a5990c7817698faa023944ba2af67a066147e287330056668589482abaa02e3",
+      "bytes": 6289,
+      "testRegistrationTextSites": 6,
+      "assertionTextSites": {
+        "deepEqual": 10,
+        "equal": 13,
+        "notDeepEqual": 2,
+        "ok": 9,
+        "throws": 8
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/vehicle3d-reference.test.js",
+      "sha256": "30caad47918808c0196d14a6941011bf50acf653553601e05dd62a4e5537593f",
+      "bytes": 23563,
+      "testRegistrationTextSites": 23,
+      "assertionTextSites": {
+        "deepEqual": 4,
+        "equal": 9,
+        "match": 1,
+        "notEqual": 1,
+        "ok": 44,
+        "throws": 2
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/vehicle3d.test.js",
+      "sha256": "33c73110ba73c59dceaf84ad075f3e1c4dfbcfeec49b555a229bd437c8f31398",
+      "bytes": 11424,
+      "testRegistrationTextSites": 13,
+      "assertionTextSites": {
+        "deepEqual": 11,
+        "doesNotThrow": 1,
+        "equal": 20,
+        "notDeepEqual": 1,
+        "ok": 34,
+        "throws": 18
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/voidward-authoring.test.js",
+      "sha256": "77af0da8a7cfa0a39e91a88ebe1dc501a2513012761e7191fe708150a607d801",
+      "bytes": 15667,
+      "testRegistrationTextSites": 17,
+      "assertionTextSites": {
+        "deepEqual": 16,
+        "doesNotThrow": 2,
+        "equal": 35,
+        "match": 1,
+        "ok": 5,
+        "rejects": 5,
+        "throws": 12
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/voidward-browser-waits.test.js",
+      "sha256": "4e5ee0abf89f4871adefc2f646a7fb1a4d56cf3b9ee487cc664ea9c283d70721",
+      "bytes": 4512,
+      "testRegistrationTextSites": 4,
+      "assertionTextSites": {
+        "doesNotMatch": 5,
+        "equal": 2,
+        "match": 21,
+        "ok": 3
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/voidward-campaigns.test.js",
+      "sha256": "dbca2f0e338cb370293a7a897f43db31a022c282d5f0fcd39c460020de312541",
+      "bytes": 1887,
+      "testRegistrationTextSites": 1,
+      "assertionTextSites": {
+        "deepEqual": 1,
+        "equal": 1,
+        "ok": 3
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/voidward-core.test.js",
+      "sha256": "7987ca08bec7a58d7f200ae645ae82046f13917fc58f1b89ec405500bee928cd",
+      "bytes": 13750,
+      "testRegistrationTextSites": 18,
+      "assertionTextSites": {
+        "deepEqual": 4,
+        "equal": 50,
+        "match": 5,
+        "notDeepEqual": 1,
+        "notEqual": 4,
+        "ok": 4,
+        "throws": 11
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/voidward-horizons.test.js",
+      "sha256": "ddb01c8eac7d90b8e17949ffd8fdaf70e79adb6da74c3ad00a226c05b3ad7ed1",
+      "bytes": 3220,
+      "testRegistrationTextSites": 2,
+      "assertionTextSites": {
+        "deepEqual": 2,
+        "equal": 15,
+        "match": 1,
+        "throws": 2
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/voidward-launch.test.js",
+      "sha256": "a55a51e25191eb2ab228d15e786693091ffdffa8120732ad4c8eb2b7a1459e95",
+      "bytes": 1513,
+      "testRegistrationTextSites": 2,
+      "assertionTextSites": {
+        "deepEqual": 1,
+        "equal": 6,
+        "ok": 1,
+        "rejects": 1
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/voidward-parity.test.js",
+      "sha256": "369257b4e237bc3821e8243e13cf8a6fb073690c01c42e4a3b80c1fd7dc4a6a3",
+      "bytes": 1918,
+      "testRegistrationTextSites": 1,
+      "assertionTextSites": {
+        "equal": 1
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/voidward-save-codec.test.js",
+      "sha256": "28e0fd10c10f6ab103ae9effe755abb610b17f775ebcec82a19f3c49f8d6541a",
+      "bytes": 2256,
+      "testRegistrationTextSites": 4,
+      "assertionTextSites": {
+        "deepEqual": 2,
+        "equal": 4,
+        "ok": 4,
+        "throws": 4
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/voidward-strategy.test.js",
+      "sha256": "f4373b39a70f47b41eb2f05374f7be66f4dfab296a7b45b3c347710d02a93283",
+      "bytes": 16019,
+      "testRegistrationTextSites": 21,
+      "assertionTextSites": {
+        "deepEqual": 18,
+        "equal": 67,
+        "notDeepEqual": 1,
+        "notEqual": 1,
+        "ok": 11,
+        "throws": 5
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/weapon-feel.test.js",
+      "sha256": "3670d81061616a2127f6c6f82d3462c10c304e881cd5c2b673f4b7395d8998b5",
+      "bytes": 10103,
+      "testRegistrationTextSites": 12,
+      "assertionTextSites": {
+        "deepEqual": 14,
+        "equal": 26,
+        "notDeepEqual": 2,
+        "ok": 22,
+        "throws": 7
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/weapons.test.js",
+      "sha256": "767ae3bca7ac141d69259bd9eed61e8b681fe98522f088187aaf2a7763807d40",
+      "bytes": 2544,
+      "testRegistrationTextSites": 5,
+      "assertionTextSites": {
+        "deepEqual": 8,
+        "equal": 13,
+        "throws": 2
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/webgl-api.test.js",
+      "sha256": "d43da7d5579eca112ce312f2e5b5558c0e2442a54574fecf47364b48a9052afb",
+      "bytes": 11414,
+      "testRegistrationTextSites": 9,
+      "assertionTextSites": {
+        "deepEqual": 8,
+        "equal": 49,
+        "ok": 8,
+        "throws": 23
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/world-vis.test.js",
+      "sha256": "0a10149fe3ee30b8a6ee3a4a8aad798664b9e19f8e21704b9aebeb3dd28d6a52",
+      "bytes": 10784,
+      "testRegistrationTextSites": 8,
+      "assertionTextSites": {
+        "deepEqual": 10,
+        "equal": 20,
+        "ok": 15,
+        "throws": 20
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    },
+    {
+      "path": "tests/worlds.test.js",
+      "sha256": "df17526771274230432be632e25912360c562ef34a9da6ffd673f201358a8828",
+      "bytes": 1970,
+      "testRegistrationTextSites": 4,
+      "assertionTextSites": {
+        "deepEqual": 3,
+        "equal": 5,
+        "ok": 1,
+        "throws": 1
+      },
+      "nodeTestImportCount": 1,
+      "nodeContextAfterTextSites": 0
+    }
+  ]
+}

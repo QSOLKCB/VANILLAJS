@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "kind": "qsol.vanillajs.bloat-nexus-uff.serial-workloads.v1",
+  "sourcePins": {
+    "vanillajsBase": "4647261445a1128c4e0c1e065f342ac4d2133cff",
+    "bloatOps": "6f290dc818759ca49bcdec54b31d738b33c7946f",
+    "corpoWars3dV12": "5701949e4ef7047b715db808b777450c3bf49d53",
+    "nexus": "ac9ef5ac79008b46be3351c57cab946b93dd37e8",
+    "uff": "596cd732df61587aa1a9801cad1ec13483b1347f"
+  },
+  "sourceSHA256": {
+    "modules/range2d/index.js": "a57f4c97337f124c5783bb8070845513ebab60ae479a46e875ad10adf07d3475",
+    "modules/integer-replay/index.js": "3ecdc82603efe64476f795a8ec8b9b1c74269cfbf09c2e4c7ba8f72c517c622f",
+    "modules/nexus-lattice/index.js": "1dc251e2ce33eebe2063464a7040bf8b1a4cffb128e1fb649be05018b7df0f8b",
+    "modules/orbital-physics/index.js": "04001b0d8aca2e6c7b1300ccdeb2c2aa9293a0e6a5bbb254c75613ca209bc134"
+  },
+  "environment": {
+    "runtime": {
+      "name": "Bun",
+      "version": "1.4.5",
+      "revision": "a7733435cf40429e3b35c36072769df2052b80f1",
+      "engine": "JavaScriptCore",
+      "engineRevision": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5"
+    },
+    "platform": "linux",
+    "arch": "x64",
+    "release": "7.0.0-44-generic",
+    "cpu": "AMD Ryzen 9 5950X 16-Core Processor"
+  },
+  "protocol": {
+    "warmups": 2,
+    "pairedTrials": 7,
+    "execution": "serial single Node process",
+    "timingGate": false,
+    "gpu": "not measured",
+    "scope": "function execution includes validation and allocations"
+  },
+  "workloads": [
+    {
+      "name": "axis-range",
+      "pairs": 32,
+      "sha256": "90c3824f1c3087a914e597fe68b4b76fcfbd8281451f5715058f69234cfb0bbc",
+      "axisRejected": 25,
+      "strategies": {
+        "reference": {
+          "samplesMs": [
+            0.0041399999999995885,
+            0.003890000000000171,
+            0.004189999999999472,
+            0.005450000000001509,
+            0.005040000000001044,
+            0.005000000000000782,
+            0.004830000000000112
+          ],
+          "medianMs": 0.004830000000000112
+        },
+        "candidate": {
+          "samplesMs": [
+            0.03979999999999961,
+            0.009180000000000632,
+            0.009730000000001127,
+            0.011049999999999116,
+            0.013830000000000453,
+            0.0111800000000013,
+            0.01065999999999967
+          ],
+          "medianMs": 0.011049999999999116
+        }
+      }
+    },
+    {
+      "name": "axis-range",
+      "pairs": 256,
+      "sha256": "64c71419aaa70be6d677f3db23fe8840e3fe19a40ec2301ec82ff635abe5b00e",
+      "axisRejected": 201,
+      "strategies": {
+        "reference": {
+          "samplesMs": [
+            0.014670000000000627,
+            0.0231899999999996,
+            0.014409999999999812,
+            0.014910000000000423,
+            0.014330000000001064,
+            0.014329999999999288,
+            0.014300000000000423
+          ],
+          "medianMs": 0.014409999999999812
+        },
+        "candidate": {
+          "samplesMs": [
+            0.03804000000000052,
+            0.0357409999999998,
+            0.035690000000000666,
+            0.03529999999999944,
+            0.03537999999999997,
+            0.03952000000000133,
+            0.03977000000000075
+          ],
+          "medianMs": 0.0357409999999998
+        }
+      }
+    },
+    {
+      "name": "axis-range",
+      "pairs": 2048,
+      "sha256": "fd00957cd5f959b1a9a763edfe50767aa0e40adaa50e9fd2ac2cf91ddb5ec697",
+      "axisRejected": 1565,
+      "strategies": {
+        "reference": {
+          "samplesMs": [
+            0.11341999999999963,
+            0.05091999999999963,
+            0.045620000000001326,
+            0.04901999999999873,
+            0.044889999999998764,
+            0.053641000000000716,
+            0.046329999999999316
+          ],
+          "medianMs": 0.04901999999999873
+        },
+        "candidate": {
+          "samplesMs": [
+            0.153319999999999,
+            0.1422100000000004,
+            0.07155000000000022,
+            0.10707999999999984,
+            0.07369000000000092,
+            0.08291000000000004,
+            0.07042999999999999
+          ],
+          "medianMs": 0.08291000000000004
+        }
+      }
+    },
+    {
+      "name": "integer-replay",
+      "ticks": 2048,
+      "digest": "62d0c041",
+      "complete": true,
+      "samplesMs": [
+        2.3868919999999996,
+        1.7725319999999982,
+        2.187902000000001,
+        2.3113130000000055,
+        1.7539020000000036,
+        2.107591999999997,
+        2.1116719999999987
+      ],
+      "medianMs": 2.1116719999999987
+    },
+    {
+      "name": "nexus-lattice",
+      "cells": 6,
+      "rounds": 32,
+      "sha256": "f3b866fda3d126ac8c5f8b4d63fad25792c2266172a181de47c3b425a9d68b70",
+      "inverseMismatches": 0,
+      "samplesMs": [
+        0.9234310000000008,
+        0.9226710000000011,
+        0.9192610000000059,
+        0.9227109999999996,
+        0.9385010000000023,
+        0.8091010000000054,
+        0.7549610000000015
+      ],
+      "medianMs": 0.9226710000000011
+    },
+    {
+      "name": "nexus-lattice",
+      "cells": 64,
+      "rounds": 32,
+      "sha256": "a143858ffcec4cef1cc81931028ff19c26c249cf9dd31c68d2a0f7408b1690fa",
+      "inverseMismatches": 0,
+      "samplesMs": [
+        7.346508,
+        7.339897000000008,
+        7.3778779999999955,
+        7.344828000000007,
+        7.81486799999999,
+        7.347646999999995,
+        8.177509
+      ],
+      "medianMs": 7.347646999999995
+    },
+    {
+      "name": "nexus-lattice",
+      "cells": 256,
+      "rounds": 32,
+      "sha256": "dfebba7adcd4645422c6d4d1ae38ce12f74d67d63f01447bdaa9182e01e96897",
+      "inverseMismatches": 0,
+      "samplesMs": [
+        29.46574100000001,
+        29.507019999999983,
+        29.557800999999984,
+        29.24775999999997,
+        29.67670099999998,
+        29.24559099999999,
+        29.42918099999997
+      ],
+      "medianMs": 29.46574100000001
+    },
+    {
+      "name": "kepler-orbit",
+      "steps": 512,
+      "dtSeconds": 10,
+      "medianMs": 0.8952709999999797,
+      "samplesMs": [
+        0.8952709999999797,
+        0.9025909999999726,
+        1.8058010000000309,
+        0.9571619999999825,
+        0.8595109999999977,
+        0.8149700000000166,
+        0.7779909999999859
+      ],
+      "maxRelativeEnergyDrift": 2.3432891235603466e-10,
+      "finalPosition": [
+        6000572.446747702,
+        -3136862.437666908,
+        0
+      ]
+    }
+  ]
+}

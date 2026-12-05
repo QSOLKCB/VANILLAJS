@@ -1,3 +1,4 @@
+import {runtimeIdentity} from './js-runtime.mjs';
 // SPDX-License-Identifier: Apache-2.0
 // Owner-local, paired packaged-renderer comparison. No installs or network fetches.
 import assert from 'node:assert/strict';
@@ -22,7 +23,7 @@ const origin = 'http://127.0.0.1';
 const viewport = {width:1280, height:720};
 const frames = mode === 'hardware' ? 120 : 3;
 const report = {schema:'qsol.horizon.frame-comparison.v1',mode,base,candidate,viewport,deviceScaleFactor:1,
-  frames, node:process.version, frameBudgetMs:16.67, runs:{}, comparison:[]};
+  frames, runtime:runtimeIdentity(), frameBudgetMs:16.67, runs:{}, comparison:[]};
 const {chromium} = createRequire(import.meta.url)('playwright');
 
 async function measure(browser, label, sha) {

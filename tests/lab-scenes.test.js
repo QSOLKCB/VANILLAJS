@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {createSculpture,stepSculpture,sculpture,plinth,PATTERNS,SIZES} from '../demos/gpu-lab/scene.js';
 import {createWorld,stepWorld,COURSE,TARGET} from '../demos/space-lab/world.js';

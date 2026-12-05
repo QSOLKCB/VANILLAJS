@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import {test} from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {BitplaneSurface,BLIT_FORMAT,BLIT_LIMITS,BLIT_COPY,BLIT_COOKIE_CUT} from '../modules/blit/index.js';
 function checker(w,h,planes){

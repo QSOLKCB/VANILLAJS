@@ -1,0 +1,77 @@
+{
+  "kind": "qsol.vanillajs.bun-browser-qualification.v1",
+  "status": "EXECUTED",
+  "historicalWorkloads": 0,
+  "candidate": {
+    "sha": "75c5ffce268632195692489bbb218eb71b8dd4dc",
+    "tree": "50dbf6682d29d23229861afb96987c312b4e0464",
+    "dirty": true
+  },
+  "runtime": {
+    "name": "Bun",
+    "version": "1.4.5",
+    "revision": "a7733435cf40429e3b35c36072769df2052b80f1",
+    "engine": "JavaScriptCore",
+    "engineRevision": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5"
+  },
+  "platform": "linux",
+  "arch": "x64",
+  "playwright": "1.64.0",
+  "checks": [
+    "project-relative module loading, events and selectors",
+    "Buffer/file upload protocol",
+    "independent Chromium/Bun crypto and typed-array transport",
+    "actual separate WebGL1 context and pixel readback",
+    "project-relative service-worker offline reload",
+    "rejected evaluate promise and page error reporting",
+    "three independent context creation/disposal cycles"
+  ],
+  "durations": {
+    "launchMs": 66.70320900000002,
+    "teardownMs": 16.821068000000196,
+    "totalMs": 570.7949230000002
+  },
+  "inputs": {
+    "scripts/qualify-bun-browser.mjs": "e200d46c34448125561e1ab3081b48aa985db2e9246495f3cf679d520e140bdc",
+    "scripts/js-runtime.mjs": "35199e76ff11328a8bff6a3ba3120a3cb531270d842ce9b360cb5527939337b5",
+    "scripts/ci-targeted-browser.mjs": "5327fb176f6fbf1aedb17c5e6a452ad7c23cf00ad8407330143bd89dee3fe1f3",
+    "scripts/browser-tooling-pins.json": "c4ce818110f5c3a98e6008018fd3a8532a4866d785196f74de964c563b9d5307",
+    "/VANILLAJS/": "490e4ff0cc324f3f4c37c75acd6613361a45fa082830125f3bba3cb1a284dd19",
+    "/VANILLAJS/fixture.js": "3e442560d0aa5435b7beb582e8f76f70f2a6c66a649d64582a5898c359e3a024",
+    "/VANILLAJS/worker.js": "47609a6fe4dbee14e74cef6d89fb4ae1e5213ad03271798eea957219c8baabb1"
+  },
+  "limitations": [
+    "New synthetic orchestration fixture; no old browser scenario was executed.",
+    "Software Chromium observations are not native GPU performance or full historical harness equivalence."
+  ],
+  "tooling": {
+    "browserLaunched": false,
+    "files": 175,
+    "lifecycleScriptsExecuted": false,
+    "nodeExecutableRequired": false,
+    "npmRequired": false,
+    "packages": [
+      "playwright",
+      "playwright-core"
+    ],
+    "pinManifestSHA256": "c4ce818110f5c3a98e6008018fd3a8532a4866d785196f74de964c563b9d5307",
+    "profile": "browser",
+    "status": "VERIFIED"
+  },
+  "browserExecutable": {
+    "revision": "1248",
+    "sha256": "4fa61f0ba0b4f89b7bec242c32ca16d3bccf69dbfef0651924a9ba8fede5f9d6"
+  },
+  "chromium": "156.0.8078.4",
+  "webgl": {
+    "webgl": true,
+    "dpr": 1,
+    "pixel": [
+      32,
+      64,
+      128,
+      255
+    ]
+  },
+  "passed": true
+}
