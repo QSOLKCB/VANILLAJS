@@ -6,10 +6,14 @@ import {tmpdir} from 'node:os';
 import {join,dirname} from 'node:path';
 import {hash,identity,jsDependencies,resolveLocal} from '../scripts/browser-dependencies.mjs';
 import {endurancePlan} from '../scripts/lab-endurance-plan.mjs';
-import {HARNESS,KIND,REPOSITORY,WORKFLOW,artifactName,executionInputs,reportComplete,
+import {HARNESS,KIND,ARCHIVAL_KIND,REPOSITORY,WORKFLOW,artifactName,executionInputs,reportComplete,
   eligibleRun,mergedPRForRun,validateExecution,findExecution} from '../scripts/lab-endurance-cache.mjs';
 
 function fixture(){
+  const rules=[{type:'pull_request',parameters:{required_approving_review_count:1,dismiss_stale_reviews_on_push:true}},
+    {type:'non_fast_forward'},{type:'deletion'}].map(rule=>({...rule,ruleset_id:28804290})),classic={};
+  const rulesets=[{id:28804290,target:'branch',enforcement:'active',bypass_actors:[],rules:structuredClone(rules),conditions:{ref_name:{include:['~DEFAULT_BRANCH'],exclude:[]}}}];
+  const authority={ok:true,policyDigest:identity({schema:2,rules,classic,rulesets})};
   const run={id:42,run_attempt:2,repository:{full_name:REPOSITORY},head_branch:'main',
     head_sha:'a'.repeat(40),path:WORKFLOW,event:'push',status:'completed',conclusion:'success'};
   const inputs={schema:1,plan:endurancePlan(['--group=racing']),packageManifestSHA256:'b'.repeat(64),
@@ -19,9 +23,9 @@ function fixture(){
     requiredCyclesPerLab:1000,sourceSHA:run.head_sha,packageManifestSHA256:inputs.packageManifestSHA256,
     chromium:'156',labs:inputs.plan.labs.map(lab=>({lab,status:'PASS',required:1000,completed:1000,
       digestSHA256:hash(lab),pixelProbes:[{at:1,width:800,height:600},{at:1000,width:800,height:600}]}))};
-  const receipt={kind:KIND,executed:true,repository:REPOSITORY,workflow:WORKFLOW,ref:'refs/heads/main',
+  const receipt={kind:KIND,executed:true,authorityDigest:authority.policyDigest,repository:REPOSITORY,workflow:WORKFLOW,ref:'refs/heads/main',
     event:'push',run:'42',attempt:'2',sha:run.head_sha,fingerprint:identity(inputs),inputs,report};
-  const tree={truncated:false,tree:inputs.harness.map(f=>({path:f.path,sha:f.gitBlob,mode:'100644',type:'blob'}))};
+  const tree={sha:'d'.repeat(40),truncated:false,tree:inputs.harness.map(f=>({path:f.path,sha:f.gitBlob,mode:'100644',type:'blob'}))};
   const pr={number:158,state:'closed',merged_at:'2026-11-24T12:00:00Z',merge_commit_sha:run.head_sha,
     base:{ref:'main',repo:{full_name:REPOSITORY}}};
   const artifact={id:7,name:artifactName('racing',run.id,run.run_attempt),expired:false,
@@ -29,14 +33,18 @@ function fixture(){
   const calls=[];
   const api=async path=>{
     calls.push(path);
+    if(path.endsWith('/rules/branches/main'))return rules;
+    if(path.endsWith('/branches/main'))return {protected:true};
+    if(path.endsWith('/protection'))return classic;
+    if(path.endsWith('/rulesets/28804290'))return rulesets[0];
     if(path.includes('/workflows/'))return {workflow_runs:[run]};
     if(path.includes('/artifacts?'))return {artifacts:[artifact]};
     if(path.includes('/pulls?'))return [pr];
-    if(path.includes('/git/commits/'))return {tree:{sha:'d'.repeat(40)}};
+    if(path.includes('/git/commits/'))return {sha:run.head_sha,tree:{sha:'d'.repeat(40)}};
     if(path.includes('/git/trees/'))return tree;
     throw Error('unexpected endpoint '+path);
   };
-  return {run,inputs,report,receipt,tree,pr,artifact,calls,api,download:async()=>Buffer.from('archive'),
+  return {run,inputs,report,receipt,tree,pr,artifact,calls,api,authority,rules,classic,rulesets,download:async()=>Buffer.from('archive'),
     unpack:()=>receipt,token:'test-token'};
 }
 
@@ -63,7 +71,7 @@ test('partial progress, missing labs/probes and forged execution metadata cannot
   ];
   for(const change of changes){
     const f=fixture();change(f.receipt);
-    assert.equal(validateExecution(f.receipt,f.run,f.inputs,f.tree),false,String(change));
+    assert.equal(validateExecution(f.receipt,f.run,f.inputs,f.tree,f.authority),false,String(change));
   }
 });
 
@@ -76,7 +84,7 @@ test('any source, environment, lab inventory, seed or cycle-count difference inv
   ];
   for(const change of changes){
     const f=fixture(),current=structuredClone(f.inputs);change(current);
-    assert.equal(validateExecution(f.receipt,f.run,current,f.tree),false,String(change));
+    assert.equal(validateExecution(f.receipt,f.run,current,f.tree,f.authority),false,String(change));
   }
   const f=fixture(),short=structuredClone(f.inputs);short.plan.iterations=10;
   assert.equal(reportComplete(f.report,short,f.run.head_sha),false);
@@ -96,7 +104,7 @@ test('PR runs, wrong workflows, failed runs and direct pushes without a merged P
   }
 });
 
-test('missing, expired, foreign, corrupt and wrong-attempt artifacts fail closed to execution',async()=>{
+test('missing, expired, foreign, corrupt and wrong-attempt artifacts fail closed without reuse',async()=>{
   for(const change of [f=>f.artifact.expired=true,f=>f.artifact.name+='wrong',
     f=>f.artifact.workflow_run.id=43,f=>f.artifact.workflow_run.head_sha='f'.repeat(40),
     f=>f.artifact.workflow_run.head_branch='topic',f=>f.run.run_attempt=3,
@@ -148,4 +156,27 @@ test('the pinned harness inventory covers every local import and workflow retain
     "github.ref == 'refs/heads/main' && steps.endurance.outputs.publish == 'true'"])
     assert.ok(workflow.includes(gate),gate);
   assert.doesNotMatch(workflow,/continue-on-error:|restore-keys:/);
+});
+
+
+test('v1 endurance receipts remain archival and cannot acquire v2 review authority',async()=>{
+  const f=fixture();f.receipt.kind=ARCHIVAL_KIND;delete f.receipt.authorityDigest;
+  assert.equal(validateExecution(f.receipt,f.run,f.inputs,f.tree,f.authority),false);
+  const r=await findExecution(f);assert.equal(r.receipt,undefined);assert.match(r.diagnostics.join(' '),/ARCHIVAL v1/);
+});
+test('v2 endurance receipt requires unchanged current review policy',async()=>{
+  for(const mutate of [f=>delete f.receipt.authorityDigest,f=>f.receipt.authorityDigest='f'.repeat(64),
+    f=>f.rulesets[0].rules[0].parameters.dismiss_stale_reviews_on_push=false,
+    f=>f.rulesets[0].rules[0].parameters.required_approving_review_count=2,
+    f=>f.rulesets[0].bypass_actors.push({actor_id:1}),f=>f.rulesets[0].enforcement='disabled']){
+    const f=fixture();mutate(f);assert.equal((await findExecution(f)).receipt,undefined,String(mutate));
+  }
+  const f=fixture();assert.equal(validateExecution(f.receipt,f.run,f.inputs,f.tree),false,'no implicit authority');
+  assert.equal(validateExecution(f.receipt,f.run,f.inputs,f.tree,{ok:false}),false);
+});
+test('unavailable effective policy source rejects endurance reuse before artifact downloads',async()=>{
+  const f=fixture(),api=f.api;let downloads=0;
+  f.api=async p=>{if(p.includes('/rulesets/'))throw Error('GitHub 403 '+p);return api(p);};
+  f.download=async()=>{downloads++;throw Error('must not download');};
+  const r=await findExecution(f);assert.equal(r.receipt,undefined);assert.equal(downloads,0);assert.equal(r.authority.ok,false);
 });

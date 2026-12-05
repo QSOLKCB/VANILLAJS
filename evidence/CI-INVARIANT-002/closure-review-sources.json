@@ -1,0 +1,258 @@
+{
+  "kind": "qsol.ci-invariant-002.static-closure-review.v1",
+  "status": "EXECUTED",
+  "browserStatus": "NOT RUN",
+  "reusableBrowserEvidence": false,
+  "sourceBaseline": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+  "scope": "Agent source/dependency review, not independent owner approval or browser execution. Original implementation files unchanged; scope gate is uncommitted candidate source.",
+  "files": [
+    {
+      "path": "api/replay/peer.js",
+      "sha256": "44f6e892b25432aad183303d4561c3951cd6bd603326b37a0d38d1546b6e9ac6"
+    },
+    {
+      "path": "api/replay/wire.js",
+      "sha256": "f49ca84a4af80b376faf3d719fbd45fae93edf3a225249a42916101c7143c33c"
+    },
+    {
+      "path": "demos/blit-lab/main.js",
+      "sha256": "62e8559be9cea2a6a3ba4c6cb8d44a81389504711574a7bb4709e11ceb18887a"
+    },
+    {
+      "path": "demos/chip-audio-lab/start.js",
+      "sha256": "bb4c75210607ff8bcb4c16eb1c38d79a5eb9803d3ab1e99052984c9c550b1ff7"
+    },
+    {
+      "path": "demos/cockpit-physics-lab/app.js",
+      "sha256": "e5cfa9d8f01c464e46768fe61ba2bef7fe977c6c221d5ef5e49df008d4faf492"
+    },
+    {
+      "path": "demos/cockpit-physics-lab/missiles.js",
+      "sha256": "7334a3a88fda8aefaad13d2d18ca97b8e09ee10fe710fcd34888fe5ad72b4afe"
+    },
+    {
+      "path": "demos/copper-lab/main.js",
+      "sha256": "29023d2318ded51a7d4935395932b7fcce390696484473ffe93d436ac38f7acc"
+    },
+    {
+      "path": "demos/creator-interop-lab/app.js",
+      "sha256": "d647b115fb0a8de73d9662a82dd7cfbb44d8756b0719a768eda8aacca3d56a8b"
+    },
+    {
+      "path": "demos/dreamline/app.js",
+      "sha256": "3183eb95d28a5b16fedb14c3751e5160a0289b44fa6a7b5cb3003f9b49bd0264"
+    },
+    {
+      "path": "demos/dreamline/film.js",
+      "sha256": "c12ab6077a59114a8877c2bb5d2950137694fa61bb8eba447e55c9c043222047"
+    },
+    {
+      "path": "demos/dreamline/geometry.js",
+      "sha256": "6331ceb10b7dec8d4ef6fa53007fc32e6cf443cca902375bc3fe03c2961ee477"
+    },
+    {
+      "path": "demos/dreamline/horizon.js",
+      "sha256": "ec6373fb65d1c9e56220458ac52a52379fa48c6e1c28baaa85f1f48c9f38b490"
+    },
+    {
+      "path": "demos/dreamline/music.js",
+      "sha256": "475f65709e127b2506414cc6ce8663f080564138d1e362193309c01b7ae198a0"
+    },
+    {
+      "path": "demos/dreamline/production.js",
+      "sha256": "97b624f350cf0674188b33ab3faef66cfa067158f16fe31a8fddd9d4e98e9959"
+    },
+    {
+      "path": "demos/dreamline/raster.js",
+      "sha256": "3331971e322ae60594f818561ae7e5b7b80b7bdeb9be66238e3bb57ebb637950"
+    },
+    {
+      "path": "demos/dreamline/transport.js",
+      "sha256": "a9322a25b6de88a1be7deab3a5784e5480f75f15bab8c6904b289a6aa990eb20"
+    },
+    {
+      "path": "demos/editor/app.js",
+      "sha256": "437817eaa0f6331faf4658b0df05c08a64c4446edf5b66033534c0469bd53891"
+    },
+    {
+      "path": "demos/editor/cad-profile-workshop.js",
+      "sha256": "82b9fcdbab6e58e230c57d17a431aef226bee356a57076a416a26f20a1602649"
+    },
+    {
+      "path": "demos/editor/geometry-forge.js",
+      "sha256": "04f9c33607fcdd410b20717452cb69395ba7789088f341740be2f360da8f9497"
+    },
+    {
+      "path": "demos/game-maker-lab/portable-runtime.js",
+      "sha256": "9d03ac3c9c7535851cd23eb7834e639b9c7d228edd9803a05722e9e627e375e7"
+    },
+    {
+      "path": "demos/horizon-lab/race-file.js",
+      "sha256": "476560ecac64a4d0736f59cb908a99b753a17e1b4751229fc946c0b7e80841fb"
+    },
+    {
+      "path": "demos/horizon-lab/race-runtime.js",
+      "sha256": "e554d0f44503a2e8d5de72ae9b2922445b9ba1b4f2e782d44e6d3155de2bbf99"
+    },
+    {
+      "path": "demos/material-lab/app.js",
+      "sha256": "d6b0eb5391c7cd01480e133396d865ab49a092c40dc1fe3e0744836ce6727657"
+    },
+    {
+      "path": "demos/material-lab/chambers.js",
+      "sha256": "7fba8409c71311212e4b4628fd1589d8743bb9a03d7528931cf70989f4091a91"
+    },
+    {
+      "path": "demos/material-lab/view.js",
+      "sha256": "1e7721ba4d86abe3909a280872656d3078434934a0ef6347b39ef06923b91987"
+    },
+    {
+      "path": "demos/projection25d-lab/start.js",
+      "sha256": "f685cf8469b28e2eb28958898a9ea8b32786cddc8f6512ec5985ad0852a30bfc"
+    },
+    {
+      "path": "demos/racing-lab/app.js",
+      "sha256": "6d3605641a84307e4418e7a3c08ea253e9f2d486a9546379c221603d826f3bd5"
+    },
+    {
+      "path": "demos/racing-lab/run.js",
+      "sha256": "e07201b223c7baa16ffbb9217fdf9bdc2609d1e79350fa93744fd82170d8637d"
+    },
+    {
+      "path": "demos/racing-lab/world.js",
+      "sha256": "d1294f343b6a939230831732b43331a6b3262724b15e86db18c12bd8ea979e75"
+    },
+    {
+      "path": "demos/replay-audit-lab/app.js",
+      "sha256": "d76fa5c6d86ed23a7007da68dc4948ff73e8c56ad18da00dd5c003c1509582af"
+    },
+    {
+      "path": "demos/replay-audit-lab/scenarios.js",
+      "sha256": "c635f2a4d83c7e030c2188b41b7edd6852cc4ec2fa63addbc5cf8ed352e9c456"
+    },
+    {
+      "path": "demos/replay-link-lab/app.js",
+      "sha256": "c07568f11518a75f2138c73a465542b76d5e8f2b170213fbefcac145f049878b"
+    },
+    {
+      "path": "demos/sensing-lab/app.js",
+      "sha256": "b423eed2bd14d0ee9fc1c6fdd578bd93406853350e4b90c45e3ff940ced0b1aa"
+    },
+    {
+      "path": "demos/sensing-lab/mission.js",
+      "sha256": "076d70ec613111ad3aae54371588ecc7a1af5cea2a4565d949a2752e5ef79a82"
+    },
+    {
+      "path": "demos/tactics-lab/app.js",
+      "sha256": "5e0e31edbc6335a847bba71c73c7776f9b40f551889996cf13df3c24e6f3a52f"
+    },
+    {
+      "path": "demos/tactics-lab/scenario.js",
+      "sha256": "6ed5db9a1822037f916edfe457ff440af2cd914dc69a8cfd6cf24c70667d793b"
+    },
+    {
+      "path": "demos/trajectory-lab/app.js",
+      "sha256": "77b529d53719ae4295b20d59bb4063ec9612d3d3bed3424553276d7e29f4e9e4"
+    },
+    {
+      "path": "demos/world-vis-lab/app.js",
+      "sha256": "312b6c42866b1510331f7b22c7c04f4516b3e0ef0ffdf831fcd352b080913805"
+    },
+    {
+      "path": "demos/world-vis-lab/world.js",
+      "sha256": "0a34b4165428028486433135a81eb3df9c9955a2a6d2f4de28e13de7f343d546"
+    },
+    {
+      "path": "modules/airframe/index.js",
+      "sha256": "b89efaa15be033de2261fe8cb9285151b200113e9e9df7ce2ad39ce221bd81d9"
+    },
+    {
+      "path": "modules/blit/index.js",
+      "sha256": "8d9b6f335af47022b318ee9643bbdc5641571ef384e2a499dfd5d8ebba7f71fd"
+    },
+    {
+      "path": "modules/cad-geometry/index.js",
+      "sha256": "c6ebb1b365e1181ed868ee48a0b06d34521af13bb84d5b199ef45528a10fb919"
+    },
+    {
+      "path": "modules/chip-audio/index.js",
+      "sha256": "7602c958dc91953e043cf11dd52c7b6e0274abba8e01841e6a30947be5ed6385"
+    },
+    {
+      "path": "modules/cockpit-rig/index.js",
+      "sha256": "f82c9e39bb63ca924bedd11bc9b2407cccf6965ec2b83b506a560dc5149dfe50"
+    },
+    {
+      "path": "modules/copper/index.js",
+      "sha256": "3a0986e6377f334c9042ef25603fb390ad35452af82ee1423016801465a08131"
+    },
+    {
+      "path": "modules/creator-interop/index.js",
+      "sha256": "472abec525cb292a89fc3dad41f649ca039c6600b8f1fe78d06434bd4905bea8"
+    },
+    {
+      "path": "modules/fx-pipe/index.js",
+      "sha256": "60b399acaf5a11978a2234d98aa6b081f1aaadf64b5e23b31a8da928ce9ffa29"
+    },
+    {
+      "path": "modules/material-grid/index.js",
+      "sha256": "493fa9cedafcc476cb00f82a03fa69a9b0b909c7876bfea1c17b61394d14556d"
+    },
+    {
+      "path": "modules/projection25d/index.js",
+      "sha256": "92ed66b8eb9e7a2d3159bfddbc5bed29a1a58ff506eca37982faa1bd1abcbd87"
+    },
+    {
+      "path": "modules/render-packing/index.js",
+      "sha256": "c42239a5be626feb53f11243dddaa034821daaa7ca667741495420dca8558733"
+    },
+    {
+      "path": "modules/replay-audit/index.js",
+      "sha256": "8f3fa6840d76c21d99f1f34ad6a7279acdef851175eec672ce777a2a415a9bda"
+    },
+    {
+      "path": "modules/sensing/index.js",
+      "sha256": "4c239932e75e6f67e547a104735e1a3b6f72cfe6accd1f8891e1d901fb92aa81"
+    },
+    {
+      "path": "modules/tactics/index.js",
+      "sha256": "28c24ea5bddd407f50ffbf335c18a7c3b80457d93d3517b79862a16fab50a438"
+    },
+    {
+      "path": "modules/trajectory/index.js",
+      "sha256": "4473e04e6463dbf068c2e66b7841e7d938376df5e36be2f751c0b3ad58a5e202"
+    },
+    {
+      "path": "modules/world-vis/index.js",
+      "sha256": "bcc25a4cda72b4743c0d5a9a741b2bc3428a66eb6d783ae059e7f6fceccb9cd5"
+    },
+    {
+      "path": "scripts/browser-demoscene.js",
+      "sha256": "40709dd67e0c91fdbabb902180df9eabef7444040b36bb27b9d7edac14cfe46a"
+    },
+    {
+      "path": "scripts/browser-game-maker-api.js",
+      "sha256": "e5a0cee5a4ecb79cc65f53b7086acc7ed47153859b811e06ceb462d7a4a3a2dd"
+    },
+    {
+      "path": "scripts/browser-horizon-drive.js",
+      "sha256": "9dc1a0b37b506f3b734f02629c7bf20a2b5916c508bf429caef352675351740f"
+    },
+    {
+      "path": "scripts/browser-horizon-race.js",
+      "sha256": "60db0792dbab49a30d9901b498cf5dd275adafa958aab2496e220c46dc58fe15"
+    },
+    {
+      "path": "scripts/browser-subhunt.js",
+      "sha256": "47c55c6c76eb4bc07fbb1f94569e45e8393ba363c07beedcb27822f7382c267f"
+    },
+    {
+      "path": "scripts/browser-voidward.js",
+      "sha256": "a96f63b6a5ef8407dc668fe84c2f9e0a35e7bd098f4d132e6ec699901fcdbe60"
+    },
+    {
+      "path": "scripts/ci-execution-scope.mjs",
+      "sha256": "a325a475d5c0d82715230341d5061ba38a4903591b74903781c7229e9f31a3d9"
+    }
+  ]
+}

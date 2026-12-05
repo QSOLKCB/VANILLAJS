@@ -26,6 +26,8 @@ jobs:
           node --test tests/material-grid.test.js
           node scripts/build.js
           node scripts/verify-offline.js
+      - name: Resolve historical browser execution scope before tooling
+        uses: ./.github/actions/historical-execution-scope
       - name: Select the isolated Chromium toolchain
         run: echo "PLAYWRIGHT_BROWSERS_PATH=$RUNNER_TEMP/flight-browser/browsers" >> "$GITHUB_ENV"
       - name: Restore pinned browser tools

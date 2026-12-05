@@ -1,0 +1,20 @@
+test_candidate_is_exact_and_cannot_claim_review_or_override_mathematics (test_alien_math_live_admission.LiveToolingTests.test_candidate_is_exact_and_cannot_claim_review_or_override_mathematics) ... ok
+test_changed_source_missing_source_symlinks_and_manifest_are_rejected (test_alien_math_live_admission.LiveToolingTests.test_changed_source_missing_source_symlinks_and_manifest_are_rejected) ... ok
+test_historical_manifest_bytes_remain_the_original_witness (test_alien_math_live_admission.LiveToolingTests.test_historical_manifest_bytes_remain_the_original_witness) ... ok
+test_historical_sharded_workflow_remains_a_distinct_admitted_witness (test_alien_math_live_admission.LiveToolingTests.test_historical_sharded_workflow_remains_a_distinct_admitted_witness) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.012s
+
+OK
+test_axiom_forgery_missing_duplicate_unknown (test_alien_math_006.BoundaryTests.test_axiom_forgery_missing_duplicate_unknown) ... ok
+test_exact_fetch_restores_admission_without_unshallowing_checkout (test_alien_math_006.BoundaryTests.test_exact_fetch_restores_admission_without_unshallowing_checkout) ... ok
+test_exact_sharded_revision_preserves_frozen_workflow_and_all_gates (test_alien_math_006.BoundaryTests.test_exact_sharded_revision_preserves_frozen_workflow_and_all_gates) ... ok
+test_finite_outcome_requires_exact_bytes_and_count (test_alien_math_006.BoundaryTests.test_finite_outcome_requires_exact_bytes_and_count) ... ok
+test_source_inventory_and_corruption (test_alien_math_006.BoundaryTests.test_source_inventory_and_corruption) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.097s
+
+OK
+SOURCE PINS ONLY verified; historical manifest preserved; live tooling REVIEW_CANDIDATE, independent approval outstanding; Lean proof and conformance NOT RUN

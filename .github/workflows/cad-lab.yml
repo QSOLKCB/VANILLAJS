@@ -1,7 +1,8 @@
 name: CAD-001 packaged editor Chromium
 on:
   # Deliberately unfiltered: changes to shared input, rendering, physics,
-  # maths, packaging or browser tooling must rerun CAD editor acceptance.
+  # maths, packaging or browser tooling remain acceptance obligations; the scope gate
+  # blocks unqualified automatic execution until reviewed admission is available.
   pull_request: {}
   push:
     branches: [main]
@@ -28,6 +29,8 @@ jobs:
           node scripts/check.js
           node scripts/build.js
           node scripts/verify-offline.js
+      - name: Resolve historical browser execution scope before tooling
+        uses: ./.github/actions/historical-execution-scope
       - name: Use isolated pinned Playwright browser root
         run: echo "PLAYWRIGHT_BROWSERS_PATH=$RUNNER_TEMP/flight-browser/browsers" >> "$GITHUB_ENV"
       - name: Restore shared pinned hosted browser tooling

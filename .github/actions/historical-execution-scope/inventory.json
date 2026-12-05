@@ -1,0 +1,338 @@
+{
+  "schema": 1,
+  "status": "NOT RUN",
+  "purpose": "Temporary blocking safety gate; no relevance, reuse or archival admission is claimed.",
+  "guardedJobs": [
+    {
+      "workflow": "alien-math-freeze.yml",
+      "job": "browser-race",
+      "before": "- name: Configure isolated browser paths on the runner"
+    },
+    {
+      "workflow": "blit-001.yml",
+      "job": "blit-001",
+      "before": "- name: Install isolated pinned hosted browser tooling"
+    },
+    {
+      "workflow": "cad-forge.yml",
+      "job": "browser",
+      "before": "- name: Use isolated pinned Playwright browser root"
+    },
+    {
+      "workflow": "cad-lab.yml",
+      "job": "browser",
+      "before": "- name: Use isolated pinned Playwright browser root"
+    },
+    {
+      "workflow": "cad-profile.yml",
+      "job": "browser",
+      "before": "- name: Use isolated pinned Playwright browser root"
+    },
+    {
+      "workflow": "cockpit-lab.yml",
+      "job": "browser",
+      "before": "- name: Use isolated pinned Playwright browser root"
+    },
+    {
+      "workflow": "copper-001.yml",
+      "job": "copper-001",
+      "before": "- name: Install isolated pinned hosted Chromium"
+    },
+    {
+      "workflow": "creator-interop-001.yml",
+      "job": "acceptance",
+      "before": "- name: Use isolated pinned hosted Chromium"
+    },
+    {
+      "workflow": "dreamline.yml",
+      "job": "dreamline",
+      "before": "- name: Prepare isolated film test tools"
+    },
+    {
+      "workflow": "fps-lab-chromium-benchmark.yml",
+      "job": "headless-fps-lab",
+      "before": "- name: Install isolated pinned Chromium test tooling on hosted runner"
+    },
+    {
+      "workflow": "fx-pipe-001.yml",
+      "job": "fx-pipe-001",
+      "before": "- name: Install isolated pinned browser test tooling on GitHub-hosted runner"
+    },
+    {
+      "workflow": "gc-profile-001.yml",
+      "job": "allocation-observatory",
+      "before": "- name: Install pinned isolated Playwright on GitHub-hosted runner"
+    },
+    {
+      "workflow": "horizon-frame-comparison.yml",
+      "job": "compare",
+      "before": "- name: Configure hosted browser"
+    },
+    {
+      "workflow": "material-001.yml",
+      "job": "acceptance",
+      "before": "- name: Select the isolated Chromium toolchain"
+    },
+    {
+      "workflow": "racing-lab.yml",
+      "job": "racing-browser",
+      "before": "- name: Pin isolated hosted Chromium tooling"
+    },
+    {
+      "workflow": "replay-audit-001.yml",
+      "job": "acceptance",
+      "before": "- name: Set isolated pinned Playwright browser root"
+    },
+    {
+      "workflow": "replay-transport-001.yml",
+      "job": "acceptance",
+      "before": "- name: Set isolated pinned Playwright browser root"
+    },
+    {
+      "workflow": "sensing-lab.yml",
+      "job": "browser",
+      "before": "- name: Use isolated pinned Playwright browser root"
+    },
+    {
+      "workflow": "tactics-lab.yml",
+      "job": "browser",
+      "before": "- name: Use isolated pinned Playwright browser root"
+    },
+    {
+      "workflow": "trajectory-001.yml",
+      "job": "acceptance",
+      "before": "- name: Use isolated pinned hosted Chromium"
+    },
+    {
+      "workflow": "voidward-focused.yml",
+      "job": "acceptance",
+      "before": "- name: Isolate Playwright browser tooling"
+    },
+    {
+      "workflow": "world-vis.yml",
+      "job": "browser",
+      "before": "- name: Use isolated pinned Playwright browser root"
+    }
+  ],
+  "separatelyGated": [
+    "flight-lab.yml",
+    "lab-endurance.yml"
+  ],
+  "unmodifiedPersonalRunnerWorkflows": [
+    {
+      "workflow": "freedm-open-vision.yml",
+      "sha256": "317f1893225e504a8b899025c0390246b12992de30a8e253c87820e4f4d5857a"
+    },
+    {
+      "workflow": "freedm-qwen2b-probe.yml",
+      "sha256": "869026e4ddad770167c2f15606ae87a013dcbf669a888395e23336b5688d2599"
+    },
+    {
+      "workflow": "freedm-terra-deathmatch.yml",
+      "sha256": "3ad21813423caafc3319b004e644d969921b04d71b47173829af84c7a659b1eb"
+    },
+    {
+      "workflow": "proof-speed-rtx.yml",
+      "sha256": "6b783c4613287d2bbe5fc360a94668327f42c512e9d3713f24fb0a3a4e4fae7b"
+    },
+    {
+      "workflow": "q16-formal-local.yml",
+      "sha256": "23dccd0ae40ba60f7c2fb753437a9b487e64a92615ed28650281c9ed7d89ec80"
+    },
+    {
+      "workflow": "rtx5060ti-2d.yml",
+      "sha256": "18eb1749298589b448cf68aa536beebc6c3c55baa0d9fec52d6f11b7a0346d7c"
+    },
+    {
+      "workflow": "rtx5060ti-adaptive.yml",
+      "sha256": "c07e5a1e34a9b7067121a4e256dfe5d4cfbfa7d80a733f0285f39aa5ae8edce5"
+    },
+    {
+      "workflow": "rtx5060ti-arcade.yml",
+      "sha256": "6cd5e777b8761ba9738644b9a15cc8fab22801de84bb5cc36aa398db2c9dedb1"
+    },
+    {
+      "workflow": "rtx5060ti-donor-upgrade.yml",
+      "sha256": "141b05ab724beeb4c6e1e5e4e6e7ddc7eb0cc4d15ea285d5646d3ac1ad4494b2"
+    },
+    {
+      "workflow": "rtx5060ti-numerical.yml",
+      "sha256": "3fdddba07c8d42b05fee86a978acedb24fd92c905ffcb16a799a8ed0213d5f9d"
+    },
+    {
+      "workflow": "rtx5060ti-qfloat.yml",
+      "sha256": "74f299d1bff9b005b33204562f36999347bac90ade3fe1e83605e72230c74b72"
+    },
+    {
+      "workflow": "rtx5060ti-trusted.yml",
+      "sha256": "2e836cb61a043635338bc6f907f81a5c7c28e7e49b5933024e17d417ee30b933"
+    }
+  ],
+  "hostedWorkflowAudit": [
+    {
+      "workflow": "alien-math-formal.yml",
+      "automatic": true,
+      "browserTooling": false
+    },
+    {
+      "workflow": "alien-math-freeze.yml",
+      "automatic": true,
+      "browserTooling": true
+    },
+    {
+      "workflow": "blit-001.yml",
+      "automatic": true,
+      "browserTooling": true
+    },
+    {
+      "workflow": "cad-forge.yml",
+      "automatic": true,
+      "browserTooling": true
+    },
+    {
+      "workflow": "cad-lab.yml",
+      "automatic": true,
+      "browserTooling": true
+    },
+    {
+      "workflow": "cad-profile.yml",
+      "automatic": true,
+      "browserTooling": true
+    },
+    {
+      "workflow": "cockpit-lab.yml",
+      "automatic": true,
+      "browserTooling": true
+    },
+    {
+      "workflow": "copper-001.yml",
+      "automatic": true,
+      "browserTooling": true
+    },
+    {
+      "workflow": "creator-interop-001.yml",
+      "automatic": true,
+      "browserTooling": true
+    },
+    {
+      "workflow": "dreamline.yml",
+      "automatic": true,
+      "browserTooling": true
+    },
+    {
+      "workflow": "flight-lab.yml",
+      "automatic": true,
+      "browserTooling": true
+    },
+    {
+      "workflow": "fps-lab-chromium-benchmark.yml",
+      "automatic": true,
+      "browserTooling": true
+    },
+    {
+      "workflow": "freedm-open-offline.yml",
+      "automatic": true,
+      "browserTooling": false
+    },
+    {
+      "workflow": "freedm-terra-offline.yml",
+      "automatic": true,
+      "browserTooling": false
+    },
+    {
+      "workflow": "fx-pipe-001.yml",
+      "automatic": true,
+      "browserTooling": true
+    },
+    {
+      "workflow": "gc-profile-001.yml",
+      "automatic": true,
+      "browserTooling": true
+    },
+    {
+      "workflow": "horizon-frame-comparison.yml",
+      "automatic": true,
+      "browserTooling": true
+    },
+    {
+      "workflow": "lab-endurance.yml",
+      "automatic": true,
+      "browserTooling": true
+    },
+    {
+      "workflow": "lab2d-sol-review.yml",
+      "automatic": false,
+      "browserTooling": false
+    },
+    {
+      "workflow": "material-001.yml",
+      "automatic": true,
+      "browserTooling": true
+    },
+    {
+      "workflow": "proof-speed-research.yml",
+      "automatic": false,
+      "browserTooling": false
+    },
+    {
+      "workflow": "proof-speed.yml",
+      "automatic": true,
+      "browserTooling": false
+    },
+    {
+      "workflow": "q16-ecma.yml",
+      "automatic": true,
+      "browserTooling": false
+    },
+    {
+      "workflow": "q16-formal.yml",
+      "automatic": true,
+      "browserTooling": false
+    },
+    {
+      "workflow": "qgame-math.yml",
+      "automatic": true,
+      "browserTooling": false
+    },
+    {
+      "workflow": "racing-lab.yml",
+      "automatic": true,
+      "browserTooling": true
+    },
+    {
+      "workflow": "replay-audit-001.yml",
+      "automatic": true,
+      "browserTooling": true
+    },
+    {
+      "workflow": "replay-transport-001.yml",
+      "automatic": true,
+      "browserTooling": true
+    },
+    {
+      "workflow": "sensing-lab.yml",
+      "automatic": true,
+      "browserTooling": true
+    },
+    {
+      "workflow": "tactics-lab.yml",
+      "automatic": true,
+      "browserTooling": true
+    },
+    {
+      "workflow": "trajectory-001.yml",
+      "automatic": true,
+      "browserTooling": true
+    },
+    {
+      "workflow": "voidward-focused.yml",
+      "automatic": true,
+      "browserTooling": true
+    },
+    {
+      "workflow": "world-vis.yml",
+      "automatic": true,
+      "browserTooling": true
+    }
+  ]
+}

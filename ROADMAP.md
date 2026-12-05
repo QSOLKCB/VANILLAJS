@@ -188,3 +188,19 @@ including its original completion states and then-current release wording.
 [Verification history](docs/VERIFICATION.md) and the
 [Creator Gateway record](docs/CREATOR_GATEWAY_VERIFICATION.md) distinguish
 historical execution from this change's results. Evidence and proofs stay intact.
+
+## Third Dimension programme — implementation pending qualification
+
+Dependency order: CI-INVARIANT-002 → BUN-002 → INTEROP-001 → ASSET-001 →
+ANIM-001 / MATERIAL-002 → PROC-001. The current candidate implements part of the
+first milestone only. [Recovery record](docs/THIRD-DIMENSION-RECOVERY.md) records
+exact boundaries and outstanding work. No future API in this programme exists
+until its own implementation and acceptance evidence is published.
+
+The owner permits a bounded, optional locally vendored Three.js presentation
+adapter. Native mathematics, physics, collision, input, audio, fixed simulation,
+navigation, scene identity, generation and replay remain authoritative. The core
+must work without loading Three.js. This exception does not authorize arbitrary
+framework or runtime dependencies. Bun is the selected regression runtime from
+3 December 2026; BUN-002 must reconcile its complete original inventory and
+JavaScriptCore numerical evidence before claiming tooling independence.

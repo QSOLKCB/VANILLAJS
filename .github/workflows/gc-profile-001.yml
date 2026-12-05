@@ -29,6 +29,8 @@ jobs:
           node scripts/check.js
           node scripts/build.js
           node scripts/verify-offline.js
+      - name: Resolve historical browser execution scope before tooling
+        uses: ./.github/actions/historical-execution-scope
       - name: Install pinned isolated Playwright on GitHub-hosted runner
         shell: bash
         run: |

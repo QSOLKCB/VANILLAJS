@@ -5,6 +5,7 @@ on:
       - scripts/compare-horizon-frames.mjs
       - scripts/horizon-frame-workload.mjs
       - .github/workflows/horizon-frame-comparison.yml
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -20,6 +21,8 @@ jobs:
           node-version: '22'
       - name: Fetch HORIZON-009 comparison source
         run: git fetch --no-tags --depth=1 origin 6e4831d61f284ba6b92c33ecf598897c46eb1204
+      - name: Resolve historical browser execution scope before tooling
+        uses: ./.github/actions/historical-execution-scope
       - name: Configure hosted browser
         run: echo "PLAYWRIGHT_BROWSERS_PATH=$RUNNER_TEMP/flight-browser/browsers" >> "$GITHUB_ENV"
       - uses: actions/cache/restore@9255dc7a253b0ccc959486e2bca901246202afeb # v5.0.1

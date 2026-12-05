@@ -17,7 +17,29 @@ concurrency:
   group: flight-lab-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  authority:
+    name: Read-only authority qualification (zero browser workloads)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - name: Qualify actual workflow token before any browser workload
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/ci-authority-probe.mjs --out authority-probe.json
+      - name: Preserve endpoint diagnostics including failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: authority-probe-${{ github.workflow }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: authority-probe.json
+          if-no-files-found: error
+          retention-days: 90
   prepare:
+    needs: authority
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     outputs:

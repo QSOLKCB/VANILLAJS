@@ -85,6 +85,12 @@ test('I: corrupt, oversized, wrong digest or wrong ZIP membership never authenti
   assert.throws(()=>unpackArtifact(Buffer.from('bad zip'),'sha256:'+hash('bad zip')));
   assert.throws(()=>unpackArtifact(Buffer.alloc(1048577),'sha256:'+'0'.repeat(64)));
 });
+function reviewedPolicy(){
+  const rules=[{type:'pull_request',parameters:{required_approving_review_count:1,dismiss_stale_reviews_on_push:true}},
+    {type:'non_fast_forward'},{type:'deletion'}].map(rule=>({...rule,ruleset_id:28804290}));
+  const rulesets=[{id:28804290,target:'branch',enforcement:'active',bypass_actors:[],conditions:{ref_name:{include:['~DEFAULT_BRANCH'],exclude:[]}},rules:structuredClone(rules)}];
+  return {rules,classic:{},rulesets};
+}
 test('trust audit fails closed on absent protection, unreadable API or no required review',async()=>{
   assert.equal((await auditAuthority(async()=>({protected:false}))).ok,false);
   assert.equal((await auditAuthority(async path=>{
@@ -94,7 +100,8 @@ test('trust audit fails closed on absent protection, unreadable API or no requir
   })).ok,false,'success on unprotected main cannot establish approved review');
   assert.equal((await auditAuthority(async path=>{
     if(path.endsWith('/rules/branches/main'))
-      return [{type:'pull_request',parameters:{required_approving_review_count:1}}];
+      return reviewedPolicy().rules;
+    if(path.endsWith('/rulesets/28804290'))return reviewedPolicy().rulesets[0];
     if(path.endsWith('/branches/main'))return {name:'main',protected:true};
     throw Error('classic unavailable');
   })).ok,true);
@@ -103,21 +110,80 @@ test('trust audit fails closed on absent protection, unreadable API or no requir
   const policy={repository:'QSOLKCB/VANILLAJS',workflow:'.github/workflows/flight-lab.yml'};
   const loaded=await loadMainExecutions({policy,api:async()=>({protected:false}),download:()=>{throw Error('must not download');}});assert.deepEqual(loaded.executions,[]);
 });
-test('immutable artifact is selected by authoritative run, never restored cache metadata',async()=>{
-  const {run,receipt,tree}=authenticatedFixture(),rules=[{type:'pull_request',parameters:{required_approving_review_count:1}}],classic={};
-  receipt.authorityDigest=identity({rules,classic});const bytes=zip(receipt);
+function immutableFixture(){
+  const {run,receipt,tree}=authenticatedFixture(),policy=reviewedPolicy();
+  tree.sha='b'.repeat(40);
+  receipt.authorityDigest=identity({schema:2,...policy});const bytes=zip(receipt);
+  const pr={number:158,state:'closed',merged_at:'2026-12-01T00:00:00Z',merge_commit_sha:run.head_sha,base:{ref:'main',repo:{full_name:receipt.repository}}};
   const api=async p=>{
-    if(p.endsWith('branches/main'))return p.includes('/rules/')?rules:{protected:true};
-    if(p.endsWith('/protection'))return classic;
+    if(p.endsWith('branches/main'))return p.includes('/rules/')?policy.rules:{protected:true};
+    if(p.endsWith('/rulesets/28804290'))return policy.rulesets[0];
+    if(p.endsWith('/protection'))return policy.classic;
     if(p.includes('/runs?'))return {workflow_runs:[run]};
     if(p.includes('/artifacts?'))return {artifacts:[{id:9,name:ARTIFACT_PREFIX+'1-1',expired:false,digest:'sha256:'+hash(bytes),workflow_run:{id:1,head_sha:run.head_sha,head_branch:'main'}}]};
-    if(p.includes('/git/commits/'))return {tree:{sha:'b'.repeat(40)}};
+    if(p.includes('/pulls?'))return [pr];
+    if(p.includes('/git/commits/'))return {sha:run.head_sha,tree:{sha:tree.sha}};
     if(p.includes('/git/trees/'))return tree;
     throw Error(p);
   };
-  const loaded=await loadMainExecutions({policy:{repository:receipt.repository,workflow:receipt.workflow},api,download:async()=>bytes});assert.equal(loaded.authority.ok,true);assert.equal(loaded.executions.length,1);
-  const corrupt=await loadMainExecutions({policy:{repository:receipt.repository,workflow:receipt.workflow},api,download:async()=>Buffer.from('forged PR cache')});assert.equal(corrupt.executions.length,0);
-  const missing=await loadMainExecutions({policy:{repository:receipt.repository,workflow:receipt.workflow},api:async p=>p.includes('/artifacts?')?{artifacts:[]}:api(p),download:async()=>bytes});assert.equal(missing.executions.length,0);
+  return {run,receipt,tree,policy,pr,bytes,api,load:patch=>loadMainExecutions({policy:{repository:receipt.repository,workflow:receipt.workflow},api,download:async()=>bytes,...patch})};
+}
+test('immutable artifact is selected by authoritative run, never restored cache metadata',async()=>{
+  const f=immutableFixture();
+  const loaded=await f.load();assert.equal(loaded.authority.ok,true);assert.equal(loaded.executions.length,1);
+  const corrupt=await f.load({download:async()=>Buffer.from('forged PR cache')});assert.equal(corrupt.executions.length,0);
+  const missing=await f.load({api:async p=>p.includes('/artifacts?')?{artifacts:[]}:f.api(p)});assert.equal(missing.executions.length,0);
+});
+test('full source policies bind approval changes and reject new bypass or inactive rules',async()=>{
+  for(const mutate of [p=>p.rulesets[0].rules[0].parameters.dismiss_stale_reviews_on_push=false,
+    p=>p.rulesets[0].conditions.ref_name.include=['refs/heads/main'],
+    p=>p.rulesets[0].rules[0].parameters.required_approving_review_count=2,
+    p=>p.rulesets[0].bypass_actors.push({actor_id:1}),p=>p.rulesets[0].enforcement='disabled']){
+    const f=immutableFixture();mutate(f.policy);assert.equal((await f.load()).executions.length,0,String(mutate));
+  }
+});
+test('unreadable ruleset source cannot qualify even alongside classic approval controls',async()=>{
+  const f=immutableFixture();f.policy.classic={required_pull_request_reviews:{required_approving_review_count:1}};
+  const r=await f.load({api:async p=>{if(p.includes('/rulesets/'))throw Error('GitHub 403 '+p);return f.api(p);}});
+  assert.equal(r.authority.ok,false);assert.equal(r.executions.length,0);assert.match(r.authority.reason,/403/);
+});
+test('classic review protection remains a fallback with no effective rules source',async()=>{
+  const r=await auditAuthority(async p=>{if(p.endsWith('/rules/branches/main'))throw Error('GitHub 404 '+p);if(p.endsWith('/protection'))return classicPolicy();return {protected:true};});
+  assert.equal(r.ok,true);assert.match(r.policyDigest,/^[a-f0-9]{64}$/);
+});
+function classicPolicy(){
+  return {required_pull_request_reviews:{required_approving_review_count:1,dismiss_stale_reviews:true,
+    bypass_pull_request_allowances:{users:[],teams:[],apps:[]}},enforce_admins:{enabled:true},
+    allow_force_pushes:{enabled:false},allow_deletions:{enabled:false}};
+}
+test('direct authority audit rejects incomplete effective protection controls before receipt lookup',async()=>{
+  for(const mutate of [p=>p.rules[0].parameters.dismiss_stale_reviews_on_push=false,
+    p=>p.rules[0].parameters.required_approving_review_count=0,
+    p=>p.rules[0].parameters.required_approving_review_count=1.5,
+    p=>p.rules.splice(1,1),p=>p.rules.splice(2,1)]){
+    const f=immutableFixture();mutate(f.policy);
+    const r=await f.load({download:()=>{throw Error('weak policy must fail before artifact download');}});
+    assert.equal(r.authority.ok,false,String(mutate));assert.deepEqual(r.executions,[]);
+  }
+});
+test('classic fallback requires explicit no-bypass and all equivalent review controls',async()=>{
+  for(const mutate of [p=>p.required_pull_request_reviews.dismiss_stale_reviews=false,
+    p=>p.required_pull_request_reviews.required_approving_review_count=0,
+    p=>p.enforce_admins.enabled=false,p=>p.allow_force_pushes.enabled=true,p=>p.allow_deletions.enabled=true,
+    p=>delete p.required_pull_request_reviews.bypass_pull_request_allowances,
+    ...['users','teams','apps'].map(key=>p=>p.required_pull_request_reviews.bypass_pull_request_allowances[key].push({id:1}))]){
+    const classic=classicPolicy();mutate(classic);
+    const r=await auditAuthority(async p=>{if(p.endsWith('/rules/branches/main'))throw Error('GitHub 404 '+p);if(p.endsWith('/protection'))return classic;return {protected:true};});
+    assert.equal(r.ok,false,String(mutate));
+  }
+});
+test('effective rules without immutable source IDs fail closed',async()=>{
+  const f=immutableFixture();delete f.policy.rules[0].ruleset_id;assert.equal((await f.load()).authority.ok,false);
+});
+test('direct push without exact merged PR binding cannot supply Flight evidence',async()=>{
+  for(const mutate of [p=>p.merged_at=null,p=>p.merge_commit_sha='f'.repeat(40),p=>p.base.ref='topic',p=>p.base.repo.full_name='fork/other']){
+    const f=immutableFixture();mutate(f.pr);const r=await f.load();assert.equal(r.executions.length,0);assert.match(r.diagnostics.join(' '),/merged PR/);
+  }
 });
 test('L: manual full-browser selects all seven regardless of qualification',()=>{
   const profiles=compute(fixture()),receipts=[1,2,3].map(run=>({run,results:Object.fromEntries(SUITES.map(g=>[g,{fingerprint:profiles[g].fingerprint,inputs:profiles[g].inputs}]))}));

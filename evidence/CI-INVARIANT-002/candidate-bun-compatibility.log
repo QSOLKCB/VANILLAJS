@@ -1,0 +1,1960 @@
+bun test v1.4.5 (a7733435c)
+
+tests/cuboid-stream.test.js:
+(pass) packed cuboids preserve exact Float32 values, order and independent snapshots [1.82ms]
+(pass) signed zero angle and explicit packed cos/sin bytes are preserved [0.45ms]
+(pass) invalid entries, sparse RGB, infinities and stream capacities fail atomically [0.60ms]
+(pass) LOD is conservative at equality, deterministic and validates its coordinate boundary [0.13ms]
+(pass) many emissions reuse contiguous angles, and snapshots stay detached [1.01ms]
+
+tests/subhunt-sim.test.js:
+(pass) both roles replay exactly from the same seed and inputs [32.29ms]
+(pass) role validation and boundaries reject invalid and unbounded input [1.41ms]
+(pass) weapons travel in opposite directions with bounded rate of fire [0.12ms]
+(pass) sonar reveals contacts, clears hostile weapons, and respects cooldown [0.13ms]
+(pass) ducks block rising weapons from both fleets, but not falling depth charges [0.10ms]
+(pass) a charge or torpedo hits only one target, with armour absorbing the first hit [0.11ms]
+(pass) one hit grants immunity; terminal loss freezes simulation [0.08ms]
+(pass) both sides can clear three missions, repair, score and reach a frozen victory [2.10ms]
+(pass) deadline loses, and drain current affects only final-sector submerged objects [0.10ms]
+(pass) seed sweep keeps state finite and projectile storage bounded [125.93ms]
+(pass) enemies telegraph once before each attack without changing their firing schedule [0.19ms]
+(pass) campaign counters count fired shots, armour hits, pings and actual hull damage [0.15ms]
+(pass) loss reasons distinguish deadline expiry from hull loss [0.05ms]
+
+tests/4x-lab.test.js:
+(pass) seeded maps are connected, repeatable, bounded and conceal unexplored information [3.20ms]
+(pass) explore, expand and exploit change charts, income and colony action budgets [2.26ms]
+(pass) fractional industry production remains exact across turns and research has real tradeoffs [0.81ms]
+(pass) supplied shortest routes, ship transfers and per-colony exhaustion reject atomically [1.37ms]
+(pass) navigation research extends a supplied route without allowing hostile intermediates [0.94ms]
+(pass) rival decisions advance only on end turn; neglect produces a terminal defeat [1.82ms]
+(pass) a legal expansion, mine and defensive fleet strategy reaches science victory [4.20ms]
+(pass) armed expansion and a routed attack can capture Umbra for domination [4.25ms]
+(pass) turn limit resolves a surviving empire and logs stay bounded [5.20ms]
+(pass) replays reproduce accepted commands and reject altered rules, illegal histories and oversized work [0.58ms]
+
+tests/qfloat.test.js:
+(pass) QFloat exact input and deliberate pretty-but-quantized decimal [0.31ms]
+(pass) arithmetic always delegates to existing exact kernel [0.15ms]
+(pass) invalid values and silent floating coercion fail closed [0.18ms]
+(pass) serialization is integer-tagged and canonical [0.20ms]
+(pass) ten thousand mixed signed QFloat arithmetic operations retain kernel parity [15.12ms]
+
+tests/cockpit-missiles.test.js:
+(pass) lock is physical boresight, rejects wrong heading and beyond bound [0.43ms]
+(pass) launch alternates wing mounts; ammo and cooldown are bounded, launch does not change pose [1.39ms]
+(pass) homing projectile hits the target via actual swept sphere [1.95ms]
+(pass) split tick runs and repeated identical inputs produce identical full receipts [1.90ms]
+(pass) different target location misses physically and missiles expire after finite lifetime [4.90ms]
+(pass) invalid launch cannot spend ammo or mutate state [0.19ms]
+(pass) no runtime clocks, no browser, no mutable rendered geometry or foreign pointers [0.09ms]
+
+tests/horizon-race-audio.test.js:
+(pass) sound controls derive RPM, force-normalized contact load and slip from real state without mutation [0.16ms]
+(pass) no autoplay: explicit start owns context; bounded contiguous buffers match pure synthesis [27.12ms]
+(pass) pause, mute, focus stop and disposal cancel every scheduled tail and require another gesture [2.60ms]
+(pass) stop/dispose while resume is pending cannot re-enable a late device completion [0.22ms]
+(pass) a stale resume completion or rejection cannot cancel a newer successfully started voice [2.67ms]
+(pass) device loss and scheduling failure cancel resources, report failure and allow explicit fresh retry [4.57ms]
+(pass) accepted recipe edits replace queued audio, rejected edits retain accepted stream and playback [1.40ms]
+(pass) large render stalls resynchronize a bounded queue without replaying stale sound [1.26ms]
+
+tests/fx-pipe.test.js:
+(pass) FX pipe exports its versioned identity and starts empty with bounded retained storage [0.73ms]
+(pass) single triangle and two-triangle sprite preserve independent BigInt Q16 oracle bytes [0.46ms]
+(pass) rotation, nonuniform scale, shear and translation use one exact truncation [0.39ms]
+(pass) transform copies input and preserves accepted matrix on preflight rejection [0.18ms]
+(pass) preflight overflow, malformed inputs and a full buffer leave published bytes unchanged [0.22ms]
+(pass) full reset reuses the Float32 backing store and excludes stale tails [0.11ms]
+(pass) bounded seeded mixed-frame batches retain exact independent output bytes [22.61ms]
+
+tests/ci-execution-scope.test.js:
+(pass) missing evidence records NOT RUN; only explicit main manual full-run authorizes history [0.11ms]
+(pass) browser subprocess environment excludes authority credentials without mutating parent [0.12ms]
+
+tests/display.test.js:
+(pass) display follows actual fullscreen, Escape, persistent window choice and transitions [0.54ms]
+(pass) display denial and absent APIs recover to Fit even with broken storage [0.18ms]
+(pass) display coalesces pending requests and cleans up a late fullscreen entry after disposal [0.12ms]
+(pass) display cannot mistake another element for its fullscreen root [0.07ms]
+
+tests/editor-viewport.test.js:
+(pass) projective camera is finite and ray points into the scene center [0.35ms]
+(pass) box picking resolves closest box and rotated box hit [0.15ms]
+(pass) editor geometry batches exact boxes and isolates selection recolouring [1.46ms]
+(pass) preview positions affect visual world only, never authoring state [0.20ms]
+
+tests/weapon-feel.test.js:
+(pass) weapon recipe validation is strict, bounded, versioned and owns frozen data [2.26ms]
+(pass) look applies before ticks, accumulates once, and rendering never consumes it [0.65ms]
+(pass) zero-tick frames retain fire edges; cooldown permits short buffering only [1.24ms]
+(pass) switching retains canonical per-weapon cooldowns and cancels queued triggers [0.59ms]
+(pass) reload and lifecycle cancellation discard pending fire and look [0.74ms]
+(pass) ADS coordinates FOV, sensitivity and canonical ray independently from cosmetic recoil [0.52ms]
+(pass) seeded spread repeats for fixed inputs and responds to seed, ADS and recovery [1.55ms]
+(pass) same fixed tick input stream produces equal shots at 30, 60 and 144 render Hz [5.13ms]
+(pass) real range uses canonical combat hits, moving target poses and projectile travel [20.72ms]
+(pass) invalid replacement and invalid feedback preserve accepted simulation state [0.75ms]
+(pass) fractional canonical cooldown cannot consume a buffered edge or spread sample early [2.89ms]
+(pass) positive final reload remainder reserves its whole tick before buffered fire [4.48ms]
+
+tests/brass-machine.test.js:
+(pass) Brass cam exposes the seven preparation stages and latches only on eight [0.30ms]
+(pass) Every staged revolution agrees with both the kernel and independent arithmetic oracle; reverse restores all 65,536 words [100.54ms]
+(pass) Partial reverse across the latch restores working lanes and full turns preserve cam phase [0.14ms]
+(pass) Integer motor ticks reach detents at each rate with no early latch [0.47ms]
+(pass) Manual movement and speed changes align the motor, invalid changes are atomic [0.19ms]
+(pass) Bounded counters stop without wrapping or partially applying rejected moves [0.08ms]
+(pass) Seek is consistent for every cam phase, short cycles and the upper counter boundary [0.55ms]
+(pass) Strict constructor boundaries reject coercion, nonfinite values and impossible full-counter fractions [0.14ms]
+(pass) Snapshots, replay objects and bounded receipts do not expose owned state [0.15ms]
+(pass) Receipt tape rewinds with the mechanism and fixed words still count revolutions [0.04ms]
+(pass) JSON replay restores every cam phase and fractional tick with identical future output [1.13ms]
+(pass) Replay schema, unknown fields, inconsistent words and malformed values are rejected [0.20ms]
+(pass) 30, 60 and 144 Hz presentation schedules give identical integer machine positions [0.33ms]
+(pass) Pause preserves subdetent position, resume has no time debt and long stalls are bounded [0.09ms]
+
+tests/platform-lab.test.js:
+(pass) lift course completes through actual moving geometry and all four markers [78.95ms]
+(pass) shuttle course completes through actual moving geometry and all four markers [76.32ms]
+(pass) lift interlock freezes platform motion, leaves controls active and resumes after crouching [76.47ms]
+(pass) reverse releases a stopped lift; jumping from a shuttle retains departure speed once [79.53ms]
+(pass) fall recovery rewinds the route and checkpoints, restores pose and clears in-flight shots [7.40ms]
+(pass) pause freezes the rider and route together; reset restores support and direction [18.80ms]
+(pass) 30/60/144 Hz presentation schedules preserve riding, interlocks, jumps and projectiles [185.05ms]
+
+tests/platforms.test.js:
+(pass) riders follow ascending, descending, horizontal and diagonal platforms without drift [9.60ms]
+(pass) support speed changes and reversals preserve relative position instead of accumulating carry [3.58ms]
+(pass) jump inherits world platform velocity once; airborne motion is not carried a second time [0.78ms]
+(pass) walking off retains platform momentum; a falling rider lands on a translating top [1.85ms]
+(pass) a rising platform cannot crush a rider into a roof; blocked ticks leave all body fields unchanged [0.94ms]
+(pass) sideways carry into a wall stops safely and reversing the world frees the rider [2.56ms]
+(pass) standing headroom on a platform is checked before movement [0.09ms]
+(pass) support ties are stable by id and zero/invalid ticks cannot partially alter a rider [0.23ms]
+(pass) relative movement detects a fast kinematic wall crossing a stationary body [0.08ms]
+(pass) opposing surfaces report an unresolved tick rather than allowing penetration [0.07ms]
+(pass) moving body queries validate geometry/motion and return independent data [0.12ms]
+
+tests/trajectory.test.js:
+(pass) visible physical boresight acquires lock; occlusion rejects with no shot [1.79ms]
+(pass) moving target uses swept actor contact and reports classification without damage [2.07ms]
+(pass) wall wins collision when it lies ahead of actor; same-time classification safe [0.68ms]
+(pass) split-step equality, replay and source immutability [1.89ms]
+(pass) negative controls reject bad IDs, accessor records, count and malformed data [0.34ms]
+
+tests/demoscene.test.js:
+(pass) exact 60 second timeline, 3000 frames and all act boundaries [0.48ms]
+(pass) absolute key interpolation, score cue ordering and cue channel [0.25ms]
+(pass) full-minute PCM is exact across irregular chunk partitions and WAV boundaries [1220.35ms]
+(pass) schema roundtrip, immutable snapshots, identity and atomic registry activation [4.44ms]
+(pass) reject hostile/unknown/project budgets before activation [7.08ms]
+(pass) seeded worlds, out-of-order sampling and retained/fresh geometry parity [38.71ms]
+(pass) effects and glyph geometry are bounded, original and deterministic [11.30ms]
+(pass) Workbench primitive, imported mesh and prefab bridge preserve provenance and FX history [8.81ms]
+(pass) audio pause/seek/restart/mute and pending resume cancellation own every node [909.49ms]
+(pass) portable generator produces repeatable complete runtime, receipts and no overwrite [2229.99ms]
+
+tests/moving-collision.test.js:
+(pass) moving query catches a crossing target missed by both endpoint snapshots [0.23ms]
+(pass) motion away from the path prevents a false static hit; matching velocity never catches up [0.08ms]
+(pass) stationary shots detect an approaching box with world point and zero path length [0.08ms]
+(pass) static equivalence, occlusion, ignore ids and ties preserve existing query semantics [0.17ms]
+(pass) moving queries own results and reject invalid motion, including ignored rows and overflow [0.18ms]
+(pass) projectile moving steps clip target motion to remaining lifetime, including an expiry contact [0.12ms]
+(pass) moving projectiles emit ordered impacts once, preserve static step and stage invalid updates [0.23ms]
+(pass) linear target motion agrees across subdivisions, even for a fast crossing [0.56ms]
+
+tests/navigation-pool.test.js:
+(pass) pooled routes match the original reference for blocked, budget and tie order [1.51ms]
+(pass) 2,560 seeded searches and bounded expansions match reference byte-for-byte [50.43ms]
+(pass) the same workspace may be reused 1024 times without stale parents or routes [6.02ms]
+(pass) copy-on-edit grids require a new workspace; earlier snapshot is preserved [0.20ms]
+(pass) full-capacity grid, heap growth and far-goal results match baseline [9.71ms]
+(pass) constructor, invalid cells and budgets reject identically to reference [0.35ms]
+
+tests/motion2d.test.js:
+(pass) profiles preserve exact integer coordinates and do not mutate inputs [0.44ms]
+(pass) RTS top-down friction, collision and boundary clamp are deterministic [0.21ms]
+(pass) top-down genres accept translated bounds that exclude platform ground [0.21ms]
+(pass) SHMUP diagonal and platform jump/fall trajectories are repeatable [0.15ms]
+(pass) CAR heading loop, throttle and braking require no trigonometry [0.11ms]
+(pass) bad input types, invalid bounds and ghost modes fail closed [0.16ms]
+(pass) bounded stress replay yields identical snapshots under identical commands [14.46ms]
+
+tests/queries.test.js:
+(pass) a fast finite query stops at a thin wall before a target [0.11ms]
+(pass) queries include endpoint and tangency, but miss parallel separated slabs [0.06ms]
+(pass) closed-volume start overlap includes stationary and outward queries [0.05ms]
+(pass) cube extent changes the contact point; it is not a sphere approximation [0.03ms]
+(pass) ties use stable ids and ignored colliders cannot occlude [0.07ms]
+(pass) finite rays normalize direction and respect range [0.04ms]
+(pass) invalid query contracts reject instead of silently missing [0.14ms]
+
+tests/voidward-campaigns.test.js:
+(pass) grand-frontier: both original campaign routes complete through legal orders [2591.10ms]
+(pass) fallen-gates: both original campaign routes complete through legal orders [833.36ms]
+(pass) outer-rim: both original campaign routes complete through legal orders [457.32ms]
+(pass) helix-accord: both original campaign routes complete through legal orders [173.03ms]
+(pass) emberwake: both original campaign routes complete through legal orders [356.94ms]
+(pass) glass-meridian: both original campaign routes complete through legal orders [531.06ms]
+
+tests/voidward-save-codec.test.js:
+(pass) a validated save larger than the old 2MB envelope limit exports and imports without state loss [43.82ms]
+(pass) legacy pretty printed envelopes remain importable and re-export compactly [32.07ms]
+(pass) size checks reject before parsing and export refuses an unreadable envelope [79.69ms]
+(pass) codec admission preserves the native envelope boundary before full schema validation [0.20ms]
+
+tests/game-maker.test.js:
+(pass) native drawing facade preserves +Y-up lower-left coordinates and camera projection [0.79ms]
+(pass) sprites retain admitted pixels and use existing atlas rectangles; replacement releases owned scratch canvas [1.99ms]
+(pass) tile layers use source frame indices, downward rows, parallax and transactional map admission [1.48ms]
+(pass) fixed-tick input preserves taps across zero-step frames, consumes edges once and requires release after cancellation [0.56ms]
+(pass) render cadence does not change fixed input/particle evolution, pause stops ticks and callback faults cancel [2.31ms]
+(pass) seeded particles have bounded bursts, deterministic eviction, explicit ticks and owned snapshots [0.34ms]
+(pass) audio facade owns voices but not devices; replacement, pause and disposal release native resources [1.33ms]
+(pass) local sound data rejects executable/unknown records before synthesis and validates options without a device [0.17ms]
+(pass) independent instances retain their resources and rejected allocations do not replace accepted assets [0.74ms]
+(pass) surface, asset and data budgets reject before partial replacement [2.39ms]
+
+tests/creator-interop.test.js:
+(pass) strict native scene, SENSE occlusion and tactical adapter are real engine authorities [2.35ms]
+(pass) optional tactical sidecar remains optional at the creator boundary [0.42ms]
+(pass) reproducible offline SHA256 package and exact import round trip [1.69ms]
+(pass) bad asset hashes, version, malformed package and executable data reject atomically [1.01ms]
+(pass) duplicate IDs and invalid tactical occupancy cannot cross authoring boundary [0.26ms]
+(pass) real CAD-003 tower geometry becomes a distinct portable indexed asset [1.67ms]
+(pass) exact 256 KiB serialized package boundary never appends unbudgeted bytes [0.65ms]
+
+tests/pursuit-package.test.js:
+(pass) Pursuit package retains native imports and binds transitive dependency bytes to the entry URL [5.02ms]
+(pass) Pursuit packaging closes cycles without duplicating module identities [0.70ms]
+(pass) unresolved imports fail packaging before writing a runnable snapshot [1.59ms]
+(pass) Skyguard receives an isolated native module graph and unknown labs are rejected [0.79ms]
+(pass) Arcade Foundry packages its root-level bootstrap and complete shared dependency graph [1.50ms]
+(pass) Block Arena startup and transitive shared-module changes produce isolated versioned graphs [1.47ms]
+(pass) HORIZON binds the default race, compatibility alias and two workshops to one complete immutable graph [2.48ms]
+(pass) missing HORIZON drive entry rejects before replacing the authoring entry [0.39ms]
+
+tests/racing-lab.test.js:
+(pass) all five racing presets initialize and reject invalid state and timestep [0.65ms]
+(pass) identical tick inputs generate identical Float64 sessions without ambient randomness [25.78ms]
+(pass) retro tour counts passed distance and impacts, with boost and road shoulder friction [0.14ms]
+(pass) ordered circuit gates count three complete laps [0.12ms]
+(pass) derby impacts can disable rivals without unbounded negative health [0.06ms]
+(pass) derby ram advantage permits the four-knockout objective without symmetric self-destruction [0.05ms]
+(pass) car football awards a goal only inside the mouth [0.07ms]
+(pass) stunt circuit has elevated ramps, two real gaps, controlled descent and respawn [0.11ms]
+(pass) RACING-002 scenic tour commits explicit left/right forks and preserves route identity [0.23ms]
+(pass) RACING-002 palette always advances for all eight three-fork histories [0.31ms]
+(pass) RACING-002 nitro retains accumulated speed and bleeds off when released [0.07ms]
+(pass) RACING-002 coastal sprint has finite winding centreline and a reachable finish [0.11ms]
+(pass) RACING-002 sprint finish requires a forward on-road crossing, not later re-entry [0.13ms]
+(pass) RACING-002 swept sprint contacts detect fast passes with separated end positions [0.13ms]
+(pass) RACING-002 rival contact cooldown expires and under-deck cars cannot land upward [0.08ms]
+(pass) low-poly geometry remains finite, non-empty and bounded for each mode [13.19ms]
+(pass) browser entrypoint and CSS expose each mode and core safety controls [0.39ms]
+(pass) homepage gives Racing and FPS distinct links and keeps both visible in narrow navigation [0.27ms]
+(pass) retro traffic sweep detects tunnelling, lane clearance, and side approaches [0.09ms]
+(pass) retro rear-end collision blocks progress throughout immunity cooldown [0.11ms]
+(pass) retro high-speed sweep prevents complete crossing in a single large accepted tick [0.04ms]
+(pass) retro clean lane passes without damage or unnecessary braking [0.06ms]
+(pass) retro approaching faster rival remains behind player after contact [0.05ms]
+(pass) authored Scenic Tour rivals collide in world-space rather than local lane offsets [0.80ms]
+(pass) owner crash tape preserves Classic; selected profiles replay the actual input history [10.41ms]
+(pass) difficulty changes damage only; bumper, cooldown expiry and clear-lane nitro remain physical [25.43ms]
+(pass) authored touring receipts bind the track and preserve its fork decisions [27.90ms]
+
+tests/interaction-lab.test.js:
+(pass) space recipe: shield blocks, four fresh hits disable hull, spent targets cannot take damage [10.80ms]
+(pass) bench recipe: ignition, missing reactant, product and resistance are distinct outcomes [6.62ms]
+(pass) simultaneous effects resolve once in impact order against updated target state [0.18ms]
+(pass) conditions are sampled at impact, including changes while a projectile travels [1.41ms]
+(pass) 30, 60 and 144 Hz rendering produces identical shots, impacts and body state [18.77ms]
+(pass) pause freezes projectiles/cooldown and cancelled fire needs a fresh keydown [1.72ms]
+(pass) focus cancels old shots and motion, reset restores the original scenario [0.24ms]
+(pass) history and visual effects stay bounded during sustained fire [55.55ms]
+
+tests/geometry-opt.test.js:
+(pass) OPT boxes preserve original face order, shading and bitwise float32 values [4.23ms]
+(pass) OPT ring table preserves exact endpoints, typed inputs, custom tessellation and invalid zero counts [16.17ms]
+(pass) OPT ring reuse does not retain caller state or alter cross-call results [0.15ms]
+
+tests/rts-lab.test.js:
+(pass) route completes all routes through both walls without cell or visual overlap [1.77ms]
+(pass) squad completes all routes through both walls without cell or visual overlap [7.62ms]
+(pass) gate closure replans around the southern opening without crossing closed terrain [2.21ms]
+(pass) gate cannot close across either end of an active unit segment [0.25ms]
+(pass) rejected group destinations preserve every accepted route atomically [0.63ms]
+(pass) new orders during a segment preserve the in-flight pose, then travel to the replacement goal [2.01ms]
+(pass) stop finishes at most the current segment and clears further orders [0.20ms]
+(pass) head-on swaps wait and replan instead of crossing through units [0.75ms]
+(pass) vacancy chains advance together; competing destinations resolve by stable id [0.19ms]
+(pass) pause, zero and invalid steps leave routes and unit state unchanged; reset is clean [0.67ms]
+(pass) 30/60/144 Hz presentation schedules yield identical orders, traffic and timing [6.76ms]
+
+tests/obj-to-mesh.test.js:
+(pass) quad is triangulated into lit XYZ, normal, RGB and UV with bounded stats [0.68ms]
+(pass) negative indices and explicit normals work, without loading MTL [0.08ms]
+(pass) invalid OBJ content fails closed, including degenerate faces and out-of-range references [0.27ms]
+(pass) CLI creates source-bound receipt, refuses overwrite, and outputs no remote dependencies [22.08ms]
+
+tests/game-maker-lab.test.js:
+(pass) original starter and empty-stage admission keep authoring separate from play readiness [5.55ms]
+(pass) project boundaries reject unknown versions, executable records, unknown rules and excessive bytes [4.44ms]
+(pass) whole-body terrain actually blocks walking and a deliberate jump clears the original obstacle [4.74ms]
+(pass) actual fixed input sequence completes every signal and the portal without bypassing collision [4.31ms]
+(pass) hazard loses, missing signals keep exit locked, and invalid controls preserve accepted state [4.76ms]
+(pass) project roundtrip and sprite changes preserve deterministic game behavior [7.26ms]
+
+tests/editor-authoring-math.test.js:
+(pass) exact XYZ authoring canonicalizes decimals before the explicit Number boundary [0.28ms]
+(pass) exact intervals reject coordinates that Number rounding would hide beyond the bounds [0.23ms]
+(pass) stored Number formatting expands exponents only within the exact decimal grammar [0.20ms]
+(pass) Q16 preview exposes signed raw values, quantized decimals and exact errors [0.38ms]
+(pass) Q16 preview requires explicit policies and reports inexactness and overflow without mutation [0.20ms]
+(pass) D4 transforms only the exact local XY point, preserving Z and documented signs [0.49ms]
+(pass) decimal snap ties preserve toward-positive-infinity policy without binary division errors [0.15ms]
+(pass) snaps agree with independent integer millistep reference over signed sweeps [16.28ms]
+(pass) gizmo integration applies decimal snap ties while unsnapped transforms remain available [0.86ms]
+
+tests/pursuit.test.js:
+(pass) pursuit: five cases are beatable with legal controls and entire campaigns replay exactly [53.65ms]
+(pass) pursuit: standing still loses on time, turbo is edge-triggered, and brake takes priority [4.22ms]
+(pass) pursuit: traffic damage disables the unit; target recontact requires separation [0.10ms]
+(pass) pursuit: malformed and impossible replay data rejects [3.91ms]
+(pass) pursuit score: deterministic complete loop and bounded effects [718.12ms]
+
+tests/lab-scenes.test.js:
+(pass) kinetic presets are deterministic, distinct and bounded at every budget [25.07ms]
+(pass) flight gates progress in order and detect a swept high-speed crossing [0.40ms]
+(pass) orbit state starts on its trajectory and bounds independent trail snapshots [4.60ms]
+(pass) ship turns in world space while independently streamed shots keep their positions [2.27ms]
+(pass) exercise completion respects docking speed and broadside hit count [1.93ms]
+
+tests/mod-sdk.test.js:
+(pass) public example is data-only, detached, deeply frozen and can activate [0.39ms]
+(pass) strict schema rejects versions, prototypes, extra fields and accessors [0.24ms]
+(pass) strict data admission rejects functions, symbols, cycles, getters and prototypes [0.28ms]
+(pass) byte size, entry count, depth and array caps fail before registry mutation [0.31ms]
+(pass) duplicate entries, self dependencies and same-dependency duplicates reject [0.08ms]
+(pass) untrusted script-like strings remain inert data; nothing executes [0.08ms]
+(pass) out-of-order registration and dependency activation are atomic [0.20ms]
+(pass) incompatible exact versions reject without partial activation [0.11ms]
+(pass) a late dependency cycle is rejected atomically [0.10ms]
+(pass) active dependents block removal; deactivation preserves underlying libraries [0.25ms]
+(pass) deterministic active entry order is qualified by containing mod ID [0.09ms]
+(pass) registration capacity is bounded [0.36ms]
+(pass) independent Python reference agrees on source-owned dependency graph [17.85ms]
+
+tests/geometry-layer2.test.js:
+(pass) box batch preserves every frozen-reference Float32 upload byte [4.51ms]
+(pass) ternary plane/frustum rejects only certainly-outside finite boxes [3.43ms]
+(pass) static spatial index matches canonical cast for 1,800 randomized rays [183.08ms]
+(pass) retained AABB candidate collection matches allocating reference for 2,400 sweeps [28.39ms]
+(pass) retained AABB collection clears stale output and fails before modifying invalid callers [0.24ms]
+
+tests/qfloat-arcade-witness.test.js:
+(pass) ARCADE executable assets are restricted to immutable merged PR #16 [0.10ms]
+(pass) untrusted URL forms and arbitrary remote content never pass allowlist [0.04ms]
+(pass) CLI refuses arbitrary branch identities and writes inside checkout [0.15ms]
+(pass) a bare Node process cannot execute the physical owner workstation [0.11ms]
+(pass) a cleanup failure cannot leave a PASS result or success exit code [0.16ms]
+(pass) dedicated local workflow is manual owner-only and never launches PR code [0.21ms]
+
+tests/horizon-view-resources.test.js:
+(pass) atelier: a maximum admitted scene can be replaced without consuming both versions' per-renderer vertex budget [668.46ms]
+(pass) atelier: renderer renewal failure preserves accepted GPU resources and ordinary edits still reuse them [679.90ms]
+(pass) drive: a maximum admitted scene can be replaced without consuming both versions' per-renderer vertex budget [484.36ms]
+(pass) drive: renderer renewal failure preserves accepted GPU resources and ordinary edits still reuse them [470.94ms]
+(pass) race: a maximum admitted scene can be replaced without consuming both versions' per-renderer vertex budget [487.22ms]
+(pass) race: renderer renewal failure preserves accepted GPU resources and ordinary edits still reuse them [464.87ms]
+
+tests/lab-endurance-cache.test.js:
+(pass) endurance reuses an immutable complete main execution tied to a merged PR [1.71ms]
+(pass) partial progress, missing labs/probes and forged execution metadata cannot qualify [5.23ms]
+(pass) any source, environment, lab inventory, seed or cycle-count difference invalidates reuse [1.68ms]
+(pass) PR runs, wrong workflows, failed runs and direct pushes without a merged PR are rejected [1.25ms]
+(pass) missing, expired, foreign, corrupt and wrong-attempt artifacts fail closed without reuse [1.70ms]
+(pass) manual full-run and unauthenticated runs never consult cached evidence [0.22ms]
+(pass) package profile rejects stale manifests and hashes every packaged byte and harness [2.66ms]
+(pass) the pinned harness inventory covers every local import and workflow retains mandatory gates [4.65ms]
+(pass) v1 endurance receipts remain archival and cannot acquire v2 review authority [0.23ms]
+(pass) v2 endurance receipt requires unchanged current review policy [0.87ms]
+(pass) unavailable effective policy source rejects endurance reuse before artifact downloads [0.17ms]
+
+tests/frame-gate.test.js:
+(pass) unchanged frames draw once then skip, explicit invalidation redraws once [0.40ms]
+(pass) size, context generation and complete primitive state keys invalidate [0.09ms]
+(pass) render failures cannot commit a frame, and recovery always redraws [0.12ms]
+(pass) reentrancy rejected; invalidation during draw is carried to the next frame [0.06ms]
+(pass) bad inputs fail before callbacks or invalidating the previous image [0.10ms]
+(pass) 60/120/144 Hz presentation schedules skip tickless and paused frames [0.35ms]
+(pass) sequence parity with forced-fresh rendering for all state changes [0.60ms]
+
+tests/editor-preview.test.js:
+(pass) fixed-step play tape is reproducible and never mutates the authored scene [7.71ms]
+(pass) preview gravity lands on top of static ground and jump then returns [1.30ms]
+(pass) invalid input and exhausted tick cap fail closed [0.10ms]
+(pass) no player is a valid simulation, static authored entities never move [0.14ms]
+
+tests/vault.test.js:
+(pass) All six authored targets have independent shortest solutions of two through seven commands [22.97ms]
+(pass) Sliced hints respect budgets, retain owned results, and distinguish already matched from unreachable [0.73ms]
+(pass) Lock uses the Brass Engine preparation lanes and records a delta only when the eighth detent latches [0.21ms]
+(pass) Undo first cancels partial crank motion, then reverses a completed command; reset restores seed [0.17ms]
+(pass) One motor run completes only the pending revolution and closed-console motor cancellation preserves its fraction [0.12ms]
+(pass) Command tape is bounded and invalid operations fail without mutation [0.65ms]
+(pass) Every lock phase and fractional motor tick round-trips and continues identically [5.68ms]
+(pass) Lock replay rejects sparse histories, invalid stages, extra fields and inconsistent words [0.14ms]
+(pass) Console interaction requires grounded proximity, sequence, a complete calculation and a matching word [97.64ms]
+(pass) Closed first gate stops an unsolved player; no approach from beyond a partition can engage it [128.94ms]
+(pass) Full expedition completes through every physical gate, the causeway and lift with no rescue [874.94ms]
+(pass) Falling restores the last visited checkpoint without resetting released seals [144.00ms]
+(pass) Saving on a moving lift preserves support, routes and future character state [1036.52ms]
+(pass) Kinematic interlock holds mechanism time while a rider can crouch to clear a temporary obstruction [865.27ms]
+(pass) Vault replay restores pending console state; bad data leaves an existing expedition unchanged [38.63ms]
+(pass) Future operated locks, out-of-order releases and motors without their console are rejected [0.41ms]
+(pass) Fixed pause freezes player, mechanism and cam together; update boundaries reject invalid dt/input [36.84ms]
+(pass) 30/60/144 Hz schedules preserve world, puzzle and full save state in the same runtime [509.29ms]
+(pass) The four-hour simulation boundary stops atomically and survives replay [0.71ms]
+
+tests/q16-radix.test.js:
+(pass) radix kernel has no BigInt production arithmetic and preserves Q16 API [0.95ms]
+(pass) adversarial signed boundaries and exact safe-integer quotient [7.32ms]
+(pass) radix division and direct safe-integer path agree with independent oracle [195.49ms]
+(pass) sqrt exact bracketing across contiguous, seeded and extreme inputs [52.27ms]
+
+tests/scene-graph.test.js:
+(pass) scene graph composes actual affine hierarchy and inverse with nonuniform parent scale [2.61ms]
+(pass) strict inert admission rejects unknown versions, getters, array subclasses, bad references and deep graphs [0.82ms]
+(pass) camera/light/appearance and inherited visibility remain owned validated metadata [0.22ms]
+(pass) absolute animation sampling is deterministic and independent of render cadence; quaternion shortest arc [0.94ms]
+(pass) nested prefabs remap identity and references, preserve transforms and enforce cycle/expansion budgets [1.86ms]
+(pass) legacy Workbench scenes remain unchanged and explicit capture/key/history are transactional [2.51ms]
+(pass) preview transforms every vertex with full affine matrix and releases exactly its owned renderer [1.76ms]
+(pass) runtime bound failures at an intermediate key sample preserve the accepted graph [0.31ms]
+(pass) every admitted export reimports within its own UTF-8 budget [27.31ms]
+(pass) capture retains valid legacy camera endpoints and literal names [0.32ms]
+(pass) independent quarter-turn oracle fixes matrix layout, handedness and inverse [0.16ms]
+
+tests/orbital-physics.test.js:
+(pass) UFF-compatible SI point-mass constants, acceleration and circular speed [0.09ms]
+(pass) velocity-Verlet bounds one-orbit energy and phase drift at fixed resolution [3.93ms]
+(pass) gravity, energy and initial conditions are independent of caller mutation [0.07ms]
+(pass) a long step cannot tunnel across the excluded central mass [0.25ms]
+(pass) invalid SI values, singularities and pathological steps fail without mutation [0.21ms]
+
+tests/horizon-bridge.test.js:
+(pass) bridge collision follows visible edges and leaves the ordinary racing lanes clear [119.72ms]
+(pass) actual glancing 24 m/s bridge edge contact is bounded and does not produce a rollover [196.39ms]
+(pass) 32-knot long bridges select only nearby collision barriers without changing the authored road [4.70ms]
+(pass) rival and guided player can still drive toward the bridge using unchanged native physics [825.12ms]
+(pass) a powered hill start beyond gate two clears both sides of the bridge entrance [310.04ms]
+(pass) rail sweeps leave a vehicle travelling beneath the bridge alone [71.25ms]
+(pass) bridge collision respects the visible openings between horizontal bars [2.14ms]
+(pass) an actual rendered bridge bar stops a direct chassis sweep [69.97ms]
+
+tests/qgame-math-001.test.js:
+(pass) GF(3): exhaustive field tables, identities and canonical element rejection [0.38ms]
+(pass) independent exhaustive 2x2 reference: all matrices, inverses, products and affine states [101.92ms]
+(pass) vector/matrix budgets, detached immutable values and accessor admission [0.41ms]
+(pass) all 2..4-dimensional state graphs: total reversible edges and bounded histories [38.81ms]
+(pass) generic shear and swap agree with existing single-cell GF3 lattice X lane [0.54ms]
+(pass) typed Mod SDK adapter rejects entire invalid pack before registry mutation [2.11ms]
+(pass) exact canonical events, reference PCM and export/reimport replay agree independently [67.48ms]
+(pass) event admission is bounded and device/presentation independent [11.29ms]
+(pass) integer pause/resume discards suspended time and catch-up remains bounded [0.60ms]
+(pass) numerical constellation agrees with independent 60-digit Decimal reference [6.13ms]
+(pass) numerical failure is atomic; fixed potential energy has bounded error but switching does not conserve it [2.69ms]
+(pass) a numerical failure after the first particle is staged cannot partially commit a tick [0.49ms]
+
+tests/crouch.test.js:
+(pass) crouch anchors the feet and lowers both collider and eye, then restores standing dimensions [2.49ms]
+(pass) a low roof blocks standing without moving the feet; leaving it safely restores height [2.08ms]
+(pass) crouched sprint stays at crouch speed and diagonals remain normalized [1.77ms]
+(pass) stance changes in air keep the feet trajectory; a crouched jump still collides with a ceiling [1.39ms]
+(pass) growing is blocked by partial overhangs but exact face contact is legal [0.09ms]
+(pass) custom stance dimensions validate; zero ticks and invalid queries cannot half-change a stance [0.22ms]
+(pass) C is held crouch; cancelled input cannot re-arm from keyboard repeat [0.12ms]
+
+tests/omi.test.js:
+(pass) OMI encoding assigns the four nibbles explicitly and owns result arrays [0.20ms]
+(pass) OMI rejects invalid words, masks, nibbles, edge arrays and work limits without coercion [0.32ms]
+(pass) all 65,536 delta outputs match an independent arithmetic bit oracle and form a permutation [49.31ms]
+(pass) all delta orbits close by eight steps but include genuinely shorter minimal periods [21.13ms]
+(pass) all 262,144 derived faces close; each single-edge bit fault opens its two incident faces [98.58ms]
+(pass) common-nibble XOR preserves edge differences and closure cannot recover absolute state [191.88ms]
+
+tests/mouse-look.test.js:
+(pass) relative mouse samples accumulate once; stationary input adds no turning [0.71ms]
+(pass) capture click never fires; short and held captured clicks survive ticks [0.10ms]
+(pass) a capture arriving after mouseup does not swallow the first firing click [0.05ms]
+(pass) unexpected unlock cancels motion and firing; deliberate release has no unlock callback [0.07ms]
+(pass) late legacy capture after release is exited immediately [0.07ms]
+(pass) late legacy capture after disable is exited immediately [0.04ms]
+(pass) late legacy capture after dispose is exited immediately [0.03ms]
+(pass) rejected capture reports once and permits relative drag fallback [0.19ms]
+(pass) touch drag is relative, single pointer and cancelled on pause without capture requests [0.08ms]
+(pass) disabled adapter ignores input; missing capture API falls back; invalid sensitivity fails [0.10ms]
+(pass) pointer cancellation discards pending look while a brief released drag survives until a tick [0.07ms]
+(pass) mouse right looks right and mouse up looks up with a level horizon [0.12ms]
+(pass) mouse takeover levels roll and cancels spin without changing translation [2.08ms]
+(pass) look clamps pitch without flipping, remains normalized and rejects invalid angles atomically [0.30ms]
+(pass) WASD, arrows and roll keys retain their original bindings and torque behaviour [0.25ms]
+
+tests/ci-authority-probe.test.js:
+(pass) authority metadata probe reads both workflows with zero browser cycles and no receipt admission [1.56ms]
+(pass) authority rejects disabled ruleset [0.26ms]
+(pass) authority rejects bypass actor [0.29ms]
+(pass) authority rejects wrong branch [0.27ms]
+(pass) authority rejects excluded branch [0.20ms]
+(pass) authority rejects no approval [0.17ms]
+(pass) authority rejects stale approval retained [0.19ms]
+(pass) authority rejects force pushes allowed [0.19ms]
+(pass) authority rejects deletion allowed [0.19ms]
+(pass) effective rules must independently contain the required controls [0.21ms]
+(pass) inaccessible rules endpoint is recorded as inaccessible rather than no protection [0.23ms]
+(pass) missing workflow evidence fails qualification [0.22ms]
+(pass) artifact metadata rejects expired [0.21ms]
+(pass) artifact metadata rejects past expiry [0.19ms]
+(pass) artifact metadata rejects missing digest [0.24ms]
+(pass) artifact metadata rejects forged digest format [0.15ms]
+(pass) artifact metadata rejects wrong producer [0.14ms]
+(pass) artifact metadata rejects wrong branch [0.18ms]
+(pass) direct artifact metadata mismatch rejects a listing-only identity [0.25ms]
+(pass) PR-produced runs cannot qualify metadata authority [0.17ms]
+(pass) merged PR must bind exact producer and destination repository [0.19ms]
+(pass) wrong commit object cannot supply a producer tree [0.19ms]
+(pass) truncated recursive tree fails qualification [0.19ms]
+(pass) continues to older candidate after newest metadata fails [0.22ms]
+(pass) run scan bound rejects oversized results [0.23ms]
+(pass) local gh observations never qualify the Actions token [0.20ms]
+(pass) workflow token label without actual Actions context fails [0.18ms]
+(pass) API failures preserve endpoint inventory without secret text [0.15ms]
+(pass) read-only gh adapter rejects endpoints outside repository before subprocess [0.07ms]
+(pass) ruleset helper rejects missing controls without throwing [0.02ms]
+(pass) total live endpoint requests are bounded when artifact reads repeatedly fail [1.71ms]
+
+tests/fps-motion.test.js:
+(pass) Low passage blocks standing entry and is completable through both real roofs and stance markers [68.95ms]
+(pass) a moving plate evades an unled bolt; leading the shot yields one delayed hit [6.25ms]
+(pass) instant traces sample the target at fire time and static cover blocks both moving-range shot types [5.05ms]
+(pass) tracking range can clear every moving plate with leading bolts and finite reloading [29.63ms]
+(pass) pause freezes moving targets and crouched state; focus/reset cancel flight without rewinding tracks [0.70ms]
+(pass) 30/60/144 Hz frames compose identical target paths, crouch transitions and moving impacts [54.79ms]
+
+tests/exact-rational.test.js:
+(pass) bounded exact decimal syntax and normalized base-10 output [0.10ms]
+(pass) malformed, ambiguous, overlength and non-string decimals fail closed [0.16ms]
+(pass) component types, sign, canonical zero and overflow bounds [0.22ms]
+(pass) arithmetic, exact ordering and cancellation are independent of Number [0.21ms]
+(pass) finite decimal boundary is explicit; never approximate repeating decimals [0.15ms]
+(pass) canonical versioned serialization and strict decoding [0.35ms]
+(pass) no accidental implicit float conversion or mutable/subclass state [0.30ms]
+(pass) seeded cross-products: all operations agree with independent integer oracle [83.47ms]
+(pass) independent CPython fractions.Fraction vector fixture [0.48ms]
+
+tests/scenic3d.test.js:
+(pass) scenery recipe roundtrips owned inert data and rejects unknown/executable/oversized input [1.81ms]
+(pass) rendered road positions and barycentric contact are the same Float32 triangles [5.62ms]
+(pass) overlapping roads keep explicit surfaces and bounded height selection [0.82ms]
+(pass) quality profiles preserve exact road and terrain contact geometry [118.98ms]
+(pass) seeded scenery is repeatable, visibly different seeds alter terrain, all batches have valid normals and bounded budgets [389.30ms]
+(pass) three original vehicle silhouettes have outward surface normals, real profiled wheels and retained parts [115.44ms]
+(pass) visual wheel steering/spin/compression and brake feedback never mutate geometry or supplied pose [29.55ms]
+(pass) road contact shadows are bounded lifted road patches with radial UV coordinates [1.67ms]
+(pass) admitted steep and displaced recipes keep complete bounds and usable road-aligned vehicle poses [53.60ms]
+
+tests/weapons.test.js:
+(pass) held fire respects cadence and magazine capacity without catch-up bursts [0.93ms]
+(pass) a blocked fire request is discarded instead of being queued after cooldown [0.05ms]
+(pass) reload transfers only missing rounds and respects finite reserve [0.09ms]
+(pass) pause leaves reload/cooldown unchanged; completion cannot fire in the same tick [0.06ms]
+(pass) full magazines reject reloads; snapshots are owned; invalid config and dt reject [0.17ms]
+
+tests/collision.test.js:
+(pass) fast body cannot tunnel through a 2 cm wall [0.07ms]
+(pass) diagonal contact preserves tangential movement and removes inward velocity [0.04ms]
+(pass) starting on a surface permits moving away or along it [0.06ms]
+(pass) parallel rays outside slab miss; reverse-direction sweep has correct normal [0.03ms]
+(pass) a corner blocks both axes without tunnelling [0.04ms]
+(pass) initial overlap is depenetrated before movement [0.04ms]
+(pass) a finite slide budget reports truncation rather than advancing through solids [0.11ms]
+(pass) invalid collision geometry and dimensions are rejected [0.04ms]
+
+tests/exact-d4.test.js:
+(pass) all 64 products and 512 associativity triples; identity, inverses and D4 presentation [0.72ms]
+(pass) named actions fix convention; composition acts right first, including inverse recovery [1.12ms]
+(pass) rational bounds: transforms are total, distance reduces before admission and rejects overflow [0.30ms]
+(pass) reject malformed elements, forged brands, proxies and shadow getters without coercion [0.79ms]
+(pass) independent Fraction matrix oracle: Cayley table and every transformed geometry observation [127.50ms]
+(pass) closed box actions compose and invert exactly, including line/point boxes and extremes [1.76ms]
+
+tests/editor-workflows.test.js:
+(pass) hierarchy search retains ancestors, order, depths, and matches IDs/body [0.22ms]
+(pass) parent candidates exclude self and all descendants without losing unrelated roots [0.07ms]
+(pass) asset filtering works for kind/name/id and empty search [0.10ms]
+
+tests/render-lit.test.js:
+(pass) lit material admission copies bounded inert fields and rejects hostile records [0.30ms]
+(pass) inverse transpose preserves perpendicularity under rotation, nonuniform scale and shear [0.19ms]
+(pass) constructor cleans partial shader/program/buffer allocations on every failure stage [0.45ms]
+(pass) retained meshes own copied bytes, skip identical data and replace transactionally [0.90ms]
+(pass) validation and total budgets reject before changing accepted resources or frame state [2.02ms]
+(pass) context loss, disposal and foreign/deleted handles fail closed without hidden resource rebuild [0.31ms]
+
+tests/narrative.test.js:
+(pass) declared conditions, effects, objectives and event order compose a real deterministic branch [3.49ms]
+(pass) story/project ownership and imports are independent snapshots with canonical serialization [0.73ms]
+(pass) missing links, unreachable nodes, reachable endings and cycles are explicit structural diagnostics [0.56ms]
+(pass) strict schemas reject executable/unknown fields without invoking input getters [0.60ms]
+(pass) typed declarations constrain every comparison and effect reference [0.72ms]
+(pass) all boolean and comparison operators have defined typed results [0.40ms]
+(pass) failed later effects are transactional across variables, objectives, events and node entry [0.43ms]
+(pass) explicit cycles are bounded without automatic traversal or unbounded events [0.74ms]
+(pass) save restores exact story-bound choice history without redispatching events [1.56ms]
+(pass) forged public snapshots, invalid histories and getter-based saves cannot alter a session [1.19ms]
+(pass) format, UTF-8 byte, node, effect and condition budgets reject before execution [1.33ms]
+(pass) event reconstruction is one bounded inert replay and rejects forged snapshots [0.74ms]
+(pass) maximum cyclic replay stays within its explicit event and traversal budgets [21.11ms]
+
+tests/voidward-core.test.js:
+(pass) seeded generation, names, faction ship families and integer resources are reproducible [0.76ms]
+(pass) frontier exploration, queued movement, colonisation and consumed colony ark [0.81ms]
+(pass) invalid commands are free and leave state byte-for-byte unchanged [0.65ms]
+(pass) construction admits cost up front, completes, and refunds unfinished work exactly [1.46ms]
+(pass) facility and fleet capacity include queued reservations [0.77ms]
+(pass) ship designer supports repeated parts, faction locks, capacity and research gates [0.26ms]
+(pass) research unlocks newly constructed components without retroactive refits [0.35ms]
+(pass) diplomacy requires contact, has symmetric treaties and real economy consequences [0.17ms]
+(pass) hostile fleet combat applies volleys and records losses [0.60ms]
+(pass) planet capture needs marine role, sufficient attack and no defending fleet [0.70ms]
+(pass) expansion, scientific victory, defeat and council scoring terminate campaigns [0.61ms]
+(pass) legal play can win a shortened, content-defined campaign [0.74ms]
+(pass) save round-trip and malformed state rejection [8.16ms]
+(pass) text packs really control names, ships, prices, star topology and music [0.65ms]
+(pass) bad content is rejected: missing files, disconnected maps, prototype keys, bad ships and shapes [1.42ms]
+(pass) small mod sector uses ExactGraph routes with the same shortest-path semantics [9.78ms]
+(pass) installed source hooks execute once at their declared turn and never during validation [8.56ms]
+(pass) 32 seeds × two campaigns: deterministic AI, bounded resources and complete state validation [2163.49ms]
+
+tests/vehicle3d.test.js:
+(pass) vehicle recipes are versioned, owned, stable and distinguish arcade/simulation response [0.91ms]
+(pass) vehicle recipe admission rejects invalid envelopes, dimensions, ratios and untrusted executable fields [7.16ms]
+(pass) vehicle state/control validation rejects before changing accepted state [0.77ms]
+(pass) surface and collider data reject malformed results transactionally [0.67ms]
+(pass) engine torque and selected driven wheels change traction while preserving pure inputs [184.07ms]
+(pass) manual neutral, reverse safety, cooldown and automatic gear changes affect real movement [54.11ms]
+(pass) braking settles without reverse creep, and cancelling controls removes drive force [88.12ms]
+(pass) weight transfer loads the rear under acceleration and front under braking [18.55ms]
+(pass) airborne spin and recover are explicit bounded state transitions with no hidden clock [1.72ms]
+(pass) visual pose separates COM, steering convention and legacy compression limits [9.87ms]
+(pass) adversarial angular speed and input velocity are capped with an explicit recovery signal [0.95ms]
+(pass) a provider failure after an internal substep leaves caller state unchanged [0.30ms]
+(pass) wheel presentation rolls toward -Z with negative right-handed X rotation [0.31ms]
+
+tests/vault-render.test.js:
+(pass) Cached geometry exactly preserves v1.0 vertices and order across all fixed workloads [3779.57ms]
+(pass) Camera, clock and pending crank states reuse geometry; latching invalidates only console glyphs [24.21ms]
+(pass) Gate and lift motion invalidate only mechanism geometry after progress is published [18.23ms]
+(pass) Cached results are immutable, owned, bounded to current slots and invalidated on clear [43.00ms]
+(pass) Complete effective identity includes colours; failed capture does not publish a generation [21.06ms]
+(pass) Signatures preserve signed-zero vertex bytes and reject non-finite colours without publishing [15.08ms]
+
+tests/game-maker-export.test.js:
+(pass) portable source archive exactly matches its native module closure and notices [13.81ms]
+(pass) complete game package preserves exact data, source, licences and scoped digest worker [8.77ms]
+(pass) downloaded ZIP passes Python standard-library CRC/inventory validation [41.27ms]
+(pass) maximum frame-count art exports editable project data within its admission budget [215.77ms]
+(pass) portable export refuses incomplete/malicious data; text cannot escape the data module [8.58ms]
+(pass) Node export creates a new complete folder and never overwrites an existing one [20.15ms]
+(pass) runtime collector rejects missing, external, computed and symlinked dependencies [1.02ms]
+(pass) portable shell and stylesheet cannot introduce undeclared or remote runtime resources [2.47ms]
+
+tests/editor-viewport-qol.test.js:
+(pass) framing a rotated selection fits every corner in portrait and landscape [0.51ms]
+(pass) selection framing includes descendants and ignores unrelated or hidden objects [0.11ms]
+(pass) empty framing preserves view and invalid dimensions are refused [0.12ms]
+(pass) framing uses imported mesh extents and expands depth clipping for large worlds [0.28ms]
+(pass) shared texture batching preserves exact vertex bytes and refreshes edited pixels [0.67ms]
+
+tests/render-packing.test.js:
+(pass) box stream preserves every byte, shade and vertex order of independent historical geometry [4.83ms]
+(pass) reset reuses one bounded backing store and never exposes stale tails [0.34ms]
+(pass) invalid geometry, full stream and invalid capacities reject without partial writes [0.23ms]
+(pass) large capacity is fixed, a caller can preflight a full batch, and cold output starts empty [0.24ms]
+
+tests/sensing-mission.test.js:
+(pass) world is original, bounded, and begins with independent visible guard diagnostics [1.42ms]
+(pass) each accepted command advances exactly one turn; blocked moves remain atomic [4.74ms]
+(pass) crouch changes physical eye height and guard sight, but does not teleport a player [0.80ms]
+(pass) an original tactical route reaches intel and extraction without any camera intervention [16.70ms]
+(pass) guard turn-facing can detect a waiting agent; terminal state rejects further moves [2.22ms]
+(pass) invalid commands reject before mutation; no executable objects admitted [0.18ms]
+
+tests/lead-solver.test.js:
+(pass) stationary, closing and perpendicular targets yield actual coincidences [0.16ms]
+(pass) partial and full shooter-velocity inheritance change the intercept [0.08ms]
+(pass) impossible chase, too short horizon and coincident points abstain [0.04ms]
+(pass) result is caller-owned and identical repeated inputs reproduce [0.07ms]
+(pass) input shapes, bounds and nonfinite values fail before solving [0.13ms]
+
+tests/exact-geometry.test.js:
+(pass) closed intervals classify disjoint, overlap and touching with exact endpoints [0.31ms]
+(pass) orientation is exact, directed and handles very large cancellation [0.10ms]
+(pass) segments distinguish proper crossings, touching and positive-length overlap [0.12ms]
+(pass) closed axis-aligned boxes distinguish area overlap, edge contact, degeneracy [0.06ms]
+(pass) forged prototypes, proxies and shadow getters never bypass private brands [0.64ms]
+(pass) deterministic integer-domain metamorphic orientation and segment symmetries [31.96ms]
+(pass) 2,066 independent CPython Fraction interval/geometry oracle rows [20.36ms]
+(pass) new module dependency boundary is authoring-only [0.36ms]
+
+tests/sensing.test.js:
+(pass) physical wall occludes a target without obscuring the other [0.36ms]
+(pass) closed wall surfaces, inside observer and coincident blocker ties [0.25ms]
+(pass) range inclusive, field-of-view boundary inclusive, out-of-cone separate [0.16ms]
+(pass) targets sort by distance then stable ASCII ID; results detached and frozen [0.14ms]
+(pass) static world owns copies; external edits cannot rewrite perception [0.09ms]
+(pass) reject missing, accessor, duplicate, sparse and nonfinite input before reading getters [0.38ms]
+(pass) bounded 64 targets and 256 blockers, reject larger arrays [2.46ms]
+(pass) seeded independent slab oracle agrees with indexed and serial nearest blockers [26.83ms]
+
+tests/combat3d.test.js:
+(pass) weapon reserve pickups preserve timers and refuse malformed amounts [0.15ms]
+(pass) precision requires fresh trigger; automatic cadence, magazine and reload are simulation timed [1.45ms]
+(pass) nearest region, head/body multiplier, range and independent axis-aligned reference [2.18ms]
+(pass) stone occlusion, wood budget, actor penetration, friendly blocking and falloff [0.69ms]
+(pass) wall wins equal-distance hitscan ties regardless of source order [0.12ms]
+(pass) zero-damage range-edge impacts cannot contribute assists [0.22ms]
+(pass) simultaneous eligible shots trade in stable actor order and attribute assists [0.41ms]
+(pass) armour absorbs 60 percent up to its remainder; death and respawn are explicit [0.20ms]
+(pass) projectiles travel finite distances, hit level geometry and expire at range [0.69ms]
+(pass) splash is radial, bounded, blocked by walls and obeys self-damage policy [0.71ms]
+(pass) all rejected commands and poses preserve state, including mixed valid/invalid batches [0.32ms]
+(pass) budgets, detached state, bad definitions and duplicate IDs fail closed [0.30ms]
+
+tests/horizon-race-view.test.js:
+(pass) race camera modes have distinct owned positions without changing vehicle state [1.45ms]
+(pass) all three original class rigs put wheel meshes at authoritative hubs and preserve axle scale [82.40ms]
+(pass) right steering rotates only the two front wheels and leaves body pose independent [29.21ms]
+(pass) race affine transform keeps position and orthogonal scaled quaternion axes [0.12ms]
+(pass) checkpoint posts and crossbar follow the banked graded gate plane [0.16ms]
+(pass) camera filtering owns its output and never advances from repeated paused redraws [2.11ms]
+(pass) chase damping suppresses vertical jitter while retaining horizontal vehicle translation [1.93ms]
+(pass) held-target damping is equivalent across supported render cadences and respects internal 240 Hz ticks [3.39ms]
+(pass) camera reset, backwards ticks, large recovery, settings and each mode snap to their owned view [1.25ms]
+(pass) retained gate mesh preserves all 108 old structural vertices and inverse-transpose normals [6.65ms]
+(pass) gate decorations are finite, bounded, outward triangles on the graded gate plane [2.21ms]
+(pass) race view retains one mesh per gate across redraws and snaps short-distance paused recovery [24.87ms]
+(pass) failed combined scenery, vehicle and gate replacement preserves the accepted drawable view without leaking staged handles [82.18ms]
+
+tests/soundtrack.test.js:
+(pass) E8 coordinate source and musical mapping are separate owned values [0.35ms]
+(pass) half roots, wrapped traversal and ternary reverse cycles have explicit degrees [0.21ms]
+(pass) absolute eighth-note sample boundaries stay bounded and avoid cumulative rounding drift [0.35ms]
+(pass) recipe and game-score round trips reproduce exact PCM/WAV with independent rendering partitions [122.01ms]
+(pass) strict version and bounded data reject malformed imports without invoking getters [0.49ms]
+(pass) silent gain is respected and every preset stays within the existing audio2d budget [6.59ms]
+
+tests/cockpit-rig.test.js:
+(pass) all four camera modes are visual-only and leave a six-axis body unchanged [0.67ms]
+(pass) camera head look moves reticle only; physical gun rays are exactly unchanged [0.38ms]
+(pass) wing gun rays physically converge at configured target range [0.42ms]
+(pass) real ray/sphere intersection accepts aimed target and rejects distant miss [0.24ms]
+(pass) camera projection maps direct boresight and rejects targets behind viewer [0.10ms]
+(pass) telemetry derives from actual pose, not fabricated HUD states [0.10ms]
+(pass) same rig accepts native vehicle3d state without replacing its physics [0.27ms]
+(pass) malformed inputs fail closed, without executing getters [0.37ms]
+
+tests/horizon-reverse.test.js:
+(pass) directional keyboard and independent touch controls cancel reverse and require a fresh press [0.29ms]
+(pass) reverse uses the native gearbox delay and ratio, then physically moves backwards [76.66ms]
+(pass) automatic upshifts keep native forward acceleration without spurious braking [469.39ms]
+(pass) both direction changes brake to near zero without overriding automatic forward ratios [141.32ms]
+(pass) reverse steering follows native dynamics and wheel/sound state while cadence stays deterministic [238.60ms]
+(pass) physical reverse cannot award checkpoints and recovery/restart restore forward gear [172.73ms]
+(pass) directional intent rejects nonfinite or out-of-range inputs rather than leaking an invalid gearbox command [0.30ms]
+
+tests/subhunt-controller.test.js:
+(pass) default USB axes, D-pad buttons and action bindings work without standard mapping [0.31ms]
+(pass) custom face-button order is honoured without activating old aliases [5.96ms]
+(pass) calibration captures one pressed button or an arbitrary raw axis [0.24ms]
+(pass) direction bindings support button-only adapters and diagonals [0.19ms]
+(pass) direction calibration supports axes beyond the first pair [0.15ms]
+(pass) learned single-axis hats recognise cardinal and diagonal values and neutral [0.49ms]
+(pass) profile validation rejects corrupt, duplicate and nonfinite bindings [0.25ms]
+(pass) missing or disconnected inputs remain neutral [0.07ms]
+
+tests/voidward-horizons.test.js:
+(pass) Horizons campaign files retain their pinned donor identities [2.01ms]
+(pass) helix-accord: every authored faction starts, advances, and reloads reproducibly [86.26ms]
+(pass) emberwake: every authored faction starts, advances, and reloads reproducibly [92.49ms]
+(pass) glass-meridian: every authored faction starts, advances, and reloads reproducibly [100.36ms]
+
+tests/component-forge.test.js:
+(pass) v1 file round-trips unchanged; explicit migration preserves every authored field [0.42ms]
+(pass) typed Inspector components are strictly validated, bounded and data-only [0.67ms]
+(pass) controller and Rigidbody edits reconcile body role without multiple players [0.50ms]
+(pass) all schema v2 editing operations preserve typed components and undo atomically [0.38ms]
+(pass) component-driven Play remains deterministic and freezes the authored scene [16.98ms]
+(pass) authored Controller movement speed changes actual Play displacement [0.21ms]
+(pass) trigger-enter emits only on first overlap, with stable authored tag [0.28ms]
+(pass) Rigidbody and Collider toggles change real collision behavior [6.10ms]
+
+tests/horizon-visibility.test.js:
+(pass) tile grid is deterministic, conservative and bit-identical to full original low-profile scenery [59.67ms]
+(pass) sphere-frustum admission never loses intersecting near/side/far tiles [0.36ms]
+(pass) unsupported and malformed tile data are rejected; original arrays are not mutated [0.13ms]
+
+tests/worlds.test.js:
+(pass) worlds are repeatable and use distinct flight configurations [1.33ms]
+(pass) tunnel: all six gates are reachable with shared flight physics [27.24ms]
+(pass) arena: all six gates are reachable with shared flight physics [58.90ms]
+(pass) both spawn locations are outside solids and remain stable without input [3.41ms]
+(pass) thin-world collision works through the public flight API [0.15ms]
+
+tests/voidward-launch.test.js:
+(pass) CI isolated Chromium retains headless SwiftShader without owner override [0.05ms]
+(pass) owner Chrome launches isolated process with exact headed native GPU flags [0.72ms]
+
+tests/terrain.test.js:
+(pass) triangle sampler shares the exact mesh interpolation and +Y normals [0.20ms]
+(pass) source height array is privately copied; boundary queries are deterministic [0.17ms]
+(pass) vertical sweep and clearance offset hit at the predicted point [0.27ms]
+(pass) grid cut catches a ridge even when both segment endpoints clear terrain [0.06ms]
+(pass) diagonal cut catches an interior crest between clear endpoints [0.04ms]
+(pass) bounded grid and finite motion reject invalid input before interpreting results [0.20ms]
+(pass) seeded grid rays agree with independent brute-force triangle intersections [5.66ms]
+
+tests/editor.test.js:
+(pass) default editor project is deterministic, bounded, and round-trips exactly [0.16ms]
+(pass) edit is transactional and caller-owned, including names, colour and visibility [0.17ms]
+(pass) parent hierarchy transforms local translation, yaw and scale and catches cycles [0.38ms]
+(pass) duplicate and remove treat subtrees atomically, preserving original IDs [0.28ms]
+(pass) undo/redo and bounded edits never mutate prior history snapshots [0.20ms]
+(pass) strict scene schema rejects unsafe imports, invalid parents and excessive files [0.26ms]
+(pass) scene mesh uses retained Float32 triangles and selection changes only appearance [0.57ms]
+(pass) camera matrices and rays pick both unrotated and rotated visible boxes [0.13ms]
+(pass) Play preview has exact replay, ground contact, input and snapshot isolation [5.64ms]
+
+tests/alien-course.test.js:
+(pass) exact decimal authoring produces checked Q16.16 aperture edges [0.53ms]
+(pass) multi-gate sweeps credit every ordered crossing but cannot skip a miss [0.32ms]
+(pass) closed edge admission, reversed sweep and completed race [0.18ms]
+(pass) rounding/overflow always require deliberate valid policy [0.33ms]
+(pass) fail closed on accessors, forgery, malformed IDs and unsafe raw points [0.35ms]
+(pass) independent Python Fraction calculation agrees with compiled gates [16.74ms]
+(pass) Pages course lab links to published docs instead of excluded dist/docs [0.29ms]
+
+tests/audio-effects.test.js:
+(pass) effect player authenticates owned scores, uses identity cache and releases all nodes [0.78ms]
+(pass) effect budgets evict oldest voices and buffers; handles cannot cross players [0.41ms]
+(pass) late effect scheduling seeks or skips, suspended devices allocate nothing [0.13ms]
+(pass) partial construction failures release independent nodes and invalid budgets/options reject [0.23ms]
+
+tests/creator-package.test.js:
+(pass) complete game packages are repeatable, local, dependency-closed and content-bound [8.25ms]
+(pass) invalid and oversized projects never create output [0.58ms]
+(pass) loop form compiles cardinal geometry and its synthetic first crossing matches each course [2.02ms]
+
+tests/nexus-lattice.test.js:
+(pass) coordinate-generated graph has 12 vertices, 24 edges, 8 faces, 4 perfect matchings [0.22ms]
+(pass) four independently specified exact NEXUS lattice byte-state vectors [13.20ms]
+(pass) partial checkpoints resume identically and invert without loss [32.47ms]
+(pass) bounded state and malformed checkpoint validation reject without mutation [0.35ms]
+(pass) undefined seed cannot silently replan a restored checkpoint [0.45ms]
+(pass) different bounded partitions remain exactly reversible [55.66ms]
+
+tests/horizon-touchcancel.test.js:
+(pass) cancelling both held touch controls retires inputs and does not re-arm old presses [0.10ms]
+(pass) race player provides a global touch-cancel fallback without removing ordinary pointer release [0.38ms]
+
+tests/projectiles.test.js:
+(pass) a projectile emits one nearest hit and is removed before the next tick [0.14ms]
+(pass) lifetime clips travel; contact exactly at expiry wins over expiry [0.08ms]
+(pass) simultaneous hits are ordered by impact time then creation id [0.07ms]
+(pass) capacity is bounded, reclaimed after expiry and clear never reuses ids [0.05ms]
+(pass) spawn data, snapshots and query inputs cannot mutate owned motion [0.08ms]
+(pass) zero dt is inert; invalid steps leave all shots untouched [0.13ms]
+(pass) explicit ignores, initial overlap and zero velocity use query semantics [0.07ms]
+(pass) invalid projectile configuration is rejected [0.09ms]
+
+tests/alien-math-006.test.js:
+(pass) ALIEN-MATH-006 source-bound admission and adversarial audit tests [133.73ms]
+(pass) ALIEN-MATH-006 production output equals frozen independent finite oracle [22.19ms]
+
+tests/flight-browser-preflight.test.js:
+(pass) exact pinned package and core in an isolated cache are reusable [1.23ms]
+(pass) outdated Playwright package invalidates cache [0.39ms]
+(pass) mismatched playwright-core invalidates cache [0.26ms]
+(pass) browser binaries must use the dedicated path and environment [0.23ms]
+(pass) symlinked modules escaping the cache are rejected [0.29ms]
+
+tests/range2d.test.js:
+(pass) conservative axis rejection preserves Euclidean closed and open ranges [0.13ms]
+(pass) 5,000 seeded candidate pairs preserve original hypot comparisons [1.75ms]
+(pass) short circuit never invokes expensive predicate on early rejects [0.07ms]
+(pass) invalid shapes fail closed before any expensive predicate runs [0.12ms]
+
+tests/blit.test.js:
+(pass) physical bit packing, copied words, palette RGBA and exact declared limits [0.40ms]
+(pass) bounds and malformed admission do not modify published words [0.96ms]
+(pass) all 256 three-input Boolean minterms match independent pixel oracle [20.75ms]
+(pass) 0xCA cookie-cut mask crosses 16-bit word boundaries without opaque pixels [0.21ms]
+(pass) self-overlap, aligned/unaligned shifts and clipping preserve an independent snapshot [0.80ms]
+(pass) fill/line/clear endpoints and no unintentional neighbouring damage [0.08ms]
+(pass) seeded overlapping geometry, palette conversion and memory outputs reproduce [2.60ms]
+
+tests/dreamline.test.js:
+(pass) 240 roots, 6720 actual edges, finite projection and separate CRT support [0.45ms]
+(pass) real 60 Hz coastal take has cornering and wheel travel, indexed at 30 fps [914.64ms]
+(pass) bounded data-only edits, stereo render and terminal silence [377.45ms]
+(pass) direct silent seek and terminal transport do not wrap [0.35ms]
+
+tests/tilemap.test.js:
+(pass) tilemap admission owns layers, atlas, markers and camera without widening Sprite Foundry [1.54ms]
+(pass) versioned tilemap rejects unsafe, unknown, oversized and inconsistent records [9.30ms]
+(pass) marker identity, bounds, collision and capacity are checked before replacement [6.97ms]
+(pass) tile/world conversion has exact bottom-left and half-open boundary semantics [1.96ms]
+(pass) swept body stops at a thin wall even when the endpoint is beyond it [0.41ms]
+(pass) floor, ceiling and world boundaries stop full bodies with stable contact normals [0.58ms]
+(pass) axis sweeps match an independent integer rectangle oracle across corners and high speeds [5.15ms]
+(pass) platform adapter reuses motion2d motor law, grounds on tiles, jumps and clears support on walkoff [1.07ms]
+(pass) deterministic ticks are independent of presentation grouping and inputs remain owned [1.20ms]
+(pass) camera deadzones, disabled follow and world clamps use caller-owned integer coordinates [0.59ms]
+
+tests/character.test.js:
+(pass) rectangular sweeps use independent horizontal and vertical extents [0.21ms]
+(pass) standing remains grounded without sinking; camera stays inside the upright collider [4.83ms]
+(pass) jump has a finite apex, no midair jump, and lands back on support [0.82ms]
+(pass) WASD is yaw-relative and independent of pitch; diagonal motion has no speed boost [4.59ms]
+(pass) sprint accelerates to its cap; release brakes on the ground [1.66ms]
+(pass) grounded controller climbs successive allowed stairs without jumping [4.31ms]
+(pass) a tall wall and a low ceiling both reject step-up attempts [8.23ms]
+(pass) jumping into a ceiling cancels upward velocity without clipping through it [1.48ms]
+(pass) leaving a ledge removes support; snap cannot bridge a large drop or allow an air jump [0.59ms]
+(pass) small downward steps snap to ground while a jump remains free of snapping [0.70ms]
+(pass) high speed cannot tunnel through a thin wall; glancing contact permits sliding [0.08ms]
+(pass) invalid character inputs fail without mutation; zero ticks are inert and pitch is bounded [0.32ms]
+
+tests/cad-profile.test.js:
+(pass) profile presets preserve exact CAD-001 authored geometry, three primitives [10.97ms]
+(pass) pure ring edits snap real dimensions, preserve untouched rings and originals [4.48ms]
+(pass) ring insertion/removal, facet edits and canonical finite bounds [2.90ms]
+(pass) reject authored rings collapsing at OBJ six-decimal Y precision before generation [4.62ms]
+(pass) positive ring radii must survive OBJ rounding, while authored tips remain valid [3.36ms]
+(pass) recover edit-friendly rings from existing CAD-001 and CAD-002 project meshes [131.84ms]
+(pass) short supported CAD-001 meshes recover with mathematically bounded UV quantisation [93.02ms]
+(pass) mismatched, copied/non-CAD and malformed meshes cannot impersonate a native profile [3.97ms]
+(pass) 2D preview transforms are reversible and do not change authoritative mesh [3.37ms]
+(pass) immutable CAD profile variants retain old asset/scene and survive project save/reload [17.47ms]
+(pass) seeded geometry round-trip for bounded profile sketches [787.83ms]
+
+tests/e8-geometry.test.js:
+(pass) E8 roots enumerate 112 integer and 128 half-integer vectors exactly [1.19ms]
+(pass) authored 3D point atlas is finite, deterministic and detached from callers [1.27ms]
+
+tests/voidward-authoring.test.js:
+(pass) legacy packs retain exact original text and content fingerprint without synthetic optional files [1.54ms]
+(pass) physical file, line and field diagnostics count comments and blank lines [0.51ms]
+(pass) optional scenario, starts, AI, events and prerequisite tables compile to bounded typed data [0.48ms]
+(pass) invalid prerequisites, unknown targets, unsafe events and overlapping starts are rejected [4.27ms]
+(pass) workshop edits are atomic: failed graph split and malformed hull leave source unchanged [4.03ms]
+(pass) create campaign, edit families/fleets/map, export, import and create playable game [5.06ms]
+(pass) SDK exchange uses actual bounded donor registry and preserves native content [2.66ms]
+(pass) directory import recognizes optional tables without importing JavaScript [0.62ms]
+(pass) Workbench Component Forge project and hull projection genuinely roundtrip through donor parser [3.97ms]
+(pass) Asset Foundry source geometry, licence and digest are retained with deliberate convex projection [0.87ms]
+(pass) Workbench import refuses scripts, foreign fields, invalid entities and collapsed geometry [0.92ms]
+(pass) map layout edits cross actual Workbench project and return unchanged starlanes [3.90ms]
+(pass) structurally impossible resource/archive/owner/branch objectives are rejected before launch [3.47ms]
+(pass) all shipped galaxy layouts fit the Workbench bridge and roundtrip at fixed 2:1 scale [17.88ms]
+(pass) one digest with different source names or licences retains every declaration [1.34ms]
+(pass) mixed mesh and primitive hulls retain project attribution and stay owner-local [0.85ms]
+(pass) lossless hull bundles preserve all source and operation records through native geometry exchange [3.30ms]
+
+tests/audio-player.test.js:
+(pass) browser adapter queues unequal phrases gaplessly, stops all voices and resumes at a frozen tick [1.53ms]
+(pass) device suspension, backwards seek and drift reanchor presentation; dispose releases caches [0.61ms]
+(pass) player rejects counterfeit tracks and unbounded short-phrase scheduling [0.25ms]
+(pass) a failed device start disconnects the voice and rolls back scheduling state [0.36ms]
+
+tests/material-grid.test.js:
+(pass) gravity, impermeable walls, closed edges and two-particle density exchange [0.47ms]
+(pass) all 256 two-by-two worlds match an independent labelled reference at two seeds/ticks [4.43ms]
+(pass) paint clips a disk, accounts for replacements, and rejects invalid edits atomically [0.23ms]
+(pass) maximum size bounds typed storage and conserves each material during dense flow [52.08ms]
+(pass) snapshots strictly admit complete v1 state and resume at the accepted tick [30.70ms]
+(pass) real chamber, tick-addressed edits and fixed clock agree at 30, 60 and 144 presentations/s [20.75ms]
+
+tests/omi-lab.test.js:
+(pass) OMI hex input accepts explicit finite words and rejects ambiguous or oversized input [0.18ms]
+(pass) survey budgets and cancellation bound work, preserve partial status and protect summary ownership [0.40ms]
+(pass) different survey slices yield the same exhaustive result and atlas classification [207.98ms]
+(pass) pause, zero and rejected ticks preserve the word, animation and partial survey [0.75ms]
+(pass) 30/60/144 Hz schedules produce identical OMI words and complete surveys with bounded catch-up [322.01ms]
+
+tests/rtx-gpu-collector.test.js:
+(pass) GPU upload totals stop on the exact requested callback, independent of poll delay [0.79ms]
+(pass) focus loss, document hiding and paused simulation reject a hardware timing sample [0.74ms]
+(pass) GPU collector retains exact state and pause explanation on first invalid callback [0.30ms]
+(pass) initially paused or unfocused scenes cannot create a clean sample [0.70ms]
+
+tests/scenic3d-polish.test.js:
+(pass) sport/low: curved roof and tyre normals match independent analytic surfaces with continuous seams [27.68ms]
+(pass) sport/low: open wheel arches, original physical dimensions and fixed retained parts stay bounded [44.28ms]
+(pass) touring/low: curved roof and tyre normals match independent analytic surfaces with continuous seams [23.47ms]
+(pass) touring/low: open wheel arches, original physical dimensions and fixed retained parts stay bounded [41.95ms]
+(pass) utility/low: curved roof and tyre normals match independent analytic surfaces with continuous seams [22.76ms]
+(pass) utility/low: open wheel arches, original physical dimensions and fixed retained parts stay bounded [39.74ms]
+(pass) sport/high: curved roof and tyre normals match independent analytic surfaces with continuous seams [32.56ms]
+(pass) sport/high: open wheel arches, original physical dimensions and fixed retained parts stay bounded [55.86ms]
+(pass) touring/high: curved roof and tyre normals match independent analytic surfaces with continuous seams [32.47ms]
+(pass) touring/high: open wheel arches, original physical dimensions and fixed retained parts stay bounded [50.50ms]
+(pass) utility/high: curved roof and tyre normals match independent analytic surfaces with continuous seams [33.78ms]
+(pass) utility/high: open wheel arches, original physical dimensions and fixed retained parts stay bounded [52.53ms]
+64 |   // SHA-256 of JSON triangle records from reviewed f263d43627970d8c3cfb2d54eed8fdeed2e7c457,
+65 |   // captured independently before changing scenic3d. No screenshot or GPU rounding participates.
+66 |   const hash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
+67 |   for(const profile of ['low','high']){
+68 |     const world=buildScenicWorld({...createCapeAsterScenery(),profile}),terrain=[];
+69 |     assert.equal(hash(world.road.triangles()),'b83bd3c7a11521f579f6ac1c90638ca6fe19be4ad665a78986effbea9acc85bd');
+                ^
+AssertionError: Expected values to be strictly equal:
++ actual - expected
+
++ 'a73f737e4919c2c6542df1682b172531212bb1b24c1dfb538dad5f34f51693f0'
+- 'b83bd3c7a11521f579f6ac1c90638ca6fe19be4ad665a78986effbea9acc85bd'
+
+ generatedMessage: true,
+     actual: "a73f737e4919c2c6542df1682b172531212bb1b24c1dfb538dad5f34f51693f0",
+   expected: "b83bd3c7a11521f579f6ac1c90638ca6fe19be4ad665a78986effbea9acc85bd",
+   operator: "strictEqual",
+       diff: "simple",
+       code: "ERR_ASSERTION"
+
+      at /home/trent/VANILLAJS/tests/scenic3d-polish.test.js:69:12
+      at run (node:async_hooks:144:29)
+      at node:test:1445:26
+      at executeTestNode (node:test:1448:45)
+      at node:test:1591:20
+(fail) HORIZON-004 preserves the exact reviewed road and terrain contact source values in both visual profiles [38.98ms]
+(pass) layered crowns, tunnel ribs and bridge rails use bounded retained material batches [99.81ms]
+(pass) terrain and layered foliage use shared incident-face visual normals, while flat-normal negative controls are rejected [291.48ms]
+(pass) sport bonnet centerline rises smoothly without transverse wheel-arch humps [49.04ms]
+(pass) maximum 32-knot ground, bridge and tunnel recipes retain the existing world vertex ceilings [495.20ms]
+
+tests/lab2d.test.js:
+(pass) all four genres have independent, repeatable fixed tick simulations [0.40ms]
+(pass) RTS pathfinding is complete, blocked-tile-aware and geometrically bounded [9.20ms]
+(pass) SHMUP fire cadence bounded; car steering wraps; platform gravity lands [0.33ms]
+(pass) model refuses invalid modes, bad controls and freezes at bounded tick cap [1.23ms]
+(pass) full 120-tick per-mode replay snapshots are source-backed and stable [1.57ms]
+
+tests/geometry-plane-exact.test.js:
+(pass) binary64 exact corner oracle prevents false culling over adversarial exponent sweep [37.41ms]
+(pass) Codex subnormal counterexamples straddle their plane in exact arithmetic [0.24ms]
+
+tests/appearance.test.js:
+(pass) copy-owned LUT and descriptors cannot be altered by game source arrays [0.92ms]
+(pass) palette byte-index selections are deterministic for identical actor IDs [1.12ms]
+(pass) low/high LOD and flash modify only renderer output, not simulation state [0.16ms]
+(pass) gait extremes remain inside the advertised hit volume [0.23ms]
+(pass) world-space yaw transform matches a separate direct mathematical reference [0.13ms]
+(pass) stream adapter produces exact Float32 records and retains existing prefix [0.43ms]
+(pass) malformed geometry, palettes, variants and hitbox escapes fail closed [0.60ms]
+(pass) input failure does not append partial streams, no per-frame ambient state [0.20ms]
+
+tests/integer-replay.test.js:
+(pass) complete source-pinned tape reproduces canonical integer engine [4.23ms]
+(pass) each restored checkpoint produces exactly the same subsequent state [2.77ms]
+(pass) unconsumed commands after terminal status can never pass by digest alone [0.17ms]
+(pass) unknown build, unknown fields, truncation, sparse frames and digest drift fail closed [0.68ms]
+(pass) preflight rejects invalid body commands before replay execution [310.62ms]
+(pass) tape stores independently owned snapshots and command records [0.49ms]
+(pass) failed input validation must not issue success records [0.24ms]
+
+tests/exact-graph.test.js:
+(pass) bounded simple graph admission, canonical immutable storage and hostile inputs [2.05ms]
+(pass) BFS/DFS tie order, parent/depth semantics, cycles, unreachable and empty graphs [0.22ms]
+(pass) known exact spectral and rational invariants, empty convention and walk bounds [3.33ms]
+(pass) relabeling rejects nonpermutations, preserves invariants and BFS distances, not visit order [0.36ms]
+(pass) D4 grid automorphisms compose and preserve exact graph invariants [2.41ms]
+(pass) independent polynomial determinant and graph oracle matches frozen domain [32.91ms]
+(pass) cospectral graphs need not be isomorphic; Cayley-Hamilton holds at the maximum bound [16.12ms]
+(pass) all 24 relabelings of every four-vertex graph preserve exact invariants and mapped distances [41.63ms]
+
+tests/subhunt-upgrades.test.js:
+(pass) difficulty validates, preserves captain rules and changes actual fleet pressure [0.40ms]
+(pass) supply pickups repair or award capped-hull bonus for both roles [0.11ms]
+(pass) shield absorbs a real hostile shot once, then ordinary damage resumes [0.28ms]
+(pass) rapid fire boosts firing rate and triple shots diverge with accurate counters [0.98ms]
+(pass) power durations and collectible expiry use exact ticks; terminal states freeze them [0.58ms]
+(pass) scheduled supplies are reachable, bounded and do not consume the combat PRNG [12.05ms]
+(pass) both modes and every difficulty replay from identical seeds and tick inputs [87.77ms]
+(pass) Pond Panic uses five surface ducks and six underwater fish; fleet mode retains blockers [0.16ms]
+(pass) each living target awards exactly one point to the shot owner [0.12ms]
+(pass) both vessels can hit a duck using their real weapon direction [0.37ms]
+(pass) first to six ends a Pond sector; sinking rivals alone does not end the race [0.32ms]
+(pass) unattended rival fleet physically claims toys and wins rather than receiving free points [3.05ms]
+
+tests/ternary-store2d.test.js:
+(pass) roundtrip text/json across deterministic 27-column radix-3 grid [0.86ms]
+(pass) top-level JSON string literals restore without a second lossy parse [0.27ms]
+(pass) a leading U+FEFF is preserved in text, including after snapshot replay [0.11ms]
+(pass) insertion order and safe JSON key order cannot alter identity [0.09ms]
+(pass) strict UTF-8 and base3 cells reject truncated/forged snapshot [0.26ms]
+(pass) bounds, dangerous names, mutable aliases and invalid JSON fail closed [0.20ms]
+(pass) encoded bytes can represent every possible 8-bit value without loss [0.34ms]
+(pass) LUT matches independent base-3 oracle and rejects 473 unused codes [1.41ms]
+(pass) invariant snapshot cache returns detached copies and rebuilds only on byte change [0.21ms]
+
+tests/logical-sampling.test.js:
+(pass) full-u64 uniform population mapping is exact and strictly increasing [1.22ms]
+(pass) phi-weyl-64 stays in range and cannot be mistaken for uniform floor [0.14ms]
+(pass) contiguous deterministic partitions preserve coverage and balance [0.42ms]
+(pass) invalid/rounded logical counts and unbounded resident requests fail closed [0.12ms]
+
+tests/horizon-contact-assist.test.js:
+(pass) independent lanes retain physical clearance and preserve accepted states [1.17ms]
+(pass) overlapping same-level chassis exchange physical impulse and separate [1.09ms]
+(pass) different-level cars do not phantom-collide over an elevated bridge [1.00ms]
+(pass) optional course assist maps to bounded controls without mutating vehicle or reverse [75.19ms]
+(pass) full-throttle assisted Cape Aster drive completes all eight gates without unsafe slide [1669.93ms]
+(pass) digital corrections remain bounded under course assist and the rival drives independently [1757.38ms]
+(pass) a held steering key through the first gate keeps the assisted car on the road [1566.73ms]
+
+tests/browser-live-profile.test.js:
+(pass) CI-INVARIANT-002 refreshed harness reviews bind browser-relative imports and all ordinary helper imports [7.83ms]
+
+tests/mod-sdk-002.test.js:
+(pass) genuine bounded exact cardinal circuit and immutable raw bounds [0.24ms]
+(pass) both cardinal axes and crossing signs accept only correct directional segments [0.38ms]
+(pass) closed Q16 aperture, sub-unit offset and wrong-height behavior [0.11ms]
+(pass) multiple gates are chronological and stop at first missed gate [0.29ms]
+(pass) lap boundary retains strict fraction order, terminal finish stops extra credit [0.23ms]
+(pass) simultaneous lap boundary cannot credit next lap first gate [0.16ms]
+(pass) contact tick denies checkpoints with no partial transition [0.16ms]
+(pass) cross-course state and forged gate identity cannot be reused [0.19ms]
+(pass) invalid manifest shapes, exact strings and physical bounds fail closed [0.61ms]
+(pass) independent Python Fraction oracle verifies 1024 X/Z signed sweeps [25.99ms]
+(pass) typed pack validation is detached and never activates invalid course [1.08ms]
+(pass) v1 and v2 coexist as typed inert mod data, no runtime execution [0.45ms]
+
+tests/navigation.test.js:
+(pass) grid owns its inputs and edits create independent snapshots [0.12ms]
+(pass) grid conversions use X/Z metres and half-open bounds including negative origins [0.15ms]
+(pass) grid rejects malformed cells, excessive allocation and world overflow [0.20ms]
+(pass) A* routes around walls with cardinal steps and exact metric length [0.11ms]
+(pass) A* distinguishes blocked, unreachable, exhausted budget and already arrived [0.15ms]
+(pass) A* tie ordering and results do not depend on obstacle insertion order [0.08ms]
+(pass) A* matches an independent breadth-first shortest-path oracle on 80 seeded maps [6.01ms]
+(pass) formation destinations are unique, reachable, compact, stable and exclude occupied slots [0.16ms]
+(pass) formation reports too little connected space separately from its work budget [0.13ms]
+
+tests/voidward-parity.test.js:
+(pass) native module integration preserves pinned frontier simulation [5.21ms]
+(pass) native module integration preserves pinned machine-dawn simulation [12.25ms]
+(pass) native module integration preserves pinned grand-frontier simulation [9.29ms]
+(pass) native module integration preserves pinned fallen-gates simulation [6.38ms]
+(pass) native module integration preserves pinned outer-rim simulation [8.64ms]
+
+tests/horizon-drive.test.js:
+(pass) driving sidecar roundtrips owned vehicle, friction and authored scenery without changing visual-study format [0.78ms]
+(pass) driving sidecar rejects unknown, accessor, unsupported and oversized imports transactionally [0.65ms]
+(pass) driving input cancels held keys, ignores repeat-to-resume and combines independent touch controls [0.12ms]
+(pass) driving input does not consume held controls while paused or interpret unrelated keys [0.04ms]
+(pass) Vehicle Dynamics workshop maps reverse into native gearbox, with an independent brake [117.55ms]
+(pass) the drive trial advances identical physics at 30, 60 and 144 Hz presentation cadences [201.14ms]
+(pass) the demo ramp produces actual airborne contacts and reacquires its exact landing pad [167.53ms]
+
+tests/arcade-foundation.test.js:
+(pass) closed hurtbox boundary, corner and one-subunit separation [1.34ms]
+(pass) facing rotates reach and attack facing is latched through windup [0.31ms]
+(pass) swept thin targets, grazing edges, start-inside and finite segment bounds [0.18ms]
+(pass) integer slab sweep agrees with existing independent 3D segment oracle on 2000 bounded queries [8.05ms]
+(pass) projectiles choose earliest contact, ID ties and solid ties regardless of source order [0.39ms]
+(pass) multiple attackers, simultaneous trades and invulnerability have stable event order [0.24ms]
+(pass) per-attack victims deduplicate across ticks; later attacks hit again [0.27ms]
+(pass) stun, knockback decay, recovery and armour timings are reproducible [0.40ms]
+(pass) knockout and projectile completion are singular; allies never take damage [0.14ms]
+(pass) actor, projectile, event and invalid-command failures are atomic [0.50ms]
+Arcade broad phase work: {
+  full: 25416,
+  candidates: 3237,
+}
+(pass) bounded broad phase equals full reference for 1200 evolving combat ticks [117.19ms]
+(pass) motion motor tuning and impulses reuse point collision; legacy defaults remain exact [0.23ms]
+(pass) starter packs round-trip exact accepted version and bytes through existing registry [3.09ms]
+(pass) packs reject malformed, unknown, unsafe, oversized and incompatible content atomically [2.18ms]
+(pass) both archetypes complete staged encounters using shared damage; defeat is reachable [12.99ms]
+(pass) run encounter waits for its trigger without falsely clearing absent enemies [9.50ms]
+(pass) unmodified original starter stages are completable through accepted commands [82.42ms]
+(pass) jump reaches actual ledges, pickups heal, and physical obstacles block endpoints [2.43ms]
+(pass) run completion respects an authored elevated extraction gate [9.45ms]
+(pass) ledge support uses the actual endpoint after released input and knockback [1.52ms]
+(pass) minimum admitted projectile speed supports every diagonal and exact replay [4.12ms]
+(pass) replay and snapshot reproduce exact state and preserve accepted pack versions [69.19ms]
+(pass) every accepted command word fits the worst-case bounded 36000-tick journal [812.82ms]
+(pass) render partitioning does not change journal-driven simulation state [15.38ms]
+(pass) retained source-identical scenery matches forced reconstruction and invalidates every pack change [9.29ms]
+(pass) original music/effects use bounded audio2d and deterministic PCM [57.57ms]
+
+tests/integer-vector.test.js:
+(pass) right-handed fixed-point basis and exact raw units [0.44ms]
+(pass) widened BigInt intermediates neither overflow nor silently round [0.25ms]
+(pass) signed truncation, zero canonicalisation and extreme interpolation [0.13ms]
+(pass) invalid array shapes, fractions and zero divisors fail closed [0.51ms]
+(pass) inputs are untouched even when a later component overflows [0.08ms]
+(pass) 4096 seeded cases match an independent BigInt oracle [43.92ms]
+
+tests/browser-package-provenance.test.js:
+(pass) known runtime copies and fourteen exact entry rewrites bind to original Git source [40.89ms]
+(pass) local provenance replay rejects forged HTML, copied code and unknown generated members [74.78ms]
+
+tests/browser-cache-profile.test.js:
+(pass) live browser profile extends frozen policy without changing protection or whole-package boundaries [1.61ms]
+(pass) the live offline-worker pin admits only the inspected bytes and preserves the frozen pin [2.70ms]
+(pass) live profile rejects invented fields, changed frozen identity, unsafe paths and mismatched opaque pins [8.53ms]
+(pass) live contract extensions add obligations without replacing frozen requirements [5.83ms]
+(pass) one-run live qualification still requires an exact authenticated source and environment match [1.08ms]
+(pass) live policy identity invalidates old qualification receipts and reaches all seven suite decisions [16.83ms]
+(pass) exact opaque source pin can describe reviewed local resources; changed or unknown source still executes [0.64ms]
+(pass) an active editor import of a dormant builder copy invalidates its reviewed executable pin [0.38ms]
+(pass) only exact audited sources seed generated runtime copies [0.23ms]
+(pass) copy-specific opaque reviews survive a verified namespace rename, not changed resources or new code [0.34ms]
+(pass) relocated opaque resource roots remain dependencies and missing or newly added assets cannot qualify [0.41ms]
+
+tests/flow-fields.test.js:
+(pass) incremental field respects each expansion budget and publishes only a complete result [0.43ms]
+(pass) field samples distinguish obstacles, unreachable space, goals and metric directions [0.26ms]
+(pass) multi-source ties use row-major goals regardless of goal order, duplicates or chunk sizes [0.98ms]
+(pass) all samples match independent A* distances on 40 seeded multi-goal maps [73.70ms]
+(pass) following the field reaches a nearest goal without loops or cutting corners [0.21ms]
+(pass) field goal inputs and sample arrays cannot mutate the job or published field [0.21ms]
+(pass) a cancelled partial build cannot publish or resume; invalid budgets do no work [0.10ms]
+(pass) blocked goals reject the whole request while malformed goals throw before any work [0.13ms]
+(pass) terrain edits leave old fields unchanged and require a new grid-specific build [0.15ms]
+(pass) maximum-size grid settles every reachable cell at most once [26.85ms]
+
+tests/horizon-race.test.js:
+(pass) race study strictly owns versioned scenery, complete vehicle, camera, appearance and audio data [20.81ms]
+(pass) original race route has elevation, banking, bridge and tunnel, with identical low/high gate geometry [3.18ms]
+(pass) checkpoint crossing rejects wrong direction, stationary, distant, airborne and shortcut sweeps [0.18ms]
+(pass) countdown, stationary controls, rejected transitions, explicit recovery and reset preserve progression [209.55ms]
+(pass) player integration uses identical physics quanta under different supplied render cadences [289.48ms]
+(pass) physical route drivers complete all ordered checkpoints and rival wins against a slower player [2159.31ms]
+(pass) binary keyboard-like commands at 66.7 ms intervals can win the real physical race [2036.56ms]
+(pass) road status uses the supported banked face rather than centreline altitude [1.80ms]
+(pass) reversing and re-crossing a completed gate cannot award another checkpoint or recovery shortcut [654.79ms]
+(pass) a recovery penalty can change a physical first finish from a win to a loss [843.31ms]
+
+tests/asset-foundry.test.js:
+(pass) OBJ triangle fan, UV and normalized local geometry are deterministic [1.00ms]
+(pass) OBJ external materials, malformed faces and unbounded data are refused [0.16ms]
+(pass) local OBJ, canonical texture, material and placements survive an exact project roundtrip [0.86ms]
+(pass) retained WebGL geometry includes imported triangles with canonical texel colours [0.63ms]
+(pass) authored material changes a primitive box without replacing its geometry [0.28ms]
+(pass) prefab duplication remaps stable IDs, preserves mesh/material references and avoids second player [1.06ms]
+(pass) nested prefab dependency is topologically stored and instantiated [0.60ms]
+(pass) dangling assignments are pruned after deletion but not silently rewritten during preview [0.34ms]
+(pass) untrusted project, asset references, alpha, licensing and oversized payloads refuse safely [0.55ms]
+
+tests/airframe.test.js:
+(pass) airframe produces finite lift and genuine gravitational acceleration over 6DOF [0.46ms]
+(pass) flight at stall angle lowers lift coefficient and increases drag [0.09ms]
+(pass) pitch, yaw and roll inputs change body-space rotational state, never fake camera state [0.11ms]
+(pass) repeatable fixed-tick inputs produce identical complete physical state [4.98ms]
+(pass) zero dt is a no-op; low or reverse airflow does not create spurious lift [0.11ms]
+(pass) invalid input/config/dt rejects before physical body mutation [0.20ms]
+(pass) input and parameters are owned; controls do not change the model during sampling [0.07ms]
+
+tests/tactics.test.js:
+(pass) data-only bounded scenario and independent SENSE-001 parity [2.92ms]
+(pass) physical cover requires real SENSE occlusion (not turning away) [2.18ms]
+(pass) invisible suppression rejects an entire queued multi-unit turn atomically [0.84ms]
+(pass) visible contacts can be suppressed; no damage or kill state is invented [1.36ms]
+(pass) route, blockers, occupancy and ordered action budgets cannot mutate rejected turns [0.32ms]
+(pass) bounded A* movement is exactly one cardinal tile; turn order deterministic [0.50ms]
+(pass) planner never moves into an occupied relay or unreachable goal [0.58ms]
+(pass) Quiet Relay mission timeout is a demo-only policy, never core turn state [0.34ms]
+(pass) deterministic seed is applied only to equal-range visible AI tie-breaks [0.37ms]
+(pass) two independently created worlds replay 32 turns byte-identically [1081.19ms]
+(pass) malicious/sparse input, coordinate budgets and blockers reject before state [0.47ms]
+
+tests/browser-subhunt.test.js:
+SubHunt 320px screenshot timed out; resetting viewport and retrying once
+(pass) mobile screenshot retries one timeout after resetting the viewport [0.79ms]
+(pass) mobile screenshot preserves the normal single-capture path [0.11ms]
+SubHunt 320px screenshot timed out; resetting viewport and retrying once
+(pass) mobile screenshot fails closed after repeated timeout or other errors [0.26ms]
+SubHunt 320px screenshot timed out; resetting viewport and retrying once
+(pass) mobile screenshot rejects a changed retry layout and wrong PNG dimensions [8.91ms]
+
+tests/render-webgl.test.js:
+(pass) Renderer retains exact draw output across grow, shrink, empty and typed subview updates [0.52ms]
+(pass) Empty initial buffers grow independently; clear/dispose release all capacity and reject stale handles [0.20ms]
+(pass) Failed upload does not bless capacity or change draw count; the next attempt retries growth [0.09ms]
+(pass) Renderer.updateRange changes only selected live vertices and never reallocates [0.27ms]
+(pass) Renderer.update passes prepacked Float32 subviews directly and keeps upload ownership [0.07ms]
+
+tests/chip-audio.test.js:
+(pass) four Paula channels are hard-panned 0/3 left and 1/2 right [4.88ms]
+(pass) six-bit volume 0..64 is linear and voices own copied 8-bit PCM [0.14ms]
+(pass) ADSR actually gates and releases from attained level, before or after full attack [0.44ms]
+(pass) source sample period and non-looping playback enforce bounded alias and silence [0.07ms]
+(pass) split versus full ranges give exact PCM under both filter and stereo profile [1.08ms]
+(pass) int8 waveforms and noise are repeatable but distinct across seeds [0.13ms]
+(pass) WAV is exactly 48 kHz 2-channel 16-bit PCM with verified data layout [0.25ms]
+(pass) event admission fails closed for overlap, invalid PCM, type confusion and bounds [0.33ms]
+(pass) score metadata is safe and does not expose private mutable PCM [0.13ms]
+
+tests/integer-engine.test.js:
+(pass) axis sweeps stop fast bodies at thin walls with deterministic ties and slide [1.21ms]
+(pass) exhaustive small one-axis sweeps agree with unit-step collision oracle [1.54ms]
+(pass) scene/body validation and isolation reject malformed geometry [0.16ms]
+(pass) a failed later body or command leaves the entire tick and RNG unchanged [0.17ms]
+(pass) canonical snapshots, shuffled IDs and 10000-tick replay/save continuation match exactly [150.66ms]
+(pass) snapshot schemas, counter overflow, missing fields and invalid states fail closed [0.43ms]
+(pass) integer clock produces exactly 120 ticks per second across frame partitions [1.74ms]
+(pass) clock bounds catch-up, discards debt, cancels on pause and rejects reentrancy [0.24ms]
+
+tests/render-optional.test.js:
+(pass) bundled WASM projection matches float32 reference across matrices and bounded streams [9.83ms]
+(pass) near-plane surface and crossing line survive while fully hidden geometry is rejected [0.26ms]
+(pass) retained snapshots reject mutation, overflow and malformed primitives [0.61ms]
+(pass) docking requires low speed, broadside hits are swept and orbit stays bounded [2.32ms]
+(pass) project graphics setting round-trips without granting GPU consent; legacy still loads [0.42ms]
+
+tests/audio2d.test.js:
+(pass) 48kHz fixed integer PCM and partition invariant rendering [0.42ms]
+(pass) WAV always exports explicit signed PCM16 little-endian bytes [0.57ms]
+(pass) event ordering, owned summaries, waveform and seed identity [0.28ms]
+(pass) fixed channel concurrency, invalid positions, overflow and NaN refuse [0.23ms]
+(pass) silent no-event song and independent renderer state [0.05ms]
+
+tests/time-domains.test.js:
+(pass) independent domains preserve exact real tick count with intentional slow separation [0.29ms]
+(pass) input tape replays reproducibly and neither caller options nor prior state mutate [0.53ms]
+(pass) time domain configuration and invalid ticks reject before advancing [0.13ms]
+
+tests/geometry-batch.test.js:
+(pass) direct append keeps the original face/ring order and preserves the target identity [0.16ms]
+(pass) streamed FPS-style dynamic groups reproduce legacy concatenation for varying worlds [38.06ms]
+(pass) custom segment count and empty geometry do not clear existing append data [0.15ms]
+
+tests/rtx-idle-scene.test.js:
+(pass) tracking scene remains RUNNING under deterministic idle fixed ticks [28.56ms]
+
+tests/interactions.test.js:
+(pass) conditions admit effects or return all missing conditions in declared order [0.14ms]
+(pass) a blocked higher priority rule cannot fall through to a permissive one [0.06ms]
+(pass) equal priorities resolve by id regardless of declaration order [0.04ms]
+(pass) missing values and inherited properties do not satisfy requirements [0.04ms]
+(pass) resistance and unmatched pairs both explain outcomes without effects [0.04ms]
+(pass) rules are snapshotted and returned effects cannot alter future evaluations [0.10ms]
+(pass) invalid declarations and malformed inputs fail at the boundary [0.15ms]
+
+tests/q16-ecma.test.js:
+(pass) production source identity remains pinned to the reviewed scalar kernel [1.60ms]
+(pass) accepted signed 32-bit Numbers equal their bitwise int32 projection [1.53ms]
+(pass) unsigned accepted integers equal ToUint32-like >>>0 projection [0.08ms]
+(pass) unrestricted ECMAScript ToInt32 is not the checked integer API [0.16ms]
+(pass) PRNG wraps exactly modulo uint32 against independent BigInt model [1.28ms]
+
+tests/adaptive-circles.test.js:
+(pass) nearest entry, stable IDs, inclusion and ignored colliders [0.56ms]
+(pass) small encounters use the all-pairs path; large encounters reduce tests [0.44ms]
+(pass) long segments and subunit circles use stable geometry in both broadphases [3.42ms]
+(pass) long sweeps fall back rather than visiting unlimited cells [0.28ms]
+(pass) constructor and query validation reject invalid/sparse/nonfinite input [0.29ms]
+(pass) snapshots retain original data when caller mutates donor actors [0.14ms]
+(pass) 3200 seeded crowded cases match independent all-pairs oracle [24.15ms]
+
+tests/browser-receipt-codec.test.js:
+(pass) compact receipt fits existing wire limit and preserves all seven execution inputs [23.23ms]
+(pass) tampered blocks, references, fingerprints and unknown fields fail closed [159.20ms]
+(pass) bounded decoder rejects wire and expansion amplification [47.28ms]
+
+tests/horizon-world-safety.test.js:
+(pass) world safety preserves the accepted raised road and native vehicle state [78.93ms]
+(pass) reverse exit is detected despite no native rollover flag, and recovery does not award gates [345.47ms]
+(pass) looping custom road cannot trigger start recovery far along its route [55.88ms]
+(pass) world safety detects genuine penetration beneath the rendered terrain triangle [97.19ms]
+(pass) invalid safety inputs reject without mutating accepted vehicle physics [87.65ms]
+
+tests/sprite2d.test.js:
+(pass) v1 source pixels have an explicit integer oracle and stable RGBA digest [0.48ms]
+(pass) every original bounded algorithm and common size yields seeded nonempty editable frames [137.05ms]
+(pass) symmetry is exact for all frames and palettes change colors without changing source indices [3.35ms]
+(pass) pixel, fill and palette operations own output and preserve source on rejection [0.55ms]
+(pass) batched 64-pixel strokes own the accepted 64x64 / 16-frame project and reject bad paths [274.55ms]
+(pass) bounded flood fill fills only connected equal indices and does not wrap rows [0.14ms]
+(pass) animation ordering, duplication, deletion, durations and exact boundaries are explicit [0.66ms]
+(pass) atlas byte placement, transparent padding, alpha mask and tight bounds are correct [25.62ms]
+(pass) imports reject unknown versions, code, nonfinite indices, bad bounds and oversized input [0.75ms]
+(pass) public validation rejects getters, custom array methods and sparse arrays without executing them [0.27ms]
+(pass) largest supported project stays within import/export and atlas budgets [269.74ms]
+
+tests/rtx-baseline-allowlist.test.js:
+(pass) trusted RTX harness keeps explicit allowlisted source comparison controls [37.82ms]
+
+tests/cad-forge.test.js:
+(pass) original rectangle and four industrial presets form closed positive solids [3.04ms]
+(pass) true geometric edge chamfer reduces volume with independent analytic rectangle reference [1.13ms]
+(pass) strict XZ convexity, winding, positive volume and bevel budget fail closed [0.42ms]
+(pass) reject a self-intersecting pentagram despite locally positive turns [0.51ms]
+(pass) JSON/OBJ boundary, source provenance and native XYZ/RGB are deterministic [7.27ms]
+(pass) topology inspection reports independent open, reversed and degenerate geometry [0.54ms]
+(pass) game-world meshes use the strict existing Asset Foundry and export intact [4.22ms]
+(pass) strict inert custom polygon parser refuses scripts, giant strings and hidden data [0.22ms]
+(pass) original six-piece industrial compound fits bounds and topology budget [1.89ms]
+(pass) seeded 144 varied convex footprints preserve Euler, native/OBJ volume parity [135.42ms]
+
+tests/input.test.js:
+(pass) opposing actions cancel; edges fire once and clear removes all held inputs [0.08ms]
+(pass) keyboard handles two bindings for the same action and clears on blur [0.11ms]
+(pass) keyboard forward requires a fresh press after clear [0.12ms]
+(pass) keyboard forward requires a fresh press after blur [0.07ms]
+(pass) keyboard yawLeft requires a fresh press after clear [0.02ms]
+(pass) keyboard yawLeft requires a fresh press after blur [0.02ms]
+(pass) keyboard brake requires a fresh press after clear [0.02ms]
+(pass) keyboard brake requires a fresh press after blur [0.02ms]
+(pass) tracked keyboard repeats keep a held action without creating new press edges [0.05ms]
+(pass) a key first pressed while disabled cannot activate on repeat after enabling [0.07ms]
+(pass) a stale repeat cannot latch another binding of a newly pressed action [0.05ms]
+(pass) gamepad held input is blocked until neutral after connection and resume [0.24ms]
+(pass) gamepad pause uses an edge; disconnect and replacement disarm [0.08ms]
+(pass) deadzone rejects invalid samples and unmapped controllers are ignored [0.03ms]
+(pass) non-finite controller button values cannot poison flight commands [0.04ms]
+
+tests/historical-execution-scope.test.js:
+(pass) all automatic hosted historical browser jobs are blocked before browser tooling [3.12ms]
+(pass) scope action uses only shell and defaults to actual GitHub context [0.09ms]
+(pass) actual shell scope: pull_request refs/pull/159/merge QSOLKCB/VANILLAJS [1.60ms]
+(pass) actual shell scope: push refs/heads/main QSOLKCB/VANILLAJS [1.64ms]
+(pass) actual shell scope: schedule refs/heads/main QSOLKCB/VANILLAJS [1.34ms]
+(pass) actual shell scope: workflow_dispatch refs/heads/codex/ci-invariant-002 QSOLKCB/VANILLAJS [1.26ms]
+(pass) actual shell scope: workflow_dispatch refs/heads/main fork/VANILLAJS [1.34ms]
+(pass) actual shell scope: workflow_dispatch refs/heads/main QSOLKCB/VANILLAJS [1.11ms]
+(pass) personal self-hosted workflows retain their inspected exact bytes [0.56ms]
+
+tests/skyguard.test.js:
+(pass) Skyguard rejects malformed setup and controls before mutating combat [0.51ms]
+(pass) Cadet begins with eight contacts, grows every raid and limits active aircraft [2.26ms]
+(pass) All four naval batteries clear two rotations with refits retained across three seeds [126.16ms]
+(pass) Autocannon uses swept collision so a tracer cannot jump over an aircraft [0.38ms]
+(pass) Autocannon heat requires a release to cool, and reload consumes simulation ticks [2.19ms]
+(pass) Flak has a delayed airburst, damages a cluster and misses distant aircraft [0.22ms]
+(pass) Missiles require a continuous target lock and then steer into moving aircraft [0.42ms]
+(pass) A vanished missile target is not silently replaced; the orphan missile expires [0.96ms]
+(pass) Railgun fires on charged release, pierces aligned targets and ignores a held trigger [0.28ms]
+(pass) Early rail release, reload and lifecycle cancellation cannot discharge a queued beam [0.15ms]
+(pass) Each specialist refit has a useful effect and drafts cannot exceed rank caps [0.15ms]
+(pass) Fixed-step raid state agrees at 30, 60 and 144 Hz without consuming ambient randomness [14.07ms]
+(pass) Hull damage can end the watch; terminal state is inert and every retry is fresh [3.06ms]
+(pass) Four naval arrangements export deterministic complete WAVs and effects stay finite [1618.58ms]
+
+tests/mod-fps.test.js:
+(pass) two original inert packs export/reimport identically; geometry and ramps are shared owned snapshots [3.32ms]
+(pass) geometry, support, spawn clearance, bounds, weapons and wave budgets reject atomically [3.75ms]
+(pass) malformed, cyclic, executable, accessor, oversized and unsafe content cannot enter the slot [0.86ms]
+
+tests/replay-audit.test.js:
+(pass) actual FPS authoritative damage and independent replay receipt [6.54ms]
+(pass) verified imported six-tick command tape is exportable with byte identity and rate parity [8.60ms]
+(pass) real guided contact and full terminal-tape gate [3.59ms]
+(pass) real vehicle and integer engines produce distinct correct authority modes [39.53ms]
+(pass) real 30/60/144 Hz interleaved tick/sample schedules preserve authoritative results [74.54ms]
+(pass) sampling callbacks are read-only and rendering failure cannot forge a parity PASS [26.67ms]
+(pass) stale, forged, truncated and altered receipts never pass [5.22ms]
+(pass) reject invalid late commands, executable inputs, sparse tape and cross-model data [0.84ms]
+
+tests/flow-lab.test.js:
+(pass) flow delivers the complete group without overlaps or per-unit A* searches [25.66ms]
+(pass) evacuation delivers the complete group without overlaps or per-unit A* searches [33.52ms]
+(pass) replacing a partial build cancels old work and preserves in-flight positions [1.78ms]
+(pass) gate edits immediately invalidate fields and rebuild against the new grid [21.93ms]
+(pass) occupied gates and gate destinations reject closure without changing the field job [0.74ms]
+(pass) closing the north exit redirects all units through the remaining exit [27.00ms]
+(pass) blocked destination orders preserve work and accepted goals; unreachable units stay safe [1.14ms]
+(pass) pause freezes partial builds and movement; zero or invalid ticks cannot advance work [0.40ms]
+(pass) build chunk choices produce the same completed field and all units arrive [18.79ms]
+(pass) 30/60/144 Hz schedules preserve build slices, gate edits, traffic and exit counts [18.74ms]
+
+tests/offline-worker-proof.test.js:
+(pass) verified install makes the complete offline shell available without network [2.84ms]
+(pass) hash mismatch during install deletes only new cache, retains old release [0.53ms]
+(pass) partial network failure never promotes a cache, including concurrent batches [0.42ms]
+(pass) tampered post-install cache is rejected offline and repaired online [0.53ms]
+(pass) offline module response describes the decoded bytes verified from cache [0.48ms]
+(pass) activation prunes only cache versions under the same scoped prefix [0.52ms]
+(pass) query, cross-origin, mutation and range requests bypass interception [0.44ms]
+
+tests/vehicle-audio.test.js:
+(pass) vehicle sound is strict bounded owned versioned data, rejecting accessors without invocation [0.35ms]
+(pass) fixed profile and held inputs give identical PCM independent of chunk boundaries [13.60ms]
+(pass) seeded source PCM has a pinned same-runtime regression identity, never a cross-device audio claim [12.10ms]
+(pass) RPM controls actual fundamental pitch; throttle/load, exhaust tone and tyre slip change audio [48.76ms]
+(pass) shift feedback occurs once per gear edge and decays through split buffers [1.88ms]
+(pass) PCM, buffers, sample rate and input validation are bounded; rejected requests preserve stream state [26.62ms]
+
+tests/math.test.js:
+(pass) cross product and right-handed quaternion convention [0.11ms]
+(pass) shortest quaternion interpolation handles equivalent opposite signs [0.05ms]
+(pass) view matrix maps the camera origin to zero and a forward point to -Z [0.08ms]
+(pass) seeded random sequence repeats and stays in [0,1) [0.17ms]
+(pass) invalid vector and zero quaternion fail at boundary [0.05ms]
+
+tests/proof-speed.test.js:
+(pass) all fixture families have exact optimized/reference output parity [1090.37ms]
+(pass) negative control detects changed simulation and pixels [3.10ms]
+(pass) timing is observational; identity and sample count are not optional [5.93ms]
+(pass) complete receipts exclude performance counters but include per-tick outcomes [1.80ms]
+(pass) fixture validation and unknown modes fail closed [0.35ms]
+(pass) timed steppers omit diagnostic candidate scans without changing physics [0.14ms]
+(pass) arcade event receipts count only actual lives lost [57.40ms]
+
+tests/rational-q16.test.js:
+(pass) exact decimal authoring: quantization is a deliberate boundary [0.73ms]
+(pass) all six rounding policies: signed half-ULP and ordinary fractions [0.19ms]
+(pass) explicit overflow: reject or opt-in saturate, with final-integer checks [0.18ms]
+(pass) policy admission is explicit, strict and rejects unintended accessors [0.20ms]
+(pass) forged ExactRational prototypes cannot bypass private-field invariants [0.21ms]
+(pass) inverse mapping validates signed-int32 values; arbitrary raw round-trips exactly [15.14ms]
+(pass) exact integer error bounds when overflow is rejected [24.41ms]
+(pass) 25,020 source-independent CPython Fraction rounding/overflow observations [28.45ms]
+
+tests/soundtrack-sequence.test.js:
+(pass) native soundtrack exactly preserves all three SubHunt v0.2.0 WAV receipts [252.93ms]
+(pass) unequal phrases concatenate correctly across boundaries with exact tick loop positions [0.85ms]
+(pass) soundtrack owns inputs and rejects invalid clocks, holes, overlap, oversized loops and forged brands [0.35ms]
+
+tests/lab-endurance-plan.test.js:
+(pass) four named browser groups cover eight distinct packaged labs [0.06ms]
+(pass) CI defaults to exactly 1000 executed cycles per selected lab [0.11ms]
+(pass) unknown groups, duplicate options, shell-like values and invalid counts fail closed [0.15ms]
+(pass) iteration seeds are stable and intentionally vary across repetition index [0.63ms]
+
+tests/flight.test.js:
+(pass) constant force obeys F=ma; semi-implicit position stays within one step of analytic motion [0.69ms]
+(pass) torque uses body inertia [0.22ms]
+(pass) inertial flight coasts without hidden damping or speed cap [0.62ms]
+(pass) local forward thrust rotates into world space [0.08ms]
+(pass) assistance brakes translation and rotation when input is released [2.09ms]
+(pass) explicit braking damps inertial velocity; diagonal thrust has no extra acceleration [0.44ms]
+(pass) orientation stays normalized under sustained multi-axis rotation [15.07ms]
+(pass) asymmetric inertia includes the gyroscopic term [0.10ms]
+(pass) invalid body, config and steps fail before integration [0.16ms]
+(pass) step result agrees with final body velocity after braking [0.05ms]
+
+tests/gc-profile.test.js:
+(pass) rank percentiles never invent timing data or confuse sample count [0.75ms]
+(pass) allocation records are statistical samples, not implied total allocations [0.40ms]
+(pass) GC trace counts outer events without double-counting nested V8 phases [0.39ms]
+(pass) CDP heap occupancy is separate from sampled allocated bytes [0.12ms]
+(pass) stress cases use explicit fixed visual budgets, not combat limits [0.10ms]
+
+tests/webgl-api.test.js:
+(pass) cold upload, exact upload reuse and bounded growth/shrink/empty semantics [1.26ms]
+(pass) typed subviews upload directly, but mutable views do not forge cache hits [0.13ms]
+(pass) partial-range updates skip unchanged bytes, leave other vertices intact and reject stale tails [0.28ms]
+(pass) failed uploads do not bless CPU snapshots; recovery republishes before draws [0.26ms]
+(pass) non-throwing GL errors fail closed and require the committed snapshot to be republished [0.15ms]
+(pass) rendering state caches uniforms/program/viewport and still clear every frame [0.17ms]
+(pass) mesh and vertex-attribute binding caches are independent across range writes [0.09ms]
+(pass) strict validation rejects malformed data without changing GPU state [0.26ms]
+(pass) unsupported WebGL, shader compile and context loss reject instead of replacing GPU [0.19ms]
+
+tests/fps-lab.test.js:
+(pass) footwork course is traversable through real stairs, a jump and the narrow door [66.46ms]
+(pass) range composes trace damage, finite ammo, manual reload and three cleared targets [21.92ms]
+(pass) travelling bolts hit later and exactly once; static cover stops both shot types [12.14ms]
+(pass) pausing freezes airborne motion, projectiles and reload; focus cancels shots but preserves ammunition [0.32ms]
+(pass) 30/60/144 Hz frames compose identical character and weapon simulation [23.72ms]
+(pass) reset restores goals, ammunition and pose; invalid steps reject before mutation [1.50ms]
+
+tests/qec-gf3-lattice.test.js:
+(pass) fixture identity and claim boundary stay pinned to the QEC research source [0.05ms]
+(pass) all six circuits exactly reproduce GF(3) Laurent actions and inverse actions [22.45ms]
+(pass) forward/inverse replay round-trips arbitrary GF(3) state across all cases [1.02ms]
+(pass) reject malformed and over-budget circuits without mutating input [0.25ms]
+
+tests/editor-4x.test.js:
+(pass) campaign identity/text transactions preserve the last valid draft and independent scene undo [3.61ms]
+(pass) actual scene transform edits map back at2:1 scale and invalid topology stays detached [7.08ms]
+(pass) selected mesh projection preserves distinct declared sources and starts a playable reimported campaign [6.01ms]
+(pass) campaign undo is bounded by both snapshot count and actual encoded bytes [249.54ms]
+
+tests/editor-gizmos.test.js:
+(pass) projected move axes show actual 3D handles and hit testing [0.60ms]
+(pass) world-space and local-space axis edits preserve parent and original scene [0.54ms]
+(pass) Y rotation and XYZ scale are bounded and snap-aware [0.39ms]
+(pass) snap step is deterministic across repeated transactions [0.15ms]
+
+tests/ballistics.test.js:
+(pass) closed-form ballistic step has partition invariance before impact [0.15ms]
+(pass) bounded jump returns to the ground and clamps downward speed [0.16ms]
+(pass) heightfield sample may be used as a static local ground height [0.14ms]
+(pass) zero dt is inert; invalid physics and overflow are rejected [0.12ms]
+
+tests/horizon-race-export.test.js:
+(pass) portable source archive exactly matches its native module closure and notices [37.22ms]
+(pass) complete game package preserves exact data, source, licences and scoped digest worker [12.83ms]
+(pass) downloaded ZIP passes Python standard-library CRC/inventory validation [57.00ms]
+(pass) portable export refuses incomplete/malicious data; text cannot escape the data module [7.92ms]
+(pass) Node export creates a new complete folder and never overwrites an existing one [127.15ms]
+(pass) runtime collector rejects missing, external, computed and symlinked dependencies [1.09ms]
+(pass) portable shell and stylesheet cannot introduce undeclared or remote runtime resources [2.86ms]
+
+tests/time.test.js:
+(pass) 30, 60, 144 Hz presentation produces the same physics ticks and state [4.88ms]
+(pass) quarter-speed runs exactly a quarter of the simulation ticks [0.17ms]
+(pass) pause discards accumulator, does not step and does not catch up [0.04ms]
+(pass) zero scale freezes and hitch budget bounds work with reported dropped time [0.06ms]
+(pass) pausing inside an update stops the current catch-up batch [0.05ms]
+(pass) opt-in frame snap repays drift at 30/59/60/61/75/120/144 Hz [2.92ms]
+(pass) snapping is optional and pause, reset and scaled time repay/clear drift [0.17ms]
+(pass) short and zero-duration frames never erase unpaid negative snap drift [1.71ms]
+(pass) invalid times and limits are rejected [0.09ms]
+
+tests/horizon-lab.test.js:
+(pass) HORIZON authoring project roundtrips original scenery and supplied visual rig as inert owned data [1.25ms]
+(pass) HORIZON project rejects executable/unknown/prototype/accessor data without running getters [4.22ms]
+(pass) HORIZON visual controls preserve numerical and resource limits [7.69ms]
+(pass) HORIZON project composes strict scenic validation and rejects oversize text [1.27ms]
+
+tests/replay-transport.test.js:
+(pass) owned multi-chunk receipt crosses the wire and is independently executable and exportable [12.22ms]
+(pass) the receiver pins the build before allocation and enforces one bounded header [0.34ms]
+(pass) truncation, gaps, repeats, oversize packets and malformed UTF-8 never admit a receipt [0.28ms]
+(pass) valid transport metadata cannot confer replay authority or override an inner build [13.76ms]
+(pass) disconnect and excess input invalidate a verification already in flight [21.33ms]
+(pass) manual pairing codes admit one host-candidate data channel and the expected role [0.25ms]
+
+tests/browser-donor-labs.test.js:
+Chromium donor labs: real ticks, clock scaling, both modes, mobile layout and verified offline navigation passed.
+(pass) donor offline witness uses an explicit shared context and closes it [0.75ms]
+(pass) donor context is cleaned up after arcade-page [0.11ms]
+(pass) donor context is cleaned up after offline-page [0.07ms]
+(pass) donor context is cleaned up after offline-navigation [0.06ms]
+
+tests/q16-independent.test.js:
+(pass) new scalar kernel uses 16-bit limb arithmetic, not BigInt intermediates [0.14ms]
+(pass) exhaustive signed edge combinations agree with independent exact quotient [6.84ms]
+(pass) 50k seeded full-range signed quotients and signed division signs match oracle [54.43ms]
+(pass) small exact products, exact halfway signs, extreme overflow and zero divisor [0.26ms]
+(pass) integer API rejects fractional/non-number input and sparse vectors [0.21ms]
+(pass) integer sqrt brackets exact Q16.16 scaled radicand including extremes [0.88ms]
+(pass) deterministic RNG continuity is unchanged, including zero state [0.57ms]
+(pass) raw vector exactness and right-handed determinant are independently derived [0.13ms]
+(pass) vector scalar scaling and widened lerp match exact oracle over 8192 pairs [59.33ms]
+
+tests/ci-invariant-workload.test.js:
+(pass) reviewed workload fixture retains original closure invalidations and qualification counts [11.20ms]
+(pass) unreviewed editor runtime forces both consumers without aborting the workload [9.36ms]
+(pass) unreviewed harness issues remain force-executed with matching qualification fixtures [9.03ms]
+(pass) unknown dependency syntax and shared diagnostics are retained and never reused [17.15ms]
+
+tests/copper.test.js:
+(pass) bounds, owner handle, and retained RGBA [0.65ms]
+(pass) scanline commands: repeated palette writes, persistence and scroll agree with independent reference [0.48ms]
+(pass) negative, positive, wrapped, and extreme scroll offsets agree with oracle [0.76ms]
+(pass) malformed programs, indices and foreign handles fail before display mutation [0.47ms]
+(pass) accepted program copies source palette and commands, preventing external mutation [0.09ms]
+(pass) real BLIT-001 bitplane index output feeds COPPER without source or gameplay mutation [0.32ms]
+(pass) maximum command budget, alpha channel and transparent palette entry [0.86ms]
+
+tests/alien-math-final.test.js:
+(pass) FINAL capsule determinism, independent source binding and adversarial archive controls [4066.86ms]
+(pass) FINAL drafts cannot silently claim release publication or completed JS refinement [0.31ms]
+
+tests/editor-creator.test.js:
+(pass) starter scenes are owned v2 projects with fresh IDs and no common setup warnings [1.03ms]
+(pass) jumping starter reaches its finish event through actual fixed-step input [10.97ms]
+(pass) trigger trail produces three ordered checkpoints without solid-zone blockage [9.60ms]
+(pass) gameplay pieces configure real components and reject duplicate players atomically [0.78ms]
+(pass) piece capacity failure leaves input unchanged [33.93ms]
+(pass) scene checks identify absent controls, absent ground and unsafe spawning [0.46ms]
+(pass) scene checks match world visibility, composed rotations and trigger semantics [0.32ms]
+(pass) scene checks flag runtime limitations without changing or accepting invalid input [0.27ms]
+
+tests/vehicle3d-reference.test.js:
+(pass) vehicle reference: four springs support mg and settle at the analytic static compression [120.39ms]
+(pass) vehicle reference: suspension damping reduces a displaced body oscillation without creating energy [95.91ms]
+(pass) vehicle reference: neutral coasting with all resistance disabled preserves horizontal momentum [34.90ms]
+(pass) vehicle reference: airborne motion follows gravity and receives no drive force without wheel contact [6.43ms]
+(pass) vehicle reference: low and high grip braking follow the friction-limited stopping-distance ordering [94.41ms]
+(pass) vehicle reference: engaged engine braking slows the car more than neutral coasting [48.45ms]
+(pass) vehicle reference: forward acceleration remains below the total available grip force [24.52ms]
+(pass) vehicle reference: interpolated crank torque and gear ratios produce the expected low-throttle wheel impulse [0.47ms]
+(pass) vehicle reference: unsupported driven wheels cannot transmit engine torque to the ground [0.55ms]
+(pass) vehicle reference: positive steering turns right in world space and approximately follows the bicycle radius at low speed [24.65ms]
+(pass) vehicle reference: split-friction braking creates yaw toward the higher-friction side [6.05ms]
+(pass) vehicle reference: banked and elevated road contacts lie on the actual rendered triangle planes [11.40ms]
+(pass) vehicle reference: powered travel follows an elevated bank while retaining independent left and right contacts [37.46ms]
+(pass) vehicle reference: a falling body reacquires all wheel contacts and damps after landing [70.11ms]
+(pass) vehicle reference: real ramp driving climbs rendered geometry, jumps the crest and settles on the lower pad [176.24ms]
+(pass) vehicle reference: a 2 cm barrier stops a high-speed chassis instead of tunnelling [5.28ms]
+(pass) vehicle reference: ground bottom-out cannot lift the chassis through an overhead barrier [4.66ms]
+(pass) vehicle reference: acceleration transfers support rearward and braking transfers it forward [16.63ms]
+(pass) vehicle reference: 60 Hz and 120 Hz calls produce identical fixed-quantum simulation state [38.34ms]
+(pass) vehicle reference: invalid surface output or controls reject without altering the accepted state [0.59ms]
+(pass) drive surface reference: road and shoulder supports use their exact rendered triangle planes [35.51ms]
+(pass) drive surface reference: stacked ramp and pad select the highest surface below the supplied probe ceiling [44.60ms]
+(pass) drive surface reference: collision boxes are represented by the visible barrier mesh [43.91ms]
+
+tests/pursuit-audio.test.js:
+(pass) pursuit terminal cues survive music/engine shutdown and subsequent result frames, then release naturally [98.08ms]
+(pass) pause, explicit focus/transition stop, mute and recovery failure still silence every voice [114.68ms]
+
+tests/editor-model.test.js:
+(pass) default project is stable, valid, serializable and independently owned [1.34ms]
+(pass) hierarchy world transform and rotation in right-handed coordinates [0.30ms]
+(pass) invisible ancestors hide descendants without changing local visibility [0.15ms]
+(pass) parent cycles and missing parents are rejected transactionally [0.22ms]
+(pass) duplicate nested objects remaps parent IDs and avoids duplicate player roles [0.19ms]
+(pass) remove deletes complete descendant subtree while keeping other entities [0.11ms]
+(pass) undo/redo retains full state snapshots and invalidates redo after new edit [0.16ms]
+(pass) malicious or malformed scene imports fail before replacing scene [0.55ms]
+(pass) bounded object count, name and IDs prevent resource exhaustion [14.79ms]
+
+tests/voidward-strategy.test.js:
+(pass) scenario empire selection controls defaults and AI excludes the selected empire [3.65ms]
+(pass) original v1 save fixtures migrate without firing source hooks or changing existing assets [7.58ms]
+(pass) fleet groups validate atomically and travel at their slowest member speed [1.56ms]
+(pass) persistent exploration, patrol and return orders survive serialization [3.96ms]
+(pass) production reordering preserves paid work and refund accounting [1.15ms]
+(pass) refits pay explicitly, retain old combat snapshot until completion and require same hull/yard [2.38ms]
+(pass) research dependencies gate commands and automatic advancement while exposing exact unlocks [2.58ms]
+(pass) staged objectives branch once, preserve milestones and complete through legal commands [5.37ms]
+(pass) shared objectives race across all empires and respect minimum victory turn [1.69ms]
+(pass) data events run once or on their bounded interval and survive save/load [3.91ms]
+(pass) intelligence retains last-seen ownership and AI decisions do not read remote ownership changes [1.81ms]
+(pass) zero-energy invasion uses reduced attack and combat reports include force and damage [1.20ms]
+(pass) extension save admission rejects invalid group, order, event, report and intelligence records [5.83ms]
+(pass) AI upgrades combat hulls and larger modules without silently changing existing ships [0.89ms]
+(pass) archive mission targeting uses last-seen recovery status rather than hidden current state [1.18ms]
+(pass) migration rejects injected v2 fields instead of silently replacing unknown v1 data [4.46ms]
+(pass) uncontacted foreign diplomacy does not reveal names in player dispatches [0.60ms]
+(pass) turn-one events execute during creation exactly once and never during save validation [2.04ms]
+(pass) event reinforcements respect queued ship reservations and retry after space opens [1.50ms]
+(pass) defeated empires cannot be resurrected by marine-only reinforcement events [1.08ms]
+(pass) monotonic counters admit long campaign IDs and reject generation before overflow [2.06ms]
+
+tests/donor-labs.test.js:
+(pass) bullet-time reference and OPT index have identical full gameplay receipts [110.18ms]
+(pass) bullet time has independently slower world and authentic swept collision [27.59ms]
+(pass) simultaneous lethal rounds cannot underflow target health or prevent respawn [0.22ms]
+(pass) arcade brick exact replay vs full scan and no input mutation [101.32ms]
+(pass) arcade bank exact replay vs full scan and no input mutation [43.10ms]
+(pass) arcade contracts reject invalid controls and modes [0.15ms]
+
+tests/world-vis.test.js:
+(pass) one authoritative world, conservative multi-camera culling and full-source parity [1.70ms]
+(pass) LOD chooses only far original whole triangles and does not corrupt high geometry [0.51ms]
+(pass) opaque identity order and translucent back-to-front order stable on ties [0.23ms]
+(pass) retainer retains handles, evicts unused meshes, rebinds after context loss [0.82ms]
+(pass) preflight budget refuses oversubscribed visibility without cache eviction [0.68ms]
+(pass) invalid sources/option data fail before budget GPU actions [0.77ms]
+(pass) seeded conservative oracle: if any corner of AABB lies strictly inside all six planes, do not cull [8.49ms]
+(pass) real HORIZON static sources and road sampling are unchanged by multiple view plans [50.60ms]
+
+tests/gamepad.test.js:
+(pass) gamepad actions are game-owned and compiled profiles are isolated from caller mutation [0.28ms]
+(pass) malformed profiles fail before accessors execute and cannot override x/y or prototypes [0.27ms]
+(pass) calibration refuses oversized samples, ambiguous inputs and unconfirmed centres [0.13ms]
+(pass) nonzero raw hat centre, diagonals, buttons and disconnected samples retain donor behaviour [0.26ms]
+
+tests/football.test.js:
+(pass) SOCCERWEB eight clubs, colors, strengths and 18-person squads are retained [3.58ms]
+(pass) mods reject malformed, unsafe and ambiguous content before activation [9.61ms]
+(pass) strict match setup rejects ambiguous rosters, seed and formations [32.13ms]
+(pass) live football is seeded, finite and replayable with tactics and substitutions [1458.55ms]
+(pass) substitution limits and command ordering fail without partial writes [8.37ms]
+(pass) condition, morale, familiarity, training and tactics change simulation inputs [212.96ms]
+(pass) frame collision is resolved before a goal, including the inner overlap [18.02ms]
+(pass) league has all 56 unique home/away fixtures with no club playing twice per round [2.06ms]
+(pass) squad operations, budget and injury restrictions are transactional [14.18ms]
+(pass) complete round uses actual matches, saves consistently and cancellation returns no results [2132.57ms]
+(pass) save structural validation rejects invalid game state even with a new checksum [46.13ms]
+(pass) a full short-match season settles 56 fixtures and rolls into a new season [7904.72ms]
+(pass) custom squad IDs do not collide with generated recruitment candidates [6.70ms]
+(pass) career copy budget accommodates large custom leagues without widening pack budgets [0.73ms]
+(pass) injuries and reserve sales preserve a legal fit eleven [411.22ms]
+(pass) custom formation defender roles drive marking, including the fifth defender [5.85ms]
+(pass) reordered club squads produce legal user and AI elevens and settle every fixture [572.62ms]
+(pass) free recovery allows a debt-funded club to play the next revenue-earning fixture [1124.76ms]
+(pass) changing tactical intensity cannot refund accumulated fatigue and replays remain exact [1106.16ms]
+(pass) late low-intensity instructions preserve the condition saved after a match [698.39ms]
+
+tests/road-arcade.test.js:
+(pass) road vehicle: owned SI settings, stationary steering, throttle/brake priority and coasting [1.59ms]
+(pass) road vehicle: steering inertia, shoulder drag, curvature and finite bounded outputs [9.52ms]
+(pass) road vehicle rejects invalid authoring, time and input without mutation [0.22ms]
+(pass) road curve owns its samples and joins periodically without discontinuity [0.12ms]
+
+tests/browser-suite-cache.test.js:
+(pass) A/K: three distinct qualified executions reuse; retries and reuse never add evidence [0.84ms]
+(pass) B/C: documentation ignored; standalone unreachable math invalidates worker scopes only [1.44ms]
+(pass) D: reachable runtime invalidates every consumer [1.76ms]
+(pass) E: oracle code, mathematical contract and domain identity are bound, not expected value alone [2.64ms]
+(pass) F: unknown imports, missing source, new unclassified packages and unsupported syntax fail closed [4.40ms]
+(pass) G/H: scoped harness and all execution environment inputs invalidate identities [3.71ms]
+(pass) M: cross-suite imports and generated service-worker/index dependencies are explicit [4.12ms]
+(pass) literal static/re-export/dynamic imports, comments, strings, cycles and resource syntax [0.57ms]
+(pass) I/J: forged metadata, PR producer, source tree substitution, failed/reused run cannot authenticate [0.82ms]
+(pass) I: corrupt, oversized, wrong digest or wrong ZIP membership never authenticates [201.47ms]
+(pass) trust audit fails closed on absent protection, unreadable API or no required review [0.99ms]
+(pass) immutable artifact is selected by authoritative run, never restored cache metadata [44.81ms]
+(pass) full source policies bind approval changes and reject new bypass or inactive rules [175.16ms]
+(pass) unreadable ruleset source cannot qualify even alongside classic approval controls [21.56ms]
+(pass) classic review protection remains a fallback with no effective rules source [0.16ms]
+(pass) effective rules without immutable source IDs fail closed [21.02ms]
+(pass) direct push without exact merged PR binding cannot supply Flight evidence [176.15ms]
+(pass) L: manual full-browser selects all seven regardless of qualification [1.78ms]
+(pass) workflow retains mandatory gates, main-only artifact publication and no PR-scoped witness restore [0.39ms]
+(pass) seven hosted workers retain timeout headroom and only a complete plan can stage Pages [39.40ms]
+(pass) independent Python fixture agrees on finite closure and qualification cases [1.18ms]
+(pass) changed reachable executable cannot qualify until its closure audit is reviewed [1.14ms]
+
+tests/block-arena.test.js:
+(pass) actual skirmish and survival complete through admitted inputs; no direct damage hook [35.59ms]
+(pass) original bots move, react, fire real colliding shots and exert pressure; bounded routing [591.30ms]
+(pass) source-bound complete replay, changes rejected, failed pack import preserves running session [356.16ms]
+(pass) recording capacity covers every accepted channel for maximum match duration [5.72ms]
+(pass) retained static box batching has byte-exact independent legacy mesh parity [8.09ms]
+(pass) public-module consumer example runs without a demo runtime dependency [2.74ms]
+(pass) maximum authored IDs compile to usable colliders and scope follows imported archetype order [8.00ms]
+(pass) fixed render partitions preserve exactly the accepted simulation ticks [95.51ms]
+(pass) hurt bots seek occluding cover and unseen bots patrol with bounded A-star [2.94ms]
+(pass) a complete 36,000-tick accepted match can be exported and verified [9826.28ms]
+
+tests/scene-meshes.test.js:
+(pass) valid 43-object project preserves 66048 vertices across whole-triangle batches [138.54ms]
+
+tests/rtx-playwright.test.js:
+(pass) NODE_PATH takes precedence over the fallback tooling and is de-duplicated [0.35ms]
+(pass) load an existing isolated Playwright Node package outside the checkout [0.61ms]
+(pass) resolve a Node installation prefix without requiring NODE_PATH [0.33ms]
+(pass) reject Playwright versions other than 1.64.0 [0.25ms]
+(pass) reject package substitution and unreviewed in-checkout modules [0.35ms]
+(pass) fail closed with actionable diagnosis when no module is installed [0.12ms]
+
+tests/integer-foundry.test.js:
+(pass) the complete foundry route recovers four cells and exactly replays [8.02ms]
+(pass) grounding, jump edges, rejected commands and record limits are explicit [0.22ms]
+
+tests/scenic3d-regressions.test.js:
+(pass) reported widening road preserves exact centerline position at 1.1572265625 metres [2.18ms]
+(pass) reported widening road preserves a one-metre lateral offset [0.17ms]
+(pass) expanding road keeps zero and signed metre offsets across strips and knot joins [0.73ms]
+(pass) contracting road keeps zero and signed metre offsets across strips and knot joins [0.61ms]
+(pass) reported alpine low-profile embankment triangles face upward rather than into the terrain [29.75ms]
+(pass) both sloped roadside banks point away from the centerline and receive overhead diffuse light [29.36ms]
+(pass) constant -0.4 radian bank measures offsets in the sloped surface, including joins and endpoints [0.65ms]
+(pass) constant 0.4 radian bank measures offsets in the sloped surface, including joins and endpoints [0.48ms]
+(pass) curved changing-bank tapers preserve requested cross-section XZ and lift onto the rendered face [7.77ms]
+(pass) actual rendered half-width admits only a bounded Float32 edge clamp and keeps strict distance bounds [0.70ms]
+(pass) concave tapered strips are rejected even when their individual triangle normals face up [0.20ms]
+
+tests/projection25d.test.js:
+(pass) projection is pure, owned, affine, and round-trips on ground [0.38ms]
+(pass) visual height does not change collision footprint or ground coordinates [0.42ms]
+(pass) stable sorting regardless input order and separate shadows [0.50ms]
+(pass) admission rejects accessors, invalid points, sparse arrays and duplicate IDs [0.38ms]
+
+tests/qfloat-freeze.test.js:
+(pass) original QFloat browser report and summary match their immutable hashes [0.17ms]
+(pass) Python stdlib receipt verifier reports only the scope actually checked [35.77ms]
+(pass) the original executable Q16 kernel is unchanged by research freeze [1.69ms]
+(pass) five-member ZIP inventory and adversarial manifest mutations pass Python stdlib regressions [64.11ms]
+
+tests/track-foundry.test.js:
+(pass) RACING-002B starter pack strictly validates and roundtrips as inert JSON [0.69ms]
+(pass) RACING-002B rejects malformed packs, exotic prototypes, getters and injected properties [1.04ms]
+(pass) RACING-002B rejects crossing circuit gates and degenerate layout segments [0.19ms]
+(pass) RACING-002B rejects hostile dense-array counterfeits without executing getters [0.40ms]
+(pass) RACING-002B rejects repeated and collinearly overlapping gate edges [0.17ms]
+(pass) RACING-002B authored forks change physical road position but remain continuous [2.25ms]
+(pass) RACING-002B input packs are owned; no references from the caller enter simulation [0.29ms]
+(pass) RACING-002B authored tour selects forks relative to the real roadway [0.17ms]
+(pass) RACING-002B authored 4.8 km sprint checks physical width at finish [0.20ms]
+(pass) RACING-002B circuit points drive both the checkpoints and the road geometry [0.58ms]
+(pass) RACING-002B enlarged circuit arena preserves admitted outer gates [0.15ms]
+(pass) RACING-002B generated geometry stays bounded and finite for authored sprint [9.26ms]
+(pass) RACING-002B editor controls and safety boundaries ship in the game [0.51ms]
+
+tests/cad-geometry.test.js:
+(pass) column, cone and urn are bounded closed revolutions with correct face budgets [2.78ms]
+(pass) side triangles wind outward, bottom cap down and top cap up in +Y-up system [0.35ms]
+(pass) generated OBJ fits the existing strict parser, no foreign source or asset runtime [6.59ms]
+(pass) packed Float32 XYZ/RGB is exact to one Float32 conversion and does not modify source [0.71ms]
+(pass) generated assets pass the existing editor, placements, geometry budget and project IO [4.05ms]
+(pass) lathe cap zero radius and minimum facets never emit degenerate triangles [0.13ms]
+(pass) veto invalid coordinates, dense/accessor traps and excessive mesh complexity [0.53ms]
+(pass) seeded 120 parameter combinations retain strict finite budgets and OBJ parity [99.48ms]
+
+tests/horizon-road-details.test.js:
+(pass) roadside details are deterministic, bounded and never enter native physics [80.09ms]
+(pass) a validated 2400 m horizontal course may have a longer graded 3D spline [92.80ms]
+(pass) bend-warning boards stand on the outer shoulder for both turn signs [162.48ms]
+(pass) decorative rendering preserves scene/world identity for each environment and profile [400.47ms]
+(pass) malformed budgets and missing road methods are rejected [74.36ms]
+(pass) first roadside reflectors remain attached to road-based bollards [76.63ms]
+
+tests/creator-gateway.test.js:
+(pass) lesson exercises real movement, rejection and editable project roundtrip [11.44ms]
+(pass) agent catalogue validates and rejects unknown, stale and unsafe entries [17.80ms]
+(pass) schema rejects unsupported keywords even in unused optional branches [0.13ms]
+(pass) catalogue paths reject directories and symlinks escaping the checkout [0.86ms]
+
+tests/integer-math.test.js:
+(pass) integer arithmetic rejects fractions, unsafe values, wraparound and zero divisors [0.13ms]
+(pass) scaled ratios, signed truncation and large intermediate products are exact [0.03ms]
+(pass) 10000 products agree with an independent magnitude/remainder oracle [7.35ms]
+(pass) integer square root brackets the exact scaled radicand [0.09ms]
+
+tests/voidward-browser-waits.test.js:
+(pass) VOIDWARD browser waits guard the public debug hook during async reload [0.40ms]
+(pass) legacy save reload waits for the expected campaign and turn with a boot allowance [0.18ms]
+(pass) legacy import runs in isolated Chromium storage and verifies the actual persisted state [0.25ms]
+(pass) offline hosted-runner diagnostics preserve real reload gate and bounded causal evidence [0.40ms]
+
+tests/browser-shards.test.js:
+(pass) all 51 original module scenarios and the complete home scenario have exactly one worker [4.82ms]
+(pass) only complete fresh executions in the measured environment can produce new suite witnesses [1.47ms]
+(pass) aggregation rejects incomplete, duplicate, foreign, mismatched or replayed shard evidence [3.36ms]
+(pass) the workflow extracts the verified bytes including dotfiles and rejects altered inputs before extraction [14.82ms]
+
+evidence/Q16-FORMAL-002/frozen-inputs/tests/q16-radix.test.js:
+(pass) radix kernel has no BigInt production arithmetic and preserves Q16 API [0.12ms]
+(pass) adversarial signed boundaries and exact safe-integer quotient [7.69ms]
+(pass) radix division and direct safe-integer path agree with independent oracle [198.17ms]
+(pass) sqrt exact bracketing across contiguous, seeded and extreme inputs [62.33ms]
+
+evidence/Q16-FORMAL-002/frozen-inputs/tests/q16-independent.test.js:
+(pass) new scalar kernel uses 16-bit limb arithmetic, not BigInt intermediates [0.11ms]
+(pass) exhaustive signed edge combinations agree with independent exact quotient [7.04ms]
+(pass) 50k seeded full-range signed quotients and signed division signs match oracle [43.57ms]
+(pass) small exact products, exact halfway signs, extreme overflow and zero divisor [0.22ms]
+(pass) integer API rejects fractional/non-number input and sparse vectors [0.17ms]
+(pass) integer sqrt brackets exact Q16.16 scaled radicand including extremes [0.73ms]
+(pass) deterministic RNG continuity is unchanged, including zero state [0.46ms]
+(pass) raw vector exactness and right-handed determinant are independently derived [0.34ms]
+(pass) vector scalar scaling and widened lerp match exact oracle over 8192 pairs [55.05ms]
+
+evidence/Q16-FORMAL-002/frozen-inputs/tests/integer-math.test.js:
+(pass) integer arithmetic rejects fractions, unsafe values, wraparound and zero divisors [0.09ms]
+(pass) scaled ratios, signed truncation and large intermediate products are exact [0.04ms]
+(pass) 10000 products agree with an independent magnitude/remainder oracle [6.05ms]
+(pass) integer square root brackets the exact scaled radicand [0.04ms]
+
+1 tests failed:
+(fail) HORIZON-004 preserves the exact reviewed road and terrain contact source values in both visual profiles [38.98ms]
+
+ 1514 pass
+ 1 fail
+Ran 1515 tests across 202 files. [93.60s]

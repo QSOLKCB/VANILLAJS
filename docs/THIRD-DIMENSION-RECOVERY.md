@@ -40,3 +40,62 @@ PR2–PR6 remain unimplemented. No PRs pushed or opened yet. No pending CI.
 
 Exact candidate SHA/tree belongs in the subsequent boundary record (a commit
 cannot embed its own hash). Preserve failed observations and all old archives.
+
+## Verified implementation boundary — 2026-12-05
+
+Branch remains `codex/ci-invariant-002`; prior committed boundary is
+`95f18e4b58e709fa82eb387937fb5ba19433836a`, tree
+`7a2d650b91d2fafa821ace2ef8f17029165ecb0e`.
+
+Completed candidate work: bounded actual-token authority probe; explicit endpoint
+errors; full source ruleset policy binding; exact merged-PR/producer-tree checks;
+Endurance v2 receipts with historical v1 retained as archival; generated namespace
+closure repairs; 62-file source review and additive contract obligations; failing
+NOT RUN gates on missing qualification; 22 further hosted historical job guards;
+original frozen formal manifest retained with a separate exact candidate tooling
+overlay; eight original endurance ZIPs preserved and digest-checked; release,
+donor, Bun and recovery audits. All 12 personal-runner workflows remain unchanged.
+
+EXECUTED:
+- `bun test --timeout 120000 ./tests/*.test.js`: 1,500 tests / 199 active files,
+  1,499 PASS, one FAILED exact road-normal hash under JSC, 95.41 seconds.
+- Original baseline: 1,444 tests / 195 active files; 1,439 PASS, five FAILED.
+  Raw failures preserved. Longer timeout/pipes resolved four infrastructure or
+  timing failures; the V8/JSC hash discrepancy remains unqualified.
+- Initial candidate bare-path Bun command selected 202 files including three
+  frozen duplicates: 1,515 executions / 1,514 PASS / one FAILED. This is explicitly
+  overbroad discovery, not the active test count. Use `./tests/*.test.js`.
+- Focused CI tests: 95 PASS; later strict authority tests: 68 PASS; historical
+  scope shell tests: nine PASS; original formal boundary tests: five PASS, new
+  live-overlay tests: four PASS; archive integrity tests: two PASS with four
+  corruption subcases; independent invariant Python oracle PASS.
+- Existing Node static checker (pre-migration reference): 604 JS files, 87 module
+  contracts, two research experiments, documentation audit PASS. Do not run it
+  under Bun unchanged: Bun's `--check` executes code, unlike Node's syntax check.
+- Bun build/offline verification: 1,112 files, 8,635,800 bytes (this boundary).
+- Local authenticated authority probe: required metadata reads qualify; actual
+  workflow-token qualification remains pending CI. Local credentials never stand
+  in for the workflow token.
+- Original eight ZIP archive digests/source/run/report integrity PASS; status
+  ARCHIVAL, admission NOT RUN, zero new browser cycles.
+
+NOT RUN: historical browser suites, new graphical workloads, native GPU work,
+Blender exports, lifecycle/seed qualifications, BUN-002 native runner migration.
+REUSED: no historical browser workloads. FAILED: known Bun/JSC exact road hash.
+No runtime/core/Three.js changes, new assets, animation or generator implemented.
+
+Changed-file inventory will be bound to the next implementation commit. Raw
+commands/results and hashes are in `evidence/CI-INVARIANT-002/`; Bun baseline
+and paired numerical outputs are in its `bun-baseline/` directory.
+
+Remaining gates: actual workflow-token endpoint access; explicit reviewed
+historical admission (none exists); sound dependency-specific Endurance domain;
+qualification of 22 additional historical hosted jobs; Bun migration including
+exact-active discovery, subprocess/runtime identities and scenic reference
+comparison. PR3–PR6 remain NOT IMPLEMENTED. No milestone is complete.
+
+Next action: commit candidate, open one draft PR for review of this bounded
+qualification work, collect authority-only CI results and preserve exact blocker.
+Do not create empty PR2–PR6 or claim six delivered implementations. No merges,
+release/tag changes or policy changes. Independent approval and owner acceptance
+remain outstanding. Browser reruns require the owner's applicable authorization.

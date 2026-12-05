@@ -1,0 +1,16 @@
+{
+  "schema": "qsol.alien-math-006.live-tooling.v1",
+  "status": "REVIEW_CANDIDATE",
+  "independentApproval": false,
+  "frozenManifestSHA256": "740f59c0c2b2a2e56ac4e0e514577a8dbfb48c556b9474a9dd6727302f8d081f",
+  "files": {
+    ".github/workflows/flight-lab.yml": {
+      "historicalSHA256": "104b7bdc9956fa1c6ac93d99600a8a1e655bdeab69e5aa0c7a22785d98c9371f",
+      "candidateSHA256": "548b8a164c964ba6805815c3a9e44e7c6320f1611b0eabd47efcf505d32ee895"
+    },
+    "scripts/verify_alien_math_006.py": {
+      "historicalSHA256": "f2c7a92bb002bf0e7fcd7400699d5d178480b61f342f3d951457e328269042be",
+      "candidateSHA256": "bde80d71e2f73598e9b061f0d94e6dec256df2a908651c5b6ede4b927d9611e6"
+    }
+  }
+}

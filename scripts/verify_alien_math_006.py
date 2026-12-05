@@ -16,6 +16,10 @@ ROOT=Path(__file__).resolve().parents[1]
 BASE='ce7e38eb3c7412407a3ba2bc472120b589e6eb9e'
 FORMAL='formal/alien-math-006/'
 MANIFEST=FORMAL+'manifest.json'
+# Separately bound live tooling is a review candidate, never a rewritten proof witness.
+LIVE_TOOLING='scripts/alien-math-live-tooling.json'
+FROZEN_MANIFEST_SHA256='740f59c0c2b2a2e56ac4e0e514577a8dbfb48c556b9474a9dd6727302f8d081f'
+LIVE_TOOLING_PATHS={'.github/workflows/flight-lab.yml','scripts/verify_alien_math_006.py'}
 LEAN_VERSION='4.35.0'
 LEAN_COMMIT='eb6cafb7290e8bd5f2937522d8d804f58f02bafc'
 ALLOWED={'propext','Classical.choice','Quot.sound'}
@@ -65,16 +69,53 @@ def run(args,cwd=ROOT,env=None):
     return p.stdout
 
 def load_manifest(root=ROOT):return json.loads((root/MANIFEST).read_bytes())
+
+def live_tooling(root=ROOT,manifest=None):
+    """Admit exact candidate tooling bytes while retaining immutable historical pins.
+
+    This is source admission for tests, not independent review or permission to
+    reuse execution evidence. Mathematical, oracle, test and proof paths cannot
+    be overridden. The owner still controls review and promotion.
+    """
+    path=root/LIVE_TOOLING
+    if not path.exists():return {}
+    if path.is_symlink() or not path.is_file():raise ValueError('nonregular live tooling policy')
+    if (root/MANIFEST).is_symlink() or not (root/MANIFEST).is_file():raise ValueError('nonregular frozen manifest')
+    frozen_raw=(root/MANIFEST).read_bytes()
+    if sha(frozen_raw)!=FROZEN_MANIFEST_SHA256:raise ValueError('frozen manifest changed')
+    frozen=json.loads(frozen_raw)
+    policy=json.loads(path.read_bytes())
+    if not isinstance(policy,dict) or set(policy)!={'schema','status','independentApproval','frozenManifestSHA256','files'}:
+        raise ValueError('live tooling policy fields mismatch')
+    if (policy['schema']!='qsol.alien-math-006.live-tooling.v1'
+        or policy['status']!='REVIEW_CANDIDATE' or policy['independentApproval'] is not False
+        or policy['frozenManifestSHA256']!=FROZEN_MANIFEST_SHA256 or not isinstance(policy['files'],dict)
+        or set(policy['files'])!=LIVE_TOOLING_PATHS):raise ValueError('live tooling policy boundary mismatch')
+    admitted={}
+    for name,entry in policy['files'].items():
+        if not isinstance(entry,dict) or set(entry)!={'historicalSHA256','candidateSHA256'}:raise ValueError('live tooling entry fields mismatch')
+        if (entry['historicalSHA256']!=frozen['files'][name]
+            or manifest is not None and manifest['files'].get(name)!=entry['historicalSHA256']):
+            raise ValueError('live tooling historical identity mismatch: '+name)
+        digest=entry['candidateSHA256']
+        if not isinstance(digest,str) or not re.fullmatch('[0-9a-f]{64}',digest):raise ValueError('invalid live tooling digest')
+        target=root/name
+        if target.is_symlink() or not target.is_file() or sha(target.read_bytes())!=digest:
+            raise ValueError('live tooling candidate mismatch: '+name)
+        admitted[name]=digest
+    return admitted
+
 def verify_pins(root,manifest):
     if set(manifest)!={'schema','baseline','leanVersion','leanCommit','allowedAxioms','theorems','files'}:raise ValueError('manifest schema fields mismatch')
     if manifest['schema']!='qsol.alien-math-006.sources.v1' or manifest['baseline']!=BASE:raise ValueError('manifest identity mismatch')
     if manifest['leanVersion']!=LEAN_VERSION or manifest['leanCommit']!=LEAN_COMMIT:raise ValueError('toolchain identity mismatch')
     if manifest['allowedAxioms']!=sorted(ALLOWED) or manifest['theorems']!=THEOREMS:raise ValueError('proof policy mismatch')
     if sorted(manifest['files'])!=FILES:raise ValueError('source inventory mismatch')
+    tooling=live_tooling(root,manifest)
     for path in FILES:
         target=root/path
         if target.is_symlink() or not target.is_file():raise ValueError('missing/nonregular input: '+path)
-        if sha(target.read_bytes())!=manifest['files'][path]:raise ValueError('source digest mismatch: '+path)
+        if sha(target.read_bytes())!=tooling.get(path,manifest['files'][path]):raise ValueError('source digest mismatch: '+path)
     proof=(root/(FORMAL+'AlienMath006.lean')).read_text()
     clean=re.sub(r'/\-.*?\-/|--[^\n]*','',proof,flags=re.S)
     if re.search(r'\b(sorry|admit|axiom|unsafe|native_decide|run_elab|initialize)\b|#',clean):raise ValueError('unchecked proof escape')
@@ -82,7 +123,7 @@ def verify_pins(root,manifest):
     if re.findall(r'^import (.+)$',clean,re.M)!=['Lean','Init.Data.Rat.Lemmas']:raise ValueError('unapproved model import')
     return True
 
-def verify_workflow_budget_revision(baseline,current):
+def verify_workflow_budget_revision(baseline,current,root=ROOT):
     if sha(baseline)!=FLIGHT_BASE_SHA256:raise ValueError('frozen workflow witness mismatch')
     if baseline.count(FLIGHT_OLD_BUDGET)!=1:raise ValueError('frozen workflow budget is ambiguous')
     if baseline.count(FLIGHT_CHECKOUT)!=1:raise ValueError('frozen workflow checkout is ambiguous')
@@ -95,7 +136,8 @@ def verify_workflow_budget_revision(baseline,current):
     expected=previous.replace(FLIGHT_PREVIOUS_BUDGET,FLIGHT_NEW_BUDGET,1)
     if sha(expected)!=FLIGHT_SERIAL_SHA256:
         raise ValueError('previous serial workflow witness mismatch')
-    if sha(current)!=FLIGHT_SHARDED_SHA256:
+    admitted=live_tooling(root).get(FLIGHT_WORKFLOW,FLIGHT_SHARDED_SHA256)
+    if sha(current) not in {FLIGHT_SHARDED_SHA256,admitted}:
         raise ValueError('unreviewed sharded workflow revision')
     return True
 
@@ -104,8 +146,8 @@ def verify_baseline(root,manifest):
         raw=run(['git','show',BASE+':'+path],cwd=root)
         if path==FLIGHT_WORKFLOW:
             current=(root/path).read_bytes()
-            verify_workflow_budget_revision(raw,current)
-            if sha(current)!=manifest['files'][path]:raise ValueError('live workflow pin mismatch')
+            verify_workflow_budget_revision(raw,current,root)
+            if sha(current)!=live_tooling(root,manifest).get(path,manifest['files'][path]):raise ValueError('live workflow pin mismatch')
             continue
         if sha(raw)!=manifest['files'][path]:raise ValueError('historical baseline drift: '+path)
 
@@ -173,7 +215,8 @@ def main():
     manifest_raw=(ROOT/MANIFEST).read_bytes();manifest=json.loads(manifest_raw)
     verify_pins(ROOT,manifest);verify_baseline(ROOT,manifest)
     if args.pins_only:
-        print('SOURCE PINS ONLY verified; Lean proof and conformance NOT RUN');return
+        qualification='; historical manifest preserved; live tooling REVIEW_CANDIDATE, independent approval outstanding' if live_tooling() else ''
+        print('SOURCE PINS ONLY verified'+qualification+'; Lean proof and conformance NOT RUN');return
     if sys.version_info<(3,10):raise ValueError('Python 3.10+ required')
     node=run(['node','--version']).decode().strip()
     if not node.startswith('v22.'):raise ValueError('Node 22 required')
@@ -200,6 +243,8 @@ def main():
       'gitCommit':run(['git','rev-parse','HEAD']).decode().strip(),'baseline':BASE,'manifestSHA256':sha(manifest_raw),
       'lean':version,'leanLauncherSHA256':sha(Path(launcher).resolve().read_bytes()),'leanCompilerSHA256':sha(Path(lean).read_bytes()),'node':node,'python':sys.version.split()[0],
       'theorems':axioms,'observations':expected['observations'],'streamSHA256':expected['sha256'],'negativeControls':negatives}
+    if live_tooling():report['liveTooling']={'status':'REVIEW_CANDIDATE','independentApproval':False,
+      'policySHA256':sha((ROOT/LIVE_TOOLING).read_bytes()),'files':live_tooling()}
     text=json.dumps(report,indent=2,sort_keys=True)+'\n'
     if args.output:Path(args.output).write_text(text)
     print(text,end='')

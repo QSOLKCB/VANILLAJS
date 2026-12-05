@@ -23,7 +23,8 @@ function opaque(value,label){
 }
 export function applyLiveProfile(baseBytes,live){
   const templatePin=Object.hasOwn(live,'workerTemplateSHA256');
-  fields(live,['schema','qualification','basePolicySHA256','suites','shared','auditedHarnesses','auditedRuntime','opaqueHarness','opaqueRuntime',...(templatePin?['workerTemplateSHA256']:[])],'live profile');
+  const liveContracts=Object.hasOwn(live,'contracts');
+  fields(live,['schema','qualification','basePolicySHA256','suites','shared','auditedHarnesses','auditedRuntime','opaqueHarness','opaqueRuntime',...(templatePin?['workerTemplateSHA256']:[]),...(liveContracts?['contracts']:[])],'live profile');
   assert.equal(live.schema,'qsol.browser.live-profile.v2');assert.equal(live.basePolicySHA256,hash(baseBytes),'frozen policy identity');
   const base=JSON.parse(baseBytes),policy=structuredClone(base),groups=Object.keys(base.suites);
   assert.equal(base.qualification,3,'frozen qualification evidence remains unchanged');
@@ -40,6 +41,14 @@ export function applyLiveProfile(baseBytes,live){
     for(const kind of ['roots','scripts']){paths(live.suites[group][kind],group+' '+kind);policy.suites[group][kind]=[...new Set([...base.suites[group][kind],...live.suites[group][kind]])];}
   }
   for(const name of ['auditedHarnesses','auditedRuntime']){digests(live[name],name);policy[name]={...base[name],...live[name]};}
+  if(liveContracts){
+    assert.ok(live.contracts&&typeof live.contracts==='object'&&!Array.isArray(live.contracts),'live contracts object');
+    for(const [prefix,requirements] of Object.entries(live.contracts)){
+      assert.ok(pathOK(prefix)&&prefix.endsWith('/'),'contract prefix');paths(requirements,prefix+' requirements');
+      assert.ok(requirements.length>0,'empty contract requirements');
+      policy.contracts[prefix]=[...new Set([...(base.contracts[prefix]??[]),...requirements])];
+    }
+  }
   for(const name of ['opaqueHarness','opaqueRuntime']){opaque(live[name],name);policy[name]={...base[name],...live[name]};}
   for(const [name,audit]of [['opaqueHarness','auditedHarnesses'],['opaqueRuntime','auditedRuntime']])
     for(const [p,row]of Object.entries(live[name]))assert.equal(row.sha256,live[audit][p],p+' opaque record must match its live executable pin');

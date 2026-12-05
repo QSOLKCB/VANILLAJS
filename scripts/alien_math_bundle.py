@@ -42,6 +42,7 @@ EXTRA = (
     'tests/browser-cache-profile.test.js', 'tests/browser-package-provenance.test.js',
     'tests/browser-receipt-codec.test.js',
     'scripts/ci-invariant-workload.mjs', 'scripts/ci_invariant_oracle.py',
+    'scripts/ci-execution-scope.mjs', 'scripts/alien-math-live-tooling.json',
     'tests/fixtures/ci-invariant-001-input.json',
     'tests/fixtures/ci-invariant-001-expected.json',
     'tests/fixtures/ci-invariant-001-baseline.mjs',

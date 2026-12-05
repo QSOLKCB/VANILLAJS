@@ -1,0 +1,159 @@
+bun test v1.4.5 (a7733435c)
+
+tests/alien-math-006.test.js:
+(pass) ALIEN-MATH-006 source-bound admission and adversarial audit tests [143.62ms]
+EPERM: operation not permitted, write
+ syscall: "write",
+   errno: -1,
+    code: "EPERM"
+
+      at write (unknown:1:1)
+      at writeFast (internal:fs/streams:382:38)
+
+Bun v1.4.5 (Linux x64)
+11 | });
+12 | test('ALIEN-MATH-006 production output equals frozen independent finite oracle',()=>{
+13 |   const input=readFileSync(new URL('fixtures/alien-math-006-input.json',import.meta.url));
+14 |   const expected=JSON.parse(readFileSync(new URL('fixtures/alien-math-006-oracle.json',import.meta.url)));
+15 |   assert.equal(sha(input),expected.inputSHA256);
+16 |   const result=execFileSync(process.execPath,['scripts/alien-math-006-bridge.mjs'],{cwd:root});
+                    ^
+error: Command failed: /home/trent/.bun/bin/bun scripts/alien-math-006-bridge.mjs
+EPERM: operation not permitted, write
+ syscall: "write",
+   errno: -1,
+    code: "EPERM"
+
+      at write (unknown:1:1)
+      at writeFast (internal:fs/streams:382:38)
+
+Bun v1.4.5 (Linux x64)
+
+ signal: null,
+ status: 1,
+ output: [ null, "", "EPERM: operation not permitted, write\n syscall: \"write\",\n   errno: -1,\n    code: \"EPERM\"\n\n      at write (unknown:1:1)\n      at writeFast (internal:fs/streams:382:38)\n\nBun v1.4.5 (Linux x64)\n" ],
+    pid: 127,
+ stdout: "",
+ stderr: "EPERM: operation not permitted, write\n syscall: \"write\",\n   errno: -1,\n    code: \"EPERM\"\n\n      at write (unknown:1:1)\n      at writeFast (internal:fs/streams:382:38)\n\nBun v1.4.5 (Linux x64)\n",
+
+      at genericNodeError (node:child_process:1097:13)
+      at checkExecSyncError (node:child_process:504:27)
+      at execFileSync (node:child_process:301:31)
+      at <anonymous> (/home/trent/VANILLAJS/tests/alien-math-006.test.js:16:16)
+      at run (node:async_hooks:144:29)
+      at <anonymous> (node:test:1445:26)
+      at executeTestNode (node:test:1448:45)
+      at <anonymous> (node:test:1591:20)
+(fail) ALIEN-MATH-006 production output equals frozen independent finite oracle [21.78ms]
+
+tests/alien-math-final.test.js:
+4 | import {spawnSync} from 'node:child_process';
+5 | import {readFileSync} from 'node:fs';
+6 | import {createHash} from 'node:crypto';
+7 | test('FINAL capsule determinism, independent source binding and adversarial archive controls',()=>{
+8 |   const result=spawnSync('python3',['-m','unittest','discover','-s','tests','-p','test_alien_math_bundle.py','-v'],{encoding:'utf8',env:{...process.env,PYTHONDONTWRITEBYTECODE:'1'}});
+9 |   assert.equal(result.status,0,result.stdout+result.stderr);
+             ^
+AssertionError: test_bounds_reject_before_extraction (test_alien_math_bundle.CapsuleTests.test_bounds_reject_before_extraction) ... ok
+test_changed_source_with_rehashed_inventory_cannot_impersonate_git (test_alien_math_bundle.CapsuleTests.test_changed_source_with_rehashed_inventory_cannot_impersonate_git) ... ok
+test_corrupted_checksums_rejected (test_alien_math_bundle.CapsuleTests.test_corrupted_checksums_rejected) ... ok
+test_existing_symlink_destination_rejected (test_alien_math_bundle.CapsuleTests.test_existing_symlink_destination_rejected) ... ok
+test_extra_source_or_evidence_rejected (test_alien_math_bundle.CapsuleTests.test_extra_source_or_evidence_rejected) ... ok
+test_extract_to_new_directory_supports_original_git_show_offline (test_alien_math_bundle.CapsuleTests.test_extract_to_new_directory_supports_original_git_show_offline) ... ok
+test_extracted_capsule_builds_the_same_offline_package_with_guides (test_alien_math_bundle.CapsuleTests.test_extracted_capsule_builds_the_same_offline_package_with_guides) ... ok
+test_extracted_capsule_runs_browser_verification_and_cache_negative_controls (test_alien_math_bundle.CapsuleTests.test_extracted_capsule_runs_browser_verification_and_cache_negative_controls) ... ERROR
+test_forged_git_object_rejected_despite_rehashed_inventory (test_alien_math_bundle.CapsuleTests.test_forged_git_object_rejected_despite_rehashed_inventory) ... ok
+test_hidden_members_after_tar_end_rejected (test_alien_math_bundle.CapsuleTests.test_hidden_members_after_tar_end_rejected) ... ok
+test_identical_inputs_byte_identical_archives (test_alien_math_bundle.CapsuleTests.test_identical_inputs_byte_identical_archives) ... ok
+test_missing_source_and_missing_object_rejected (test_alien_math_bundle.CapsuleTests.test_missing_source_and_missing_object_rejected) ... ok
+test_real_capsule_inventory_includes_the_build_identity_verifier (test_alien_math_bundle.CapsuleTests.test_real_capsule_inventory_includes_the_build_identity_verifier) ... ok
+test_uncommitted_work_is_not_a_source (test_alien_math_bundle.CapsuleTests.test_uncommitted_work_is_not_a_source) ... ok
+test_unsafe_paths_symlinks_duplicate_members (test_alien_math_bundle.CapsuleTests.test_unsafe_paths_symlinks_duplicate_members) ... ok
+test_wrong_external_revision_rejected (test_alien_math_bundle.CapsuleTests.test_wrong_external_revision_rejected) ... ok
+
+======================================================================
+ERROR: test_extracted_capsule_runs_browser_verification_and_cache_negative_controls (test_alien_math_bundle.CapsuleTests.test_extracted_capsule_runs_browser_verification_and_cache_negative_controls)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/trent/VANILLAJS/tests/test_alien_math_bundle.py", line 168, in test_extracted_capsule_runs_browser_verification_and_cache_negative_controls
+    result = subprocess.run(['node', '--test', *['tests/' + name + '.test.js' for name in names]],
+                            cwd=extracted, capture_output=True, text=True, timeout=60)
+  File "/usr/lib/python3.14/subprocess.py", line 557, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1221, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 2154, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1268, in _check_timeout
+    raise TimeoutExpired(
+    ...<2 lines>...
+            stderr=b''.join(stderr_seq) if stderr_seq else None)
+subprocess.TimeoutExpired: Command '['node', '--test', 'tests/browser-suite-cache.test.js', 'tests/browser-cache-profile.test.js', 'tests/browser-package-provenance.test.js', 'tests/browser-receipt-codec.test.js']' timed out after 60 seconds
+
+----------------------------------------------------------------------
+Ran 16 tests in 61.625s
+
+FAILED (errors=1)
+
+
+1 !== 0
+
+ generatedMessage: false,
+     actual: 1,
+   expected: 0,
+   operator: "strictEqual",
+       diff: "simple",
+       code: "ERR_ASSERTION"
+
+      at /home/trent/VANILLAJS/tests/alien-math-final.test.js:9:10
+      at run (node:async_hooks:144:29)
+      at node:test:1445:26
+      at executeTestNode (node:test:1448:45)
+      at node:test:1591:20
+(fail) FINAL capsule determinism, independent source binding and adversarial archive controls [61693.17ms]
+(pass) FINAL drafts cannot silently claim release publication or completed JS refinement [0.27ms]
+
+tests/block-arena.test.js:
+(pass) actual skirmish and survival complete through admitted inputs; no direct damage hook [46.97ms]
+(pass) original bots move, react, fire real colliding shots and exert pressure; bounded routing [516.39ms]
+(pass) source-bound complete replay, changes rejected, failed pack import preserves running session [320.72ms]
+(pass) recording capacity covers every accepted channel for maximum match duration [6.27ms]
+(pass) retained static box batching has byte-exact independent legacy mesh parity [10.22ms]
+(pass) public-module consumer example runs without a demo runtime dependency [3.09ms]
+(pass) maximum authored IDs compile to usable colliders and scope follows imported archetype order [8.16ms]
+(pass) fixed render partitions preserve exactly the accepted simulation ticks [83.91ms]
+(pass) hurt bots seek occluding cover and unseen bots patrol with bounded A-star [3.20ms]
+(pass) a complete 36,000-tick accepted match can be exported and verified [8423.26ms]
+
+tests/football.test.js:
+(pass) SOCCERWEB eight clubs, colors, strengths and 18-person squads are retained [4.97ms]
+(pass) mods reject malformed, unsafe and ambiguous content before activation [10.33ms]
+(pass) strict match setup rejects ambiguous rosters, seed and formations [31.77ms]
+(pass) live football is seeded, finite and replayable with tactics and substitutions [1429.83ms]
+(pass) substitution limits and command ordering fail without partial writes [7.87ms]
+(pass) condition, morale, familiarity, training and tactics change simulation inputs [210.70ms]
+(pass) frame collision is resolved before a goal, including the inner overlap [18.27ms]
+(pass) league has all 56 unique home/away fixtures with no club playing twice per round [1.99ms]
+(pass) squad operations, budget and injury restrictions are transactional [13.99ms]
+(pass) complete round uses actual matches, saves consistently and cancellation returns no results [2123.19ms]
+(pass) save structural validation rejects invalid game state even with a new checksum [44.24ms]
+(pass) a full short-match season settles 56 fixtures and rolls into a new season [7895.93ms]
+(pass) custom squad IDs do not collide with generated recruitment candidates [7.01ms]
+(pass) career copy budget accommodates large custom leagues without widening pack budgets [0.77ms]
+(pass) injuries and reserve sales preserve a legal fit eleven [406.34ms]
+(pass) custom formation defender roles drive marking, including the fifth defender [5.66ms]
+(pass) reordered club squads produce legal user and AI elevens and settle every fixture [570.26ms]
+(pass) free recovery allows a debt-funded club to play the next revenue-earning fixture [1116.57ms]
+(pass) changing tactical intensity cannot refund accumulated fatigue and replays remain exact [1082.07ms]
+(pass) late low-intensity instructions preserve the condition saved after a match [696.71ms]
+
+2 tests failed:
+(fail) ALIEN-MATH-006 production output equals frozen independent finite oracle [21.78ms]
+(fail) FINAL capsule determinism, independent source binding and adversarial archive controls [61693.17ms]
+
+ 32 pass
+ 2 fail
+Ran 34 tests across 4 files. [86.98s]

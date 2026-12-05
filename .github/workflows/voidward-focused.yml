@@ -26,6 +26,8 @@ jobs:
           node scripts/check.js
           node scripts/build.js
           node scripts/verify-offline.js
+      - name: Resolve historical browser execution scope before tooling
+        uses: ./.github/actions/historical-execution-scope
       - name: Isolate Playwright browser tooling
         run: echo "PLAYWRIGHT_BROWSERS_PATH=$RUNNER_TEMP/flight-browser/browsers" >> "$GITHUB_ENV"
       - name: Restore pinned Playwright toolchain

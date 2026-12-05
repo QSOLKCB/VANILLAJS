@@ -58,7 +58,17 @@ experimental API will never change.
 
 ## Published milestones
 
-**Latest published release: [v2.8.0 — The Game Maker API](https://github.com/QSOLKCB/VANILLAJS/releases/tag/v2.8.0).**
+**Latest published release: [v3.5.0](https://github.com/QSOLKCB/VANILLAJS/releases/tag/v3.5.0).**
+Published 22 November 2026 at `9d95d74b355ec17add32db0b55f0f71130f9c004`.
+The private package and catalogue `1.0.0` fields are historical metadata.
+
+**Third Dimension qualification candidate:** [CI-INVARIANT-002](docs/CI_INVARIANT_002.md)
+adds browser-free authority diagnostics, explicit historical execution scope and
+source closure repairs. Historical artifacts remain archival pending admission.
+The six-part engine programme is incomplete; no Three.js or new asset pipeline
+is included in this candidate.
+
+**Historical milestone: [v2.8.0 — The Game Maker API](https://github.com/QSOLKCB/VANILLAJS/releases/tag/v2.8.0).**
 Published 16 November 2026 from `f7cd8d6a61791128b12fd72f8c94b6481889d197`,
 after owner review and merge of [PR #103](https://github.com/QSOLKCB/VANILLAJS/pull/103).
 Draw with an owned browser API, author sprites and layered tile worlds, test an

@@ -27,6 +27,8 @@ jobs:
           node scripts/check.js
           node scripts/build.js
           node scripts/verify-offline.js
+      - name: Resolve historical browser execution scope before tooling
+        uses: ./.github/actions/historical-execution-scope
       - name: Install isolated pinned Chromium test tooling on hosted runner
         shell: bash
         run: |

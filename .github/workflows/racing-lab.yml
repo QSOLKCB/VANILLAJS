@@ -15,6 +15,7 @@ on:
       - 'tests/racing-lab.test.js'
       - '.github/workflows/racing-lab.yml'
       - 'MODULES.json'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -31,6 +32,8 @@ jobs:
           node --test tests/racing-lab.test.js
           node scripts/check.js
           node scripts/build.js
+      - name: Resolve historical browser execution scope before tooling
+        uses: ./.github/actions/historical-execution-scope
       - name: Pin isolated hosted Chromium tooling
         run: |
           set -euo pipefail

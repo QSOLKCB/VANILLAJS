@@ -1,0 +1,34 @@
+name: Historical browser execution scope
+description: Fail visibly before unqualified automatic historical browser work; retain explicit main dispatch.
+inputs:
+  event:
+    description: Actual workflow event
+    default: ${{ github.event_name }}
+  ref:
+    description: Actual workflow ref
+    default: ${{ github.ref }}
+  repository:
+    description: Actual workflow repository
+    default: ${{ github.repository }}
+runs:
+  using: composite
+  steps:
+    - name: Require explicit scope for historical browser execution
+      shell: bash
+      env:
+        SCOPE_EVENT: ${{ inputs.event }}
+        SCOPE_REF: ${{ inputs.ref }}
+        SCOPE_REPOSITORY: ${{ inputs.repository }}
+      run: |
+        set -euo pipefail
+        if [[ "$SCOPE_EVENT" == 'workflow_dispatch' && "$SCOPE_REF" == 'refs/heads/main' && "$SCOPE_REPOSITORY" == 'QSOLKCB/VANILLAJS' ]]; then
+          message='Historical browser scope AUTHORIZED by explicit main workflow dispatch. Browser execution is still NOT RUN until its actual acceptance steps complete.'
+          printf '%s\n' "$message"
+          if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then printf '%s\n' "$message" >> "$GITHUB_STEP_SUMMARY"; fi
+          exit 0
+        fi
+        message='Historical browser obligation NOT RUN; 0 new browser cycles. Automatic execution has no qualified dependency-specific reuse/admission decision. This is an outstanding failed acceptance gate, not an executed PASS. Complete reviewed qualification or explicitly dispatch this workflow on main.'
+        printf '%s\n' "$message"
+        if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then printf '%s\n' "$message" >> "$GITHUB_STEP_SUMMARY"; fi
+        printf '%s\n' '::error::Historical browser scope is unqualified; browser tooling and execution were not launched.'
+        exit 1

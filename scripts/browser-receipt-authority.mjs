@@ -48,22 +48,47 @@ export async function githubJSON(path,token){
 }
 export function protectionAccepted(branch,rules,classic){
   if(branch?.protected!==true)return false;
-  // Read-only policy: a protected branch must actually require PR approval.
-  // GitHub administrators/bypass actors remain administrative trust principals.
-  return (Array.isArray(rules)&&rules.some(r=>r.type==='pull_request'&&r.parameters?.required_approving_review_count>=1))||
-    (classic?.required_pull_request_reviews?.required_approving_review_count>=1);
+  // Require the owner's complete minimum policy even when called without the
+  // workflow probe. Effective ruleset sources are separately read and bound.
+  const effective=Array.isArray(rules)&&rules.some(r=>r.type==='pull_request'&&
+    Number.isSafeInteger(r.parameters?.required_approving_review_count)&&r.parameters.required_approving_review_count>=1&&
+    r.parameters.dismiss_stale_reviews_on_push===true)&&
+    rules.some(r=>r.type==='non_fast_forward')&&rules.some(r=>r.type==='deletion');
+  const review=classic?.required_pull_request_reviews,bypass=review?.bypass_pull_request_allowances;
+  const legacy=Number.isSafeInteger(review?.required_approving_review_count)&&review.required_approving_review_count>=1&&
+    review.dismiss_stale_reviews===true&&classic.enforce_admins?.enabled===true&&
+    classic.allow_force_pushes?.enabled===false&&classic.allow_deletions?.enabled===false&&
+    bypass&&['users','teams','apps'].every(key=>Array.isArray(bypass[key])&&bypass[key].length===0);
+  return Boolean(effective||legacy);
 }
 export async function auditAuthority(api){
+  const endpoints=[];
+  const read=async path=>{try{const data=await api(path);endpoints.push({path,status:'READABLE'});return data;}
+    catch(error){endpoints.push({path,status:'INACCESSIBLE',reason:error.message});throw error;}};
   try{
-    const branch=await api('repos/QSOLKCB/VANILLAJS/branches/main');
+    const branch=await read('repos/QSOLKCB/VANILLAJS/branches/main');
     // A passing direct-push run proves execution, not independent review.
     // AGENTS.md requires reviewed main; reject reuse without branch protection.
-    if(branch?.protected!==true)return {ok:false,reason:'main is not protected; no reusable receipt authority'};
-    let rules=null,classic=null;try{rules=await api('repos/QSOLKCB/VANILLAJS/rules/branches/main');}catch{}
-    try{classic=await api('repos/QSOLKCB/VANILLAJS/branches/main/protection');}catch{}
-    if(!protectionAccepted(branch,rules,classic))return {ok:false,reason:'required PR approval controls cannot be established'};
-    return {ok:true,reason:'GitHub main protection and required PR approval observed',policyDigest:identity({rules,classic})};
-  }catch(e){return {ok:false,reason:e.message};}
+    if(branch?.protected!==true)return {ok:false,reason:'main is not protected; no reusable receipt authority',endpoints};
+    let rules=null,classic=null;try{rules=await read('repos/QSOLKCB/VANILLAJS/rules/branches/main');}catch{}
+    try{classic=await read('repos/QSOLKCB/VANILLAJS/branches/main/protection');}catch{}
+    if(rules!==null&&(!Array.isArray(rules)||rules.length>100))throw Error('invalid or oversized effective rule inventory');
+    const ids=[...new Set((rules??[]).map(rule=>rule.ruleset_id))].sort((a,b)=>a-b);
+    if(ids.length>32||ids.some(id=>!Number.isSafeInteger(id)||id<=0))throw Error('effective rules have unqualified ruleset sources');
+    const rulesets=[];
+    for(const id of ids){
+      const source=await read(`repos/QSOLKCB/VANILLAJS/rulesets/${id}`);
+      if(source?.id!==id||source.target!=='branch'||source.enforcement!=='active'||
+        !Array.isArray(source.rules)||!Array.isArray(source.bypass_actors)||source.bypass_actors.length!==0)
+        throw Error('ruleset '+id+' is not a complete active no-bypass branch policy');
+      rulesets.push(source);
+    }
+    if(!protectionAccepted(branch,rules,classic))return {ok:false,reason:'required PR approval controls cannot be established',endpoints};
+    // Full source policies bind stale-review, bypass, enforcement and targeting
+    // changes that the effective branch-rules response alone does not expose.
+    return {ok:true,reason:'GitHub main protection, source policies and required PR approval observed',
+      policyDigest:identity({schema:2,rules,classic,rulesets}),endpoints};
+  }catch(e){return {ok:false,reason:e.message,endpoints};}
 }
 const unzip=`import io,json,sys,zipfile
 raw=sys.stdin.buffer.read(1048577)
@@ -104,6 +129,10 @@ export function sourceBoundToTree(receipt,tree,htmlSources=new Map()){
       ['service-worker.js','.nojekyll'].includes(f.path)&&kind==='runtime'||
       /^[a-f0-9]{40}$/.test(f.gitBlob??'')&&entries.get(f.path)===f.gitBlob)));
 }
+export function mergedPRForRun(pr,run){
+  return Number.isSafeInteger(pr?.number)&&pr.number>0&&pr.state==='closed'&&Boolean(pr.merged_at)&&
+    pr.merge_commit_sha===run.head_sha&&pr.base?.ref==='main'&&pr.base?.repo?.full_name==='QSOLKCB/VANILLAJS';
+}
 export async function loadMainExecutions({token,policy,api=path=>githubJSON(path,token),download=id=>downloadArtifact(id,token)}={}){
   const authority=await auditAuthority(api),executions=[],diagnostics=[];
   if(!authority.ok)return {authority,executions,diagnostics};
@@ -120,8 +149,12 @@ export async function loadMainExecutions({token,policy,api=path=>githubJSON(path
         if(a.workflow_run?.id!==run.id||a.workflow_run?.head_sha!==run.head_sha||a.workflow_run?.head_branch!=='main')throw Error('artifact run binding mismatch');
         const receipt=unpackArtifact(await download(a.id),a.digest);
         if(!validateExecution(receipt,run,policy.repository,policy.workflow)||receipt.authorityDigest!==authority.policyDigest)throw Error('invalid receipt or changed protection controls');
+        const prs=await api(`repos/QSOLKCB/VANILLAJS/commits/${run.head_sha}/pulls?per_page=100`);
+        if(!Array.isArray(prs)||prs.length>100||!prs.some(pr=>mergedPRForRun(pr,run)))throw Error('producer main commit is not tied to a merged PR');
         const commit=await api(`repos/QSOLKCB/VANILLAJS/git/commits/${run.head_sha}`);
+        if(commit?.sha!==run.head_sha||! /^[a-f0-9]{40}$/.test(commit.tree?.sha??''))throw Error('producer commit/tree identity mismatch');
         const tree=await api(`repos/QSOLKCB/VANILLAJS/git/trees/${commit.tree.sha}?recursive=1`);
+        if(tree?.sha!==commit.tree.sha)throw Error('producer tree identity mismatch');
         const htmlSources=new Map();
         for(const f of provenanceHTMLRecords(receipt)){
           if(tree.truncated||!tree.tree?.some(e=>e.path===f.path&&e.type==='blob'&&e.mode==='100644'&&e.sha===f.gitBlob))throw Error('HTML source not bound to Git tree');

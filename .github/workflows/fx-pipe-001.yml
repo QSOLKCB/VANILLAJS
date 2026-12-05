@@ -35,6 +35,8 @@ jobs:
           node scripts/verify-offline.js
       - name: Record paired CPU graphics preparation observations
         run: node scripts/fx-pipe-workload.mjs > fx-pipe-001-workload.json
+      - name: Resolve historical browser execution scope before tooling
+        uses: ./.github/actions/historical-execution-scope
       - name: Install isolated pinned browser test tooling on GitHub-hosted runner
         shell: bash
         run: |

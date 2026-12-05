@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="bun test" tests="8" assertions="0" failures="0" skipped="0" time="0.038736242">
+  <testsuite name="tests/integer-math.test.js" file="tests/integer-math.test.js" tests="4" assertions="0" failures="0" skipped="0" time="0.020704008" hostname="ubuntu">
+    <testcase name="integer arithmetic rejects fractions, unsafe values, wraparound and zero divisors" classname="" time="0.00135" file="tests/integer-math.test.js" line="5" assertions="0" />
+    <testcase name="scaled ratios, signed truncation and large intermediate products are exact" classname="" time="0.00016" file="tests/integer-math.test.js" line="12" assertions="0" />
+    <testcase name="10000 products agree with an independent magnitude/remainder oracle" classname="" time="0.008007" file="tests/integer-math.test.js" line="18" assertions="0" />
+    <testcase name="integer square root brackets the exact scaled radicand" classname="" time="0.000188" file="tests/integer-math.test.js" line="31" assertions="0" />
+  </testsuite>
+  <testsuite name="evidence/Q16-FORMAL-002/frozen-inputs/tests/integer-math.test.js" file="evidence/Q16-FORMAL-002/frozen-inputs/tests/integer-math.test.js" tests="4" assertions="0" failures="0" skipped="0" time="0.008433342" hostname="ubuntu">
+    <testcase name="integer arithmetic rejects fractions, unsafe values, wraparound and zero divisors" classname="" time="0.000097" file="evidence/Q16-FORMAL-002/frozen-inputs/tests/integer-math.test.js" line="5" assertions="0" />
+    <testcase name="scaled ratios, signed truncation and large intermediate products are exact" classname="" time="0.000038" file="evidence/Q16-FORMAL-002/frozen-inputs/tests/integer-math.test.js" line="12" assertions="0" />
+    <testcase name="10000 products agree with an independent magnitude/remainder oracle" classname="" time="0.007561" file="evidence/Q16-FORMAL-002/frozen-inputs/tests/integer-math.test.js" line="18" assertions="0" />
+    <testcase name="integer square root brackets the exact scaled radicand" classname="" time="0.000069" file="evidence/Q16-FORMAL-002/frozen-inputs/tests/integer-math.test.js" line="31" assertions="0" />
+  </testsuite>
+</testsuites>

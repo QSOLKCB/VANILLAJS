@@ -26,6 +26,8 @@ jobs:
           node scripts/verify-offline.js
       - name: Reproduce complete source-bound playthrough receipts and hosted CPU observations
         run: node scripts/replay-audit-workload.mjs --check
+      - name: Resolve historical browser execution scope before tooling
+        uses: ./.github/actions/historical-execution-scope
       - name: Set isolated pinned Playwright browser root
         run: echo "PLAYWRIGHT_BROWSERS_PATH=$RUNNER_TEMP/flight-browser/browsers" >> "$GITHUB_ENV"
       - name: Restore pinned browser toolchain

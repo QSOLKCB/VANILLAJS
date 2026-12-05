@@ -1,0 +1,302 @@
+bun test v1.4.5 (a7733435c)
+
+tests/alien-math-final.test.js:
+4 | import {spawnSync} from 'node:child_process';
+5 | import {readFileSync} from 'node:fs';
+6 | import {createHash} from 'node:crypto';
+7 | test('FINAL capsule determinism, independent source binding and adversarial archive controls',()=>{
+8 |   const result=spawnSync('python3',['-m','unittest','discover','-s','tests','-p','test_alien_math_bundle.py','-v'],{encoding:'utf8',env:{...process.env,PYTHONDONTWRITEBYTECODE:'1'}});
+9 |   assert.equal(result.status,0,result.stdout+result.stderr);
+             ^
+AssertionError: test_bounds_reject_before_extraction (test_alien_math_bundle.CapsuleTests.test_bounds_reject_before_extraction) ... ok
+test_changed_source_with_rehashed_inventory_cannot_impersonate_git (test_alien_math_bundle.CapsuleTests.test_changed_source_with_rehashed_inventory_cannot_impersonate_git) ... ok
+test_corrupted_checksums_rejected (test_alien_math_bundle.CapsuleTests.test_corrupted_checksums_rejected) ... ok
+test_existing_symlink_destination_rejected (test_alien_math_bundle.CapsuleTests.test_existing_symlink_destination_rejected) ... ok
+test_extra_source_or_evidence_rejected (test_alien_math_bundle.CapsuleTests.test_extra_source_or_evidence_rejected) ... ok
+test_extract_to_new_directory_supports_original_git_show_offline (test_alien_math_bundle.CapsuleTests.test_extract_to_new_directory_supports_original_git_show_offline) ... ok
+test_extracted_capsule_builds_the_same_offline_package_with_guides (test_alien_math_bundle.CapsuleTests.test_extracted_capsule_builds_the_same_offline_package_with_guides) ... ok
+test_extracted_capsule_runs_browser_verification_and_cache_negative_controls (test_alien_math_bundle.CapsuleTests.test_extracted_capsule_runs_browser_verification_and_cache_negative_controls) ... FAIL
+test_forged_git_object_rejected_despite_rehashed_inventory (test_alien_math_bundle.CapsuleTests.test_forged_git_object_rejected_despite_rehashed_inventory) ... ok
+test_hidden_members_after_tar_end_rejected (test_alien_math_bundle.CapsuleTests.test_hidden_members_after_tar_end_rejected) ... ok
+test_identical_inputs_byte_identical_archives (test_alien_math_bundle.CapsuleTests.test_identical_inputs_byte_identical_archives) ... ok
+test_missing_source_and_missing_object_rejected (test_alien_math_bundle.CapsuleTests.test_missing_source_and_missing_object_rejected) ... ok
+test_real_capsule_inventory_includes_the_build_identity_verifier (test_alien_math_bundle.CapsuleTests.test_real_capsule_inventory_includes_the_build_identity_verifier) ... ok
+test_uncommitted_work_is_not_a_source (test_alien_math_bundle.CapsuleTests.test_uncommitted_work_is_not_a_source) ... ok
+test_unsafe_paths_symlinks_duplicate_members (test_alien_math_bundle.CapsuleTests.test_unsafe_paths_symlinks_duplicate_members) ... ok
+test_wrong_external_revision_rejected (test_alien_math_bundle.CapsuleTests.test_wrong_external_revision_rejected) ... ok
+
+======================================================================
+FAIL: test_extracted_capsule_runs_browser_verification_and_cache_negative_controls (test_alien_math_bundle.CapsuleTests.test_extracted_capsule_runs_browser_verification_and_cache_negative_controls)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/trent/VANILLAJS/tests/test_alien_math_bundle.py", line 170, in test_extracted_capsule_runs_browser_verification_and_cache_negative_controls
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : TAP version 13
+# Subtest: live browser profile extends frozen policy without changing protection or whole-package boundaries
+ok 1 - live browser profile extends frozen policy without changing protection or whole-package boundaries
+  ---
+  duration_ms: 6.944339
+  type: 'test'
+  ...
+# Subtest: the live offline-worker pin admits only the inspected bytes and preserves the frozen pin
+ok 2 - the live offline-worker pin admits only the inspected bytes and preserves the frozen pin
+  ---
+  duration_ms: 8.274172
+  type: 'test'
+  ...
+# Subtest: live profile rejects invented fields, changed frozen identity, unsafe paths and mismatched opaque pins
+ok 3 - live profile rejects invented fields, changed frozen identity, unsafe paths and mismatched opaque pins
+  ---
+  duration_ms: 11.397255
+  type: 'test'
+  ...
+# Subtest: live contract extensions add obligations without replacing frozen requirements
+ok 4 - live contract extensions add obligations without replacing frozen requirements
+  ---
+  duration_ms: 15.575111
+  type: 'test'
+  ...
+# Subtest: one-run live qualification still requires an exact authenticated source and environment match
+ok 5 - one-run live qualification still requires an exact authenticated source and environment match
+  ---
+  duration_ms: 1.864383
+  type: 'test'
+  ...
+# Subtest: live policy identity invalidates old qualification receipts and reaches all seven suite decisions
+ok 6 - live policy identity invalidates old qualification receipts and reaches all seven suite decisions
+  ---
+  duration_ms: 23.934442
+  type: 'test'
+  ...
+# Subtest: exact opaque source pin can describe reviewed local resources; changed or unknown source still executes
+ok 7 - exact opaque source pin can describe reviewed local resources; changed or unknown source still executes
+  ---
+  duration_ms: 6.786139
+  type: 'test'
+  ...
+# Subtest: an active editor import of a dormant builder copy invalidates its reviewed executable pin
+ok 8 - an active editor import of a dormant builder copy invalidates its reviewed executable pin
+  ---
+  duration_ms: 0.621351
+  type: 'test'
+  ...
+# Subtest: only exact audited sources seed generated runtime copies
+ok 9 - only exact audited sources seed generated runtime copies
+  ---
+  duration_ms: 0.420701
+  type: 'test'
+  ...
+# Subtest: copy-specific opaque reviews survive a verified namespace rename, not changed resources or new code
+ok 10 - copy-specific opaque reviews survive a verified namespace rename, not changed resources or new code
+  ---
+  duration_ms: 0.768691
+  type: 'test'
+  ...
+# Subtest: relocated opaque resource roots remain dependencies and missing or newly added assets cannot qualify
+ok 11 - relocated opaque resource roots remain dependencies and missing or newly added assets cannot qualify
+  ---
+  duration_ms: 0.573411
+  type: 'test'
+  ...
+# Subtest: known runtime copies and fourteen exact entry rewrites bind to original Git source
+ok 12 - known runtime copies and fourteen exact entry rewrites bind to original Git source
+  ---
+  duration_ms: 129.535295
+  type: 'test'
+  ...
+# Subtest: local provenance replay rejects forged HTML, copied code and unknown generated members
+ok 13 - local provenance replay rejects forged HTML, copied code and unknown generated members
+  ---
+  duration_ms: 182.790427
+  type: 'test'
+  ...
+# Subtest: compact receipt fits existing wire limit and preserves all seven execution inputs
+ok 14 - compact receipt fits existing wire limit and preserves all seven execution inputs
+  ---
+  duration_ms: 41.058535
+  type: 'test'
+  ...
+# Subtest: tampered blocks, references, fingerprints and unknown fields fail closed
+ok 15 - tampered blocks, references, fingerprints and unknown fields fail closed
+  ---
+  duration_ms: 226.568336
+  type: 'test'
+  ...
+# Subtest: bounded decoder rejects wire and expansion amplification
+ok 16 - bounded decoder rejects wire and expansion amplification
+  ---
+  duration_ms: 80.084318
+  type: 'test'
+  ...
+# Subtest: A/K: three distinct qualified executions reuse; retries and reuse never add evidence
+ok 17 - A/K: three distinct qualified executions reuse; retries and reuse never add evidence
+  ---
+  duration_ms: 9.581743
+  type: 'test'
+  ...
+# Subtest: B/C: documentation ignored; standalone unreachable math invalidates worker scopes only
+ok 18 - B/C: documentation ignored; standalone unreachable math invalidates worker scopes only
+  ---
+  duration_ms: 3.839895
+  type: 'test'
+  ...
+# Subtest: D: reachable runtime invalidates every consumer
+ok 19 - D: reachable runtime invalidates every consumer
+  ---
+  duration_ms: 3.913346
+  type: 'test'
+  ...
+# Subtest: E: oracle code, mathematical contract and domain identity are bound, not expected value alone
+ok 20 - E: oracle code, mathematical contract and domain identity are bound, not expected value alone
+  ---
+  duration_ms: 4.613326
+  type: 'test'
+  ...
+# Subtest: F: unknown imports, missing source, new unclassified packages and unsupported syntax fail closed
+ok 21 - F: unknown imports, missing source, new unclassified packages and unsupported syntax fail closed
+  ---
+  duration_ms: 8.198901
+  type: 'test'
+  ...
+# Subtest: G/H: scoped harness and all execution environment inputs invalidate identities
+ok 22 - G/H: scoped harness and all execution environment inputs invalidate identities
+  ---
+  duration_ms: 7.25099
+  type: 'test'
+  ...
+# Subtest: M: cross-suite imports and generated service-worker/index dependencies are explicit
+ok 23 - M: cross-suite imports and generated service-worker/index dependencies are explicit
+  ---
+  duration_ms: 5.916398
+  type: 'test'
+  ...
+# Subtest: literal static/re-export/dynamic imports, comments, strings, cycles and resource syntax
+ok 24 - literal static/re-export/dynamic imports, comments, strings, cycles and resource syntax
+  ---
+  duration_ms: 1.033021
+  type: 'test'
+  ...
+# Subtest: I/J: forged metadata, PR producer, source tree substitution, failed/reused run cannot authenticate
+ok 25 - I/J: forged metadata, PR producer, source tree substitution, failed/reused run cannot authenticate
+  ---
+  duration_ms: 1.309762
+  type: 'test'
+  ...
+# Subtest: I: corrupt, oversized, wrong digest or wrong ZIP membership never authenticates
+ok 26 - I: corrupt, oversized, wrong digest or wrong ZIP membership never authenticates
+  ---
+  duration_ms: 228.171579
+  type: 'test'
+  ...
+# Subtest: trust audit fails closed on absent protection, unreadable API or no required review
+not ok 27 - trust audit fails closed on absent protection, unreadable API or no required review
+  ---
+  duration_ms: 1.202431
+  type: 'test'
+  location: '/tmp/tmp1sz8o64a/extracted/source/tests/browser-suite-cache.test.js:88:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/tmp1sz8o64a/extracted/source/tests/browser-suite-cache.test.js:95:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: immutable artifact is selected by authoritative run, never restored cache metadata
+not ok 28 - immutable artifact is selected by authoritative run, never restored cache metadata
+  ---
+  duration_ms: 25.326955
+  type: 'test'
+  location: '/tmp/tmp1sz8o64a/extracted/source/tests/browser-suite-cache.test.js:106:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/tmp1sz8o64a/extracted/source/tests/browser-suite-cache.test.js:118:144)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: L: manual full-browser selects all seven regardless of qualification
+ok 29 - L: manual full-browser selects all seven regardless of qualification
+  ---
+  duration_ms: 2.298423
+  type: 'test'
+  ...
+# Subtest: workflow retains mandatory gates, main-only artifact publication and no PR-scoped witness restore
+ok 30 - workflow retains mandatory gates, main-only artifact publication and no PR-scoped witness restore
+  ---
+  duration_ms: 7.59597
+  type: 'test'
+  ...
+# Subtest: seven hosted workers retain timeout headroom and only a complete plan can stage Pages
+ok 31 - seven hosted workers retain timeout headroom and only a complete plan can stage Pages
+  ---
+  duration_ms: 1618.369407
+  type: 'test'
+  ...
+# Subtest: independent Python fixture agrees on finite closure and qualification cases
+ok 32 - independent Python fixture agrees on finite closure and qualification cases
+  ---
+  duration_ms: 2.322723
+  type: 'test'
+  ...
+# Subtest: changed reachable executable cannot qualify until its closure audit is reviewed
+ok 33 - changed reachable executable cannot qualify until its closure audit is reviewed
+  ---
+  duration_ms: 3.006874
+  type: 'test'
+  ...
+1..33
+# tests 33
+# suites 0
+# pass 31
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1984.154872
+
+
+----------------------------------------------------------------------
+Ran 16 tests in 3.511s
+
+FAILED (failures=1)
+
+
+1 !== 0
+
+ generatedMessage: false,
+     actual: 1,
+   expected: 0,
+   operator: "strictEqual",
+       diff: "simple",
+       code: "ERR_ASSERTION"
+
+      at /home/trent/VANILLAJS/tests/alien-math-final.test.js:9:10
+      at run (node:async_hooks:144:29)
+      at node:test:1445:26
+      at executeTestNode (node:test:1448:45)
+      at node:test:1591:20
+(fail) FINAL capsule determinism, independent source binding and adversarial archive controls [3579.37ms]
+(pass) FINAL drafts cannot silently claim release publication or completed JS refinement [0.40ms]
+
+ 1 pass
+ 1 fail
+Ran 2 tests across 1 file. [3.59s]

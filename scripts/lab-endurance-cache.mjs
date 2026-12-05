@@ -7,13 +7,17 @@ import {resolve,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {hash,gitBlob,identity} from './browser-dependencies.mjs';
-import {githubJSON,downloadArtifact,unpackArtifact,producerAllowed} from './browser-receipt-authority.mjs';
+import {githubJSON,downloadArtifact,unpackArtifact,producerAllowed,auditAuthority,mergedPRForRun} from './browser-receipt-authority.mjs';
 import {endurancePlan} from './lab-endurance-plan.mjs';
+import {executionDisposition,browserEnvironment} from './ci-execution-scope.mjs';
 
 const ROOT=resolve(import.meta.dirname,'..');
 export const REPOSITORY='QSOLKCB/VANILLAJS';
 export const WORKFLOW='.github/workflows/lab-endurance.yml';
-export const KIND='qsol.vanillajs.lab-endurance-execution.v1';
+export const KIND='qsol.vanillajs.lab-endurance-execution.v2';
+// v1 did not bind review policy and remains archival evidence, never auto-admitted.
+export const ARCHIVAL_KIND='qsol.vanillajs.lab-endurance-execution.v1';
+export {mergedPRForRun};
 // All local imports of these harnesses are covered; the closure is regression-tested.
 export const HARNESS=Object.freeze([
   WORKFLOW,'scripts/lab-endurance-cache.mjs','scripts/lab-endurance.mjs',
@@ -21,6 +25,7 @@ export const HARNESS=Object.freeze([
   'scripts/browser-dependencies.mjs','scripts/browser-receipt-authority.mjs',
   'scripts/browser-receipt-codec.mjs','scripts/browser-package-provenance.mjs',
   'scripts/pursuit-package.mjs'
+  ,'scripts/ci-execution-scope.mjs'
 ].sort());
 const sha256=/^[a-f0-9]{64}$/;
 export const artifactName=(group,run,attempt)=>`lab-endurance-main-${group}-${run}-${attempt}`;
@@ -76,12 +81,10 @@ export function eligibleRun(run){
     ['push','workflow_dispatch'].includes(run.event)&&run.path===WORKFLOW&&
     run.status==='completed'&&run.conclusion==='success'&&/^[a-f0-9]{40}$/.test(run.head_sha);
 }
-export function mergedPRForRun(pr,run){
-  return Number.isSafeInteger(pr?.number)&&pr.number>0&&pr.state==='closed'&&Boolean(pr.merged_at)&&
-    pr.merge_commit_sha===run.head_sha&&pr.base?.ref==='main'&&pr.base?.repo?.full_name===REPOSITORY;
-}
-export function validateExecution(receipt,run,inputs,tree){
+export function validateExecution(receipt,run,inputs,tree,authority){
   try{
+    assert.ok(authority?.ok,'current authority required');assert.match(authority.policyDigest,sha256);
+    assert.equal(receipt.authorityDigest,authority.policyDigest,'review policy changed or absent');
     assert.ok(eligibleRun(run));assert.equal(receipt.kind,KIND);assert.equal(receipt.executed,true);
     assert.equal(receipt.repository,REPOSITORY);assert.equal(receipt.workflow,WORKFLOW);
     assert.equal(receipt.ref,'refs/heads/main');assert.equal(receipt.event,run.event);
@@ -101,6 +104,8 @@ export async function findExecution({inputs,forceFull=false,token,
   if(forceFull)return {reason:'manual full-run override',diagnostics};
   if(!token)return {reason:'GitHub authentication unavailable',diagnostics};
   try{
+    const authority=await auditAuthority(api);
+    if(!authority.ok)return {reason:'unverified current authority: '+authority.reason,authority,diagnostics};
     const list=await api(`repos/${REPOSITORY}/actions/workflows/lab-endurance.yml/runs?branch=main&status=success&per_page=30`);
     for(const run of list.workflow_runs??[]){
       if(!eligibleRun(run))continue;
@@ -113,14 +118,20 @@ export async function findExecution({inputs,forceFull=false,token,
         assert.equal(artifact.workflow_run?.id,run.id);assert.equal(artifact.workflow_run?.head_sha,run.head_sha);
         assert.equal(artifact.workflow_run?.head_branch,'main');
         const receipt=unpack(await download(artifact.id),artifact.digest);
+        if(receipt.kind===ARCHIVAL_KIND)throw Error('ARCHIVAL v1 receipt lacks reviewed-policy binding; separate admission required');
+        assert.equal(receipt.authorityDigest,authority.policyDigest,'review policy changed or absent');
         if(receipt.fingerprint!==identity(inputs))continue;
         const prs=await api(`repos/${REPOSITORY}/commits/${run.head_sha}/pulls?per_page=100`);
+        assert.ok(Array.isArray(prs)&&prs.length<=100,'invalid merged PR inventory');
         const pr=prs.find(pr=>mergedPRForRun(pr,run));
         assert.ok(pr,'producer main commit is not tied to a merged PR');
         const commit=await api(`repos/${REPOSITORY}/git/commits/${run.head_sha}`);
+        assert.equal(commit.sha,run.head_sha,'producer commit mismatch');
+        assert.match(commit.tree?.sha,/^[a-f0-9]{40}$/);
         const tree=await api(`repos/${REPOSITORY}/git/trees/${commit.tree.sha}?recursive=1`);
-        assert.ok(validateExecution(receipt,run,inputs,tree),'execution/source binding rejected');
-        return {receipt,pr:pr.number,artifact:artifact.id,reason:'exact inputs match a successful main run tied to merged PR #'+pr.number,diagnostics};
+        assert.equal(tree.sha,commit.tree.sha,'producer tree mismatch');
+        assert.ok(validateExecution(receipt,run,inputs,tree,authority),'execution/source binding rejected');
+        return {receipt,authority,pr:pr.number,artifact:artifact.id,reason:'exact inputs match a successful main run tied to merged PR #'+pr.number,diagnostics};
       }catch(error){diagnostics.push(String(run.id)+': '+error.message);}
     }
     return {reason:'no complete authenticated main execution matches every input',diagnostics};
@@ -153,9 +164,17 @@ async function main(){
       receipt.report.labs.map(l=>`- ${l.lab}: ${l.completed} original cycles; SHA-256 \`${l.digestSHA256}\``).join('\n'));
     return;
   }
+  const disposition=executionDisposition({fullRun:process.env.LAB_ENDURANCE_FORCE_FULL==='true',
+    event:process.env.GITHUB_EVENT_NAME,ref:process.env.GITHUB_REF});
+  if(disposition==='NOT RUN'){
+    await writeFile(join(out,plan.group+'-not-run.json'),JSON.stringify({status:'NOT RUN',executed:false,
+      cycles:0,reason:decision.reason,diagnostics:decision.diagnostics},null,2)+'\n');
+    await summary(`Endurance ${plan.group}: NOT RUN; 0 new cycles. ${decision.reason}. Reviewed historical admission or explicit manual main full-run authorization is outstanding.`);
+    throw Error('Unfulfilled endurance obligation: no automatic historical execution on missing evidence');
+  }
   console.log('Endurance '+plan.group+': EXECUTE — '+decision.reason);
   // Never pass the read-only GitHub token to the browser runner.
-  const {GITHUB_TOKEN:unused,...env}=process.env;
+  const env=browserEnvironment(process.env);
   const result=spawnSync(process.execPath,['scripts/lab-endurance.mjs',...process.argv.slice(2)],{cwd:ROOT,env,stdio:'inherit'});
   if(result.error||result.status!==0)throw Error('Endurance browser execution failed');
   const report=JSON.parse(await readFile(join(out,plan.group+'.json'),'utf8'));
@@ -163,9 +182,11 @@ async function main(){
   await summary(`Endurance ${plan.group}: EXECUTED ${plan.labs.length} labs × ${plan.iterations} browser cycles; ${decision.reason}.`);
   const source={repository:process.env.GITHUB_REPOSITORY,ref:process.env.GITHUB_REF,event:process.env.GITHUB_EVENT_NAME};
   if(producerAllowed(source)){
+    const authority=await auditAuthority(path=>githubJSON(path,process.env.GITHUB_TOKEN));
+    assert.ok(authority.ok,'executed report retained but receipt issuance rejected: '+authority.reason);
     assert.match(process.env.GITHUB_SHA,/^[a-f0-9]{40}$/);
     assert.match(process.env.GITHUB_RUN_ID,/^[1-9]\d*$/);assert.match(process.env.GITHUB_RUN_ATTEMPT,/^[1-9]\d*$/);
-    const receipt={kind:KIND,executed:true,...source,workflow:WORKFLOW,run:process.env.GITHUB_RUN_ID,
+    const receipt={kind:KIND,executed:true,authorityDigest:authority.policyDigest,...source,workflow:WORKFLOW,run:process.env.GITHUB_RUN_ID,
       attempt:process.env.GITHUB_RUN_ATTEMPT,sha:process.env.GITHUB_SHA,fingerprint:identity(inputs),inputs,report};
     const folder=join(temp,'lab-endurance-execution',plan.group);await mkdir(folder,{recursive:true});
     await writeFile(join(folder,'execution.json'),JSON.stringify(receipt)+'\n');
