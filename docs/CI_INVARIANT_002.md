@@ -36,8 +36,13 @@ These blocking gates are not evidence of invariant reuse. Completing their
 individual admission/closure contracts is outstanding work.
 
 Flight's source-bound immutable receipt also requires an exact merged-PR producer.
-Current source ruleset policies are bound into the authority digest, including
-bypass actors and policy changes. Endurance uses the separately versioned
+All exposed source policy fields and their visibility domain are bound into the
+schema-3 authority digest. Withheld bypass metadata is NOT_EXPOSED, never an
+empty list. Observed bypass actors reject. Actual reuse separately requires
+independent human APPROVED reviews of the exact merged PR head, the applicable
+review count, and identity-matched currently observed write/admin permissions.
+Current permissions do not prove permissions at historical merge time. See the
+[authority contract](CI_INVARIANT_002_AUTHORITY.md). Endurance uses the separately versioned
 `qsol.vanillajs.lab-endurance-execution.v2` for current policy-bound receipts.
 Its old v1 records are archival and cannot automatically qualify as v2.
 
@@ -83,6 +88,8 @@ exact archive digests, producer/workflow identity, complete original reports,
 input/environment identity and trust limitations. Execution predates current
 protection; no statement that it ran under today's approval policy is permitted.
 Current policy approval does not establish historical review retroactively.
+The live PR #158 reviews endpoint returned an empty list on 2026-12-05; the
+merged association alone cannot meet the independent producer-approval gate.
 Changed harness/source/runtime identities also need a justified equivalence
 contract before any historical observation could satisfy current obligations.
 
@@ -106,3 +113,17 @@ Owner review and one independent approval remain required. No merges, tags,
 releases, rule changes or personal GPU runner execution are authorized by this
 candidate. Resolve the remaining CI admission/dependency scope before claiming
 the milestone accepted or presenting later milestones as complete.
+
+## First hosted qualification observations
+
+Candidate `2b2044f902c20d6c3200d6c656a2b66397948886` ran 29 workflows: five
+succeeded and 24 failed. All 22 guarded hosted browser jobs stopped before
+provisioning. Flight and Endurance stopped at the original overly strict
+policy-visibility check. Their actual token read effective rules, run/artifact
+metadata, PR associations and producer trees; classic protection returned 403.
+The correction records hidden fields as unknown and separates readable review
+endpoints from actual review qualification. It adds no token or write permission.
+The initial capsule's independent manifest check also failed; its corrected inert
+overlay validation retains the complete old manifest and external Git binding.
+Raw first-attempt diagnostics, artifacts and job outcomes are preserved, including
+those failures. They are not relabelled as passing later results.

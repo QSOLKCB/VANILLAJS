@@ -4,7 +4,7 @@ import {spawnSync} from 'node:child_process';
 import {writeFile,mkdir} from 'node:fs/promises';
 import {resolve,dirname} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {auditAuthority,githubJSON} from './browser-receipt-authority.mjs';
+import {auditAuthority,githubJSON,producerReviewAuthority} from './browser-receipt-authority.mjs';
 
 export const REPOSITORY='QSOLKCB/VANILLAJS';
 export const RULESET=28804290;
@@ -27,7 +27,7 @@ export function reviewedRuleset(ruleset,rules){
     Number.isInteger(r.parameters?.required_approving_review_count)&&r.parameters.required_approving_review_count>=1&&
     r.parameters.dismiss_stale_reviews_on_push===true)&&list.some(r=>r.type==='non_fast_forward')&&list.some(r=>r.type==='deletion');
   return ruleset?.id===RULESET&&ruleset.target==='branch'&&ruleset.enforcement==='active'&&
-    Array.isArray(ruleset.bypass_actors)&&ruleset.bypass_actors.length===0&&
+    (!Object.hasOwn(ruleset,'bypass_actors')||(Array.isArray(ruleset.bypass_actors)&&ruleset.bypass_actors.length===0))&&
     Array.isArray(conditions?.include)&&conditions.include.some(v=>['~DEFAULT_BRANCH','refs/heads/main'].includes(v))&&
     Array.isArray(conditions?.exclude)&&conditions.exclude.length===0&&guard(policy)&&guard(rules);
 }
@@ -60,7 +60,7 @@ export async function probeAuthority({api,mode='workflow-token',now=Date.now(),c
   const ruleset=await optional(prefix+`rulesets/${RULESET}`);
   if(!authority.ok)issues.push(authority.reason);
   if(branch?.protected!==true)issues.push('main protection is absent or inaccessible; inspect endpoint records');
-  if(!reviewedRuleset(ruleset,rules))issues.push('active no-bypass reviewed-main ruleset and effective branch rules not established');
+  if(!reviewedRuleset(ruleset,rules))issues.push('required visible active-main ruleset controls and effective branch rules not established');
   const workflows=[];
   for(const workflow of WORKFLOWS){
     const result={workflow,status:'NOT QUALIFIED',candidate:null,diagnostics:[]};
@@ -84,12 +84,17 @@ export async function probeAuthority({api,mode='workflow-token',now=Date.now(),c
       if(!Array.isArray(prs)||prs.length>100){result.diagnostics.push({run:run.id,reason:'associated merged PR records unavailable or exceed bound'});continue;}
       const pr=prs.find(p=>mergedPR(p,run));
       if(!pr){result.diagnostics.push({run:run.id,reason:'exact producer commit is not bound to a merged PR into this repository main'});continue;}
+      let reviewed;
+      try{reviewed=await producerReviewAuthority(read,pr,run,authority.requiredApprovals??1);}
+      catch{result.diagnostics.push({run:run.id,reason:'direct producer PR or review records inaccessible or invalid; inspect endpoint inventory'});continue;}
       const commit=await optional(prefix+`git/commits/${run.head_sha}`);
       if(commit?.sha!==run.head_sha||!sha.test(commit.tree?.sha??'')){result.diagnostics.push({run:run.id,reason:'exact producer commit/tree unavailable or mismatched'});continue;}
       const tree=await optional(prefix+`git/trees/${commit.tree.sha}?recursive=1`);
       if(tree?.sha!==commit.tree.sha||tree.truncated!==false||!Array.isArray(tree.tree)){result.diagnostics.push({run:run.id,reason:'producer recursive tree unavailable, mismatched or truncated'});continue;}
       result.status='METADATA READABLE';result.candidate={run:run.id,attempt:run.run_attempt,event:run.event,
         commit:run.head_sha,tree:commit.tree.sha,mergedPR:pr.number,mergedAt:pr.merged_at,
+        producerReview:{status:reviewed.qualification.ok?'QUALIFIED':'NOT QUALIFIED',
+          reviewEndpoint:'READABLE',reviewCount:reviewed.reviewCount,qualification:reviewed.qualification,permissionReads:reviewed.permissionReads},
         artifact:{id:artifact.id,name:artifact.name,digest:artifact.digest,size:artifact.size_in_bytes,createdAt:artifact.created_at,expiresAt:artifact.expires_at}};
       break;
     }
@@ -105,9 +110,13 @@ export async function probeAuthority({api,mode='workflow-token',now=Date.now(),c
     browser:{status:'NOT RUN',cycles:0},receiptAdmission:false,
     limitations:['Metadata access is not artifact-byte verification, receipt admission or independent approval.',
       'Current policy observation does not establish protection at historical execution time.',
+      'Ruleset bypass actors may be withheld by GitHub; omitted fields are NOT_EXPOSED, never an empty bypass policy.',
+      'Readable review records, including an empty list, establish endpoint access only. Receipt admission separately requires qualified producer approval.',
       'Local gh authentication cannot establish Actions workflow-token permissions.'],
     authority:{ok:authority.ok,reason:authority.reason,policyDigest:authority.policyDigest??null,ruleset:RULESET,
-      requiredPolicyObserved:reviewedRuleset(ruleset,rules)},endpoints,workflows,issues};
+      snapshot:authority.snapshot??null,trustLimitations:authority.trustLimitations??[],
+      bypassActors:ruleset&&Object.hasOwn(ruleset,'bypass_actors')?'EXPOSED':'NOT_EXPOSED',
+      requiredVisiblePolicyObserved:reviewedRuleset(ruleset,rules)},endpoints,workflows,issues};
 }
 export function ghReadOnly(path){
   if(!endpoint(path))throw Error('unapproved GitHub endpoint');

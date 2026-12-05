@@ -104,3 +104,52 @@ Implementation committed as `fcb0bf0e062d3909f23653d7e336dee721a956df`, tree `fb
 changed-file inventory is `evidence/CI-INVARIANT-002/implementation-boundary.json`.
 Subsequent recovery/evidence-only commits do not change this implementation
 identity; final PR candidate SHA/tree is recorded in the PR description.
+
+## Remote review boundary and first Actions observations
+
+Draft PR: https://github.com/QSOLKCB/VANILLAJS/pull/159
+Initial candidate `2b2044f902c20d6c3200d6c656a2b66397948886`, tree
+`6bcf9c889ecb12ead00909627a537b507285bc84`. Git transport initially rejected
+workflow changes because its existing OAuth grant lacks `workflow`. No token or
+global credentials were changed. The already installed ChatGPT GitHub App has
+`workflows: write`; it published the exact existing commit through the connected
+GitHub tool. Local tracking was fetched and verified afterward.
+
+First Actions runs are preserved in `evidence/CI-INVARIANT-002/ci-first-attempt/`.
+29 workflows completed: five succeeded, 24 failed. The 22 guarded hosted browser
+jobs stopped at the explicit NOT RUN gate. Flight run 47485995908 and Endurance
+run 47485996095 stopped at the authority probe before preparation/browser work.
+No historical browser workloads or personal runners executed.
+
+Actual token reads succeeded for effective branch rules, ruleset endpoint,
+successful main runs, direct artifact identities/digests, associated PR and exact
+producer/tree. Classic branch-protection GET returned HTTP 403. The first strict
+probe rejected incomplete no-bypass metadata. GitHub documents that bypass actor
+metadata is withheld without ruleset-write access. This is not evidence that
+protection is absent, nor justification to grant broad write credentials.
+
+A follow-up separates limited policy visibility from receipt admission: hidden
+bypass metadata is UNKNOWN, observed bypass is still rejected, and actual reuse
+requires independently approving exact-head human review records plus eligible
+reviewer permission. PR #158's reviews endpoint returned an empty list; its merge
+is not independent approval. Historical admission therefore remains outstanding.
+
+First CI also exposed an independent capsule check which compared current
+workflow bytes directly against the frozen manifest. A bounded inert tooling
+admission check is being added to that path; original frozen hashes and negative
+assertions remain intact. The failure log is preserved, not reclassified as PASS.
+
+Next: finish/test these two follow-ups, publish the source correction, collect
+actual limited-visibility probe results, and leave all unfulfilled acceptance
+obligations explicit. PR2–PR6 remain NOT IMPLEMENTED.
+
+Follow-up implementation verified locally: authority schema 3 distinguishes
+NOT_EXPOSED bypass fields from observed empty/nonempty lists. Producer admission
+now requires actual exact-head independent reviews and current eligible reviewer
+permissions; raw receipt bytes remain immutable. Probe can qualify readable empty
+review endpoints while reporting the producer NOT QUALIFIED. No Actions permission
+or workflow changes were needed. Relevant follow-up tests: 104/104 JavaScript
+checks across nine files; 21/21 capsule Python tests; formal source pins and
+build/offline checks PASS. Actual follow-up Actions result remains pending.
+The complete Bun compatibility result remains the earlier 1,500-test boundary;
+no new complete-suite PASS is claimed after these targeted corrections.

@@ -1,0 +1,9 @@
+{
+  "repository": "QSOLKCB/VANILLAJS",
+  "pullRequest": 158,
+  "endpoint": "GET /repos/QSOLKCB/VANILLAJS/pulls/158/reviews?per_page=100",
+  "credentialDomain": "connected GitHub App; not workflow token",
+  "observedAt": "2026-12-05",
+  "reviews": [],
+  "interpretation": "No review records returned. Merged PR association alone does not establish independent approval."
+}

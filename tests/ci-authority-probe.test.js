@@ -10,6 +10,9 @@ function fixture(){
     [base+`rulesets/${RULESET}`,{id:RULESET,target:'branch',enforcement:'active',bypass_actors:[],conditions:{ref_name:{include:['~DEFAULT_BRANCH'],exclude:[]}},rules:structuredClone(controls)}],
     [base+`commits/${commit}/pulls?per_page=100`,[{number:158,state:'closed',merged_at:'2026-12-01T00:00:00Z',merge_commit_sha:commit,base:{ref:'main',repo:{full_name:REPOSITORY}}}]],
     [base+`git/commits/${commit}`,{sha:commit,tree:{sha:tree}}],[base+`git/trees/${tree}?recursive=1`,{sha:tree,truncated:false,tree:[]}]]);
+  map.set(base+'pulls/158',{...map.get(base+`commits/${commit}/pulls?per_page=100`)[0],merged:true,
+    user:{id:1,login:'author',type:'User'},head:{sha:'d'.repeat(40)}});
+  map.set(base+'pulls/158/reviews?per_page=100',[]);
   WORKFLOWS.forEach((workflow,i)=>{
     const id=10+i,artifact={id:100+i,name:'original-browser-report',expired:false,digest,size_in_bytes:123,
       created_at:'2026-12-01T00:00:00Z',expires_at:'2027-01-01T00:00:00Z',workflow_run:{id,head_sha:commit,head_branch:'main'}};
@@ -25,6 +28,7 @@ test('authority metadata probe reads both workflows with zero browser cycles and
   const f=fixture(),r=await f.run();assert.equal(r.ok,true);assert.equal(r.workflowTokenQualified,true);assert.equal(r.status,'EXECUTED');
   assert.deepEqual(r.browser,{status:'NOT RUN',cycles:0});assert.equal(r.receiptAdmission,false);assert.equal(r.workflows.length,2);
   assert.ok(r.workflows.every(w=>w.candidate.commit===commit&&w.candidate.tree===tree&&w.candidate.mergedPR===158));
+  assert.ok(r.workflows.every(w=>w.candidate.producerReview.status==='NOT QUALIFIED'&&w.candidate.producerReview.reviewEndpoint==='READABLE'));
   assert.equal(f.calls.filter(x=>x===base+`git/commits/${commit}`).length,1,'shared source read is cached');
   assert.ok(r.endpoints.some(e=>e.path.endsWith('/protection')&&e.status==='INACCESSIBLE'&&e.httpStatus===404));
 });
@@ -33,7 +37,19 @@ for(const [name,change] of [
   ['wrong branch',r=>r.conditions.ref_name.include=['refs/heads/development']],['excluded branch',r=>r.conditions.ref_name.exclude=['refs/heads/main']],
   ['no approval',r=>r.rules[0].parameters.required_approving_review_count=0],['stale approval retained',r=>r.rules[0].parameters.dismiss_stale_reviews_on_push=false],
   ['force pushes allowed',r=>r.rules=r.rules.filter(x=>x.type!=='non_fast_forward')],['deletion allowed',r=>r.rules=r.rules.filter(x=>x.type!=='deletion')]
-])test(`authority rejects ${name}`,async()=>{const f=fixture();change(f.map.get(base+`rulesets/${RULESET}`));const r=await f.run();assert.equal(r.ok,false);assert.equal(r.authority.requiredPolicyObserved,false);});
+])test(`authority rejects ${name}`,async()=>{const f=fixture();change(f.map.get(base+`rulesets/${RULESET}`));const r=await f.run();assert.equal(r.ok,false);assert.equal(r.authority.requiredVisiblePolicyObserved,false);});
+test('actual read-only bypass omission qualifies visible controls without claiming complete policy access',async()=>{
+  const f=fixture();delete f.map.get(base+`rulesets/${RULESET}`).bypass_actors;
+  const r=await f.run();assert.equal(r.ok,true);assert.equal(r.authority.requiredVisiblePolicyObserved,true);
+  assert.equal(r.authority.bypassActors,'NOT_EXPOSED');assert.equal(r.authority.snapshot.schema,3);
+  assert.ok(r.authority.trustLimitations.some(reason=>reason.includes('no empty-bypass claim')));
+  assert.ok(r.workflows.every(w=>w.candidate.producerReview.status==='NOT QUALIFIED'));
+});
+test('review endpoint denial is an access failure, while readable empty reviews are not admission',async()=>{
+  const f=fixture();f.map.set(base+'pulls/158/reviews?per_page=100',new Error('GitHub 403 denied SECRET_VALUE'));
+  const r=await f.run();assert.equal(r.ok,false);assert.ok(!JSON.stringify(r).includes('SECRET_VALUE'));
+  assert.ok(r.endpoints.some(e=>e.path.includes('/reviews?')&&e.httpStatus===403));
+});
 test('effective rules must independently contain the required controls',async()=>{const f=fixture();f.map.set(base+'rules/branches/main',[{type:'pull_request',parameters:{required_approving_review_count:1}}]);assert.equal((await f.run()).ok,false);});
 test('inaccessible rules endpoint is recorded as inaccessible rather than no protection',async()=>{const f=fixture();f.map.set(base+'rules/branches/main',new Error('GitHub 403 denied SECRET_VALUE'));const r=await f.run();assert.equal(r.ok,false);const e=r.endpoints.find(e=>e.path.endsWith('/rules/branches/main'));assert.equal(e.httpStatus,403);assert.equal(e.status,'INACCESSIBLE');assert.ok(!JSON.stringify(r).includes('SECRET_VALUE'));});
 test('missing workflow evidence fails qualification',async()=>{const f=fixture();f.map.set(base+'actions/workflows/flight-lab.yml/runs?branch=main&status=success&per_page=30',{workflow_runs:[]});assert.equal((await f.run()).ok,false);});

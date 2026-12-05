@@ -5,6 +5,7 @@ import {spawnSync} from 'node:child_process';
 import {hash,gitBlob,identity} from './browser-dependencies.mjs';
 import {packageSourceBound,provenanceHTMLRecords} from './browser-package-provenance.mjs';
 import {decodeReceipt} from './browser-receipt-codec.mjs';
+import {candidateReviewerLogins,qualifyProducerReviews} from './browser-producer-review.mjs';
 export const RECEIPT_KIND='qsol.browser.execution.v3';
 export const ARTIFACT_PREFIX='ci-invariant-main-';
 export function producerAllowed({repository,ref,event}){
@@ -75,19 +76,33 @@ export async function auditAuthority(api){
     if(rules!==null&&(!Array.isArray(rules)||rules.length>100))throw Error('invalid or oversized effective rule inventory');
     const ids=[...new Set((rules??[]).map(rule=>rule.ruleset_id))].sort((a,b)=>a-b);
     if(ids.length>32||ids.some(id=>!Number.isSafeInteger(id)||id<=0))throw Error('effective rules have unqualified ruleset sources');
-    const rulesets=[];
+    const rulesets=[],visibility=[];
     for(const id of ids){
       const source=await read(`repos/QSOLKCB/VANILLAJS/rulesets/${id}`);
+      const refs=source?.conditions?.ref_name;
       if(source?.id!==id||source.target!=='branch'||source.enforcement!=='active'||
-        !Array.isArray(source.rules)||!Array.isArray(source.bypass_actors)||source.bypass_actors.length!==0)
-        throw Error('ruleset '+id+' is not a complete active no-bypass branch policy');
+        !Array.isArray(source.rules)||!Array.isArray(refs?.include)||
+        !refs.include.some(ref=>['~DEFAULT_BRANCH','refs/heads/main'].includes(ref))||
+        !Array.isArray(refs.exclude)||refs.exclude.length!==0)
+        throw Error('ruleset '+id+' is not a readable active main branch policy');
+      const exposed=Object.hasOwn(source,'bypass_actors');
+      if(exposed&&(!Array.isArray(source.bypass_actors)||source.bypass_actors.length!==0))
+        throw Error('ruleset '+id+' has observed bypass actors or invalid bypass metadata');
+      // GitHub deliberately withholds bypass_actors from read-only tokens.
+      // Absence is unknown, never evidence of an empty bypass configuration.
+      visibility.push({ruleset:id,bypassActors:exposed?'OBSERVED_EMPTY':'NOT_EXPOSED'});
       rulesets.push(source);
     }
     if(!protectionAccepted(branch,rules,classic))return {ok:false,reason:'required PR approval controls cannot be established',endpoints};
-    // Full source policies bind stale-review, bypass, enforcement and targeting
-    // changes that the effective branch-rules response alone does not expose.
-    return {ok:true,reason:'GitHub main protection, source policies and required PR approval observed',
-      policyDigest:identity({schema:2,rules,classic,rulesets}),endpoints};
+    const requiredApprovals=Math.max(1,...(rules??[]).filter(rule=>rule.type==='pull_request').map(rule=>rule.parameters?.required_approving_review_count??0),
+      classic?.required_pull_request_reviews?.required_approving_review_count??0);
+    if(!Number.isSafeInteger(requiredApprovals)||requiredApprovals>100)throw Error('unsupported review count');
+    const snapshot={schema:3,rules,classic,rulesets,visibility};
+    const trustLimitations=['Current policy observation does not establish historical enforcement.',
+      'Producer PR reviews must be qualified separately; effective rules alone never prove an execution was reviewed.'];
+    if(visibility.some(row=>row.bypassActors==='NOT_EXPOSED'))trustLimitations.push('Workflow-token ruleset responses do not expose bypass actors; no empty-bypass claim is made.');
+    return {ok:true,reason:'Effective main review controls and readable active policy sources observed; producer approval remains separately required',
+      policyDigest:identity(snapshot),snapshot,requiredApprovals,trustLimitations,endpoints};
   }catch(e){return {ok:false,reason:e.message,endpoints};}
 }
 const unzip=`import io,json,sys,zipfile
@@ -133,9 +148,25 @@ export function mergedPRForRun(pr,run){
   return Number.isSafeInteger(pr?.number)&&pr.number>0&&pr.state==='closed'&&Boolean(pr.merged_at)&&
     pr.merge_commit_sha===run.head_sha&&pr.base?.ref==='main'&&pr.base?.repo?.full_name==='QSOLKCB/VANILLAJS';
 }
+/** Read actual reviews; a merged PR alone never establishes independent approval. */
+export async function producerReviewAuthority(api,associated,run,requiredApprovals){
+  if(!mergedPRForRun(associated,run))throw Error('producer main commit is not tied to a merged PR');
+  const prefix='repos/QSOLKCB/VANILLAJS/',pr=await api(`${prefix}pulls/${associated.number}`);
+  if(pr?.number!==associated.number||pr.merged!==true||!mergedPRForRun(pr,run))throw Error('direct producer PR identity mismatch');
+  const reviews=await api(`${prefix}pulls/${pr.number}/reviews?per_page=100`);
+  const reviewers=candidateReviewerLogins(pr,reviews),permissions={},permissionReads=[];
+  if(reviewers.length>32)throw Error('producer reviewer inventory exceeds bound');
+  for(const reviewer of reviewers){
+    if(!/^[a-zA-Z0-9-]{1,39}$/.test(reviewer.login))throw Error('invalid reviewer login');
+    try{permissions[reviewer.id]=await api(`${prefix}collaborators/${reviewer.login}/permission`);permissionReads.push({reviewerId:reviewer.id,status:'READABLE'});}
+    catch{permissionReads.push({reviewerId:reviewer.id,status:'INACCESSIBLE'});}
+  }
+  const qualification=qualifyProducerReviews({pr,reviews,requiredApprovals,reviewerPermissions:permissions});
+  return {pr,qualification,reviewCount:Array.isArray(reviews)?reviews.length:null,permissionReads};
+}
 export async function loadMainExecutions({token,policy,api=path=>githubJSON(path,token),download=id=>downloadArtifact(id,token)}={}){
-  const authority=await auditAuthority(api),executions=[],diagnostics=[];
-  if(!authority.ok)return {authority,executions,diagnostics};
+  const authority=await auditAuthority(api),executions=[],diagnostics=[],producerReviews=[];
+  if(!authority.ok)return {authority,executions,diagnostics,producerReviews};
   try{
     const runs=await api('repos/QSOLKCB/VANILLAJS/actions/workflows/flight-lab.yml/runs?branch=main&status=success&per_page=30');
     for(const run of runs.workflow_runs??[]){
@@ -150,7 +181,10 @@ export async function loadMainExecutions({token,policy,api=path=>githubJSON(path
         const receipt=unpackArtifact(await download(a.id),a.digest);
         if(!validateExecution(receipt,run,policy.repository,policy.workflow)||receipt.authorityDigest!==authority.policyDigest)throw Error('invalid receipt or changed protection controls');
         const prs=await api(`repos/QSOLKCB/VANILLAJS/commits/${run.head_sha}/pulls?per_page=100`);
-        if(!Array.isArray(prs)||prs.length>100||!prs.some(pr=>mergedPRForRun(pr,run)))throw Error('producer main commit is not tied to a merged PR');
+        if(!Array.isArray(prs)||prs.length>100)throw Error('invalid producer PR inventory');
+        const pr=prs.find(pr=>mergedPRForRun(pr,run));
+        const reviewed=await producerReviewAuthority(api,pr,run,authority.requiredApprovals);
+        if(!reviewed.qualification.ok)throw Error('producer independent approval not qualified: '+reviewed.qualification.reason);
         const commit=await api(`repos/QSOLKCB/VANILLAJS/git/commits/${run.head_sha}`);
         if(commit?.sha!==run.head_sha||! /^[a-f0-9]{40}$/.test(commit.tree?.sha??''))throw Error('producer commit/tree identity mismatch');
         const tree=await api(`repos/QSOLKCB/VANILLAJS/git/trees/${commit.tree.sha}?recursive=1`);
@@ -166,8 +200,9 @@ export async function loadMainExecutions({token,policy,api=path=>githubJSON(path
         }
         if(!sourceBoundToTree(receipt,tree,htmlSources))throw Error('GitHub source tree does not bind receipt inputs');
         executions.push(receipt);
+        producerReviews.push({run:run.id,attempt:run.run_attempt,sha:run.head_sha,pr:pr.number,qualification:reviewed.qualification});
       }catch(e){diagnostics.push(run.id+': '+e.message);}
     }
-  }catch(e){diagnostics.push('authority lookup incomplete: '+e.message);return {authority:{ok:false,reason:e.message},executions:[],diagnostics};}
-  return {authority,executions,diagnostics};
+  }catch(e){diagnostics.push('authority lookup incomplete: '+e.message);return {authority:{ok:false,reason:e.message},executions:[],diagnostics,producerReviews:[]};}
+  return {authority,executions,diagnostics,producerReviews};
 }

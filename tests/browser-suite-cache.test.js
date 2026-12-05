@@ -110,11 +110,15 @@ test('trust audit fails closed on absent protection, unreadable API or no requir
   const policy={repository:'QSOLKCB/VANILLAJS',workflow:'.github/workflows/flight-lab.yml'};
   const loaded=await loadMainExecutions({policy,api:async()=>({protected:false}),download:()=>{throw Error('must not download');}});assert.deepEqual(loaded.executions,[]);
 });
-function immutableFixture(){
+function immutableFixture(hiddenBypass=false){
   const {run,receipt,tree}=authenticatedFixture(),policy=reviewedPolicy();
+  if(hiddenBypass)delete policy.rulesets[0].bypass_actors;
   tree.sha='b'.repeat(40);
-  receipt.authorityDigest=identity({schema:2,...policy});const bytes=zip(receipt);
-  const pr={number:158,state:'closed',merged_at:'2026-12-01T00:00:00Z',merge_commit_sha:run.head_sha,base:{ref:'main',repo:{full_name:receipt.repository}}};
+  receipt.authorityDigest=identity({schema:3,...policy,visibility:[{ruleset:28804290,bypassActors:hiddenBypass?'NOT_EXPOSED':'OBSERVED_EMPTY'}]});const bytes=zip(receipt);
+  const pr={number:158,state:'closed',merged:true,user:{id:1,login:'author',type:'User'},head:{sha:'c'.repeat(40)},
+    merged_at:'2026-12-01T00:00:00Z',merge_commit_sha:run.head_sha,base:{ref:'main',repo:{full_name:receipt.repository}}};
+  const reviewer={id:2,login:'reviewer',type:'User'},reviews=[{id:3,user:reviewer,state:'APPROVED',
+    commit_id:pr.head.sha,submitted_at:'2026-11-30T00:00:00Z'}];
   const api=async p=>{
     if(p.endsWith('branches/main'))return p.includes('/rules/')?policy.rules:{protected:true};
     if(p.endsWith('/rulesets/28804290'))return policy.rulesets[0];
@@ -122,15 +126,20 @@ function immutableFixture(){
     if(p.includes('/runs?'))return {workflow_runs:[run]};
     if(p.includes('/artifacts?'))return {artifacts:[{id:9,name:ARTIFACT_PREFIX+'1-1',expired:false,digest:'sha256:'+hash(bytes),workflow_run:{id:1,head_sha:run.head_sha,head_branch:'main'}}]};
     if(p.includes('/pulls?'))return [pr];
+    if(p.endsWith('/pulls/158'))return pr;
+    if(p.includes('/reviews?'))return reviews;
+    if(p.endsWith('/collaborators/reviewer/permission'))return {permission:'write',user:reviewer};
     if(p.includes('/git/commits/'))return {sha:run.head_sha,tree:{sha:tree.sha}};
     if(p.includes('/git/trees/'))return tree;
     throw Error(p);
   };
-  return {run,receipt,tree,policy,pr,bytes,api,load:patch=>loadMainExecutions({policy:{repository:receipt.repository,workflow:receipt.workflow},api,download:async()=>bytes,...patch})};
+  return {run,receipt,tree,policy,pr,reviews,bytes,api,load:patch=>loadMainExecutions({policy:{repository:receipt.repository,workflow:receipt.workflow},api,download:async()=>bytes,...patch})};
 }
 test('immutable artifact is selected by authoritative run, never restored cache metadata',async()=>{
   const f=immutableFixture();
   const loaded=await f.load();assert.equal(loaded.authority.ok,true);assert.equal(loaded.executions.length,1);
+  assert.equal(loaded.producerReviews[0].qualification.approvals[0].reviewId,3);
+  assert.equal(loaded.producerReviews[0].qualification.head,f.pr.head.sha);
   const corrupt=await f.load({download:async()=>Buffer.from('forged PR cache')});assert.equal(corrupt.executions.length,0);
   const missing=await f.load({api:async p=>p.includes('/artifacts?')?{artifacts:[]}:f.api(p)});assert.equal(missing.executions.length,0);
 });
@@ -176,6 +185,32 @@ test('classic fallback requires explicit no-bypass and all equivalent review con
     const r=await auditAuthority(async p=>{if(p.endsWith('/rules/branches/main'))throw Error('GitHub 404 '+p);if(p.endsWith('/protection'))return classic;return {protected:true};});
     assert.equal(r.ok,false,String(mutate));
   }
+});
+test('read-only ruleset omission is unknown bypass visibility, never an empty policy claim',async()=>{
+  const f=immutableFixture();delete f.policy.rulesets[0].bypass_actors;
+  const a=await auditAuthority(f.api);assert.equal(a.ok,true);assert.equal(a.snapshot.schema,3);
+  assert.deepEqual(a.snapshot.visibility,[{ruleset:28804290,bypassActors:'NOT_EXPOSED'}]);
+  assert.equal(Object.hasOwn(a.snapshot.rulesets[0],'bypass_actors'),false);
+  assert.ok(a.trustLimitations.some(reason=>reason.includes('no empty-bypass claim')));
+  assert.notEqual(a.policyDigest,f.receipt.authorityDigest,'different visibility is a different authority domain');
+});
+test('limited policy visibility admits reuse only with actual independent producer approval',async()=>{
+  const f=immutableFixture(true),r=await f.load();assert.equal(r.authority.ok,true);assert.equal(r.executions.length,1);
+  assert.deepEqual(r.authority.snapshot.visibility,[{ruleset:28804290,bypassActors:'NOT_EXPOSED'}]);
+  f.reviews.length=0;const missing=await f.load();assert.equal(missing.executions.length,0);
+  assert.match(missing.diagnostics.join(' '),/independent approval/);
+});
+test('merged Flight producer without qualified independent exact-head approval cannot be reused',async()=>{
+  for(const mutate of [f=>f.reviews.length=0,f=>f.reviews[0].commit_id='d'.repeat(40),
+    f=>f.reviews[0].user=f.pr.user,f=>f.reviews[0].user.type='Bot',f=>f.reviews[0].state='DISMISSED',
+    f=>f.reviews[0].submitted_at='2026-12-02T00:00:00Z']){
+    const f=immutableFixture();mutate(f);const r=await f.load();
+    assert.equal(r.executions.length,0,String(mutate));assert.match(r.diagnostics.join(' '),/approval/);
+  }
+});
+test('inaccessible reviewer permissions reject admission while preserving read-only policy access',async()=>{
+  const f=immutableFixture(),r=await f.load({api:p=>p.includes('/collaborators/')?Promise.reject(Error('GitHub 403 '+p)):f.api(p)});
+  assert.equal(r.authority.ok,true);assert.equal(r.executions.length,0);assert.match(r.diagnostics.join(' '),/approval/);
 });
 test('effective rules without immutable source IDs fail closed',async()=>{
   const f=immutableFixture();delete f.policy.rules[0].ruleset_id;assert.equal((await f.load()).authority.ok,false);

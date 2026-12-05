@@ -138,7 +138,7 @@ export function executionPlan(profiles,authority,receipts,forceFull=false,qualif
 }
 async function prepare(){
   const {policy,profiles}=await sourceProfile(),token=process.env.GITHUB_TOKEN;
-  const {authority,executions,diagnostics}=token?await loadMainExecutions({token,policy}):{authority:{ok:false,reason:'GitHub token unavailable'},executions:[],diagnostics:[]};
+  const {authority,executions,diagnostics,producerReviews=[]}=token?await loadMainExecutions({token,policy}):{authority:{ok:false,reason:'GitHub token unavailable'},executions:[],diagnostics:[]};
   const plan=executionPlan(profiles,authority,executions,process.env.BROWSER_FORCE_FULL==='true',policy.qualification);
   const stale=SUITES.filter(g=>!plan[g].reuse);
   const scope=executionDisposition({fullRun:process.env.BROWSER_FORCE_FULL==='true',
@@ -147,7 +147,7 @@ async function prepare(){
   const out=join(temp,'flight-suite-evidence');await mkdir(out,{recursive:true});
   for(const g of SUITES)console.log(`${g}: ${plan[g].reuse?'REUSED':scope} — ${plan[g].reason}; qualifying runs: ${plan[g].runs.join(", ")||"none"}; changed: ${plan[g].changed.join(', ')}`);
   for(const d of diagnostics)console.log('RECEIPT REJECTED: '+d);
-  const data={protocol:PROFILE,workflow:policy.workflow,source:runContext(),authority,plan,diagnostics,profiles};
+  const data={protocol:PROFILE,workflow:policy.workflow,source:runContext(),authority,plan,diagnostics,producerReviews,profiles};
   await writeFile(join(out,'plan.json'),JSON.stringify(data,null,2)+'\n');
   if(stale.length&&scope==='NOT RUN'){
     const message=`NOT RUN: ${stale.length} historical suite obligations lack qualified evidence. Zero workload cycles; no automatic execution on a cache miss. Review admission or authorize the manual main full-browser override.`;

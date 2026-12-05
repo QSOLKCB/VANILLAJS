@@ -13,7 +13,7 @@ function fixture(){
   const rules=[{type:'pull_request',parameters:{required_approving_review_count:1,dismiss_stale_reviews_on_push:true}},
     {type:'non_fast_forward'},{type:'deletion'}].map(rule=>({...rule,ruleset_id:28804290})),classic={};
   const rulesets=[{id:28804290,target:'branch',enforcement:'active',bypass_actors:[],rules:structuredClone(rules),conditions:{ref_name:{include:['~DEFAULT_BRANCH'],exclude:[]}}}];
-  const authority={ok:true,policyDigest:identity({schema:2,rules,classic,rulesets})};
+  const authority={ok:true,requiredApprovals:1,policyDigest:identity({schema:3,rules,classic,rulesets,visibility:[{ruleset:28804290,bypassActors:'OBSERVED_EMPTY'}]})};
   const run={id:42,run_attempt:2,repository:{full_name:REPOSITORY},head_branch:'main',
     head_sha:'a'.repeat(40),path:WORKFLOW,event:'push',status:'completed',conclusion:'success'};
   const inputs={schema:1,plan:endurancePlan(['--group=racing']),packageManifestSHA256:'b'.repeat(64),
@@ -26,8 +26,10 @@ function fixture(){
   const receipt={kind:KIND,executed:true,authorityDigest:authority.policyDigest,repository:REPOSITORY,workflow:WORKFLOW,ref:'refs/heads/main',
     event:'push',run:'42',attempt:'2',sha:run.head_sha,fingerprint:identity(inputs),inputs,report};
   const tree={sha:'d'.repeat(40),truncated:false,tree:inputs.harness.map(f=>({path:f.path,sha:f.gitBlob,mode:'100644',type:'blob'}))};
-  const pr={number:158,state:'closed',merged_at:'2026-11-24T12:00:00Z',merge_commit_sha:run.head_sha,
+  const pr={number:158,state:'closed',merged:true,user:{id:1,login:'author',type:'User'},head:{sha:'e'.repeat(40)},merged_at:'2026-11-24T12:00:00Z',merge_commit_sha:run.head_sha,
     base:{ref:'main',repo:{full_name:REPOSITORY}}};
+  const reviewer={id:2,login:'reviewer',type:'User'},reviews=[{id:3,user:reviewer,state:'APPROVED',
+    commit_id:pr.head.sha,submitted_at:'2026-11-23T00:00:00Z'}];
   const artifact={id:7,name:artifactName('racing',run.id,run.run_attempt),expired:false,
     workflow_run:{id:run.id,head_sha:run.head_sha,head_branch:'main'},digest:'sha256:'+hash('archive')};
   const calls=[];
@@ -40,11 +42,14 @@ function fixture(){
     if(path.includes('/workflows/'))return {workflow_runs:[run]};
     if(path.includes('/artifacts?'))return {artifacts:[artifact]};
     if(path.includes('/pulls?'))return [pr];
+    if(path.endsWith('/pulls/158'))return pr;
+    if(path.includes('/reviews?'))return reviews;
+    if(path.endsWith('/collaborators/reviewer/permission'))return {permission:'write',user:reviewer};
     if(path.includes('/git/commits/'))return {sha:run.head_sha,tree:{sha:'d'.repeat(40)}};
     if(path.includes('/git/trees/'))return tree;
     throw Error('unexpected endpoint '+path);
   };
-  return {run,inputs,report,receipt,tree,pr,artifact,calls,api,authority,rules,classic,rulesets,download:async()=>Buffer.from('archive'),
+  return {run,inputs,report,receipt,tree,pr,reviews,artifact,calls,api,authority,rules,classic,rulesets,download:async()=>Buffer.from('archive'),
     unpack:()=>receipt,token:'test-token'};
 }
 
@@ -54,6 +59,13 @@ test('endurance reuses an immutable complete main execution tied to a merged PR'
   assert.equal(decision.artifact,7);assert.deepEqual(decision.diagnostics,[]);
   assert.ok(f.calls.some(p=>p.includes('/pulls?')));
   assert.ok(f.calls.some(p=>p.includes('/git/trees/')));
+});
+test('merged endurance producer without exact independently approved PR head stays unqualified',async()=>{
+  for(const mutate of [f=>f.reviews.length=0,f=>f.reviews[0].commit_id='f'.repeat(40),
+    f=>f.reviews[0].user=f.pr.user,f=>f.reviews[0].state='CHANGES_REQUESTED']){
+    const f=fixture();mutate(f);const r=await findExecution(f);
+    assert.equal(r.receipt,undefined);assert.match(r.diagnostics.join(' '),/approval/);
+  }
 });
 
 test('partial progress, missing labs/probes and forged execution metadata cannot qualify',()=>{

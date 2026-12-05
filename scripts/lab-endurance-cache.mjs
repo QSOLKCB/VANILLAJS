@@ -7,7 +7,7 @@ import {resolve,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {hash,gitBlob,identity} from './browser-dependencies.mjs';
-import {githubJSON,downloadArtifact,unpackArtifact,producerAllowed,auditAuthority,mergedPRForRun} from './browser-receipt-authority.mjs';
+import {githubJSON,downloadArtifact,unpackArtifact,producerAllowed,auditAuthority,mergedPRForRun,producerReviewAuthority} from './browser-receipt-authority.mjs';
 import {endurancePlan} from './lab-endurance-plan.mjs';
 import {executionDisposition,browserEnvironment} from './ci-execution-scope.mjs';
 
@@ -25,7 +25,7 @@ export const HARNESS=Object.freeze([
   'scripts/browser-dependencies.mjs','scripts/browser-receipt-authority.mjs',
   'scripts/browser-receipt-codec.mjs','scripts/browser-package-provenance.mjs',
   'scripts/pursuit-package.mjs'
-  ,'scripts/ci-execution-scope.mjs'
+  ,'scripts/ci-execution-scope.mjs','scripts/browser-producer-review.mjs'
 ].sort());
 const sha256=/^[a-f0-9]{64}$/;
 export const artifactName=(group,run,attempt)=>`lab-endurance-main-${group}-${run}-${attempt}`;
@@ -125,13 +125,16 @@ export async function findExecution({inputs,forceFull=false,token,
         assert.ok(Array.isArray(prs)&&prs.length<=100,'invalid merged PR inventory');
         const pr=prs.find(pr=>mergedPRForRun(pr,run));
         assert.ok(pr,'producer main commit is not tied to a merged PR');
+        const reviewed=await producerReviewAuthority(api,pr,run,authority.requiredApprovals);
+        assert.ok(reviewed.qualification.ok,'producer independent approval not qualified: '+reviewed.qualification.reason);
         const commit=await api(`repos/${REPOSITORY}/git/commits/${run.head_sha}`);
         assert.equal(commit.sha,run.head_sha,'producer commit mismatch');
         assert.match(commit.tree?.sha,/^[a-f0-9]{40}$/);
         const tree=await api(`repos/${REPOSITORY}/git/trees/${commit.tree.sha}?recursive=1`);
         assert.equal(tree.sha,commit.tree.sha,'producer tree mismatch');
         assert.ok(validateExecution(receipt,run,inputs,tree,authority),'execution/source binding rejected');
-        return {receipt,authority,pr:pr.number,artifact:artifact.id,reason:'exact inputs match a successful main run tied to merged PR #'+pr.number,diagnostics};
+        return {receipt,authority,pr:pr.number,producerReview:reviewed.qualification,artifact:artifact.id,
+          reason:'exact inputs match a successful main run with qualified independent approval of merged PR #'+pr.number,diagnostics};
       }catch(error){diagnostics.push(String(run.id)+': '+error.message);}
     }
     return {reason:'no complete authenticated main execution matches every input',diagnostics};
@@ -159,7 +162,7 @@ async function main(){
     // Preserve the original report unchanged; explicitly distinguish inference
     // here from the browser cycles actually executed in the producer run.
     await writeFile(join(out,plan.group+'-reuse.json'),JSON.stringify({status:'REUSED',executed:false,
-      reason:decision.reason,producerURL:url,mergedPR:decision.pr,artifact:decision.artifact,receipt},null,2)+'\n');
+      reason:decision.reason,producerURL:url,mergedPR:decision.pr,producerReview:decision.producerReview,artifact:decision.artifact,receipt},null,2)+'\n');
     await summary(`Endurance ${plan.group}: REUSED; 0 new cycles. ${decision.reason}. [Original execution](${url}).\n`+
       receipt.report.labs.map(l=>`- ${l.lab}: ${l.completed} original cycles; SHA-256 \`${l.digestSHA256}\``).join('\n'));
     return;
