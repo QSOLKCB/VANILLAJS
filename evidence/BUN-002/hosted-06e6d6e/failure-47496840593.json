@@ -1,0 +1,7 @@
+{
+  "run": 47496840593,
+  "lines": [
+    "2026-12-05T08:00:31.9842514Z .github/workflows/racing-lab.yml/racing-browser: NOT RUN; 0 new browser cycles. targeted authorization applies only to PR159",
+    "2026-12-05T08:00:31.9865917Z ##[error]Process completed with exit code 1."
+  ]
+}

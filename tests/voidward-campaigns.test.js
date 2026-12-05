@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // Play unmodified shipped content through legal commands; never manufacture wins.
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {PACK_FILES,parsePack} from '../demos/4x-game-lab/voidward/js/content.js';

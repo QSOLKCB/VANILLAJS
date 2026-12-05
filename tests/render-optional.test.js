@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {OptionalRenderer,projectVertices,packedVertices,clipPolygon,clipLine,MAX_VERTICES} from '../modules/render-optional/index.js';
 import bytes from '../modules/render-optional/wasm-bytes.js';

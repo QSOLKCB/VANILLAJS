@@ -1,0 +1,17 @@
+test_archive_digest_and_inventory_rejection (test_browser_tooling.BrowserToolingTests.test_archive_digest_and_inventory_rejection) ... ok
+test_atomic_install_and_cache_validation_need_no_resolver_or_scripts (test_browser_tooling.BrowserToolingTests.test_atomic_install_and_cache_validation_need_no_resolver_or_scripts) ... ok
+test_checkout_relative_root_and_symlink_substitution_reject (test_browser_tooling.BrowserToolingTests.test_checkout_relative_root_and_symlink_substitution_reject) ... ok
+test_duplicate_nonfinite_json_and_redirects_reject (test_browser_tooling.BrowserToolingTests.test_duplicate_nonfinite_json_and_redirects_reject) ... ok
+test_exact_registry_manifest_and_transitive_profiles (test_browser_tooling.BrowserToolingTests.test_exact_registry_manifest_and_transitive_profiles) ... ok
+test_failed_second_archive_rolls_back_every_staged_file (test_browser_tooling.BrowserToolingTests.test_failed_second_archive_rolls_back_every_staged_file) ... ok
+test_manifest_cannot_expand_resolver_scope_or_remote_origins (test_browser_tooling.BrowserToolingTests.test_manifest_cannot_expand_resolver_scope_or_remote_origins) ... ok
+test_member_count_and_expanded_size_bounds (test_browser_tooling.BrowserToolingTests.test_member_count_and_expanded_size_bounds) ... ok
+test_metadata_identity_and_dependency_mismatch_reject (test_browser_tooling.BrowserToolingTests.test_metadata_identity_and_dependency_mismatch_reject) ... ok
+test_modified_extra_missing_and_executable_cache_members_reject (test_browser_tooling.BrowserToolingTests.test_modified_extra_missing_and_executable_cache_members_reject) ... ok
+test_unsafe_tar_paths_links_devices_and_duplicates_reject (test_browser_tooling.BrowserToolingTests.test_unsafe_tar_paths_links_devices_and_duplicates_reject) ... ok
+test_verify_only_does_not_create_installation (test_browser_tooling.BrowserToolingTests.test_verify_only_does_not_create_installation) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.213s
+
+OK

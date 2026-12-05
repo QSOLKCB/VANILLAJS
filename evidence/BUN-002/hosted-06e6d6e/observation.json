@@ -1,0 +1,188 @@
+{
+  "schema": "qsol.vanillajs.bun-hosted-qualification-observation.v1",
+  "observedAt": "2026-12-05T08:13:36.175145+00:00",
+  "candidate": {
+    "sha": "06e6d6eb6e2baafd6966f009da1ef39da6888be2",
+    "tree": "3abed22959a17000fe51c856d8358a9eb0573abb"
+  },
+  "workflows": {
+    "success": 29,
+    "failure": 3,
+    "total": 32
+  },
+  "failures": [
+    {
+      "run": 47496840607,
+      "name": "Dreamline offline playback and bounded film verification",
+      "reason": "PR159-specific execution authorization throws before separate evidence admission on PR160",
+      "browserExecuted": false
+    },
+    {
+      "run": 47496840593,
+      "name": "RACING-001 packaged Chromium",
+      "reason": "PR159-specific execution authorization throws before separate evidence admission on PR160",
+      "browserExecuted": false
+    },
+    {
+      "run": 47496840615,
+      "name": "ALIEN-MATH-FINAL research capsule and browser race",
+      "reason": "PR159-specific execution authorization throws before separate evidence admission on PR160",
+      "browserExecuted": false
+    }
+  ],
+  "newFixture": {
+    "run": 47496840675,
+    "job": 145601769734,
+    "status": "EXECUTED",
+    "passed": true,
+    "checks": 7,
+    "durationMs": 530.4139569999999,
+    "actualCheckout": {
+      "sha": "fae406f6e41294b7c63057993b112087285fc9a3",
+      "tree": "3abed22959a17000fe51c856d8358a9eb0573abb",
+      "dirty": false
+    },
+    "artifact": 15922603930,
+    "artifactSHA256": "42099e1221464bcfdaaff755de4cc28e846d021b6f83c5aab2a964b3c5cf5ac0",
+    "historicalWorkloads": 0
+  },
+  "ownerPolicy": {
+    "requiredApprovals": 0,
+    "mandatoryPR": true,
+    "forcePushes": false,
+    "branchDeletion": false,
+    "bypassActors": []
+  },
+  "outstanding": [
+    "Correct targeted execution versus evidence admission routing.",
+    "Qualify the three original targeted artifacts through separately pinned promoted-source admission.",
+    "PR159 is still open and requires owner promotion; no merge authorization is assumed."
+  ],
+  "limitations": [
+    "Successful reused or archival workflows do not imply historical browser execution.",
+    "The small new Bun fixture does not establish full historical harness equivalence.",
+    "No personal GPU runner execution."
+  ],
+  "files": [
+    {
+      "path": "artifact/bun-browser-qualification/fixture.png",
+      "sha256": "6ef503fe9fcebba82130b858fb3b51a0914f650afd614dc2902be2a5227002ec",
+      "bytes": 3756
+    },
+    {
+      "path": "artifact/bun-browser-qualification/qualification.json",
+      "sha256": "980bcddd1851345f9fd1a74d45ca0df4f33d18d43a3224167e75046da267708c",
+      "bytes": 2695
+    },
+    {
+      "path": "artifact/bun-browser-qualification/trace.zip",
+      "sha256": "3409c6caf6ee2012eb1a309d1623fdba798e5b3a83b8279f75c4736282c3a2ef",
+      "bytes": 31661
+    },
+    {
+      "path": "artifact/flight-browser-environment.json",
+      "sha256": "ad8a42f5f22d6ebdd1e25f20bc213cee9f37cf09bd69fce2e83428253f773229",
+      "bytes": 499
+    },
+    {
+      "path": "bun-artifact-metadata.json",
+      "sha256": "5a33af018af48cf2b8f04f5d30ae28acf3c0981294974c7a11030e35e7e33061",
+      "bytes": 844
+    },
+    {
+      "path": "bun-browser-qualification.zip",
+      "sha256": "42099e1221464bcfdaaff755de4cc28e846d021b6f83c5aab2a964b3c5cf5ac0",
+      "bytes": 22671
+    },
+    {
+      "path": "connector-branch-rules-limitation.json",
+      "sha256": "87af17e69a22bbb00512bddcaa53aa02a3abb0c320c9feca494439ed28b70f94",
+      "bytes": 166
+    },
+    {
+      "path": "effective-main-rules.json",
+      "sha256": "f4bff31658f2620d786e8cec8f47841902bc5fad205cf1e5dc1ee2a7482fc62f",
+      "bytes": 748
+    },
+    {
+      "path": "failure-47496840593.json",
+      "sha256": "a15b691cb060f3bccec1d00fe2a243cd36212c3edf2c5324f39e19eae86d4c9a",
+      "bytes": 284
+    },
+    {
+      "path": "failure-47496840607.json",
+      "sha256": "48d7cd8467c1d036953b3dad2af509ad658e66b45045173431933006fb5b8de7",
+      "bytes": 278
+    },
+    {
+      "path": "failure-47496840615.json",
+      "sha256": "afd3dec4f3f268a1a7c90cef824f1bd1b81031fc81dff48e32943111cbc6f0c7",
+      "bytes": 289
+    },
+    {
+      "path": "jobs-47496840476.json",
+      "sha256": "f0df5ee6df35562c763ed8c6226ef3a8d6258f7d51d40a6ec1ba0130824e5480",
+      "bytes": 14226
+    },
+    {
+      "path": "jobs-47496840593.json",
+      "sha256": "96c02bce4720583a51d28c5a294e886ad493a72779d65f1477b96698ec690e80",
+      "bytes": 2208
+    },
+    {
+      "path": "jobs-47496840607.json",
+      "sha256": "89e1fd7090068f1b1a481742a1820b6258eaeb1438c4bcedd4c2117efe856bf1",
+      "bytes": 2392
+    },
+    {
+      "path": "jobs-47496840615.json",
+      "sha256": "3652b8a13f9b1b919e8e35eafe2249fee69c5672c556b1bae5cafbc0a8250acd",
+      "bytes": 4657
+    },
+    {
+      "path": "jobs-47496840675.json",
+      "sha256": "8ee71ee4a89d85f65aed10509420bccba8ebdc57c3a715078dbe29fff50022ac",
+      "bytes": 2205
+    },
+    {
+      "path": "jobs-47496840788.json",
+      "sha256": "f7456a6b78660682c783485141116cf7cb0080ce31e383aa2061f8ead68646bc",
+      "bytes": 17689
+    },
+    {
+      "path": "pr159-before-correction.json",
+      "sha256": "4ca0d8f8576141811a7c44fa7e31502fff0d273290d069d550b5afd94354bd66",
+      "bytes": 23183
+    },
+    {
+      "path": "pr160-before-correction.json",
+      "sha256": "475ba4f750e1478412000ba082850c475cb29de929bd1dce4905f705e4797e77",
+      "bytes": 23135
+    },
+    {
+      "path": "ruleset-28804290.json",
+      "sha256": "836b38f991e765b85656bad888d81bb48ca53568340ef5f8da0e42ec83b99e06",
+      "bytes": 1439
+    },
+    {
+      "path": "synthetic-checkout.json",
+      "sha256": "895c3d52db6eca9bcb1c00fca8088e85d3d833718601816f519a3fad4c385fc2",
+      "bytes": 2859
+    },
+    {
+      "path": "synthetic-job.log",
+      "sha256": "2a5c83c2bf2979a9c209c6670117b4a04fae112b567c36d1628aea09d77ac0ae",
+      "bytes": 34784
+    },
+    {
+      "path": "synthetic-run.json",
+      "sha256": "8fb3a83ee7515d50d48b19fd653755b4b250ba1b5cfc61bde1971120889b6014",
+      "bytes": 14309
+    },
+    {
+      "path": "workflow-runs.json",
+      "sha256": "216c00f0d0615126fc873384211fa6f85c6f1650aa95bda7f84863c8500218a1",
+      "bytes": 13066
+    }
+  ]
+}

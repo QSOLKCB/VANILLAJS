@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {compileCourseQ16,crossesGateQ16,advanceCourseQ16} from '../modules/exact-course/index.js';

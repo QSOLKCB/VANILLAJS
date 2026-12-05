@@ -1,4 +1,4 @@
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {VaultGeometry,captureVaultView,buildMechanisms,buildConsoles} from '../demos/clockwork-vault/view.js';
 import {createVault,palette,exportVault,importVault} from '../demos/clockwork-vault/world.js';

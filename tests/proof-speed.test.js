@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {collisionFixture,labFixture,frameFixture,parity,negativeControl,measure,
   runFixture,fixtureSet} from '../scripts/proof-speed-core.mjs';

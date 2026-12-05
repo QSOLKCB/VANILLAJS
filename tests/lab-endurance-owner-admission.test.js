@@ -1,15 +1,23 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {readFile,mkdtemp,rm} from 'node:fs/promises';
 import {spawnSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {hash,gitBlob,identity} from '../scripts/browser-dependencies.mjs';
 import {endurancePlan} from '../scripts/lab-endurance-plan.mjs';
 import {OWNER_CONTROLLED_MODEL} from '../scripts/browser-receipt-authority.mjs';
 import {dependencyClosure,manifestObservation,EXECUTION_PINS,ENDURANCE_DOMAIN,catalogueProjection} from '../scripts/lab-endurance-identity.mjs';
-import {qualifyHistoricalEndurance,enduranceDeclaredTarget,ENDURANCE_ADMISSION_SCHEMA} from '../scripts/lab-endurance-owner-admission.mjs';
+import {qualifyHistoricalEndurance,enduranceDeclaredTarget,declaredEnduranceSourceTarget,ENDURANCE_ADMISSION_SCHEMA} from '../scripts/lab-endurance-owner-admission.mjs';
+import {verifyBunSourceDelta,BUN_BRIDGE_DOMAIN} from '../scripts/bun-historical-bridge.mjs';
+
+async function historicalWorkflow(){
+  const manifest=JSON.parse(await readFile(new URL('../scripts/bun-historical-bridge.json',import.meta.url)));
+  const row=manifest.files.find(row=>row.path==='.github/workflows/lab-endurance.yml');
+  return verifyBunSourceDelta(row,await readFile(new URL('../.github/workflows/lab-endurance.yml',import.meta.url))).toString();
+}
 
 const register=await readFile(new URL('../offline/register.js',import.meta.url),'utf8');
 function fixture(){
@@ -98,7 +106,7 @@ test('historical admission derives relevant catalogue contracts from original so
 });
 
 test('declared Endurance target rejects runtime, browser, operating-system and custom executable changes',async()=>{
-  const workflow=await readFile(new URL('../.github/workflows/lab-endurance.yml',import.meta.url),'utf8');
+  const workflow=await historicalWorkflow();
   const target={nodeMajor:22,playwright:'1.64.0',chromium:'156.0.8078.4',runnerOS:'ubuntu-24.04',arch:'x64',
     browserArgs:['--use-angle=swiftshader','--enable-unsafe-swiftshader'],customExecutable:false};
   assert.equal(enduranceDeclaredTarget(workflow,target).kind,'HISTORICAL_PINNED');
@@ -110,9 +118,17 @@ test('declared Endurance target rejects runtime, browser, operating-system and c
     const changed=structuredClone(target);changed[key]='different';assert.throws(()=>enduranceDeclaredTarget(workflow,changed));
   }
 });
+test('current Endurance Bun controls qualify only the original source domain with a separate orchestration observation',async()=>{
+  const root=fileURLToPath(new URL('../',import.meta.url));
+  const registry=JSON.parse(await readFile(join(root,'scripts/owner-evidence-admissions.json')));
+  const result=await declaredEnduranceSourceTarget({root,target:registry.flight.executionTarget,environment:registry.flight.environment});
+  assert.equal(result.kind,BUN_BRIDGE_DOMAIN);assert.equal(result.sourceBridge.historicalExecution.environment.node,'v22.23.5');
+  assert.equal(result.sourceBridge.historicalExecution.executed,false);assert.equal(result.sourceBridge.orchestrationQualification.status,'EXECUTED');
+  assert.equal(result.sourceBridge.currentHostedEnvironment.status,'NOT RUN');
+});
 
 test('historical and regular Endurance invocations cannot diverge in seeds, iterations, groups or module resolution',async()=>{
-  const workflow=await readFile(new URL('../.github/workflows/lab-endurance.yml',import.meta.url),'utf8');
+  const workflow=await historicalWorkflow();
   const target={nodeMajor:22,playwright:'1.64.0',chromium:'156.0.8078.4',runnerOS:'ubuntu-24.04',arch:'x64',
     browserArgs:['--use-angle=swiftshader','--enable-unsafe-swiftshader'],customExecutable:false};
   for(const id of ['historical','endurance'])for(const [before,after] of [

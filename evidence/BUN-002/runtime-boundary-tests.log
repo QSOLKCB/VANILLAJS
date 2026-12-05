@@ -1,0 +1,65 @@
+bun test v1.4.5 (a7733435c)
+
+tests/js-runtime.test.js:
+(pass) BUN-002 runtime identity names actual Bun and JavaScriptCore, never compatibility Node/V8 [0.21ms]
+(pass) BUN-002 rejects absent, mismatched and unqualified runtime or engine revisions [0.43ms]
+(pass) BUN-002 strict assertions keep negative and asynchronous rejection semantics [5.96ms]
+(pass) BUN-002 Buffer views, crypto and atomic file replacement preserve actual bytes [1.31ms]
+(pass) BUN-002 VM and timing compatibility qualify CPU harness semantics without browser claims [0.57ms]
+64 |     const env={...process.env,PATH:join(dir,'bin')};
+65 |     for(const name of ['node','npm']){const unavailable=spawnSync(name,['--version'],{env,encoding:'utf8'});assert.equal(unavailable.error?.code,'ENOENT');}
+66 |     const probe=spawnSync('bun',['scripts/js-runtime.mjs','--require-qualified'],{cwd:resolve(import.meta.dirname,'..'),env,encoding:'utf8',timeout:10000});
+67 |     assert.equal(probe.status,0,probe.stderr);assert.deepEqual(JSON.parse(probe.stdout),QUALIFIED_BUN);
+68 |     const child=spawnSync('bun',['--eval','process.stdout.write("out:"+process.argv[1]);process.stderr.write("err");process.exitCode=7','literal $(`text`)'],{env,encoding:'utf8',timeout:10000});
+69 |     assert.equal(child.status,7);assert.equal(child.stdout,'out:literal $(`text`)');assert.equal(child.stderr,'err');
+                ^
+AssertionError: Expected values to be strictly equal:
+
+1 !== 7
+
+ generatedMessage: true,
+     actual: 1,
+   expected: 7,
+   operator: "strictEqual",
+       diff: "simple",
+       code: "ERR_ASSERTION"
+
+      at /home/trent/VANILLAJS-bun/tests/js-runtime.test.js:69:12
+(fail) BUN-002 process pipes and nested Bun execution work with Node and npm absent from bounded PATH [23.27ms]
+
+tests/js-syntax.test.js:
+(pass) syntax boundary accepts native modules without resolving imports or running code [0.18ms]
+(pass) syntax boundary rejects invalid bodies, duplicate declarations and non-JavaScript [0.34ms]
+(pass) syntax boundary forbids macro loading and expansion [0.19ms]
+
+tests/bun-assert-compat.test.js:
+(pass) Bun strict assertions reject coercion and preserve SameValue number distinctions [0.26ms]
+(pass) Bun strict deep assertions reject prototype, collection and typed-array substitutions [0.59ms]
+(pass) Bun strict exception matching rejects wrong errors and missing synchronous failures [0.18ms]
+(pass) Bun strict promise assertions await rejection and reject fulfilled or mismatched promises [0.24ms]
+
+tests/scenic3d-polish.test.js:
+(pass) sport/low: curved roof and tyre normals match independent analytic surfaces with continuous seams [52.67ms]
+(pass) sport/low: open wheel arches, original physical dimensions and fixed retained parts stay bounded [45.08ms]
+(pass) touring/low: curved roof and tyre normals match independent analytic surfaces with continuous seams [32.50ms]
+(pass) touring/low: open wheel arches, original physical dimensions and fixed retained parts stay bounded [44.95ms]
+(pass) utility/low: curved roof and tyre normals match independent analytic surfaces with continuous seams [22.10ms]
+(pass) utility/low: open wheel arches, original physical dimensions and fixed retained parts stay bounded [34.80ms]
+(pass) sport/high: curved roof and tyre normals match independent analytic surfaces with continuous seams [47.64ms]
+(pass) sport/high: open wheel arches, original physical dimensions and fixed retained parts stay bounded [63.94ms]
+(pass) touring/high: curved roof and tyre normals match independent analytic surfaces with continuous seams [42.71ms]
+(pass) touring/high: open wheel arches, original physical dimensions and fixed retained parts stay bounded [68.78ms]
+(pass) utility/high: curved roof and tyre normals match independent analytic surfaces with continuous seams [41.97ms]
+(pass) utility/high: open wheel arches, original physical dimensions and fixed retained parts stay bounded [66.46ms]
+(pass) HORIZON-004 preserves the exact reviewed road and terrain contact source values in both visual profiles [413.08ms]
+(pass) layered crowns, tunnel ribs and bridge rails use bounded retained material batches [179.71ms]
+(pass) terrain and layered foliage use shared incident-face visual normals, while flat-normal negative controls are rejected [438.21ms]
+(pass) sport bonnet centerline rises smoothly without transverse wheel-arch humps [79.16ms]
+(pass) maximum 32-knot ground, bridge and tunnel recipes retain the existing world vertex ceilings [852.87ms]
+
+1 tests failed:
+(fail) BUN-002 process pipes and nested Bun execution work with Node and npm absent from bounded PATH [23.27ms]
+
+ 29 pass
+ 1 fail
+Ran 30 tests across 4 files. [2.58s]

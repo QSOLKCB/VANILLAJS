@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {SPRITE_FORMAT,SPRITE_MAX_BYTES,SPRITE_SIZES,SPRITE_KINDS,generateSprite,validateSpriteRecipe,

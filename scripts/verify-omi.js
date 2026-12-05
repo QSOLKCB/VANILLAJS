@@ -1,3 +1,4 @@
+import {runtimeIdentity} from './js-runtime.mjs';
 // Reproducible finite-domain experiment. Node tooling is never packaged.
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -26,7 +27,7 @@ for (const [period,count] of Object.entries(summary.periodStates)) assert.equal(
 assert.equal(summary.returnAfter8, 65536); assert.equal(summary.closedFaces, 262144);
 const {version} = JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8'));
 const report = {
-  schemaVersion:1, experiment:'ARCH-OMI-001', version, runtime:process.version,
+  schemaVersion:1, experiment:'ARCH-OMI-001', version, runtime:runtimeIdentity(),
   references:{portal:'5d2ebac312a8d44413af2a67ca9061e66594d9c8',canon:'b63fcf4286a9630bd9a641625d3103453c9687d5'},
   encoding:'FS/GS/RS/US = high-to-low four-bit nibbles; edges are pairwise XOR differences; faces are opposite vertices.',
   deltaConstant:OMICRON, ...summary, cycleCounts:cycles,

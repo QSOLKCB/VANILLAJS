@@ -16,11 +16,11 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # owner-approved immutable setup
         with:
-          node-version: '22'
+          bun-version: '1.4.5'
       - name: Adversarial archive and draft identity checks (never reused)
-        run: node --test tests/alien-math-final.test.js
+        run: bun test --timeout 120000 ./tests/alien-math-final.test.js
       - name: Install the existing pinned Lean compiler
         run: bash scripts/install-q16-lean.sh
       - name: Build twice, verify external source identity and reproduce from capsule
@@ -50,13 +50,13 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # owner-approved immutable setup
         with:
-          node-version: '22'
+          bun-version: '1.4.5'
       - name: Verify original browser inputs before authority lookup
         run: |
-          node scripts/build.js
-          node scripts/verify-offline.js
+          bun scripts/build.js
+          bun scripts/verify-offline.js
       - name: Resolve historical browser execution scope before tooling
         id: historical-scope
         uses: ./.github/actions/historical-execution-scope
@@ -71,17 +71,17 @@ jobs:
         id: playwright-tooling
         with:
           path: ${{ runner.temp }}/flight-browser
-          key: flight-browser-${{ runner.os }}-${{ runner.arch }}-ubuntu24.04-node22-playwright1.64.0-only-shell-v1
+          key: flight-browser-${{ runner.os }}-${{ runner.arch }}-ubuntu24.04-bun1.4.5-playwright1.64.0-only-shell-v2
       - name: Install isolated pinned tooling on miss
         if: steps.historical-scope.outputs.execute == 'true' && (steps.playwright-tooling.outputs.cache-hit != 'true')
         run: |
-          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --prefix "$RUNNER_TEMP/flight-browser" --ignore-scripts --no-save --package-lock=false --no-audit --no-fund playwright@1.64.0
-          node "$RUNNER_TEMP/flight-browser/node_modules/playwright/cli.js" install --only-shell chromium
+          python3 scripts/browser-tooling.py --root "$RUNNER_TEMP/flight-browser"
+          bun "$RUNNER_TEMP/flight-browser/node_modules/playwright/cli.js" install --only-shell chromium
       - name: Real preflight and delayed-module negative controls (never reused)
         if: steps.historical-scope.outputs.execute == 'true'
         run: |
-          node scripts/flight-browser-preflight.mjs
-          node scripts/ci-targeted-browser.mjs alien-math-freeze.yml
+          bun scripts/flight-browser-preflight.mjs
+          bun scripts/ci-targeted-browser.mjs alien-math-freeze.yml
       - name: Preserve actual bounded browser result and screenshots
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

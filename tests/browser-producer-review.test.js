@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {candidateReviewerLogins,qualifyProducerReviews,qualifyOwnerControlledProducer,OWNER_CONTROLLED_MODEL,INDEPENDENT_REVIEW_MODEL} from '../scripts/browser-producer-review.mjs';
 const head='a'.repeat(40),before='2026-12-03T12:00:00Z',merged='2026-12-03T13:00:00Z';

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "donors": [
+    "QSOLKCB/RUNE",
+    "QSOLKCB/GALAXY"
+  ],
+  "environment": {
+    "runtime": {
+      "name": "Bun",
+      "version": "1.4.5",
+      "revision": "a7733435cf40429e3b35c36072769df2052b80f1",
+      "engine": "JavaScriptCore",
+      "engineRevision": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5"
+    },
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "protocol": {
+    "warmupPairs": 2,
+    "measuredPairs": 7,
+    "order": "alternating",
+    "timingGate": false,
+    "scope": "CPU geometry assembly and Float32 conversion, not WebGL draw, GC, GPU or FPS"
+  },
+  "workloads": [
+    {
+      "name": "many-moving-targets",
+      "frames": 100,
+      "objectsPerFrame": 80,
+      "identity": {
+        "sink": 4608000,
+        "floatValues": 4608000,
+        "firstFrameSha256": "5d861ed0fda76a0241e70f7118d3b209f34859de72e5014f1a99b41d722eb5bc"
+      },
+      "medianMs": {
+        "baseline": 127.51523300000008,
+        "optimized": 88.85036200000013
+      },
+      "samplesMs": {
+        "baseline": [
+          120.568355,
+          121.69995600000004,
+          130.83706600000005,
+          129.86853500000007,
+          126.16816100000005,
+          128.14925300000004,
+          127.51523300000008
+        ],
+        "optimized": [
+          86.7400899999999,
+          86.35897,
+          88.62841200000003,
+          90.37967400000002,
+          92.00969499999997,
+          97.9405220000001,
+          88.85036200000013
+        ]
+      }
+    },
+    {
+      "name": "moderate-activity",
+      "frames": 120,
+      "objectsPerFrame": 16,
+      "identity": {
+        "sink": 1105920,
+        "floatValues": 1105920,
+        "firstFrameSha256": "97d14b9b8b67978d9981444f6267f4f21f3d96ee11fcda6a1052bf9855527b88"
+      },
+      "medianMs": {
+        "baseline": 29.65837099999999,
+        "optimized": 21.734031999999843
+      },
+      "samplesMs": {
+        "baseline": [
+          33.03238400000009,
+          30.400532000000112,
+          28.914700000000266,
+          29.29662099999996,
+          30.396651999999904,
+          29.65837099999999,
+          29.50450099999989
+        ],
+        "optimized": [
+          22.19646300000022,
+          23.251514000000043,
+          21.734031999999843,
+          21.357792000000245,
+          20.802010999999766,
+          21.375762000000122,
+          22.24035300000014
+        ]
+      }
+    },
+    {
+      "name": "idle-no-dynamic-objects",
+      "frames": 120,
+      "objectsPerFrame": 0,
+      "identity": {
+        "sink": 0,
+        "floatValues": 0,
+        "firstFrameSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "medianMs": {
+        "baseline": 0.0077299999998103885,
+        "optimized": 0.008110000000215223
+      },
+      "samplesMs": {
+        "baseline": [
+          0.024640000000090367,
+          0.007409999999708816,
+          0.008200000000215368,
+          0.008479999999963184,
+          0.007439999999860447,
+          0.007569999999759602,
+          0.0077299999998103885
+        ],
+        "optimized": [
+          0.008119999999962602,
+          0.01117000000022017,
+          0.0074100000001635635,
+          0.008110000000215223,
+          0.007980000000316068,
+          0.011480000000119617,
+          0.008100000000013097
+        ]
+      }
+    }
+  ]
+}

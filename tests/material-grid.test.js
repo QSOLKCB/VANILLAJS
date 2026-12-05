@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {createMaterialGrid, restoreMaterialGrid, MATERIAL, MATERIAL_FORMAT, MATERIAL_LIMITS} from '../modules/material-grid/index.js';
 import {createChamber} from '../demos/material-lab/chambers.js';

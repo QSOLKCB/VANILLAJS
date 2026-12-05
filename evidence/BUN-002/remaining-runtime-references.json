@@ -1,0 +1,312 @@
+{
+  "schema": "qsol.vanillajs.bun-remaining-runtime-reference-audit.v1",
+  "observedAt": "2026-12-05T07:41:29.872073+00:00",
+  "scope": "Read-only active scripts audit. Immutable evidence and the separately preserved personal-hardware workflows excluded from migration obligations. node: builtins do not require a node executable. Text references are not evidence of subprocess execution.",
+  "literalNodeNpmNpxSubprocessRequirementsFound": [],
+  "remainingReferences": [
+    {
+      "path": "scripts/alien_math_bundle.py",
+      "sha256": "0c136e15d6e4bf65b899f43a622ba593f2f026129dc4739e33fbfb3bbc973d43",
+      "references": [
+        {
+          "line": 230,
+          "text": "        for before, after in [(b\"node_step=b'      - run: node --test tests/*.test.js\\\\n'\", b\"node_step=b'      - run: bun test --timeout 120000 ./tests/*.test.js\\\\n'\"),",
+          "classification": "PRESERVED_HISTORICAL_WITNESS_OR_EXACT_REVERSE_TRANSFORMATION"
+        },
+        {
+          "line": 231,
+          "text": "                              (b\"b'run: node scripts/check.js'\", b\"b'run: bun scripts/check.js'\")]:",
+          "classification": "PRESERVED_HISTORICAL_WITNESS_OR_EXACT_REVERSE_TRANSFORMATION"
+        }
+      ]
+    },
+    {
+      "path": "scripts/bench-world-vis.mjs",
+      "sha256": "bafb7dc6d34f69011f60176b481fd3c6b19a3a2ddb34470d2ffc29a7488e6766",
+      "references": [
+        {
+          "line": 8,
+          "text": "if(process.argv.length!==2)throw TypeError('usage: node scripts/bench-world-vis.mjs');",
+          "classification": "STALE_HELP_OR_DIAGNOSTIC_TEXT_NOT_EXECUTED_COMMAND"
+        }
+      ]
+    },
+    {
+      "path": "scripts/compare-horizon-frames.mjs",
+      "sha256": "c5d129bec0ee49bbc130405000359f2fe5a83a6bffca81009aac24bf1b00c6ac",
+      "references": [
+        {
+          "line": 16,
+          "text": "  throw Error('Usage: node scripts/compare-horizon-frames.mjs CANDIDATE_SHA NEW_OUTPUT_DIR [hardware|diagnostic]');",
+          "classification": "STALE_HELP_OR_DIAGNOSTIC_TEXT_NOT_EXECUTED_COMMAND"
+        }
+      ]
+    },
+    {
+      "path": "scripts/convert-obj-to-mesh.mjs",
+      "sha256": "2830d9eaffa960cc90f26dcd02ed45df00ed437d5baa2cded30c846dc845e82a",
+      "references": [
+        {
+          "line": 7,
+          "text": "if(args.length!==4&&args.length!==6)throw Error('Usage: node scripts/convert-obj-to-mesh.mjs --in SOURCE.obj --out TARGET.json [--scale 1]');",
+          "classification": "STALE_HELP_OR_DIAGNOSTIC_TEXT_NOT_EXECUTED_COMMAND"
+        }
+      ]
+    },
+    {
+      "path": "scripts/demoscene-budget.mjs",
+      "sha256": "85d1ef52874eb4f15c19d723085b6a67e39be1b065d546b2c642b4d540979933",
+      "references": [
+        {
+          "line": 4,
+          "text": "if(process.argv.length>2)throw Error('usage: node scripts/demoscene-budget.mjs');",
+          "classification": "STALE_HELP_OR_DIAGNOSTIC_TEXT_NOT_EXECUTED_COMMAND"
+        }
+      ]
+    },
+    {
+      "path": "scripts/demoscene-world.mjs",
+      "sha256": "96d28858dbfcb91dbb3abb5d41aeb719d5532906154247cf808a3bcb7754c3e0",
+      "references": [
+        {
+          "line": 7,
+          "text": "for(let i=0;i<args.length;i+=2){if(!['--preset','--seed','--out'].includes(args[i])||options[args[i]]!==undefined||args[i+1]===undefined)throw Error('usage: node scripts/demoscene-world.mjs --preset machine-remembers --seed 1983 --out ./demo-output');options[args[i]]=args[i+1];}",
+          "classification": "STALE_HELP_OR_DIAGNOSTIC_TEXT_NOT_EXECUTED_COMMAND"
+        }
+      ]
+    },
+    {
+      "path": "scripts/export-game-maker.mjs",
+      "sha256": "26b2f465842f71c8c1ee1a46b1e177ecdfee9d0a01ac595b232ae1daa272f189",
+      "references": [
+        {
+          "line": 19,
+          "text": "  if(!input||flag!=='--out'||!output||extra.length)throw Error('Usage: node scripts/export-game-maker.mjs PROJECT.json --out NEW_DIRECTORY');",
+          "classification": "STALE_HELP_OR_DIAGNOSTIC_TEXT_NOT_EXECUTED_COMMAND"
+        }
+      ]
+    },
+    {
+      "path": "scripts/export-game.js",
+      "sha256": "f2705f297adb6ed7dc82f424a5c6536840a34defce1ecd0f31a44240f5837846",
+      "references": [
+        {
+          "line": 53,
+          "text": "  if(!input||flag!=='--out'||!output||extra.length){console.error('Usage: node scripts/export-game.js project.vproject.json --out NEW_FOLDER');process.exitCode=1;}",
+          "classification": "STALE_HELP_OR_DIAGNOSTIC_TEXT_NOT_EXECUTED_COMMAND"
+        }
+      ]
+    },
+    {
+      "path": "scripts/export-horizon-race.mjs",
+      "sha256": "0e15e905790fe05a698d193d9cc7882bd31901695df1d98aa5dd4394c1d9acc8",
+      "references": [
+        {
+          "line": 21,
+          "text": "  if(!input||flag!=='--out'||!output||extra.length)throw Error('Usage: node scripts/export-horizon-race.mjs PROJECT.json --out NEW_DIRECTORY');",
+          "classification": "STALE_HELP_OR_DIAGNOSTIC_TEXT_NOT_EXECUTED_COMMAND"
+        }
+      ]
+    },
+    {
+      "path": "scripts/flight-browser-preflight.mjs",
+      "sha256": "58ac429f8bb3fb5ac030d409ca6225db0630bd146448e79ef99d97bf2dbc2f62",
+      "references": [
+        {
+          "line": 30,
+          "text": "  assert.equal(Object.hasOwn(environment,'node'),false,'Bun must not claim Node execution');",
+          "classification": "EXPLICIT_RUNTIME_IDENTITY_DISCRIMINATION"
+        }
+      ]
+    },
+    {
+      "path": "scripts/fps-source-identity.mjs",
+      "sha256": "a25d3f5f88af589d8a06eb5865ddba5cf1b85387d41a7b29a036bb9069926fde",
+      "references": [
+        {
+          "line": 14,
+          "text": "  if(write)await writeFile(resolve(root,identity),text);else if(await readFile(resolve(root,identity),'utf8')!==text)throw Error('FPS source identity is stale: run node scripts/fps-source-identity.mjs --write');",
+          "classification": "STALE_HELP_OR_DIAGNOSTIC_TEXT_NOT_EXECUTED_COMMAND"
+        }
+      ]
+    },
+    {
+      "path": "scripts/game-maker-runtime.mjs",
+      "sha256": "e3f7b3e4413df3ce7e288b522eba91d3c6e96c882aa35ef971718557b98871ad",
+      "references": [
+        {
+          "line": 46,
+          "text": "  if(await readFile(join(root,RUNTIME_ARCHIVE),'utf8')!==await runtimeArchiveSource(root))throw Error('Stale Game Maker portable runtime; run node scripts/game-maker-runtime.mjs --write and review the generated diff');",
+          "classification": "STALE_HELP_OR_DIAGNOSTIC_TEXT_NOT_EXECUTED_COMMAND"
+        },
+        {
+          "line": 52,
+          "text": "  else throw Error('Usage: node scripts/game-maker-runtime.mjs [--write]');",
+          "classification": "STALE_HELP_OR_DIAGNOSTIC_TEXT_NOT_EXECUTED_COMMAND"
+        }
+      ]
+    },
+    {
+      "path": "scripts/gc-profile-browser.mjs",
+      "sha256": "98e1f6a68ec9dacb7ad18825918cfdf41802388efd1d5d48a6e3ff790aecdd57",
+      "references": [
+        {
+          "line": 15,
+          "text": "const usage='node scripts/gc-profile-browser.mjs --out /new/output [--frames 60] [--warmup 20] [--executable /path/to/chromium] [--backend software|default]';",
+          "classification": "STALE_HELP_OR_DIAGNOSTIC_TEXT_NOT_EXECUTED_COMMAND"
+        }
+      ]
+    },
+    {
+      "path": "scripts/horizon-race-runtime.mjs",
+      "sha256": "e9f16c0bbff1e15ddeeaf30ccf1677ea14ab93512e2120c3179356438a583377",
+      "references": [
+        {
+          "line": 61,
+          "text": "  if(await readFile(join(root,RUNTIME_ARCHIVE),'utf8')!==await runtimeArchiveSource(root))throw Error('Stale HORIZON race portable runtime; run node scripts/horizon-race-runtime.mjs --write and review the generated diff');",
+          "classification": "STALE_HELP_OR_DIAGNOSTIC_TEXT_NOT_EXECUTED_COMMAND"
+        },
+        {
+          "line": 67,
+          "text": "  else throw Error('Usage: node scripts/horizon-race-runtime.mjs [--write]');",
+          "classification": "STALE_HELP_OR_DIAGNOSTIC_TEXT_NOT_EXECUTED_COMMAND"
+        }
+      ]
+    },
+    {
+      "path": "scripts/js-runtime.mjs",
+      "sha256": "35199e76ff11328a8bff6a3ba3120a3cb531270d842ce9b360cb5527939337b5",
+      "references": [
+        {
+          "line": 18,
+          "text": "  if(releaseName==='node'&&typeof versions?.node==='string'&&typeof versions.v8==='string')",
+          "classification": "EXPLICIT_RUNTIME_IDENTITY_DISCRIMINATION"
+        }
+      ]
+    },
+    {
+      "path": "scripts/lab-endurance-owner-admission.mjs",
+      "sha256": "69ef5e4cfaa34410509d000bd91f01e898c42ec3673a727eaca7fca575afcced",
+      "references": [
+        {
+          "line": 54,
+          "text": "  assert.equal(invocation(execution[0]),'node scripts/lab-endurance-cache.mjs'+arguments_,'Endurance execution arguments changed');",
+          "classification": "ORIGINAL_NODE_DOMAIN_PREDICATE_PENDING_SEPARATE_BRIDGE"
+        },
+        {
+          "line": 55,
+          "text": "  assert.equal(invocation(historical[0]),'node scripts/lab-endurance-cache.mjs --historical-pinned'+arguments_,'Endurance historical arguments changed');",
+          "classification": "ORIGINAL_NODE_DOMAIN_PREDICATE_PENDING_SEPARATE_BRIDGE"
+        }
+      ]
+    },
+    {
+      "path": "scripts/proof-speed.mjs",
+      "sha256": "99844053791706f20576b312df24cbfe997cf27a91c84a7ef0d8c66ec0dbf03e",
+      "references": [
+        {
+          "line": 11,
+          "text": "  throw new Error('usage: node scripts/proof-speed.mjs --check | --measure [--out proof-speed.json]');",
+          "classification": "STALE_HELP_OR_DIAGNOSTIC_TEXT_NOT_EXECUTED_COMMAND"
+        }
+      ]
+    },
+    {
+      "path": "scripts/replay-audit-workload.mjs",
+      "sha256": "8eafca178f99b6ac96f58bfbe97788570ce9444fb602f98d22063a9130a933c6",
+      "references": [
+        {
+          "line": 11,
+          "text": " throw Error('usage: node scripts/replay-audit-workload.mjs --check');",
+          "classification": "STALE_HELP_OR_DIAGNOSTIC_TEXT_NOT_EXECUTED_COMMAND"
+        }
+      ]
+    },
+    {
+      "path": "scripts/rtx5060ti-2d.mjs",
+      "sha256": "0f1c148f8bb3270884ad8cead9fd6ff88646fe6e67b5cb159f324611340367a2",
+      "references": [
+        {
+          "line": 25,
+          "text": "    if(key==='--help'){console.log('Usage: node scripts/rtx5060ti-2d.mjs --expected-head 40hex --out /absolute/fresh/report.json');process.exit(0);}",
+          "classification": "PRESERVED_PERSONAL_HARDWARE_HELP"
+        }
+      ]
+    },
+    {
+      "path": "scripts/rtx5060ti-adaptive-browser.mjs",
+      "sha256": "c628c2d4ab2be3e0bc5de7b9e7e841f34b01709507d52bd9b1cdc8ab999be243",
+      "references": [
+        {
+          "line": 21,
+          "text": "      console.log('node scripts/rtx5060ti-adaptive-browser.mjs --expected-head SHA --out /absolute/output.json');",
+          "classification": "PRESERVED_PERSONAL_HARDWARE_HELP"
+        }
+      ]
+    },
+    {
+      "path": "scripts/rtx5060ti-frame-gate.mjs",
+      "sha256": "f9067074ec4eb5caed6bec06f5b7cf51b74fa194406edece1fe27dff937740ff",
+      "references": [
+        {
+          "line": 19,
+          "text": "      console.log('node scripts/rtx5060ti-frame-gate.mjs --expected-head 40hex --out /absolute/path.json');",
+          "classification": "PRESERVED_PERSONAL_HARDWARE_HELP"
+        }
+      ]
+    },
+    {
+      "path": "scripts/rtx5060ti-trusted.mjs",
+      "sha256": "b0791abd836ce8b48275d209dc950f311cdbb1df8b557019d329af84fe4737fc",
+      "references": [
+        {
+          "line": 35,
+          "text": "      console.log('node scripts/rtx5060ti-trusted.mjs [--chrome /absolute/path] [--out /outside/repo] [--expected-head 40hex] [--baseline 40hex-allowlisted]');",
+          "classification": "PRESERVED_PERSONAL_HARDWARE_HELP"
+        }
+      ]
+    },
+    {
+      "path": "scripts/sensing-workload.mjs",
+      "sha256": "9312c8439e4ef0dc086b9dc64d399987db48eea65c92e04f54bb170f5c44b763",
+      "references": [
+        {
+          "line": 9,
+          "text": "if(args.length>1||(args.length&&args[0]!=='--check'))throw TypeError('usage: node scripts/sensing-workload.mjs [--check]');",
+          "classification": "STALE_HELP_OR_DIAGNOSTIC_TEXT_NOT_EXECUTED_COMMAND"
+        }
+      ]
+    },
+    {
+      "path": "scripts/verify-qfloat-freeze.py",
+      "sha256": "71c55636ccf09c940a68b485b7067335eae14b309a124bffb971a44c36e5cf44",
+      "references": [
+        {
+          "line": 98,
+          "text": "          and host.get(\"node\") == \"v22.18.0\"",
+          "classification": "PRESERVED_HISTORICAL_WITNESS_OR_EXACT_REVERSE_TRANSFORMATION"
+        }
+      ]
+    },
+    {
+      "path": "scripts/verify_alien_math_006.py",
+      "sha256": "9e0eed83f5341454692bd1ebb27de2f288ec0a8b6be53661479f6a0b5d8698d4",
+      "references": [
+        {
+          "line": 99,
+          "text": "        for before,after in [(b\"node_step=b'      - run: node --test tests/*.test.js\\\\n'\",b\"node_step=b'      - run: bun test --timeout 120000 ./tests/*.test.js\\\\n'\"),",
+          "classification": "PRESERVED_HISTORICAL_WITNESS_OR_EXACT_REVERSE_TRANSFORMATION"
+        },
+        {
+          "line": 100,
+          "text": "                             (b\"b'run: node scripts/check.js'\",b\"b'run: bun scripts/check.js'\")]:",
+          "classification": "PRESERVED_HISTORICAL_WITNESS_OR_EXACT_REVERSE_TRANSFORMATION"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Final bounded PATH-isolated complete regression execution remains a separate qualification.",
+    "Original-domain admission predicates must not be rewritten to claim historical Bun execution."
+  ]
+}

@@ -27,9 +27,9 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # owner-approved immutable setup
         with:
-          node-version: '22'
+          bun-version: '1.4.5'
       - name: Exact reviewed main, offline contract and source-bound preflight
         run: |
           set -euo pipefail
@@ -37,11 +37,11 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test -z "$(git status --porcelain)"
           python3 -m unittest discover -s tests -p 'test_proof_speed_research.py' -v
-          node --test tests/proof-speed.test.js
-          node scripts/proof-speed.mjs --check > /dev/null
+          bun test --timeout 120000 ./tests/proof-speed.test.js
+          bun scripts/proof-speed.mjs --check > /dev/null
       - name: Generate measured evidence first, without API calls
         run: |
-          node scripts/proof-speed.mjs --measure --out proof-speed.json
+          bun scripts/proof-speed.mjs --measure --out proof-speed.json
           sha256sum -c proof-speed.SHA256SUMS
           python3 scripts/proof_speed_research.py --report proof-speed.json --dry-run
       - name: Three no-tool, single-request critiques; no retries

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {compileSoundtrack,validateRecipe,parseRecipe,serializeRecipe,PRESETS,MAX_RECIPE_BYTES} from '../demos/soundtrack-lab/score.js';

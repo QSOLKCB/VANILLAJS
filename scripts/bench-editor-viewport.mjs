@@ -1,3 +1,4 @@
+import {runtimeIdentity} from './js-runtime.mjs';
 // SPDX-License-Identifier: Apache-2.0
 // Paired Node CPU measurements; no browser/GPU or universal speed claim.
 import assert from 'node:assert/strict';
@@ -81,7 +82,7 @@ try{
     }
   }
   console.log(JSON.stringify({baselineSha,candidateViewportSha256,benchmarkSha256,
-    node:process.version,platform:process.platform,
+    runtime:runtimeIdentity(),platform:process.platform,
     architecture:process.arch,cpu:cpus()[0]?.model,
     method:'4 warmups, 9 alternating-order pairs, 5 calls/sample; medians in ms/call',
     scope:'Node CPU only; no GPU, frame-time, physical-device or cross-browser claim',results},null,2));

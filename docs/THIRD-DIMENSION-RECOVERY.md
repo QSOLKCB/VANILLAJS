@@ -1,3 +1,153 @@
+# PR160 targeted evidence-admission correction — 5 December 2026
+
+Working branch `codex/bun-002`, worktree `/home/trent/VANILLAJS-bun`.
+Published preceding candidate `06e6d6eb6e2baafd6966f009da1ef39da6888be2`,
+tree `3abed22959a17000fe51c856d8358a9eb0573abb`, passed the complete local
+1,672-test inventory with no Node/npm/npx on PATH. Logs and exact commands are
+now preserved in `evidence/BUN-002/local-06e6d6e/`. Hosted CI completed 29/32
+successfully; ALIEN, Racing and Dreamline failed in scope planning before any
+browser provisioning. New synthetic Bun orchestration passed seven checks in
+530.414 ms; original ZIP SHA256
+`42099e1221464bcfdaaff755de4cc28e846d021b6f83c5aab2a964b3c5cf5ac0`.
+Full hosted metadata, screenshot, trace and logs are in
+`evidence/BUN-002/hosted-06e6d6e/`.
+
+The owner merged PR159 as `0edc3033f8a081ca6e0defcf20675748ad5fd757`,
+tree `50dbf6682d29d23229861afb96987c312b4e0464`. The live API and fetched
+Git objects independently confirm it; PR160 now targets main. No agent merge,
+tag, release or protection change occurred. The effective main rules retain
+PR integration, zero approvals, no force pushes/deletion and no bypass actors.
+
+Correction changes: `scripts/ci-historical-workload.mjs` routes PR159 execution
+permission separately from later evidence reuse; new
+`scripts/ci-targeted-admission.mjs` and `scripts/ci-targeted-admissions.json`
+qualify the exact original three execution artifacts after protected-main
+promotion. New `tests/ci-targeted-admission.test.js` plus the routing regression
+cover rejection paths. Original producer30a435/tree4c594, synthetic checkout,
+artifacts and Node environments remain unchanged. Complete package and audited
+host input equality are required. Tests do not assume a full Git checkout;
+production verifies the raw immutable delivery parent even in depth-one clones.
+
+Final live local qualification produced three REUSED results and zero cycles;
+it is not a hosted-token observation. Evidence, exact source hashes, all commands
+and SHA256SUMS are in `evidence/BUN-002/targeted-admission-correction/`.
+Final targeted command `bun test --timeout 120000` on the five scope/admission
+test files passed 57 tests. `bun scripts/check.js`, `bun scripts/build.js` and
+`bun scripts/verify-offline.js` passed; the 1,107-file, 8,584,171-byte package
+is unchanged. The final live read validated the actual GitHub comparison API
+shape and original immutable artifact digests. Next: commit this coherent
+increment, publish PR160, and inspect hosted results. Do not run any old browser
+scenario to clear the gates.
+
+PR3 work remains preserved separately in `/home/trent/VANILLAJS-interop`, based
+on06e6d6e, with uncommitted vendor, adapter and lab work. Rebase it onto the
+corrected BUN prerequisite after preserving its edits. ASSET, ANIM/MATERIAL and
+PROC prototypes remain isolated under their `/tmp/vanillajs-*-implementation`
+directories. Do not mix those implementation sources into PR160.
+
+---
+
+# BUN-002 historical inference implementation boundary
+
+Branch `codex/bun-002`, worktree `/home/trent/VANILLAJS-bun`. Previous coherent
+checkpoint `5c9c253f98d9b17503def60064d383fb65dea9c8`, tree
+`97aae2afd6984d22c644d9ac09b10cbaab5afd12`. A second coherent commit now adds
+the explicit original-Node source inference bridge, retaining separate Bun
+orchestration observations. No old receipt is relabeled as Bun execution.
+
+132 targeted tests passed;21 actual source/package admissions qualified with
+synthetic authority clearly marked, zero browser cycles, and seven complete
+closure profiles with zero issues. Manifest SHA256
+`8f85477109adfad3819d56cc12cbda5b5aa200827870bc65bf0ab5b5f6bfa5dc`.
+Original historical registries are unchanged. Explicit automatic-miss guards
+stop Flight/Endurance before provisioning; manual main full-run remains.
+Capsule helper/manifest closure added; four targeted JS tests including the
+original22 Python capsule tests passed. Checkpoint capsule1995members integrity
+passed, SHA25647d86afc028174eaed6aca7645d11760dfd3adaf9c996335a90b4338e1f86d63;
+that capsule refers to5c9c253, not the forthcoming second commit.
+
+Next: complete full original inventory from the new committed candidate under
+bounded PATH `/tmp/vanillajs-bun-node-free-d1kgn2__` (no node/npm/npx), preserve
+all results externally before evidence delivery, rebuild exact candidate
+capsule, verify packaged output and source, then create stacked BUN draft PR.
+Three existing checks (ALIEN/Racing/Dreamline) remain blocked on owner promotion
+of PR159 before its fresh PR evidence can be considered merged-source authority.
+No automatic historical execution or unmerged-PR cache admission is permitted.
+PR2 qualification is not yet complete; no new PR has been published.
+
+PR3 preparation now lives in `/home/trent/VANILLAJS-interop`, branch
+`codex/interop-001` based on5c9c253. Rebase onto final BUN prerequisite before
+publication. Three r182 vendor and adapter CPU tests exist there, with a native
+fixture/lab in progress; no PR3 browser acceptance is claimed. Asset/procedural
+prototypes are isolated under `/tmp/vanillajs-asset-implementation` and
+`/tmp/vanillajs-proc-implementation` and must not enter BUN or INTEROP commits.
+
+---
+
+# Active BUN-002 continuation — 5 December 2026
+
+Working repository: `/home/trent/VANILLAJS-bun`, branch `codex/bun-002`, stacked
+on PR159 delivery `75c5ffce268632195692489bbb218eb71b8dd4dc`, tree
+`50dbf6682d29d23229861afb96987c312b4e0464`. PR159 implementation qualification
+is complete at `30a435cfb66c30dc2dd1b160ce215c0a4294a998` / tree
+`4c594275a20729eddf6c11e01ad1b6d9f108d744`; its final evidence-only delivery is
+NOT RUN. All 29 implementation workflows succeeded, original 1630 Node tests
+passed, the three authorized browser jobs passed, and Flight/Endurance had zero
+new cycles. Live main rules confirmed required PRs, zero approvals, no force
+push/delete and no bypass actors. PR159 is open and unmerged; owner controls
+promotion. Its description now contains final artifact identities and results.
+
+BUN implementation checkpoint (not a completed milestone): all 210 original
+active files use native bun:test; every original named execution and negative
+assertion is retained. Original Node inventory: 1630 executions. First complete
+native run: 1658 executions/215 files, 1647 passed, 11 failed, 117.40 seconds.
+Raw log, JUnit and name comparison are in `evidence/BUN-002/`. One failure was
+an in-flight formal tooling pin now corrected; ten expose the intentionally
+strict original-runtime historical admission boundary. A separately named,
+exactly bounded migration inference bridge is being implemented; do not merely
+repin old sources or label historical Node execution as Bun execution.
+
+Qualified local observations so far:
+
+- Bun1.4.5 exact revision/JSC identity helper; parser-only syntax boundary with
+  disabled macros; 30 targeted runtime/strict-assert/scenic tests passed outside
+  the sandbox. Original sandbox stdout denial is retained as a failed observation.
+- Source checker parsed722 JS/mjs files,87 module contracts,2 research kernels.
+  Build/offline verification preserved the exact1107-file original package,
+  manifest2237c78ae9fe73df2f352c20341543acae2f7a75900c76ffe70d31783243d998.
+- 23 existing offline CPU evidence/oracle commands passed; raw command lists,
+  durations and outputs are in `evidence/BUN-002/cpu-qualification/`.
+- New synthetic Bun/Playwright fixture:7 checks passed in570.79ms software
+  Chromium; original labs never loaded. Genuine screenshot/trace and observed
+  inputs are in `browser-orchestration-local-01/`. This does not establish full
+  historical harness equivalence.
+- Exact four-package bounded browser/film tooling admission,12 Python negative
+  tests passed; Bun imports/Skia pixel operation under PATH excluding Node/npm.
+  Dreamline12 original CPU film-tooling fixture tests passed in15.144s, no browser.
+- Formal/capsule Python34+4 tests passed;856 finite Bun/Python bridge outputs
+  match frozen oracle SHA964981f119a1e8372a6dd678663d443fe363eac05c1e5886a0003fc1b6070ed9.
+  Frozen manifest unchanged. Lean NOT RUN in that local capture. Exact candidate
+  capsule must be rebuilt after the implementation commit; working-tree captures
+  are not immutable candidate receipts.
+- HORIZON frozen-reference regression25/25 passed; same-Bun exact contact equality,
+  preserved historical Node golden checks and independent Decimal normal oracle.
+  No production geometry changed. See docs/BUN_002_HORIZON_CONTACT.md.
+
+Next actions: finish and independently test bounded original-domain inference;
+rerun affected negative controls, complete original suite under Node/npm-free
+PATH, capture clean candidate source/package/capsule identities, then create a
+stacked BUN PR. Hosted qualification must explicitly execute only the new small
+Bun orchestration fixture; no old browser workloads are authorized for this
+migration. No BUN PR is published yet. No personal runner, donor modification,
+merge, tag, release or administrative change occurred. Optional historical
+hardware workflows retain their12 original byte identities.
+
+INTEROP research/preparation may be found under `/tmp/vanillajs-interop-research`
+and `/tmp/vanillajs-interop-implementation`; it is not included in BUN-002 and
+is not an implemented or qualified PR3. PR3–PR6 remain outstanding.
+
+---
+
 # Third Dimension recovery
 
 ## PR1 hosted qualification complete — resume BUN-002

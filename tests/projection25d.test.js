@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {createProjection25D,projectPoint25D,unprojectGround25D,extrudeRect25D,projectScene25D,PROJECTION25D_MAX_BOXES} from '../modules/projection25d/index.js';
 const settings=()=>({viewport:[800,600],origin:[100,-50],pixelsPerUnit:2,heightRise:1,heightShear:.5,shadowDirection:[.3,.2]});

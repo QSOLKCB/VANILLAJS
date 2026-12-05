@@ -19,17 +19,17 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # owner-approved immutable setup
         with:
-          node-version: '22'
+          bun-version: '1.4.5'
       - name: Verify attributed CAD geometry and editor asset contracts
         run: |
-          node --test tests/cad-geometry.test.js tests/cad-profile.test.js tests/cad-forge.test.js
+          bun test --timeout 120000 ./tests/cad-geometry.test.js ./tests/cad-profile.test.js ./tests/cad-forge.test.js
       - name: Build and verify complete offline browser package
         run: |
-          node scripts/check.js
-          node scripts/build.js
-          node scripts/verify-offline.js
+          bun scripts/check.js
+          bun scripts/build.js
+          bun scripts/verify-offline.js
       - name: Resolve historical browser execution scope before tooling
         id: historical-scope
         uses: ./.github/actions/historical-execution-scope
@@ -42,23 +42,20 @@ jobs:
         id: tooling
         with:
           path: ${{ runner.temp }}/flight-browser
-          key: flight-browser-${{ runner.os }}-${{ runner.arch }}-ubuntu24.04-node22-playwright1.64.0-only-shell-v1
+          key: flight-browser-${{ runner.os }}-${{ runner.arch }}-ubuntu24.04-bun1.4.5-playwright1.64.0-only-shell-v2
       - name: Install isolated pinned Playwright only on cache miss
         if: steps.historical-scope.outputs.execute == 'true' && (steps.tooling.outputs.cache-hit != 'true')
         run: |
-          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install \
-            --prefix "$RUNNER_TEMP/flight-browser" \
-            --ignore-scripts --no-save --package-lock=false --no-audit --no-fund \
-            playwright@1.64.0
-          node "$RUNNER_TEMP/flight-browser/node_modules/playwright/cli.js" install --only-shell chromium
+          python3 scripts/browser-tooling.py --root "$RUNNER_TEMP/flight-browser"
+          bun "$RUNNER_TEMP/flight-browser/node_modules/playwright/cli.js" install --only-shell chromium
       - name: Verify exact hosted browser toolchain
         if: steps.historical-scope.outputs.execute == 'true'
-        run: node scripts/flight-browser-preflight.mjs
+        run: bun scripts/flight-browser-preflight.mjs
       - name: Verify CAD Forge extrusions, selected topology and saved compound in Chromium
         if: steps.historical-scope.outputs.execute == 'true'
         env:
           NODE_PATH: ${{ runner.temp }}/flight-browser/node_modules
-        run: node scripts/cad-forge-browser-smoke.mjs
+        run: bun scripts/cad-forge-browser-smoke.mjs
       - name: Retain screenshot, acceptance receipt and exact package manifest
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

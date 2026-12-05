@@ -2,7 +2,7 @@
 // Reference receipts executed from QSOLKCB/4XGAMES at
 // 030859385ac8929e066702ef8af0518663480653, Node 22.18.0. These hashes
 // cover authoritative simulation only, not browser/audio floating-point output.
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {createHash} from 'node:crypto';

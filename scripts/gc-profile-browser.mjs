@@ -1,3 +1,4 @@
+import {runtimeIdentity} from './js-runtime.mjs';
 // SPDX-License-Identifier: Apache-2.0
 // GC-PROFILE-001: opt-in Chromium Allocation Observatory. Never shipped at runtime.
 import assert from 'node:assert/strict';
@@ -264,7 +265,7 @@ try{
   const report={kind:'qsol.vanillajs.gc-profile-001.v1',sourceHead,
     prHeadSha:process.env.GITHUB_HEAD_SHA??null,generatedAt:new Date().toISOString(),
     environment:{os:os.platform(),release:os.release(),arch:os.arch(),
-      cpu:os.cpus()[0]?.model??null,node:process.version,chromiumVersion:browser.version(),
+      cpu:os.cpus()[0]?.model??null,runtime:runtimeIdentity(),chromiumVersion:browser.version(),
       runner:process.env.GITHUB_RUN_ID??'local',headless:true,backendRequested:config.backend},
     protocol:{gameplay:'unchanged packaged Block Arena Foundry, held W/F against real bots',
       visual:'independent visual-only WebGL box workload; no gameplay projectile/collision claims',

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {defaults,projectFromText} from '../demos/dreamline/film.js';
 import {roots,neighbors,projection,walk,support} from '../demos/dreamline/geometry.js';

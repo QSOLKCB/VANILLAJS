@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {createGameMaker,GAME_MAKER_LIMITS} from '../api/game-maker/index.js';
 import {generateSprite,serializeSpriteProject,rgbaFrame} from '../modules/sprite2d/index.js';

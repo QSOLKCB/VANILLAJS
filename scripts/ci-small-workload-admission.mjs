@@ -6,6 +6,7 @@ import {readFile,readdir,lstat} from 'node:fs/promises';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {hash,identity,assetDependencies,resolveLocal} from './browser-dependencies.mjs';
+import {projectBunHistoricalRows} from './bun-historical-bridge.mjs';
 
 const CONTRACT='PINNED_CLOSED_PACKAGE_SUBSET_V1';
 const definitions={
@@ -69,13 +70,17 @@ export function qualifySmallReport(entry,report){
   return true;
 }
 
-export async function qualifySmallInputs({entry,root,producerSHA,report,requestedEnvironment}){
+export async function qualifySmallInputs({entry,root,producerSHA,report,requestedEnvironment,sourceBridge}){
   const d=definition(entry);need(producerSHA===entry.producer.sha,'closed input producer differs');
   same(requestedEnvironment,entry.environment,'closed fixture environment changed');
   qualifySmallReport(entry,report);
   need(Array.isArray(entry.sourceBindings)&&entry.sourceBindings.some(r=>r.path===d.harness),'closed host source inventory missing');
-  for(const r of entry.sourceBindings)need(safe(r.path)&&hash(git(root,'show',producerSHA+':'+r.path))===r.sha256&&
-    hash(await bytes(root,r.path))===r.sha256,'closed host input changed: '+r.path);
+  for(const r of entry.sourceBindings){
+    const actual={path:r.path,sha256:hash(await bytes(root,r.path))};
+    const candidate=sourceBridge?projectBunHistoricalRows(sourceBridge,[actual])[0]:actual;
+    need(safe(r.path)&&hash(git(root,'show',producerSHA+':'+r.path))===r.sha256&&
+      candidate.sha256===r.sha256,'closed host input changed: '+r.path);
+  }
   const rows=entry.subset.files;
   need(Array.isArray(rows)&&rows.length>0&&rows.length<=128&&new Set(rows.map(r=>r.path)).size===rows.length,'invalid closed source inventory');
   for(const r of rows)need(safe(r.path)&&d.roots.some(p=>r.path.startsWith(p))&&/^[a-f0-9]{64}$/.test(r.sha256),'invalid closed source binding');

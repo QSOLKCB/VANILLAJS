@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // Independent physical/reference cases. These do not import solver internals.
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {VEHICLE_STEP,vehiclePreset,createVehicle} from '../modules/vehicle3d/index.js';
 import {SCENIC_FORMAT,ScenicRoad} from '../modules/scenic3d/index.js';

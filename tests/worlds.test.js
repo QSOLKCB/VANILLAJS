@@ -1,4 +1,4 @@
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {createSession,createWorld,updateSession} from '../demos/flight-lab/worlds.js';
 import {stepFlight,flightConfig,createBody} from '../modules/flight/index.js';

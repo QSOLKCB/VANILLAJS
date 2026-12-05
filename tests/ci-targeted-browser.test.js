@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // Only planning, event admission and result classification; never spawn Chromium.
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {readFile,writeFile,mkdir,mkdtemp,rm,symlink} from 'node:fs/promises';
 import {resolve,join,dirname} from 'node:path';

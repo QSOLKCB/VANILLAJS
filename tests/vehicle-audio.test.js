@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {VEHICLE_AUDIO_FORMAT,VEHICLE_AUDIO_BYTES,VEHICLE_AUDIO_MAX_FRAMES,defaultVehicleSound,validateVehicleSound,parseVehicleSound,serializeVehicleSound,createVehicleVoice} from '../modules/vehicle-audio/index.js';

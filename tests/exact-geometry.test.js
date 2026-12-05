@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // ALIEN-MATH-003: independent Fraction oracle and adversarial predicate regressions.
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';

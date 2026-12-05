@@ -1,3 +1,4 @@
+import {runtimeIdentity} from './js-runtime.mjs';
 // SPDX-License-Identifier: Apache-2.0
 // Exact-output geometry workload; noisy CPU preparation timings are observations,
 // never CI performance gates. Frozen v1.0.0 builder bodies remain independent.
@@ -79,6 +80,6 @@ if(process.argv.includes('--check')){
 }
 console.log(JSON.stringify({schemaVersion:1,baseline:'VANILLAJS v1.0.0 frozen source functions',
   adaptation:'OPT-INV-001; no approximate arithmetic',
-  environment:{runtime:process.version,platform:process.platform,arch:process.arch},
+  environment:{runtime:runtimeIdentity(),platform:process.platform,arch:process.arch},
   protocol:{warmupPairs:2,measuredPairs:7,order:'alternating',timingGate:false,scope:'isolated CPU geometry generation; excludes GPU, compositing and full frame'},
   workloads},null,2));

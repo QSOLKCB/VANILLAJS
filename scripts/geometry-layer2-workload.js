@@ -1,3 +1,4 @@
+import {runtimeIdentity} from './js-runtime.mjs';
 // SPDX-License-Identifier: Apache-2.0
 import assert from 'node:assert/strict';
 import {performance} from 'node:perf_hooks';
@@ -57,7 +58,7 @@ function pairs(fn){
 }
 const atlas=projectE8RootPoints();
 const receipt={schemaVersion:1,
-  environment:{runtime:process.version,platform:process.platform,arch:process.arch},
+  environment:{runtime:runtimeIdentity(),platform:process.platform,arch:process.arch},
   source:'VANILLAJS geometry-layer2; OPT/RUNE/GALAXY/QNTOY adaptation',
   contract:{exactFloat32Bytes:true,exactCastReceipts:true,timingGate:false,
     samples:7,warmupPairs:2,scope:'CPU static scene setup and pure static-ray queries; no GPU or FPS claim'},

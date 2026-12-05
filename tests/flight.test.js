@@ -1,4 +1,4 @@
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {createBody,flightConfig,integrateBody,stepFlight} from '../modules/flight/index.js';
 import {length,integrateOrientation} from '../modules/math/index.js';

@@ -1,0 +1,48 @@
+{
+  "status": "EXECUTED",
+  "browserLaunched": false,
+  "admissions": [
+    {
+      "package": "playwright",
+      "version": "1.64.0",
+      "archiveSHA256": "55cf2db31a1d9037b050ac272bec7a824c3c9ed3ef75a6e26d6e9e89d104f155",
+      "files": 60,
+      "licenseFiles": [
+        "LICENSE",
+        "NOTICE",
+        "ThirdPartyNotices.txt"
+      ],
+      "scriptsExecuted": false
+    },
+    {
+      "package": "playwright-core",
+      "version": "1.64.0",
+      "archiveSHA256": "90c8b6b19da0a1b1e9a004cd6ff3e49e82668a0856e01efcc0e2d9c2b4466bb6",
+      "files": 115,
+      "licenseFiles": [
+        "LICENSE",
+        "NOTICE",
+        "ThirdPartyNotices.txt"
+      ],
+      "scriptsExecuted": false
+    },
+    {
+      "package": "@napi-rs/canvas",
+      "version": "0.1.100",
+      "archiveSHA256": "ec7dc504d4ade7fd36846d16643e50eed5c914335f3a86b6a2a8d632391e5bfa",
+      "files": 10,
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "scriptsExecuted": false
+    },
+    {
+      "package": "@napi-rs/canvas-linux-x64-gnu",
+      "version": "0.1.100",
+      "archiveSHA256": "fbb244fcf0e38fed930914fc732a84369eada961e6cd1c034a7ce2f1ca55c7ef",
+      "files": 3,
+      "licenseFiles": [],
+      "scriptsExecuted": false
+    }
+  ]
+}

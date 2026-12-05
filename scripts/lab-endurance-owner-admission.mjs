@@ -9,6 +9,7 @@ import {hash,gitBlob,identity} from './browser-dependencies.mjs';
 import {applyLiveProfile} from './browser-cache-profile.mjs';
 import {unpackArtifact,OWNER_CONTROLLED_MODEL,mergedPRForRun} from './browser-receipt-authority.mjs';
 import {dependencyClosure,manifestObservation,reportComplete,executionFingerprint,ENDURANCE_DOMAIN,EXECUTION_PINS,catalogueProjection} from './lab-endurance-identity.mjs';
+import {projectBunHistoricalText,projectBunHistoricalRows,readBunHistoricalBridge,BUN_BRIDGE_DOMAIN} from './bun-historical-bridge.mjs';
 
 export const ENDURANCE_ADMISSION_SCHEMA='qsol.vanillajs.owner-endurance-admission.v1';
 const PRODUCER='3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff',TREE='9544dfaf1eb59508136a1fc1c553e65f99d034f2';
@@ -16,7 +17,18 @@ const REPOSITORY='QSOLKCB/VANILLAJS',WORKFLOW='.github/workflows/lab-endurance.y
 const safe=path=>typeof path==='string'&&/^[a-zA-Z0-9._/-]+$/.test(path)&&!path.startsWith('/')&&!path.split('/').includes('..');
 const PROVISIONING_SHA256='04d38298119a04800ecf352fe397ca53561d28bccab86966d9706b7ff68195e8';
 
-export function enduranceDeclaredTarget(workflow,target){
+export async function declaredEnduranceSourceTarget({root,target,environment}){
+  const workflow=await readFile(join(root,WORKFLOW),'utf8');
+  const sourceBridge=workflow.includes("bun-version: '1.4.5'")?await readBunHistoricalBridge({root,workflow:WORKFLOW,originalEnvironment:environment}):undefined;
+  return enduranceDeclaredTarget(workflow,target,sourceBridge);
+}
+
+export function enduranceDeclaredTarget(workflow,target,sourceBridge){
+  if(sourceBridge){
+    const original=projectBunHistoricalText(sourceBridge,WORKFLOW,workflow);
+    enduranceDeclaredTarget(original,target);
+    return {kind:BUN_BRIDGE_DOMAIN,executionTarget:structuredClone(target),sourceBridge};
+  }
   assert.deepEqual(target,{nodeMajor:22,playwright:'1.64.0',chromium:'156.0.8078.4',runnerOS:'ubuntu-24.04',arch:'x64',
     browserArgs:['--use-angle=swiftshader','--enable-unsafe-swiftshader'],customExecutable:false},'declared historical target changed');
   const versions=[...workflow.matchAll(/^\s+node-version:\s*['"]?([^'"\s]+)['"]?\s*$/gm)].map(match=>match[1]);
@@ -120,6 +132,12 @@ export async function historicalEnduranceAdmission({root,inputs,requestedEnviron
   registry??=JSON.parse(await readFile(join(root,'scripts/owner-evidence-admissions.json'),'utf8'));
   assert.equal(registry.schema,'qsol.vanillajs.owner-evidence-admissions.v1');
   const entry=registry.endurance,record=entry?.records?.[inputs.plan.group];
+  const workflow=await readFile(join(root,WORKFLOW),'utf8');
+  let sourceBridge;
+  if(workflow.includes("bun-version: '1.4.5'")){
+    sourceBridge=await readBunHistoricalBridge({root,workflow:WORKFLOW,originalEnvironment:requestedEnvironment});
+    enduranceDeclaredTarget(workflow,registry.flight.executionTarget,sourceBridge);
+  }
   assert.ok(record,'no explicit owner endurance admission for group');
   for(const path of [record.path,entry.inputArchive.path])assert.ok(safe(path),'unsafe admitted archive path');
   const bytes=await readFile(join(root,record.path));assert.equal(hash(bytes),record.sha256,'admitted original artifact digest');
@@ -150,5 +168,7 @@ export async function historicalEnduranceAdmission({root,inputs,requestedEnviron
   });
   const base=await readFile(join(root,'scripts/browser-reuse-policy.json'),'utf8');
   const policy=applyLiveProfile(base,JSON.parse(await readFile(join(root,'scripts/browser-cache-profile.json'),'utf8')));
-  return qualifyHistoricalEndurance({entry,record,receipt,archive,inputs,policy,sourceRows,requestedEnvironment,run,pr,artifact});
+  const projectedInputs=sourceBridge?{...inputs,sourceBindings:projectBunHistoricalRows(sourceBridge,inputs.sourceBindings),requirements:projectBunHistoricalRows(sourceBridge,inputs.requirements)}:inputs;
+  const result=qualifyHistoricalEndurance({entry,record,receipt,archive,inputs:projectedInputs,policy,sourceRows,requestedEnvironment,run,pr,artifact});
+  return sourceBridge?{...result,sourceBridge,candidateInputIdentity:identity(inputs),environmentScope:BUN_BRIDGE_DOMAIN}:result;
 }

@@ -1,3 +1,4 @@
+import {runtimeIdentity} from './js-runtime.mjs';
 // SPDX-License-Identifier: Apache-2.0
 // OPT-INV / OPT-POOL evidence: same indexed broadphase, allocating candidates()
 // versus explicit retained output array. No worker threads, no timing gate.
@@ -66,7 +67,7 @@ const result={schemaVersion:1,kind:'qsol.vanillajs.qwaketf-geometry-candidate-wo
     reference:'QSOLKCB/VANILLAJS@88c72367391286f8fcd95c6ded078144e84f1e43',
     candidateSHA256:createHash('sha256').update(sourceBytes).digest('hex')
   },
-  environment:{node:process.version,platform:platform(),arch:arch(),
+  environment:{runtime:runtimeIdentity(),platform:platform(),arch:arch(),
     release:release(),cpu:cpus()[0]?.model},
   protocol:{warmups:WARMUPS,pairedTrials:REPEATS,
     order:'alternating',execution:'serial single-threaded Node',

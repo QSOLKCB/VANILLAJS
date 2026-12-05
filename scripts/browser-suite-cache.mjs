@@ -6,6 +6,9 @@ import assert from 'node:assert/strict';
 import {SUITES,selectedChecks,activeShards} from './browser-shards.mjs';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
+import {assertQualifiedBun} from './js-runtime.mjs';
+import {assertHistoricalSourceDomain} from './bun-historical-bridge.mjs';
+import {assertLiveBrowserEnvironment,ENVIRONMENT_SCHEMA} from './flight-browser-preflight.mjs';
 import {hash,gitBlob,identity,closures,jsDependencies,resolveLocal} from './browser-dependencies.mjs';
 import {encodeReceipt} from './browser-receipt-codec.mjs';
 import {applyLiveProfile,LIVE_PROFILE} from './browser-cache-profile.mjs';
@@ -71,8 +74,8 @@ export async function profileInputs({environment}={}){
   let env=environment;
   if(!env){
     try{env=JSON.parse(await readFile(join(process.env.RUNNER_TEMP??'', 'flight-browser-environment.json'),'utf8'));}
-    catch{env={node:process.version,platform:process.platform,arch:process.arch,unverified:true};extra.issues.push('pinned real browser preflight environment missing');}
-    if(env.node!==process.version||env.platform!==process.platform||env.arch!==process.arch||env.imageVersion!==(process.env.ImageVersion??'local-untrusted'))extra.issues.push('preflight environment mismatch');
+    catch{env={schema:ENVIRONMENT_SCHEMA,runtime:assertQualifiedBun(),platform:process.platform,arch:process.arch,unverified:true};extra.issues.push('pinned real browser preflight environment missing');}
+    try{assertLiveBrowserEnvironment(env);}catch(error){extra.issues.push('preflight environment mismatch: '+error.message);}
   }
   const provenance=await packageProvenance({root:ROOT,files});
   for(const row of provenance.sources)if(!extra.shared.some(existing=>existing.path===row.path))extra.shared.push(row);
@@ -155,7 +158,7 @@ export function validateHistoricalPlan(data,context,admission,forceFull=false){
   assert.equal(result.authorityDigest,data.authority.policyDigest);
   assert.deepEqual(result.artifacts,[admission.inputArchive,admission.evidenceArchive].map(row=>({id:row.artifactId,sha256:row.sha256})));
   const domain={kind:'ORIGINAL_PINNED_RUNTIME',environment:admission.environment,executionTarget:admission.executionTarget};
-  assert.deepEqual(data.executionDomain,domain);assert.deepEqual(result.domain,domain);
+  assertHistoricalSourceDomain(data.executionDomain,domain);assert.deepEqual(result.domain,data.executionDomain);
   assert.deepEqual(Object.keys(data.profiles).sort(),[...SUITES].sort());
   assert.deepEqual(Object.keys(result.fingerprints).sort(),[...SUITES].sort());assert.deepEqual(staleSuites(data),[]);
   for(const suite of SUITES){
@@ -188,7 +191,7 @@ async function prepareHistorical(){
   }
   await writeFile(join(out,'owner-admission.json'),JSON.stringify(result,null,2)+'\n');
   if(process.env.GITHUB_OUTPUT)await writeFile(process.env.GITHUB_OUTPUT,'reused='+Boolean(result.reuse)+'\n',{flag:'a'});
-  const summary=result.reuse?'Flight: REUSED 52 original checks across seven suites; 0 new checks/cycles; owner-admitted ORIGINAL_PINNED_RUNTIME. No present browser/performance claim.':
+  const summary=result.reuse?`Flight: REUSED 52 original checks across seven suites; 0 new checks/cycles; owner-admitted ${result.domain.kind}. Original Node attribution retained; no present historical browser/performance claim.`:
     'Flight historical admission: NOT RUN; '+result.reason;
   console.log(summary);if(process.env.GITHUB_STEP_SUMMARY)await writeFile(process.env.GITHUB_STEP_SUMMARY,summary+'\n',{flag:'a'});
   return result;

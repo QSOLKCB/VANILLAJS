@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {IntegerEngine,replayInteger,integerChecksum} from '../modules/integer-engine/index.js';
 import {sealIntegerReplay,validateIntegerReplay,verifyIntegerReplay}

@@ -1,3 +1,4 @@
+import {runtimeIdentity} from '../js-runtime.mjs';
 // SPDX-License-Identifier: Apache-2.0
 import {readFile,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
@@ -11,4 +12,4 @@ wav.writeUInt16LE(4,32);wav.writeUInt16LE(16,34);wav.write('data',36);wav.writeU
 for(let i=0;i<pcm.length;i++)wav.writeInt16LE(pcm[i],44+2*i);
 await writeFile(output,wav,{flag:'wx'});
 const hash=data=>createHash('sha256').update(data).digest('hex');
-console.log(JSON.stringify({node:process.version,frames:score.frames,source:score.source,pcm16le:hash(wav.subarray(44)),wav:hash(wav)}));
+console.log(JSON.stringify({runtime:runtimeIdentity(),frames:score.frames,source:score.source,pcm16le:hash(wav.subarray(44)),wav:hash(wav)}));

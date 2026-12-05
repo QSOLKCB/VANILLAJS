@@ -1,4 +1,4 @@
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {aabb,moveAndSlideMovingAABB} from '../modules/collision/index.js';
 import {createCharacter,characterConfig,stepCharacterPlatforms} from '../modules/character/index.js';

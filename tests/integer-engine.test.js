@@ -1,4 +1,4 @@
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {IntegerEngine, replayInteger, integerChecksum} from '../modules/integer-engine/index.js';
 import {IntegerCollider, createIntegerBody} from '../modules/integer-physics/index.js';

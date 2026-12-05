@@ -1,0 +1,161 @@
+{
+  "path": "/tmp/vanillajs-bun-node-free-d1kgn2__",
+  "files": [
+    {
+      "name": "bun",
+      "target": "/home/trent/.bun/bin/bun",
+      "sha256": "f05d28a3862f4b84395c7fa32480b835dd47482e80b7e7a49a115227f0c06083"
+    },
+    {
+      "name": "python3",
+      "target": "/usr/bin/python3.14",
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+    },
+    {
+      "name": "git",
+      "target": "/usr/bin/git",
+      "sha256": "d568b97d259381d6dc350a67339e62f1043b8136a08783e1a956e0b80907aac7"
+    },
+    {
+      "name": "bash",
+      "target": "/usr/bin/bash",
+      "sha256": "3efccc187bafa75ff1e37d246270ab3e7aa559f242c7a52bf3ec2a1b5450bdbd"
+    },
+    {
+      "name": "sh",
+      "target": "/usr/bin/dash",
+      "sha256": "c626229526bb58ec2d0f585f3c3ae1412e6f973b4353385042d11c38d8426917"
+    },
+    {
+      "name": "tar",
+      "target": "/usr/bin/tar",
+      "sha256": "708692f9457a16a95a51fd881551b55b4ce72200d16b8c6d2bacbea857cfd9cc"
+    },
+    {
+      "name": "gzip",
+      "target": "/usr/bin/gzip",
+      "sha256": "2ba6fd35db5f0b5561e56b97124a08b067464b795e8e08278367f23dc539d549"
+    },
+    {
+      "name": "unzip",
+      "target": "/usr/bin/unzip",
+      "sha256": "908a7d41dfe105c724737cb7f355f474186f51d645829af522265f01492a0cc7"
+    },
+    {
+      "name": "sha256sum",
+      "target": "/usr/lib/cargo/bin/coreutils/sha256sum",
+      "sha256": "f84e76ea4da1e0c4e92254bd0d7dccdabe2c8b3098e734f27997dae3ee5d8e02"
+    },
+    {
+      "name": "cmp",
+      "target": "/usr/bin/cmp",
+      "sha256": "82b923f0f12706950d696fb63fe3d8d8a4d2e559ec2a8a44f6c97ed2c56de44e"
+    },
+    {
+      "name": "cat",
+      "target": "/usr/lib/cargo/bin/coreutils/cat",
+      "sha256": "f84e76ea4da1e0c4e92254bd0d7dccdabe2c8b3098e734f27997dae3ee5d8e02"
+    },
+    {
+      "name": "mkdir",
+      "target": "/usr/lib/cargo/bin/coreutils/mkdir",
+      "sha256": "f84e76ea4da1e0c4e92254bd0d7dccdabe2c8b3098e734f27997dae3ee5d8e02"
+    },
+    {
+      "name": "rm",
+      "target": "/usr/bin/gnurm",
+      "sha256": "0362781f855d9de6396b71af947662758970ed09946c4a0a78ff740b20f5e6a6"
+    },
+    {
+      "name": "cp",
+      "target": "/usr/bin/gnucp",
+      "sha256": "8fcdb2485ebc68f00392d647b3d3d9130f0d4bb9f72c69ee258086dd63e1c122"
+    },
+    {
+      "name": "ln",
+      "target": "/usr/lib/cargo/bin/coreutils/ln",
+      "sha256": "f84e76ea4da1e0c4e92254bd0d7dccdabe2c8b3098e734f27997dae3ee5d8e02"
+    },
+    {
+      "name": "readlink",
+      "target": "/usr/lib/cargo/bin/coreutils/readlink",
+      "sha256": "f84e76ea4da1e0c4e92254bd0d7dccdabe2c8b3098e734f27997dae3ee5d8e02"
+    },
+    {
+      "name": "dirname",
+      "target": "/usr/lib/cargo/bin/coreutils/dirname",
+      "sha256": "f84e76ea4da1e0c4e92254bd0d7dccdabe2c8b3098e734f27997dae3ee5d8e02"
+    },
+    {
+      "name": "basename",
+      "target": "/usr/lib/cargo/bin/coreutils/basename",
+      "sha256": "f84e76ea4da1e0c4e92254bd0d7dccdabe2c8b3098e734f27997dae3ee5d8e02"
+    },
+    {
+      "name": "env",
+      "target": "/usr/lib/cargo/bin/coreutils/env",
+      "sha256": "f84e76ea4da1e0c4e92254bd0d7dccdabe2c8b3098e734f27997dae3ee5d8e02"
+    },
+    {
+      "name": "timeout",
+      "target": "/usr/lib/cargo/bin/coreutils/timeout",
+      "sha256": "f84e76ea4da1e0c4e92254bd0d7dccdabe2c8b3098e734f27997dae3ee5d8e02"
+    },
+    {
+      "name": "which",
+      "target": "/usr/bin/which.debianutils",
+      "sha256": "59e7cf8b9bd8711ae1aa6f7bbbd4132b61492409c3afe8e1505225efda1cb8f6"
+    },
+    {
+      "name": "head",
+      "target": "/usr/lib/cargo/bin/coreutils/head",
+      "sha256": "f84e76ea4da1e0c4e92254bd0d7dccdabe2c8b3098e734f27997dae3ee5d8e02"
+    },
+    {
+      "name": "tail",
+      "target": "/usr/lib/cargo/bin/coreutils/tail",
+      "sha256": "f84e76ea4da1e0c4e92254bd0d7dccdabe2c8b3098e734f27997dae3ee5d8e02"
+    },
+    {
+      "name": "sed",
+      "target": "/usr/bin/sed",
+      "sha256": "e42dd92d4848435b6357af4c4a22691062e8f74869ca6c9f3900b4760d604a2f"
+    },
+    {
+      "name": "awk",
+      "target": "/usr/bin/gawk",
+      "sha256": "a695aa25fdd3f207ece8b3628514c6506c45216ce5486f63d293a83e12dc9798"
+    },
+    {
+      "name": "sort",
+      "target": "/usr/lib/cargo/bin/coreutils/sort",
+      "sha256": "f84e76ea4da1e0c4e92254bd0d7dccdabe2c8b3098e734f27997dae3ee5d8e02"
+    },
+    {
+      "name": "wc",
+      "target": "/usr/lib/cargo/bin/coreutils/wc",
+      "sha256": "f84e76ea4da1e0c4e92254bd0d7dccdabe2c8b3098e734f27997dae3ee5d8e02"
+    },
+    {
+      "name": "find",
+      "target": "/usr/bin/find",
+      "sha256": "efe4843f166525b02f328f0c456a884d6a597f32d2c78cd615b6be0b64279bcf"
+    },
+    {
+      "name": "true",
+      "target": "/usr/bin/gnutrue",
+      "sha256": "913a39cd38f353497086bcf317b12f91f93c23b51869cea763b8340b4f84cfd3"
+    },
+    {
+      "name": "false",
+      "target": "/usr/lib/cargo/bin/coreutils/false",
+      "sha256": "f84e76ea4da1e0c4e92254bd0d7dccdabe2c8b3098e734f27997dae3ee5d8e02"
+    }
+  ],
+  "Node": "ABSENT",
+  "npm": "ABSENT",
+  "npx": "ABSENT",
+  "globalConfigurationChanged": false,
+  "candidateSHA": "06e6d6eb6e2baafd6966f009da1ef39da6888be2",
+  "candidateTree": "3abed22959a17000fe51c856d8358a9eb0573abb"
+}

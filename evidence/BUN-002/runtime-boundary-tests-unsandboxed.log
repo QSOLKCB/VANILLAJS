@@ -1,0 +1,43 @@
+bun test v1.4.5 (a7733435c)
+
+tests/js-runtime.test.js:
+(pass) BUN-002 runtime identity names actual Bun and JavaScriptCore, never compatibility Node/V8 [0.21ms]
+(pass) BUN-002 rejects absent, mismatched and unqualified runtime or engine revisions [0.52ms]
+(pass) BUN-002 strict assertions keep negative and asynchronous rejection semantics [5.59ms]
+(pass) BUN-002 Buffer views, crypto and atomic file replacement preserve actual bytes [1.13ms]
+(pass) BUN-002 VM and timing compatibility qualify CPU harness semantics without browser claims [0.73ms]
+(pass) BUN-002 process pipes and nested Bun execution work with Node and npm absent from bounded PATH [24.14ms]
+
+tests/js-syntax.test.js:
+(pass) syntax boundary accepts native modules without resolving imports or running code [0.23ms]
+(pass) syntax boundary rejects invalid bodies, duplicate declarations and non-JavaScript [0.43ms]
+(pass) syntax boundary forbids macro loading and expansion [0.23ms]
+
+tests/bun-assert-compat.test.js:
+(pass) Bun strict assertions reject coercion and preserve SameValue number distinctions [0.30ms]
+(pass) Bun strict deep assertions reject prototype, collection and typed-array substitutions [0.61ms]
+(pass) Bun strict exception matching rejects wrong errors and missing synchronous failures [0.20ms]
+(pass) Bun strict promise assertions await rejection and reject fulfilled or mismatched promises [0.26ms]
+
+tests/scenic3d-polish.test.js:
+(pass) sport/low: curved roof and tyre normals match independent analytic surfaces with continuous seams [51.78ms]
+(pass) sport/low: open wheel arches, original physical dimensions and fixed retained parts stay bounded [82.18ms]
+(pass) touring/low: curved roof and tyre normals match independent analytic surfaces with continuous seams [36.04ms]
+(pass) touring/low: open wheel arches, original physical dimensions and fixed retained parts stay bounded [66.98ms]
+(pass) utility/low: curved roof and tyre normals match independent analytic surfaces with continuous seams [33.77ms]
+(pass) utility/low: open wheel arches, original physical dimensions and fixed retained parts stay bounded [62.57ms]
+(pass) sport/high: curved roof and tyre normals match independent analytic surfaces with continuous seams [45.08ms]
+(pass) sport/high: open wheel arches, original physical dimensions and fixed retained parts stay bounded [88.39ms]
+(pass) touring/high: curved roof and tyre normals match independent analytic surfaces with continuous seams [39.01ms]
+(pass) touring/high: open wheel arches, original physical dimensions and fixed retained parts stay bounded [62.97ms]
+(pass) utility/high: curved roof and tyre normals match independent analytic surfaces with continuous seams [54.18ms]
+(pass) utility/high: open wheel arches, original physical dimensions and fixed retained parts stay bounded [50.99ms]
+(pass) HORIZON-004 preserves the exact reviewed road and terrain contact source values in both visual profiles [440.98ms]
+(pass) layered crowns, tunnel ribs and bridge rails use bounded retained material batches [230.23ms]
+(pass) terrain and layered foliage use shared incident-face visual normals, while flat-normal negative controls are rejected [533.03ms]
+(pass) sport bonnet centerline rises smoothly without transverse wheel-arch humps [65.99ms]
+(pass) maximum 32-knot ground, bridge and tunnel recipes retain the existing world vertex ceilings [923.20ms]
+
+ 30 pass
+ 0 fail
+Ran 30 tests across 4 files. [2.92s]

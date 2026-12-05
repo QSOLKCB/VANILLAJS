@@ -1,3 +1,4 @@
+import {runtimeIdentity} from './js-runtime.mjs';
 // SPDX-License-Identifier: Apache-2.0
 // Owner-only VANILLAJS runner tests the source-pinned ARCADE QFloat Lab.
 // NO arbitrary branch code, dependency downloads, unpinned Pages scripts or auto trigger.
@@ -262,7 +263,7 @@ async function main(args=process.argv.slice(2)){
       '.github/workflows/rtx5060ti-qfloat.yml'].map(path=>
         ({path,sha256:sha(readFileSync(join(ROOT,path)))})),
     host:{runner:process.env.RUNNER_NAME??'unknown',
-      os:os.platform(),cpu:os.cpus()[0]?.model,node:process.version,
+      os:os.platform(),cpu:os.cpus()[0]?.model,...(runtimeIdentity().name==='Node.js'?{node:'v'+runtimeIdentity().version}:{runtime:runtimeIdentity()}),
       playwright:playwright.version},startedAt:new Date().toISOString(),
     completedAt:null,browser:null,observation:null,failures:[]};
   let browser=null;

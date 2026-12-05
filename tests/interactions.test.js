@@ -1,4 +1,4 @@
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {createInteractionResolver} from '../modules/interactions/index.js';
 const rule={id:'pulse',match:{source:'pulse',target:'drone'},priority:2,

@@ -1,0 +1,237 @@
+{
+  "runtime": {
+    "name": "Bun",
+    "version": "1.4.5",
+    "revision": "a7733435cf40429e3b35c36072769df2052b80f1",
+    "engine": "JavaScriptCore",
+    "engineRevision": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5"
+  },
+  "candidate": {
+    "sha": "5c9c253f98d9b17503def60064d383fb65dea9c8",
+    "tree": "97aae2afd6984d22c644d9ac09b10cbaab5afd12",
+    "dirty": true
+  },
+  "schema": "qsol.vanillajs.bun-historical-source-local-audit.v1",
+  "kind": "LOCAL_STATIC_BOUNDARY_QUALIFICATION",
+  "authority": "SYNTHETIC_UNIT_FIXTURE_ONLY; actual GitHub authority remains a CI obligation",
+  "browserStatus": "NOT RUN",
+  "historicalCycles": 0,
+  "domain": "ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1",
+  "profiles": {
+    "home": {
+      "issues": [],
+      "fingerprint": "62ead10579e7efe624436cf576c571ff296e66eee2a923f769ea1f1e487b76d5"
+    },
+    "render": {
+      "issues": [],
+      "fingerprint": "78afa7428230f52f8613e3323ec80d4cf3f693e596eb22513f61421db71a9aec"
+    },
+    "play": {
+      "issues": [],
+      "fingerprint": "f7335dc5bd9030c1ee5ccb89331d6a4ead5caae65770813809955c883eb7b904"
+    },
+    "worlds": {
+      "issues": [],
+      "fingerprint": "a7b38957145b5f238775e58a2178b7b3585837535a427be1268a003a8c314d31"
+    },
+    "research": {
+      "issues": [],
+      "fingerprint": "f8780d644d48c24c375ae629f76c036da7062dbc35ec35db2acdcfd2c0aa1ba2"
+    },
+    "donor": {
+      "issues": [],
+      "fingerprint": "ff1e1a1dea934a5d2c2381f12712978852bdb3697a27f02ff9291e238b20bfe5"
+    },
+    "editor": {
+      "issues": [],
+      "fingerprint": "a7b874ab89c59d9098d0eccf4ffba738da1a9d12efef7a5f1a36a78a76501cd4"
+    }
+  },
+  "observations": [
+    {
+      "scope": "Flight",
+      "status": "REUSED",
+      "executed": false,
+      "cycles": 0,
+      "reason": "Owner-admitted source evidence in the original Node domain; exact bounded Bun source projection and separate synthetic orchestration qualification. No historical scenario executed under Bun.",
+      "domain": "ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1"
+    },
+    {
+      "scope": "Endurance/racing",
+      "status": "REUSED",
+      "executed": false,
+      "cycles": 0,
+      "reason": "Explicit owner admission: unchanged source observations in the original pinned endurance environment",
+      "domain": "ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1"
+    },
+    {
+      "scope": "Endurance/combat",
+      "status": "REUSED",
+      "executed": false,
+      "cycles": 0,
+      "reason": "Explicit owner admission: unchanged source observations in the original pinned endurance environment",
+      "domain": "ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1"
+    },
+    {
+      "scope": "Endurance/creator",
+      "status": "REUSED",
+      "executed": false,
+      "cycles": 0,
+      "reason": "Explicit owner admission: unchanged source observations in the original pinned endurance environment",
+      "domain": "ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1"
+    },
+    {
+      "scope": "Endurance/visual",
+      "status": "REUSED",
+      "executed": false,
+      "cycles": 0,
+      "reason": "Explicit owner admission: unchanged source observations in the original pinned endurance environment",
+      "domain": "ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1"
+    },
+    {
+      "scope": ".github/workflows/cad-forge.yml",
+      "status": "REUSED",
+      "executed": false,
+      "cycles": 0,
+      "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain",
+      "domain": "ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1"
+    },
+    {
+      "scope": ".github/workflows/cad-lab.yml",
+      "status": "REUSED",
+      "executed": false,
+      "cycles": 0,
+      "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain",
+      "domain": "ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1"
+    },
+    {
+      "scope": ".github/workflows/cad-profile.yml",
+      "status": "REUSED",
+      "executed": false,
+      "cycles": 0,
+      "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain",
+      "domain": "ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1"
+    },
+    {
+      "scope": ".github/workflows/cockpit-lab.yml",
+      "status": "REUSED",
+      "executed": false,
+      "cycles": 0,
+      "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain",
+      "domain": "ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1"
+    },
+    {
+      "scope": ".github/workflows/creator-interop-001.yml",
+      "status": "REUSED",
+      "executed": false,
+      "cycles": 0,
+      "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain",
+      "domain": "ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1"
+    },
+    {
+      "scope": ".github/workflows/material-001.yml",
+      "status": "REUSED",
+      "executed": false,
+      "cycles": 0,
+      "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain",
+      "domain": "ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1"
+    },
+    {
+      "scope": ".github/workflows/replay-audit-001.yml",
+      "status": "REUSED",
+      "executed": false,
+      "cycles": 0,
+      "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain",
+      "domain": "ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1"
+    },
+    {
+      "scope": ".github/workflows/replay-transport-001.yml",
+      "status": "REUSED",
+      "executed": false,
+      "cycles": 0,
+      "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain",
+      "domain": "ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1"
+    },
+    {
+      "scope": ".github/workflows/sensing-lab.yml",
+      "status": "REUSED",
+      "executed": false,
+      "cycles": 0,
+      "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain",
+      "domain": "ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1"
+    },
+    {
+      "scope": ".github/workflows/tactics-lab.yml",
+      "status": "REUSED",
+      "executed": false,
+      "cycles": 0,
+      "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain",
+      "domain": "ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1"
+    },
+    {
+      "scope": ".github/workflows/trajectory-001.yml",
+      "status": "REUSED",
+      "executed": false,
+      "cycles": 0,
+      "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain",
+      "domain": "ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1"
+    },
+    {
+      "scope": ".github/workflows/world-vis.yml",
+      "status": "REUSED",
+      "executed": false,
+      "cycles": 0,
+      "reason": "Owner-admitted unchanged complete package and host inputs in the original execution domain",
+      "domain": "ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1"
+    },
+    {
+      "scope": ".github/workflows/blit-001.yml",
+      "status": "REUSED",
+      "executed": false,
+      "cycles": 0,
+      "reason": "Owner-admitted unchanged closed package subset and host inputs in the original execution domain",
+      "domain": "ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1"
+    },
+    {
+      "scope": ".github/workflows/copper-001.yml",
+      "status": "REUSED",
+      "executed": false,
+      "cycles": 0,
+      "reason": "Owner-admitted unchanged closed package subset and host inputs in the original execution domain",
+      "domain": "ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1"
+    },
+    {
+      "scope": ".github/workflows/fx-pipe-001.yml",
+      "status": "REUSED",
+      "executed": false,
+      "cycles": 0,
+      "reason": "Owner-admitted unchanged closed package subset and host inputs in the original execution domain",
+      "domain": "ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1"
+    },
+    {
+      "scope": "VOIDWARD",
+      "status": "REUSED",
+      "executed": false,
+      "cycles": 0,
+      "reason": "Owner-admitted Flight execution covers the identical shared VOIDWARD functional assertions; no new focused browser execution",
+      "domain": "ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1"
+    }
+  ],
+  "status": "EXECUTED",
+  "passed": true,
+  "count": 21,
+  "sourceBindings": {
+    "tests/helpers/qualify-bun-historical-source.mjs": "556db1b5fde40543d586c3362819d904a10b1eb1daba627eed17f52db3283e9b",
+    "scripts/bun-historical-bridge.mjs": "efceaabbf9785a4604f9faf5d5bf4198de3a75c5b74ddb1628381b468fad4317",
+    "scripts/bun-historical-bridge.json": "8f85477109adfad3819d56cc12cbda5b5aa200827870bc65bf0ab5b5f6bfa5dc",
+    "scripts/browser-owner-admission.mjs": "d2736ef2d914ed8bfc867d959009ec4ebc681f2041ec6bc7c5379cd27d9219e2",
+    "scripts/browser-suite-cache.mjs": "cc85cb33bfe0e7c6fcd85238d9a6500513aa685b8a0dc431ce3b7997bf17b3f8",
+    "scripts/lab-endurance-owner-admission.mjs": "043aedd891f06e4cff7bfb9887c4f3a1bf7a307dd25a420cd4fe0de34ba4a727",
+    "scripts/lab-endurance-cache.mjs": "92765ed5d267f19f2e5d9e93ee80bf3699d7be2afc50c39520f9ac8cdadeca73",
+    "scripts/ci-historical-workload.mjs": "fe67b62cc5d9943e1834d82ec6fc8f013d21ffb74b02658b8b72e5205f547752",
+    "scripts/ci-small-workload-admission.mjs": "d9c02a18b60e20cec7ee030cc744cf4dcbe8cd3b8c65b60a1a8adcf261258c46",
+    "scripts/ci-voidward-admission.mjs": "b442d94f16947b5a0769a3f732cdaceb29ab5beb610a235a86204dfb51f8fd8a",
+    "scripts/browser-cache-profile.json": "14a06d51254b3dc0449e7b041feee6d6d15516148a5a5c74e11a4e3e5889941a",
+    "dist/manifest.json": "2237c78ae9fe73df2f352c20341543acae2f7a75900c76ffe70d31783243d998"
+  }
+}

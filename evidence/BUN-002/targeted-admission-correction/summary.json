@@ -1,0 +1,99 @@
+{
+  "schema": "qsol.vanillajs.targeted-admission-correction-observation.v1",
+  "observedAt": "2026-12-05T08:21:58.936353+00:00",
+  "sourceStage": "working tree before coherent correction commit; exact inputs below",
+  "precedingCandidate": "06e6d6eb6e2baafd6966f009da1ef39da6888be2",
+  "ownerMerge": {
+    "sha": "0edc3033f8a081ca6e0defcf20675748ad5fd757",
+    "tree": "50dbf6682d29d23229861afb96987c312b4e0464"
+  },
+  "tests": {
+    "passed": 57,
+    "failed": 0,
+    "files": 5,
+    "browserCycles": 0
+  },
+  "liveAdmissions": [
+    {
+      "workflow": ".github/workflows/alien-math-freeze.yml",
+      "status": "REUSED",
+      "cycles": 0,
+      "execute": false,
+      "originalArtifact": {
+        "id": 15920859983,
+        "digest": "sha256:00c986bb0b4bbab866a7b0a66f49d01d46d063097774c817c2c34b9b69e98629"
+      },
+      "promotion": {
+        "pullRequest": 159,
+        "deliverySHA": "75c5ffce268632195692489bbb218eb71b8dd4dc",
+        "integratedSHA": "0edc3033f8a081ca6e0defcf20675748ad5fd757",
+        "integratedTree": "50dbf6682d29d23229861afb96987c312b4e0464",
+        "mainSHA": "0edc3033f8a081ca6e0defcf20675748ad5fd757"
+      }
+    },
+    {
+      "workflow": ".github/workflows/racing-lab.yml",
+      "status": "REUSED",
+      "cycles": 0,
+      "execute": false,
+      "originalArtifact": {
+        "id": 15920813519,
+        "digest": "sha256:461c1aae3d0dc5c61fc25a7ecb4bc1059c62bf6047e716afc86879a23a2b938c"
+      },
+      "promotion": {
+        "pullRequest": 159,
+        "deliverySHA": "75c5ffce268632195692489bbb218eb71b8dd4dc",
+        "integratedSHA": "0edc3033f8a081ca6e0defcf20675748ad5fd757",
+        "integratedTree": "50dbf6682d29d23229861afb96987c312b4e0464",
+        "mainSHA": "0edc3033f8a081ca6e0defcf20675748ad5fd757"
+      }
+    },
+    {
+      "workflow": ".github/workflows/dreamline.yml",
+      "status": "REUSED",
+      "cycles": 0,
+      "execute": false,
+      "originalArtifact": {
+        "id": 15921267595,
+        "digest": "sha256:e1eacf5a81f1b8278161ef3128c2e53f8268d525405d8f16601a7940ce875ce8"
+      },
+      "promotion": {
+        "pullRequest": 159,
+        "deliverySHA": "75c5ffce268632195692489bbb218eb71b8dd4dc",
+        "integratedSHA": "0edc3033f8a081ca6e0defcf20675748ad5fd757",
+        "integratedTree": "50dbf6682d29d23229861afb96987c312b4e0464",
+        "mainSHA": "0edc3033f8a081ca6e0defcf20675748ad5fd757"
+      }
+    }
+  ],
+  "sourceChecks": "PASS",
+  "packageChecks": "PASS; unchanged 1107 files,8584171bytes",
+  "hostedCorrection": "NOT RUN at this observation; pending push",
+  "inputs": [
+    {
+      "path": "scripts/ci-historical-workload.mjs",
+      "sha256": "18ca18a68c3527fbaba65daa29d4b6c7514b23896078e80ce7d9f35a670ef930"
+    },
+    {
+      "path": "scripts/ci-targeted-admission.mjs",
+      "sha256": "3c03ddc25d4a3536e4d2251983369101353439e3d19f3135bbebf9ded583f8f5"
+    },
+    {
+      "path": "scripts/ci-targeted-admissions.json",
+      "sha256": "a1449accdcc61efe855507ec5f1ced1fc0f4598ee24983079527c6ceafe8efd9"
+    },
+    {
+      "path": "tests/ci-historical-workload.test.js",
+      "sha256": "cfef542e2767e45405ed54fe8a5b3d8c6b1a6ae5c40226e0fe3bdeafdde929e6"
+    },
+    {
+      "path": "tests/ci-targeted-admission.test.js",
+      "sha256": "8789cc957200b544f5ed8e6038a799d95e1411eb9c4310efb6d478323d602c24"
+    }
+  ],
+  "limitations": [
+    "Live admission used existing local gh authentication; hosted workflow-token acceptance remains separate.",
+    "New targeted policy requires live unexpired artifacts.",
+    "Original Node executions remain original; no new historical browser execution."
+  ]
+}

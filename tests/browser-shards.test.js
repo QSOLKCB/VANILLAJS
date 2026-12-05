@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {execFileSync,spawnSync} from 'node:child_process';
 import {mkdtemp,mkdir,readFile,writeFile,rm,stat} from 'node:fs/promises';
@@ -67,11 +67,11 @@ test('aggregation rejects incomplete, duplicate, foreign, mismatched or replayed
   }
 });
 
-test('the workflow extracts the verified bytes including dotfiles and rejects altered inputs before extraction',async t=>{
+test('the workflow extracts the verified bytes including dotfiles and rejects altered inputs before extraction',async()=>{
   const action=await readFile(new URL('../.github/actions/flight-inputs/action.yml',import.meta.url),'utf8');
   const verify=action.split('    run: |\n')[1];
   const temp=await mkdtemp(join(tmpdir(),'flight-transfer-test-'));
-  t.after(()=>rm(temp,{recursive:true,force:true}));
+  try{
   const source=join(temp,'source'),worker=join(temp,'worker'),transfer=join(temp,'flight-transfer');
   await Promise.all([mkdir(join(source,'dist'),{recursive:true}),mkdir(worker),mkdir(transfer)]);
   await writeFile(join(source,'dist','.nojekyll'),'');
@@ -88,4 +88,5 @@ test('the workflow extracts the verified bytes including dotfiles and rejects al
   assert.equal(run().status,0);
   assert.equal(await readFile(join(worker,'plan.json'),'utf8'),'fixture');
   assert.equal((await stat(join(worker,'dist','.nojekyll'))).size,0);
+  }finally{await rm(temp,{recursive:true,force:true});}
 });

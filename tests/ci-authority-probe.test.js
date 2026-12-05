@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {probeAuthority,reviewedRuleset,REPOSITORY,RULESET,WORKFLOWS,ghReadOnly} from '../scripts/ci-authority-probe.mjs';
 import {OWNER_CONTROLLED_MODEL,INDEPENDENT_REVIEW_MODEL} from '../scripts/browser-receipt-authority.mjs';

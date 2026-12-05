@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {RaceAudio,vehicleSoundControls} from '../demos/horizon-lab/race-audio.js';
 import {defaultVehicleSound,createVehicleVoice} from '../modules/vehicle-audio/index.js';

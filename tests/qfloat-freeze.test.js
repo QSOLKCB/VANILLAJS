@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // Audits the original QFLOAT-001 receipt without rewriting any evidence.
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';

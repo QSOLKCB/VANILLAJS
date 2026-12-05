@@ -1,3 +1,4 @@
+import {runtimeIdentity} from './js-runtime.mjs';
 // SPDX-License-Identifier: Apache-2.0
 // FPS-LAB-OPT-001: observational paired Chromium/software-rendering benchmark.
 // Not native GPU timing, not a claimed speedup and not a gameplay modification.
@@ -160,7 +161,7 @@ try{
     sourceHead,observedAt:new Date().toISOString(),host:{
       platform:process.platform,arch:process.arch,
       cpu:os.cpus()[0]?.model??null,logicalCpu:os.cpus().length,
-      node:process.version,githubRunId:process.env.GITHUB_RUN_ID??null,
+      runtime:runtimeIdentity(),githubRunId:process.env.GITHUB_RUN_ID??null,
       headless:true,swiftShaderRequested:true,
       chromiumVersion:browser.version()
     },

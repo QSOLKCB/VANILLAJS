@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {INT_MIN, INT_MAX, SCALE, nextRandom} from '../modules/integer-math/index.js';
 import {add3, subtract3, dotRaw3, dot3, crossRaw3, cross3,

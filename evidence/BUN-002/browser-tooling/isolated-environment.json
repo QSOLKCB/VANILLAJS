@@ -1,0 +1,12 @@
+{
+  "root": "/tmp/vanillajs-bun-tooling-zxbb4czw",
+  "PATH": "/tmp/vanillajs-bun-tooling-zxbb4czw/bin",
+  "availableExecutables": [
+    "bun",
+    "python3"
+  ],
+  "nodeAvailableInPATH": false,
+  "npmAvailableInPATH": false,
+  "browserExecutions": 0,
+  "commands": "python3 scripts/browser-tooling.py --root <root> [--with-canvas] --archives /tmp/vanillajs-bun-tooling-research; same with --verify; Bun imports Playwright without launch; optional native canvas 4x4 CPU fill/readback"
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "qsol.horizon004.node-free-path.v1",
+  "path": "/tmp/horizon-bun-path-1_8bcapf",
+  "allowedExecutables": {
+    "bun": "/home/trent/.bun/bin/bun",
+    "python3": "/usr/bin/python3",
+    "git": "/usr/bin/git"
+  },
+  "unavailableExecutables": {
+    "node": null,
+    "npm": null,
+    "npx": null
+  },
+  "command": [
+    "bun",
+    "tests/helpers/qualify-horizon-contact.mjs"
+  ],
+  "browserExecuted": false,
+  "exitCode": 0,
+  "logSHA256": "bd074be20bf41580e5e821034f8c9b1d21315e549b30d9a703cd3c15dc87b7e8"
+}

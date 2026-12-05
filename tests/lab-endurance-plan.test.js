@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {ENDURANCE_GROUPS,DEFAULT_ITERATIONS,endurancePlan,iterationSeed} from '../scripts/lab-endurance-plan.mjs';
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {NARRATIVE_FORMAT,NARRATIVE_SAVE_FORMAT,NARRATIVE_BYTES,NARRATIVE_LIMITS,validateStory,analyzeStory,serializeStory,createState,availableChoices,choose,serializeSave,restoreSave,replayEvents} from '../modules/narrative/index.js';
 const copy=value=>JSON.parse(JSON.stringify(value));

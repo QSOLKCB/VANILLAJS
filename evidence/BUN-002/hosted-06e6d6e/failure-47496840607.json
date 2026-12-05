@@ -1,0 +1,7 @@
+{
+  "run": 47496840607,
+  "lines": [
+    "2026-12-05T08:00:30.2927211Z .github/workflows/dreamline.yml/dreamline: NOT RUN; 0 new browser cycles. targeted authorization applies only to PR159",
+    "2026-12-05T08:00:30.2949770Z ##[error]Process completed with exit code 1."
+  ]
+}

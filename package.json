@@ -5,11 +5,13 @@
   "type": "module",
   "description": "Native JavaScript game engine with integer simulation, replay and procedural browser labs",
   "license": "Apache-2.0",
+  "packageManager": "bun@1.4.5",
+  "engines": {"bun":"1.4.5"},
   "scripts": {
-    "test": "node --test tests/*.test.js",
-    "check": "node scripts/check.js",
-    "build": "node scripts/build.js",
-    "proof:check": "node scripts/proof-speed.mjs --check",
-    "proof:measure": "node scripts/proof-speed.mjs --measure --out proof-speed.json"
+    "test": "bun test --timeout 120000 ./tests/*.test.js",
+    "check": "bun scripts/check.js",
+    "build": "bun scripts/build.js",
+    "proof:check": "bun scripts/proof-speed.mjs --check",
+    "proof:measure": "bun scripts/proof-speed.mjs --measure --out proof-speed.json"
   }
 }

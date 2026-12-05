@@ -1,4 +1,4 @@
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {Actions,FlightGamepad,deadzone,attachKeyboard} from '../modules/input/index.js';
 test('opposing actions cancel; edges fire once and clear removes all held inputs',()=>{

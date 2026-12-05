@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {VISUAL_BOX_COUNTS,assertVisualCase,quantiles,allocationSummary,gcTraceSummary,namedMetrics} from '../scripts/gc-profile-core.mjs';
 

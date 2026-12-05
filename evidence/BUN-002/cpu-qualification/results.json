@@ -1,0 +1,231 @@
+[
+  {
+    "command": [
+      "bun",
+      "scripts/lab2d-evidence.js",
+      "--check"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 0.06373965599959774,
+    "log": "lab2d-evidence.log"
+  },
+  {
+    "command": [
+      "bun",
+      "scripts/verify-integer.js",
+      "--check"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 0.031681832999311155,
+    "log": "verify-integer.log"
+  },
+  {
+    "command": [
+      "bun",
+      "scripts/adaptive-query-workload.js",
+      "--check"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 0.16398003100039205,
+    "log": "adaptive-query-workload.log"
+  },
+  {
+    "command": [
+      "bun",
+      "scripts/bloat-nexus-uff-workload.js",
+      "--check"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 0.4144708499989065,
+    "log": "bloat-nexus-uff-workload.log"
+  },
+  {
+    "command": [
+      "bun",
+      "scripts/donor-upgrade-workload.js",
+      "--check"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 0.11392653900111327,
+    "log": "donor-upgrade-workload.log"
+  },
+  {
+    "command": [
+      "bun",
+      "scripts/navigation-workload.js",
+      "--check"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 0.5645814059989789,
+    "log": "navigation-workload.log"
+  },
+  {
+    "command": [
+      "bun",
+      "scripts/navigation-pool-workload.js",
+      "--check"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 0.7648786439985997,
+    "log": "navigation-pool-workload.log"
+  },
+  {
+    "command": [
+      "bun",
+      "scripts/geometry-candidate-workload.js",
+      "--check"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 0.06384343600075226,
+    "log": "geometry-candidate-workload.log"
+  },
+  {
+    "command": [
+      "bun",
+      "scripts/geometry-layer2-workload.js",
+      "--check"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 1.2653970339997613,
+    "log": "geometry-layer2-workload.log"
+  },
+  {
+    "command": [
+      "bun",
+      "scripts/verify-omi.js",
+      "--check"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 0.16398208999999042,
+    "log": "verify-omi.log"
+  },
+  {
+    "command": [
+      "bun",
+      "scripts/verify-machine.js",
+      "--check"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 0.16399162000016076,
+    "log": "verify-machine.log"
+  },
+  {
+    "command": [
+      "bun",
+      "scripts/verify-vault.js",
+      "--check"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 0.0638737460012635,
+    "log": "verify-vault.log"
+  },
+  {
+    "command": [
+      "bun",
+      "scripts/opt-render-workload.js",
+      "--check"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 27.455449270000827,
+    "log": "opt-render-workload.log"
+  },
+  {
+    "command": [
+      "bun",
+      "scripts/geometry-workload.js",
+      "--check"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 1.3661571180000465,
+    "log": "geometry-workload.log"
+  },
+  {
+    "command": [
+      "bun",
+      "scripts/geometry-batch-workload.js",
+      "--check"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 2.7683621750002203,
+    "log": "geometry-batch-workload.log"
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/alien_math_001_oracle.py",
+      "--check"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 0.06392849700023362,
+    "log": "alien_math_001_oracle.log"
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/alien_math_002_oracle.py",
+      "--check"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 0.11395559800075716,
+    "log": "alien_math_002_oracle.log"
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/alien_math_003_oracle.py",
+      "--check"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 0.16405441099959717,
+    "log": "alien_math_003_oracle.log"
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/alien_math_004_oracle.py",
+      "--check"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 0.46443577199897845,
+    "log": "alien_math_004_oracle.log"
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/alien_math_005_oracle.py",
+      "--check"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 0.5657488970009581,
+    "log": "alien_math_005_oracle.log"
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/alien_math_006_oracle.py",
+      "--check"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 0.06396994699935021,
+    "log": "alien_math_006_oracle.log"
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/ci_invariant_oracle.py",
+      "--check"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 0.0317782329984766,
+    "log": "ci_invariant_oracle.log"
+  },
+  {
+    "command": [
+      "bun",
+      "scripts/ci-invariant-workload.mjs"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 4.421937181999965,
+    "log": "ci-invariant-workload.log"
+  }
+]

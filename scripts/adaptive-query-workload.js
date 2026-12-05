@@ -1,3 +1,4 @@
+import {runtimeIdentity} from './js-runtime.mjs';
 // SPDX-License-Identifier: Apache-2.0
 // Source-pinned OPT-REDUCE workload: serial brute force vs serial grid vs
 // adaptive dispatch. One process, no Worker/threads/parallelism; no timing gate.
@@ -87,7 +88,7 @@ if(process.argv.includes('--check')){
 console.log(JSON.stringify({
  schemaVersion:1,sourcePins:{collision:SOURCE,cuboids:ORIGIN},
  candidateFile:'modules/adaptive-circles/index.js',candidateSHA256:sourceSHA256,
- environment:{node:process.version,platform:platform(),arch:arch(),
+ environment:{runtime:runtimeIdentity(),platform:platform(),arch:arch(),
     release:release(),cpu:cpus()[0]?.model},
  protocol:{warmupPairs:WARMUP,measuredPairs:REPEATS,queriesPerTrial:PROBES,
   order:'alternating',execution:'one serial Node process; no workers',

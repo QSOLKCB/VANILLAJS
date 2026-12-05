@@ -1,4 +1,4 @@
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {createSound2D,AUDIO2D_RATE} from '../modules/audio2d/index.js';
 const score=[

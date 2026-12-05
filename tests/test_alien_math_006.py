@@ -21,14 +21,14 @@ class BoundaryTests(unittest.TestCase):
         self.assertEqual(v.sha(serial),v.FLIGHT_SERIAL_SHA256)
         self.assertEqual(v.sha(previous),v.FLIGHT_PREVIOUS_SHA256)
         preparation=v.FLIGHT_BASELINE_PREPARATION
-        node_step=b'      - run: node --test tests/*.test.js\n'
+        node_step=b'      - run: bun test --timeout 120000 ./tests/*.test.js\n'
         cases={
             'different budget':current.replace(b'timeout-minutes: 45',b'timeout-minutes: 46',1),
             'old serial workflow':serial,
             'unbounded matrix':current.replace(b'max-parallel: 7',b'max-parallel: 70',1),
             'ignore shard cancellation':current.replace(b'[[ "$WORKERS" == success ]]',b'true',1),
             'permission':current.replace(b'contents: read',b'contents: write',1),
-            'verification bypass':current.replace(b'run: node scripts/check.js',b'run: true',1),
+            'verification bypass':current.replace(b'run: bun scripts/check.js',b'run: true',1),
             'action source':current.replace(b'actions/checkout@11d5960a326750d5838078e36cf38b85af677262',b'actions/checkout@main',1),
             'production branch':current.replace(b"github.ref == 'refs/heads/main'",b'true',1),
             'duplicate budget':current+v.FLIGHT_NEW_BUDGET,

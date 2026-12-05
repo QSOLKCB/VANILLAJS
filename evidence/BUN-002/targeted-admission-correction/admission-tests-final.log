@@ -1,0 +1,72 @@
+bun test v1.4.5 (a7733435c)
+
+tests/ci-targeted-admission.test.js:
+(pass) three genuine original ZIPs qualify only with separately synthetic promoted-main authority and zero new executions [55.17ms]
+(pass) actual GitHub identical comparison shape has no fictitious head field [15.09ms]
+(pass) unmerged, wrong PR, wrong head, wrong branch and unprotected or nonancestor promotion reject [140.16ms]
+(pass) missing, forged and transferred source proof rejects without minting an execution receipt [24.05ms]
+(pass) source proof cannot transfer to a different promoted commit or tree [16.09ms]
+(pass) wrong run, attempt, branch, job, execution step, self-hosted runner and producer tree reject [101.40ms]
+(pass) forged, expired, missing and wrong-producer artifact or incomplete original execution rejects [130.71ms]
+(pass) requested environment changes cannot relabel Node evidence as Bun or substitute Chromium [79.43ms]
+(pass) changed harness, transitive import, unknown dynamic dependency and extra observed host file reject [26.60ms]
+(pass) new package asset, changed runtime or service worker and changed manifest version reject [24.78ms]
+(pass) new promoted runtime file or changed consumed source rejects while excluded evidence/docs are independently outside build inventory [19.10ms]
+(pass) changed declared workflow, tooling, runtime overrides or missing separate Bun observation reject [62.39ms]
+(pass) real admission I/O fails at authenticated open PR before archive, browser or source execution [1.70ms]
+
+tests/ci-historical-workload.test.js:
+(pass) later PRs qualify preserved targeted evidence without inheriting PR159 execution authorization [0.11ms]
+(pass) historical unchanged admission reports REUSED and zero new cycles without altering original report [1.14ms]
+(pass) historical admission rejects relevant runtime, newly added asset and forged current manifest [0.47ms]
+(pass) historical independently bound host closure ignores unrelated repository source [0.25ms]
+(pass) historical changed harness or host fixture rejects even when package is identical [0.47ms]
+(pass) historical missing or duplicate host roots and changed producer source reject [0.60ms]
+(pass) historical environment and browser changes cannot qualify original pinned result [0.27ms]
+(pass) historical changed declared Node, Playwright, workflow or scope action rejects historical reuse [0.25ms]
+(pass) historical undeclared Node, timezone and browser executable overrides reject [0.28ms]
+(pass) historical missing evidence, forged report and wrong original package digest reject [0.34ms]
+(pass) historical failed original report cannot be admitted by repinning its digest [0.11ms]
+(pass) historical artifact expiry, wrong digest, repository and artifact substitution reject [0.37ms]
+(pass) historical explicit preserved owner archive survives remote expiry with exact original metadata and bytes [0.18ms]
+(pass) historical preserved archive exception rejects missing, forged or already-expired original evidence [0.52ms]
+(pass) historical wrong producer commit, tree, branch and workflow reject [0.39ms]
+(pass) historical success artifact cannot mask skipped, failed or duplicated execution step [0.32ms]
+(pass) historical owner governance still requires protected main and merged producer integration [0.30ms]
+(pass) historical PR run requires separately pinned exact tree-equal merged main integration [0.25ms]
+(pass) historical PR API head and actual synthetic merge checkout remain distinct identities [0.24ms]
+(pass) historical arbitrary PR cache, wrong PR, branch or integrated tree never qualifies [0.47ms]
+(pass) historical manual full dispatch only authorizes main in owner repository and never reports executed PASS [0.09ms]
+(pass) historical measurement scheduling distinguishes unobserved, archival and active missing obligations [0.03ms]
+(pass) historical measurement archive verifies original evidence without granting current acceptance [0.21ms]
+(pass) historical archival classification cannot hide an active functional workload or changed original report [0.21ms]
+(pass) historical small-input contract requires both an independent input qualifier and terminal-report validator [0.45ms]
+(pass) historical small-input qualification rejects stale fingerprints and transferred input proofs [0.73ms]
+(pass) historical small-input proof rejects missing fields and edges outside the exact admitted closure [0.43ms]
+(pass) historical package reader checks actual member bytes and new assets without browser execution [2.77ms]
+(pass) historical package reader rejects symlink substitution [0.78ms]
+
+tests/ci-targeted-browser.test.js:
+(pass) exact three authorized PR159 workloads select only their pinned original harnesses [0.80ms]
+(pass) target authorization rejects other PRs, repositories, events, refs and personal runners [0.90ms]
+(pass) actual workflow and job must match the authorized declaration and CLI request [0.79ms]
+(pass) missing authorization, altered proposal and duplicate or expanded scope cannot authorize work [2.14ms]
+(pass) authorized planning remains NOT RUN with zero cycles until real child execution occurs [1.51ms]
+(pass) current harness mutation and raw proposal mutation reject before any browser is considered [3.06ms]
+(pass) existing main manual dispatch stays available only in owner repository on hosted runners [0.06ms]
+(pass) event context keeps workflow checkout and candidate identities separate without trusting PR title or labels [0.39ms]
+(pass) child environment removes credentials while retaining the explicitly pinned tooling path [0.21ms]
+(pass) spawn failure, failed browser execution and successful execution have distinct honest outcomes [0.07ms]
+
+tests/historical-execution-scope.test.js:
+(pass) all automatic hosted historical browser jobs qualify scope before browser tooling [2.81ms]
+(pass) scope action exposes explicit dispositions and uses only authenticated read-only planning [0.13ms]
+(pass) personal self-hosted workflows retain their inspected exact bytes [0.52ms]
+
+tests/ci-execution-scope.test.js:
+(pass) missing evidence records NOT RUN; only explicit main manual full-run authorizes history [0.07ms]
+(pass) browser subprocess environment excludes authority credentials without mutating parent [0.07ms]
+
+ 57 pass
+ 0 fail
+Ran 57 tests across 5 files. [965.00ms]

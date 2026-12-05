@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: Apache-2.0 */
-import {test} from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {SubHuntController as C} from '../demos/subhunt-lab/js/controller.js';
 const pad = (axes=[0,0]) => ({id:'Generic USB SNES', connected:true, mapping:'', axes, buttons:Array.from({length:16},()=>({pressed:false}))});

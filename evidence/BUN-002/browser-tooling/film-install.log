@@ -1,0 +1,1 @@
+{"browserLaunched": false, "files": 188, "lifecycleScriptsExecuted": false, "nodeExecutableRequired": false, "npmRequired": false, "packages": ["playwright", "playwright-core", "@napi-rs/canvas", "@napi-rs/canvas-linux-x64-gnu"], "pinManifestSHA256": "c4ce818110f5c3a98e6008018fd3a8532a4866d785196f74de964c563b9d5307", "profile": "film", "status": "INSTALLED"}

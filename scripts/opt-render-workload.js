@@ -1,3 +1,4 @@
+import {runtimeIdentity} from './js-runtime.mjs';
 // SPDX-License-Identifier: Apache-2.0
 import assert from 'node:assert/strict';
 import {performance} from 'node:perf_hooks';
@@ -61,6 +62,6 @@ if(process.argv.includes('--check')){
 }
 console.log(JSON.stringify({schemaVersion:1,source:'QSOLKCB/OPT@7556dd36acd53ed3ed538fd03b1db44e5c1ec869',
   baseline:'QSOLKCB/VANILLAJS@a9d40685135a3480b4ccaad4e03607be833b05ec',
-  environment:{runtime:process.version,platform:platform(),arch:arch(),release:release(),cpu:cpus()[0]?.model},
+  environment:{runtime:runtimeIdentity(),platform:platform(),arch:arch(),release:release(),cpu:cpus()[0]?.model},
   protocol:{frames:FRAME_COUNT,warmupPairs:2,measuredPairs:7,order:'alternating',timingGate:false,
     scope:'CPU model creation, signatures, geometry construction, Float32 conversion; no GPU or frame-rate claim'},workloads},null,2));

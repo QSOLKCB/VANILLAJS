@@ -1,4 +1,4 @@
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {OMICRON, VERTICES, EDGES, FACES, packState, unpackState, xor16, delta16, tetrahedron, faceResiduals, orbit16} from '../experiments/arch-omi/index.js';
 import {referenceDelta, referenceXor} from '../scripts/omi-oracle.js';

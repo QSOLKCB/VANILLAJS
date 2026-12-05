@@ -27,14 +27,14 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # owner-approved immutable setup
         with:
-          node-version: '22'
+          bun-version: '1.4.5'
       - name: Unit contracts, catalogue and offline package
         run: |
-          node --test tests/racing-lab.test.js
-          node scripts/check.js
-          node scripts/build.js
+          bun test --timeout 120000 ./tests/racing-lab.test.js
+          bun scripts/check.js
+          bun scripts/build.js
       - name: Resolve historical browser execution scope before tooling
         id: historical-scope
         uses: ./.github/actions/historical-execution-scope
@@ -44,16 +44,13 @@ jobs:
           set -euo pipefail
           export PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/racing-browser/browsers"
           echo "PLAYWRIGHT_BROWSERS_PATH=$PLAYWRIGHT_BROWSERS_PATH" >> "$GITHUB_ENV"
-          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install \
-            --prefix "$RUNNER_TEMP/racing-browser" \
-            --ignore-scripts --no-save --package-lock=false --no-audit --no-fund \
-            playwright@1.64.0
-          node "$RUNNER_TEMP/racing-browser/node_modules/playwright/cli.js" install --only-shell chromium
+          python3 scripts/browser-tooling.py --root "$RUNNER_TEMP/racing-browser"
+          bun "$RUNNER_TEMP/racing-browser/node_modules/playwright/cli.js" install --only-shell chromium
       - name: Exercise all five packaged racing modes in Chromium
         if: steps.historical-scope.outputs.execute == 'true'
         env:
           NODE_PATH: ${{ runner.temp }}/racing-browser/node_modules
-        run: node scripts/ci-targeted-browser.mjs racing-lab.yml
+        run: bun scripts/ci-targeted-browser.mjs racing-lab.yml
       - name: Retain observed screenshots and package manifest
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

@@ -1,0 +1,21 @@
++ bun scripts/js-runtime.mjs --require-qualified
++ bun test --timeout 120000 ./tests/exact-rational.test.js ./tests/rational-q16.test.js ./tests/exact-geometry.test.js ./tests/exact-d4.test.js ./tests/exact-graph.test.js ./tests/alien-math-006.test.js ./tests/browser-suite-cache.test.js ./tests/browser-cache-profile.test.js ./tests/browser-package-provenance.test.js ./tests/browser-receipt-codec.test.js ./tests/browser-shards.test.js
++ /usr/bin/python3 scripts/alien_math_001_oracle.py --check
++ /usr/bin/python3 scripts/alien_math_002_oracle.py --check
++ /usr/bin/python3 scripts/alien_math_003_oracle.py --check
++ /usr/bin/python3 scripts/alien_math_004_oracle.py --check
++ /usr/bin/python3 scripts/alien_math_005_oracle.py --check
++ /usr/bin/python3 scripts/alien_math_006_oracle.py --check
++ /usr/bin/python3 scripts/ci_invariant_oracle.py --check
++ /usr/bin/python3 scripts/verify_alien_math_006.py --lean qualified-lean --negative-controls --output ../formal-result.json
++ bun scripts/build.js
++ bun scripts/verify-offline.js
+test_capsule_v3_independently_rejects_rehashed_changed_test_bodies (test_bun_tooling_runtime.BunRuntimeTests.test_capsule_v3_independently_rejects_rehashed_changed_test_bodies) ... ok
+test_exact_bun_javascriptcore_and_finite_bridge_work_without_node_or_npm (test_bun_tooling_runtime.BunRuntimeTests.test_exact_bun_javascriptcore_and_finite_bridge_work_without_node_or_npm) ... ok
+test_fake_compatibility_or_changed_engine_identity_rejects (test_bun_tooling_runtime.BunRuntimeTests.test_fake_compatibility_or_changed_engine_identity_rejects) ... ok
+test_reproduction_keeps_exact_regressions_and_qualifies_runtime_first (test_bun_tooling_runtime.BunRuntimeTests.test_reproduction_keeps_exact_regressions_and_qualifies_runtime_first) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.281s
+
+OK

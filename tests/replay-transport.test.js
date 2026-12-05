@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {CHUNK_BYTES, createReplayInbox, receiptPackets, REPLAY_WIRE} from '../api/replay/wire.js';
 import {readPairingCode, SIGNAL_LIMIT} from '../api/replay/peer.js';

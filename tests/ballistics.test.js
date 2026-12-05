@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {ballisticStep} from '../modules/ballistics/index.js';
 import {Heightfield} from '../modules/terrain/index.js';

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Independent Q16.16 arithmetic oracle: BigInt only in tests, never as the
 // scalar implementation's multiplication/division intermediate.
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {INT_MIN, INT_MAX, SCALE, int32, uint32, vector3,

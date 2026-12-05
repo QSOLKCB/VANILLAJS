@@ -1,3 +1,4 @@
+import {runtimeIdentity} from './js-runtime.mjs';
 // SPDX-License-Identifier: Apache-2.0
 // Executed proof-of-speed receipts. No preselected speedup acceptance threshold.
 import {createHash} from 'node:crypto';
@@ -25,7 +26,7 @@ if(check){
   const source=await readFile(new URL('./proof-speed-core.mjs',import.meta.url));
   const report={kind:'qsol.vanillajs.proof-speed.observations.v1',
     timestamp:new Date().toISOString(),commit:head,
-    runner:{platform:process.platform,arch:process.arch,node:process.version,
+    runner:{platform:process.platform,arch:process.arch,runtime:runtimeIdentity(),
       cpu:os.cpus()[0]?.model??'unknown',logicalCpu:os.cpus().length,
       githubRunId:process.env.GITHUB_RUN_ID??null},
     method:{warmupPairs:2,measuredPairs:9,order:'AB,BA,AB,BA,...',

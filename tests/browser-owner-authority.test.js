@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {auditAuthority,protectionAccepted,producerAuthority,validateExecution,RECEIPT_KIND,ARCHIVAL_RECEIPT_KIND,
   OWNER_CONTROLLED_MODEL,INDEPENDENT_REVIEW_MODEL} from '../scripts/browser-receipt-authority.mjs';

@@ -49,7 +49,7 @@ def samples(short):
 
 
 def render(mode, source, refs, *, frame_range=(), output=None):
-    sp.run(['node', str(HERE/'render.mjs'), mode, source, str(refs), *frame_range],
+    sp.run(['bun', str(HERE/'render.mjs'), mode, source, str(refs), *frame_range],
            cwd=ROOT, stdout=output, check=True)
 
 
@@ -188,13 +188,13 @@ def export(source, destination, short):
         if source=='--production':
             # Fixed code and fixed local module URL, never user-supplied JS.
             code="import {productionScore} from './demos/dreamline/production.js';console.log(JSON.stringify(productionScore));"
-            score_text=sp.check_output(['node','--input-type=module','-e',code],cwd=ROOT,text=True)
+            score_text=sp.check_output(['bun','--input-type=module','-e',code],cwd=ROOT,text=True)
             (tmp/'score.json').write_text(score_text.strip()+'\n')
             source=str(tmp/'score.json')
         elif source!='--fixture':
             shutil.copyfile(source,tmp/'score.json');source=str(tmp/'score.json')
         wav=tmp/'edit.wav';film=tmp/'film.mp4';refs=tmp/'frames.rgb';probes=tmp/'seeks.rgb'
-        receipt=json.loads(sp.check_output(['node',str(HERE/'pcm.mjs'),source,str(wav)],cwd=ROOT,text=True))
+        receipt=json.loads(sp.check_output(['bun',str(HERE/'pcm.mjs'),source,str(wav)],cwd=ROOT,text=True))
         if short:
             with wave.open(str(wav),'rb') as original, wave.open(str(tmp/'short.wav'),'wb') as clipped:
                 clipped.setparams(original.getparams())
@@ -242,10 +242,10 @@ def export(source, destination, short):
                      'Audio-To-Video':'6cd8839764b4926de4bcc71463014886bcdf1aa2'},
                   'secondsElapsed':round(time.monotonic()-started,3),'score':receipt,
                   'scoreFileSHA256':hashfile(Path(source)) if source!='--fixture' else None,
-                  'node':sp.check_output(['node','-v'],cwd=ROOT,text=True).strip(),'python':sys.version,
+                  'runtime':json.loads(sp.check_output(['bun',str(ROOT/'scripts/js-runtime.mjs'),'--require-qualified'],cwd=ROOT,text=True)),'python':sys.version,
                   'ffmpeg':sp.check_output(['ffmpeg','-version'],cwd=ROOT,text=True).strip(),
                   'ffprobe':sp.check_output(['ffprobe','-version'],cwd=ROOT,text=True).strip().splitlines()[0],
-                  'skiaCanvas':sp.check_output(['node','-p',"require('@napi-rs/canvas/package.json').version"],cwd=ROOT,text=True).strip(),
+                  'skiaCanvas':sp.check_output(['bun','-p',"require('@napi-rs/canvas/package.json').version"],cwd=ROOT,text=True).strip(),
                   'sourceCommit':sp.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
                   'donor':'6cd8839764b4926de4bcc71463014886bcdf1aa2',
                   'inputs':{str(p.relative_to(ROOT)):hashfile(p) for p in sorted([

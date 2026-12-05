@@ -1,4 +1,4 @@
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {TernaryGridStore2D,tritsForByte,byteFromTrits} from '../modules/ternary-store2d/index.js';
 test('roundtrip text/json across deterministic 27-column radix-3 grid',()=>{

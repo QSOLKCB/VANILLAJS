@@ -1,3 +1,4 @@
+import {runtimeIdentity} from './js-runtime.mjs';
 // SPDX-License-Identifier: Apache-2.0
 // FX-PIPE-001: paired CPU graphics preparation; not browser GC/GPU/FPS evidence.
 import assert from 'node:assert/strict';
@@ -72,7 +73,7 @@ for(const count of COUNTS){
     samplesMs:samples});
 }
 console.log(JSON.stringify({kind:'qsol.vanillajs.fx-pipe-001.cpu.v1',
-  environment:{node:process.version,platform:process.platform,arch:process.arch},
+  environment:{runtime:runtimeIdentity(),platform:process.platform,arch:process.arch},
   scope:'CPU affine geometry preparation only; no browser GC pause, GPU execution or FPS improvement claim',
   method:{trials:7,warmupPairs:2,order:'alternating',timingGate:false},
   observations},null,2));

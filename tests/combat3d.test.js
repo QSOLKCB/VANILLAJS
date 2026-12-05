@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {Combat3D,actorRegions3D,defineWeapon3D,COMBAT3D_LIMITS} from '../modules/combat3d/index.js';
 import {WeaponTimer} from '../modules/weapons/index.js';

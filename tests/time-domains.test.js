@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {createTimeDomains,stepTimeDomains} from '../modules/time-domains/index.js';
 const dt=1/120;

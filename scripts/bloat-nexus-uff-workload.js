@@ -1,3 +1,4 @@
+import {runtimeIdentity} from './js-runtime.mjs';
 // SPDX-License-Identifier: Apache-2.0
 // CPU-only seven-pair observational workloads, never an RTX FPS claim.
 import assert from 'node:assert/strict';
@@ -111,7 +112,7 @@ const report={schemaVersion:1,
     corpoWars3dV12:'5701949e4ef7047b715db808b777450c3bf49d53',
     nexus:'ac9ef5ac79008b46be3351c57cab946b93dd37e8',
     uff:'596cd732df61587aa1a9801cad1ec13483b1347f'},
-  sourceSHA256,environment:{node:process.version,platform:platform(),
+  sourceSHA256,environment:{runtime:runtimeIdentity(),platform:platform(),
     arch:arch(),release:release(),cpu:cpus()[0]?.model},
   protocol:{warmups:WARMUPS,pairedTrials:REPEATS,execution:'serial single Node process',
     timingGate:false,gpu:'not measured',scope:'function execution includes validation and allocations'},

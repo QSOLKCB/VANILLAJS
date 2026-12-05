@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
 // Independent HORIZON-004 visual references. These do not define collision geometry.
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {buildScenicWorld,buildVehicleVisual,SCENIC_PROFILES} from '../modules/scenic3d/index.js';
 import {createCapeAsterScenery} from '../demos/horizon-lab/scenery.js';
+import {frozenContactReference,qualifyExactContactEquality,compareHistoricalContacts,independentNormalQualification} from './helpers/horizon-contact-reference.js';
 const near=(a,b,e=2e-6)=>assert.ok(Math.abs(a-b)<=e,`${a} != ${b}`);
 const unit=v=>{const length=Math.hypot(...v);return v.map(x=>x/length);};
 const sub=(a,b)=>a.map((x,i)=>x-b[i]);
@@ -60,18 +61,28 @@ for(const profile of ['low','high'])for(const [classId,fixture] of Object.entrie
     for(const side of [-1,1])assert.equal(sideCovers(body,side,d.width,.5,0),true,'reference detects the solid side sill between the arches');
   });
 }
-test('HORIZON-004 preserves the exact reviewed road and terrain contact source values in both visual profiles',()=>{
+test('HORIZON-004 preserves the exact reviewed road and terrain contact source values in both visual profiles',async()=>{
   // SHA-256 of JSON triangle records from reviewed f263d43627970d8c3cfb2d54eed8fdeed2e7c457,
-  // captured independently before changing scenic3d. No screenshot or GPU rounding participates.
+  // captured independently before changing scenic3d under Node/V8. Preserve
+  // those exact archival assertions; compare current and independently frozen
+  // pre-change algorithms exactly inside Bun/JSC, as the API's one-runtime
+  // numerical contract requires. No screenshot or GPU rounding participates.
   const hash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
+  const normalFrames=[];
   for(const profile of ['low','high']){
-    const world=buildScenicWorld({...createCapeAsterScenery(),profile}),terrain=[];
-    assert.equal(hash(world.road.triangles()),'b83bd3c7a11521f579f6ac1c90638ca6fe19be4ad665a78986effbea9acc85bd');
+    const world=buildScenicWorld({...createCapeAsterScenery(),profile}),terrain=[],reference=await frozenContactReference(profile),road=world.road.triangles();
+    assert.equal(hash(reference.archive.road),'b83bd3c7a11521f579f6ac1c90638ca6fe19be4ad665a78986effbea9acc85bd');
+    assert.equal(hash(road),hash(reference.road),'exact pre-change source values within Bun; never a current-output golden');
     for(let z=0;z<56;z++)for(let x=0;x<56;x++)terrain.push(world.terrain.triangleAt(x,z));
     assert.equal(hash(terrain),'379a32a11d531ca218b369c017d37f784a4b63e4631610452e37cf5fba3163ab');
+    assert.equal(hash(reference.archive.terrain),'379a32a11d531ca218b369c017d37f784a4b63e4631610452e37cf5fba3163ab');
+    qualifyExactContactEquality({road,terrain},reference);compareHistoricalContacts({road,terrain},reference.archive);
+    normalFrames.push({name:'Bun current '+profile,road});
+    if(profile==='low')normalFrames.push({name:'Archival Node22.18.0 low',road:reference.archive.road});
     const vertices=world.batches.find(b=>b.id==='terrain').vertices;
     for(let i=56*56*6*11;i<vertices.length;i+=11){near(vertices[i+9],vertices[i]/8,5e-6);near(vertices[i+10],vertices[i+2]/8,5e-6);}
   }
+  independentNormalQualification(normalFrames);
 });
 test('layered crowns, tunnel ribs and bridge rails use bounded retained material batches',()=>{
   const worlds=['low','high'].map(profile=>buildScenicWorld({...createCapeAsterScenery(),profile}));

@@ -8,6 +8,7 @@ import {spawnSync} from 'node:child_process';
 import {hash,gitBlob,identity} from './browser-dependencies.mjs';
 import {auditAuthority,OWNER_CONTROLLED_MODEL} from './browser-receipt-authority.mjs';
 import {admitFlightHistorical,declaredFlightDomain,readFlightOwnerAdmission,verifyOwnerProducerProof,OWNER_ADMISSION_KIND} from './browser-owner-admission.mjs';
+import {readBunHistoricalBridge,projectBunHistoricalRows,BUN_BRIDGE_DOMAIN} from './bun-historical-bridge.mjs';
 
 const prefix='VANILLAJS/VANILLAJS/browser-artifacts/flight-shard-1-worlds/voidward/';
 const freeze=value=>{if(value&&typeof value==='object'){for(const child of Object.values(value))freeze(child);Object.freeze(value);}return value;};
@@ -67,7 +68,7 @@ export function qualifyVoidwardCoverage({flightAdmission,authority,domain,curren
   assert.equal(flightAdmission.ownerDirective,R.ownerDirective);assert.equal(flightAdmission.authorityDigest,authority.policyDigest,'current authority policy differs');
   assert.deepEqual(flightAdmission.producer,R.producer,'original Flight producer differs');
   assert.deepEqual(flightAdmission.domain,domain,'requested runtime differs from qualified Flight domain');
-  assert.equal(domain?.kind,'ORIGINAL_PINNED_RUNTIME');assert.equal(domain.environment?.node,'v22.23.5');assert.equal(domain.environment.chromium,'156.0.8078.4');
+  assert.ok(['ORIGINAL_PINNED_RUNTIME',BUN_BRIDGE_DOMAIN].includes(domain?.kind));assert.equal(domain.environment?.node,'v22.23.5');assert.equal(domain.environment.chromium,'156.0.8078.4');
   assert.ok(flightAdmission.artifacts.some(a=>a.id===R.artifact.id&&a.sha256===R.artifact.sha256),'original Flight artifact not admitted');
   assert.equal(workflowSHA256,R.targetSHA256,'focused execution target changed');
   assert.deepEqual(currentSources,R.sourceBindings,'shared function or wrapper changed');
@@ -113,10 +114,17 @@ export async function admitVoidwardCoverage({root=resolve(import.meta.dirname,'.
     const row=await readFlightOwnerAdmission(root),proofBytes=await regular(root,row.producerProof.path,4*1024*1024);
     assert.equal(hash(proofBytes),row.producerProof.sha256,'original producer proof changed');
     const originalTree=verifyOwnerProducerProof(JSON.parse(proofBytes),R.producer);
-    const currentSources=await Promise.all(R.sourceBindings.map(async pin=>{const bytes=await regular(root,pin.path);return {path:pin.path,sha256:hash(bytes),gitBlob:gitBlob(bytes)};}));
-    const workflowSHA256=hash(await regular(root,R.workflow));
+    let currentSources=await Promise.all(R.sourceBindings.map(async pin=>{const bytes=await regular(root,pin.path);return {path:pin.path,sha256:hash(bytes),gitBlob:gitBlob(bytes)};}));
+    let workflowSHA256=hash(await regular(root,R.workflow));
+    let sourceBridge;
+    if(domain.kind===BUN_BRIDGE_DOMAIN){
+      sourceBridge=await readBunHistoricalBridge({root,workflow:R.workflow,originalEnvironment:domain.environment,environment});
+      currentSources=projectBunHistoricalRows(sourceBridge,currentSources);
+      workflowSHA256=projectBunHistoricalRows(sourceBridge,[{path:R.workflow,sha256:workflowSHA256}])[0].sha256;
+    }
     const read=spawnSync('python3',[join(root,'scripts/read-flight-owner-archive.py'),'--archive',join(root,row.evidenceArchive.path),...R.reports.flatMap(pin=>['--member',pin.member])],{encoding:'utf8',timeout:30000,maxBuffer:8*1024*1024});
     assert.equal(read.status,0,'bounded original VOIDWARD report inspection failed');
-    return qualifyVoidwardCoverage({flightAdmission,authority,domain,currentSources,originalTree,workflowSHA256,archive:JSON.parse(read.stdout),targetOverrides});
+    const result=qualifyVoidwardCoverage({flightAdmission,authority,domain,currentSources,originalTree,workflowSHA256,archive:JSON.parse(read.stdout),targetOverrides});
+    return sourceBridge?{...result,sourceBridge,environmentScope:BUN_BRIDGE_DOMAIN}:result;
   }catch(error){return missing(String(error.message).split('\n')[0]);}
 }

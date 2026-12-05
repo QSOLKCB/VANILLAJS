@@ -95,7 +95,8 @@ class CapsuleTests(unittest.TestCase):
         build_sources = ['demos/horizon-lab/race-file-source.js', 'scripts/build.js', 'scripts/pursuit-package.mjs', 'scripts/fps-source-identity.mjs',
                          'scripts/browser-dependencies.mjs', 'scripts/ci-execution-scope.mjs', 'scripts/service-worker.template.js',
                          'scripts/verify-offline.js', 'scripts/game-maker-runtime.mjs', 'scripts/horizon-race-runtime.mjs',
-                         'scripts/public-documents.mjs', 'scripts/public-documents.json']
+                         'scripts/public-documents.mjs', 'scripts/public-documents.json', 'scripts/js-runtime.mjs', 'scripts/flight-browser-preflight.mjs',
+                         'scripts/bun-historical-bridge.mjs', 'scripts/bun-historical-bridge.json']
         # Derive the browser source fixture from the real capsule allowlist.
         # An omitted new import must fail inside the extracted package, rather
         # than pass merely because the developer checkout contains that file.
@@ -116,9 +117,9 @@ class CapsuleTests(unittest.TestCase):
             target = cls.root / name
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(text)
-        subprocess.run(['node', 'scripts/fps-source-identity.mjs', '--write'], cwd=cls.root, check=True, stdout=subprocess.DEVNULL)
-        subprocess.run(['node', 'scripts/game-maker-runtime.mjs', '--write'], cwd=cls.root, check=True, stdout=subprocess.DEVNULL)
-        subprocess.run(['node', 'scripts/horizon-race-runtime.mjs', '--write'], cwd=cls.root, check=True, stdout=subprocess.DEVNULL)
+        subprocess.run(['bun', 'scripts/fps-source-identity.mjs', '--write'], cwd=cls.root, check=True, stdout=subprocess.DEVNULL)
+        subprocess.run(['bun', 'scripts/game-maker-runtime.mjs', '--write'], cwd=cls.root, check=True, stdout=subprocess.DEVNULL)
+        subprocess.run(['bun', 'scripts/horizon-race-runtime.mjs', '--write'], cwd=cls.root, check=True, stdout=subprocess.DEVNULL)
         (cls.root / Path(bundle.FORMAL).parent).mkdir(parents=True)
         formal = {'baseline': cls.base, 'files': {'modules/kernel/index.js': bundle.sha((cls.root / 'modules/kernel/index.js').read_bytes())}}
         (cls.root / bundle.FORMAL).write_bytes(bundle.canonical(formal))
@@ -155,7 +156,7 @@ class CapsuleTests(unittest.TestCase):
         extracted = bundle.extract(self.path, self.revision, Path(self.work.name) / 'extracted')
         for root in (self.root, extracted):
             for script in ('scripts/build.js', 'scripts/verify-offline.js'):
-                result = subprocess.run(['node', script], cwd=root, capture_output=True, text=True)
+                result = subprocess.run(['bun', script], cwd=root, capture_output=True, text=True)
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual((self.root / 'dist/manifest.json').read_bytes(),
                          (extracted / 'dist/manifest.json').read_bytes())
@@ -170,7 +171,7 @@ class CapsuleTests(unittest.TestCase):
         extracted = bundle.extract(self.path, self.revision, Path(self.work.name) / 'extracted')
         names = ('browser-suite-cache', 'browser-cache-profile', 'browser-package-provenance',
                  'browser-receipt-codec')
-        result = subprocess.run(['node', '--test', *['tests/' + name + '.test.js' for name in names]],
+        result = subprocess.run(['bun', 'test', '--timeout', '120000', *['./tests/' + name + '.test.js' for name in names]],
                                 cwd=extracted, capture_output=True, text=True, timeout=60)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
@@ -340,6 +341,8 @@ class LiveToolingCapsuleTests(unittest.TestCase):
         members = dict(self.payload)
         formal = json.loads(members['source/' + bundle.FORMAL])
         policy = json.loads(members['source/' + bundle.LIVE_TOOLING])
+        policy['files'] = {name: value for name, value in policy['files'].items()
+                           if name in bundle.LIVE_TOOLING_SCOPES['qsol.alien-math-006.live-tooling.v2']}
         policy['schema'] = 'qsol.alien-math-006.live-tooling.v1'
         policy['files'].pop('AGENTS.md', None)
         members['source/' + bundle.LIVE_TOOLING] = bundle.canonical(policy)
@@ -352,9 +355,9 @@ class LiveToolingCapsuleTests(unittest.TestCase):
             bundle.live_tooling_pins(members, formal)
         policy['schema'] = 'qsol.alien-math-006.live-tooling.v2'
         members['source/' + bundle.LIVE_TOOLING] = bundle.canonical(policy)
-        self.assertEqual(set(bundle.live_tooling_pins(members, formal)), bundle.LIVE_TOOLING_PATHS)
+        self.assertEqual(set(bundle.live_tooling_pins(members, formal)), bundle.LIVE_TOOLING_SCOPES[policy['schema']])
         for mutate in [
-            lambda p: p.update(schema='qsol.alien-math-006.live-tooling.v3'),
+            lambda p: p.update(schema='qsol.alien-math-006.live-tooling.v4'),
             lambda p: p.update(schema=[]),
             lambda p: p['files'].pop('AGENTS.md'),
             lambda p: p['files'].update({'modules/exact-rational/index.js': p['files']['AGENTS.md']}),

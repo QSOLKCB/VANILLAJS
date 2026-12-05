@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {STARTER_SCENES,createStarterScene,addGameplayPiece,inspectCreatorScene} from '../demos/editor/creator-workflow.js';
 import {createForgeScene,updateEntity,setEntityComponent,removeEntity,addEntity,validateScene} from '../demos/editor/model.js';

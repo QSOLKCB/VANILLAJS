@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {starterDriveProject,validateDriveProject,parseDriveProject,serializeDriveProject,DRIVE_PROJECT_BYTES} from '../demos/horizon-lab/drive-project.js';
 import {DriveInput} from '../demos/horizon-lab/drive-input.js';

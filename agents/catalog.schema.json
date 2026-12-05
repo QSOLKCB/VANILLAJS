@@ -37,18 +37,18 @@
       "uniqueItems": true,
       "items": {
         "enum": [
-          "node --test tests/*.test.js",
-          "node scripts/check.js",
-          "node scripts/build.js",
-          "node scripts/verify-offline.js",
-          "node scripts/validate-agent-catalog.mjs",
-          "node scripts/audit-docs.mjs",
-          "node scripts/browser-check.js",
-          "node scripts/browser-check.js --suites=editor",
-          "node scripts/browser-check.js --suites=worlds",
-          "node scripts/browser-check.js --suites=play,worlds",
-          "node scripts/browser-check.js --suites=worlds,editor",
-          "node scripts/browser-check.js --suites=research,editor"
+          "bun test --timeout 120000 ./tests/*.test.js",
+          "bun scripts/check.js",
+          "bun scripts/build.js",
+          "bun scripts/verify-offline.js",
+          "bun scripts/validate-agent-catalog.mjs",
+          "bun scripts/audit-docs.mjs",
+          "bun scripts/browser-check.js",
+          "bun scripts/browser-check.js --suites=editor",
+          "bun scripts/browser-check.js --suites=worlds",
+          "bun scripts/browser-check.js --suites=play,worlds",
+          "bun scripts/browser-check.js --suites=worlds,editor",
+          "bun scripts/browser-check.js --suites=research,editor"
         ]
       }
     },
@@ -134,19 +134,19 @@
             "uniqueItems": true,
             "items": {
               "enum": [
-                "node scripts/material-browser-smoke.mjs",
-                "node --test tests/*.test.js",
-                "node scripts/check.js",
-                "node scripts/build.js",
-                "node scripts/verify-offline.js",
-                "node scripts/validate-agent-catalog.mjs",
-                "node scripts/audit-docs.mjs",
-                "node scripts/browser-check.js",
-                "node scripts/browser-check.js --suites=editor",
-                "node scripts/browser-check.js --suites=worlds",
-                "node scripts/browser-check.js --suites=play,worlds",
-                "node scripts/browser-check.js --suites=worlds,editor",
-                "node scripts/browser-check.js --suites=research,editor"
+                "bun scripts/material-browser-smoke.mjs",
+                "bun test --timeout 120000 ./tests/*.test.js",
+                "bun scripts/check.js",
+                "bun scripts/build.js",
+                "bun scripts/verify-offline.js",
+                "bun scripts/validate-agent-catalog.mjs",
+                "bun scripts/audit-docs.mjs",
+                "bun scripts/browser-check.js",
+                "bun scripts/browser-check.js --suites=editor",
+                "bun scripts/browser-check.js --suites=worlds",
+                "bun scripts/browser-check.js --suites=play,worlds",
+                "bun scripts/browser-check.js --suites=worlds,editor",
+                "bun scripts/browser-check.js --suites=research,editor"
               ]
             }
           },

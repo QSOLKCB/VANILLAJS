@@ -1,0 +1,46 @@
+test_rejections (test_score.ScoreTests.test_rejections) ... ok
+test_tie_tempo_and_smf (test_score.ScoreTests.test_tie_tempo_and_smf) ... ok
+composition frame 240
+composition frame 240
+{"decodedFrames": 60, "decodedStereoFrames": 96256, "compositionFrames": 96000, "nativeSize": [320, 180], "independentSeekProbes": 15, "decoderSeekFrameIndices": [0, 3, 7, 12, 15, 19, 24, 27, 31, 36, 39, 43, 48, 51, 55], "maxThumbnailMAE": 6.0063657407407405, "meanThumbnailMAE": 4.062162422839506, "audioSNRdB": 15.496398882870308}
+test_cancel_running_export (test_video.VideoTests.test_cancel_running_export) ... ok
+test_encoder_failure_cleans_staging (test_video.VideoTests.test_encoder_failure_cleans_staging) ... ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
+  built with gcc 15 (Ubuntu 15.2.0-13ubuntu3)
+  configuration: --prefix=/usr --extra-version=3ubuntu2 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-pocketsphinx --disable-libcaca --disable-libmfx --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libdvdnav --enable-libdvdread --enable-libjack --enable-libjxl --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-librsvg --enable-shared
+  libavutil      60.  8.100 / 60.  8.100
+  libavcodec     62. 11.100 / 62. 11.100
+  libavformat    62.  3.100 / 62.  3.100
+  libavdevice    62.  1.100 / 62.  1.100
+  libavfilter    11.  4.100 / 11.  4.100
+  libswscale      9.  1.100 /  9.  1.100
+  libswresample   6.  1.100 /  6.  1.100
+Unrecognized option 'invalid-dreamline-test-encoder-option'.
+Error splitting the argument list: Option not found
+EPIPE: broken pipe, write
+      fd: 6,
+ syscall: "write",
+   errno: -32,
+    code: "EPIPE"
+
+      at write (unknown:1:1)
+      at writeFast (internal:fs/streams:382:38)
+
+Bun v1.4.5 (Linux x64)
+ok
+test_incorrect_mp4_sync_index (test_video.VideoTests.test_incorrect_mp4_sync_index) ... [h264 @ 0x5c1b69c32200] co located POCs unavailable
+[h264 @ 0x5c1b69d0e080] co located POCs unavailable
+[h264 @ 0x5c1b69c32200] mmco: unref short failure
+ok
+test_independent_full_decode (test_video.VideoTests.test_independent_full_decode) ... ok
+test_invalid_inputs_existing_output_and_denied_resources (test_video.VideoTests.test_invalid_inputs_existing_output_and_denied_resources) ... ok
+test_missing_streams (test_video.VideoTests.test_missing_streams) ... ok
+test_punctuated_local_movie_path (test_video.VideoTests.test_punctuated_local_movie_path) ... ok
+test_rejects_wrong_audio (test_video.VideoTests.test_rejects_wrong_audio) ... ok
+test_scene_and_motion_faults (test_video.VideoTests.test_scene_and_motion_faults) ... ok
+test_truncated_and_corrupt (test_video.VideoTests.test_truncated_and_corrupt) ... [mov,mp4,m4a,3gp,3g2,mj2 @ 0x585b96f68f40] Invalid mvhd time scale 0, defaulting to 1
+ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 15.144s
+
+OK

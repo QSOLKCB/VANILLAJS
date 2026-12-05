@@ -1,3 +1,4 @@
+import {runtimeIdentity} from './js-runtime.mjs';
 // Development-only reproducible puzzle graph evidence; excluded from packaging.
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -13,7 +14,7 @@ const puzzles=PUZZLES.map((p,index)=>{
     reachableStates:oracle.reachable,examinedEdges:oracle.edges,distanceTableSha256:createHash('sha256').update(bytes).digest('hex')};
 });
 const {version}=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8'));
-const report={schemaVersion:1,version,runtime:process.version,levelSet:LEVEL_SET,domain:65536,
+const report={schemaVersion:1,version,runtime:runtimeIdentity(),levelSet:LEVEL_SET,domain:65536,
   attribution:"Brian Thorne's ARCH OMI; original VANILLAJS encoding and puzzle definitions",
   method:'Independent arithmetic delta/XOR, complete FIFO traversal of each reachable component; each completed delta or XOR costs one command. Undo and cam detents are not graph edges.',
   distanceTableEncoding:'65,536 signed int32 little-endian distances in ascending word order; -1 denotes unreachable',

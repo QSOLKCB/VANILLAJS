@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // Source-only launch-boundary verification: no owner hardware is accessed.
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {voidwardLaunchOptions,verifyVoidwardLab} from '../scripts/browser-voidward.js';
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {RACE_PROJECT_FORMAT,RACE_PROJECT_BYTES,starterRaceProject,raceVehicleForClass,validateRaceProject,parseRaceProject,serializeRaceProject} from '../demos/horizon-lab/race-project.js';
 import {createRaceSession,raceDriverInput} from '../demos/horizon-lab/race-model.js';

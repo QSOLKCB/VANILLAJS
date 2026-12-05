@@ -116,7 +116,12 @@
     "scripts/browser-producer-review.mjs",
     "scripts/browser-owner-admission.mjs",
     "scripts/read-flight-owner-archive.py",
-    "scripts/owner-evidence-admissions.json"
+    "scripts/owner-evidence-admissions.json",
+    "scripts/js-runtime.mjs",
+    "scripts/bun-historical-bridge.mjs",
+    "scripts/bun-historical-bridge.json",
+    "scripts/browser-tooling.py",
+    "scripts/browser-tooling-pins.json"
   ],
   "auditedHarnesses": {
     "scripts/browser-tutorial.js": "c57104e045f7e84b49e396084659d01a36ea78567424a5d73d081a7976309173",
@@ -148,7 +153,7 @@
     "scripts/fps-upgrade-check.mjs": "829d6408944ac25d03db13ff8b17c6eb9e6e28b9ca635c3b5f88a874e529473b",
     "scripts/browser-arcade-combat.js": "14cdca2f7861f7c3f679da0e018e71732a9c6c075c6d39f15419a1f0c0003da6",
     "scripts/arcade-upgrade-check.mjs": "15f891011d95a20e31bea3a798c9de9bef141ac482d1fae964b2d77dbd5f2a28",
-    "scripts/browser-voidward.js": "a96f63b6a5ef8407dc668fe84c2f9e0a35e7bd098f4d132e6ec699901fcdbe60",
+    "scripts/browser-voidward.js": "72e189b90e2653fc5b09e0cf58aef1472776b3cb543dee4cff527fbe1adf777c",
     "tests/voidward-save-fixtures.js": "d79c082ebfe196a5e6d1b73d59f8fec8c44113f57b8005296928d24f7e57b4a7",
     "scripts/browser-4x.js": "267596c99dfa5f7c2f82bff1533848900f923824ec92e42e17ae6e3fefba312a",
     "scripts/browser-2d.js": "e63c4e84fc8f360fff5af349daceed6b44946d0fa697d6122aed69937eca423b",
@@ -181,7 +186,8 @@
     "scripts/browser-horizon-race.js": "60db0792dbab49a30d9901b498cf5dd275adafa958aab2496e220c46dc58fe15",
     "scripts/browser-horizon-export.js": "50a106446a0abd31ae2dc0a4ca39f32c13a20160bbc7604440b26545c7c0e093",
     "scripts/browser-home.js": "ec19098bebd6e443c15b8bdcaf3d7665db6a70a7f6ef67945eed1d6b02f8ce54",
-    "scripts/browser-dreamline.js": "3eba28e6df754cfc05401c854782bf29d60d8bc3d9acd8a25f147a43abc30e60"
+    "scripts/browser-dreamline.js": "3eba28e6df754cfc05401c854782bf29d60d8bc3d9acd8a25f147a43abc30e60",
+    "scripts/js-runtime.mjs": "35199e76ff11328a8bff6a3ba3120a3cb531270d842ce9b360cb5527939337b5"
   },
   "auditedRuntime": {
     "api/audio/effects.js": "fc026d3cb208e3a915ad06c6bffae73f267c1ce7d5748ef5a6205b4df594fc5b",
@@ -886,7 +892,7 @@
       "reason": "Local upgrade server combines the bound historical audio fixture and worker template with current package bytes; browser fetch only compares same-origin cached source."
     },
     "scripts/browser-voidward.js": {
-      "sha256": "a96f63b6a5ef8407dc668fe84c2f9e0a35e7bd098f4d132e6ec699901fcdbe60",
+      "sha256": "72e189b90e2653fc5b09e0cf58aef1472776b3cb543dee4cff527fbe1adf777c",
       "roots": [
         "demos/4x-game-lab/voidward/js/render.js",
         "demos/4x-game-lab/voidward/js/core.js",
@@ -1046,7 +1052,7 @@
         "demos/4x-game-lab/voidward/mods/outer-rim/starts.txt",
         "demos/4x-game-lab/voidward/mods/outer-rim/system_names.txt"
       ],
-      "reason": "Browser-side relative imports are explicitly mapped to the VOIDWARD page directory; campaign and fixture reads are bound local inputs. Requests reject external origins.",
+      "reason": "Browser-side relative imports are explicitly mapped to the VOIDWARD page directory; campaign and fixture reads are bound local inputs. Requests reject external origins. BUN-002 changes only host runtime attribution through the statically imported js-runtime helper; browser operations, assertions and resource roots are unchanged.",
       "browserImports": {
         "./js/render.js": "demos/4x-game-lab/voidward/js/render.js",
         "./js/core.js": "demos/4x-game-lab/voidward/js/core.js",

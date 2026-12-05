@@ -1,3 +1,4 @@
+import {runtimeIdentity} from './js-runtime.mjs';
 // SPDX-License-Identifier: Apache-2.0
 // Local-only, explicit owner handover. Never runs via the personal-runner workflow.
 import {createRequire} from 'node:module';
@@ -28,7 +29,7 @@ const base=`http://127.0.0.1:${server.address().port}/VANILLAJS/`;
 const browserLaunch={headless:false,
   executablePath:process.env.BROWSER_EXECUTABLE||'/usr/bin/google-chrome',
   args:['--no-sandbox'],timeout:30000};
-const receipt={kind:'qsol.vanillajs.voidward-owner.v1',status:'RUNNING',baseline,environment:{platform:process.platform,arch:process.arch,node:process.version},input:'Playwright controls only its dedicated browser; no OS keyboard/mouse injection',checks:[],hardware:{status:'UNVERIFIED'},limitations:['Touch is emulated; no physical phone was used.','Audio signal and controls are checked; human listening is not assessed.']};
+const receipt={kind:'qsol.vanillajs.voidward-owner.v1',status:'RUNNING',baseline,environment:{platform:process.platform,arch:process.arch,runtime:runtimeIdentity()},input:'Playwright controls only its dedicated browser; no OS keyboard/mouse injection',checks:[],hardware:{status:'UNVERIFIED'},limitations:['Touch is emulated; no physical phone was used.','Audio signal and controls are checked; human listening is not assessed.']};
 let browser;
 async function check(name,fn){const t=performance.now();console.log('START '+name);const result=await fn();receipt.checks.push({name,status:'PASS',elapsedMs:performance.now()-t,...(result?{result}:{})});await writeFile(resolve(out,'owner-result.json'),JSON.stringify(receipt,null,2));console.log('PASS '+name);}
 try{

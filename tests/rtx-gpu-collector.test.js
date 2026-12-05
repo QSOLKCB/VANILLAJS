@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Deterministic independent fake rAF/WebGL contract for the optional GPU sampler.
 // No Chromium/NVIDIA hardware is required for these pure instrumentation tests.
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {runInNewContext} from 'node:vm';
 import {captureInit} from '../scripts/rtx5060ti-browser.mjs';

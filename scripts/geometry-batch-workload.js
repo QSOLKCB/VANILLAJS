@@ -1,3 +1,4 @@
+import {runtimeIdentity} from './js-runtime.mjs';
 // SPDX-License-Identifier: Apache-2.0
 // Paired, exact-output, CPU geometry assembly observations. Not an FPS gate.
 import assert from 'node:assert/strict';
@@ -52,7 +53,7 @@ if(process.argv.includes('--check')){
   assert.ok(workloads.every(w=>w.identity.floatValues>=0));
 }
 console.log(JSON.stringify({schemaVersion:1,donors:['QSOLKCB/RUNE','QSOLKCB/GALAXY'],
-  environment:{runtime:process.version,platform:process.platform,arch:process.arch},
+  environment:{runtime:runtimeIdentity(),platform:process.platform,arch:process.arch},
   protocol:{warmupPairs:2,measuredPairs:7,order:'alternating',timingGate:false,
     scope:'CPU geometry assembly and Float32 conversion, not WebGL draw, GC, GPU or FPS'},
   workloads},null,2));

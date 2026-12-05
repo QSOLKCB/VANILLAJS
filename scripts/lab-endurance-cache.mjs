@@ -6,11 +6,12 @@ import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
+import {assertLiveBrowserEnvironment} from './flight-browser-preflight.mjs';
 import {githubJSON,downloadArtifact,unpackArtifact,producerAllowed,auditAuthority,mergedPRForRun,producerAuthority} from './browser-receipt-authority.mjs';
 import {endurancePlan} from './lab-endurance-plan.mjs';
 import {executionDisposition,browserEnvironment} from './ci-execution-scope.mjs';
 import {executionInputs,executionFingerprint,functionalInputs,reportComplete} from './lab-endurance-identity.mjs';
-import {historicalEnduranceAdmission,enduranceDeclaredTarget} from './lab-endurance-owner-admission.mjs';
+import {historicalEnduranceAdmission,declaredEnduranceSourceTarget} from './lab-endurance-owner-admission.mjs';
 export {executionInputs,executionFingerprint,reportComplete};
 
 const ROOT=resolve(import.meta.dirname,'..');
@@ -31,7 +32,8 @@ export const HARNESS=Object.freeze([
   'scripts/pursuit-package.mjs'
   ,'scripts/ci-execution-scope.mjs','scripts/browser-producer-review.mjs',
   'scripts/lab-endurance-identity.mjs','scripts/lab-endurance-owner-admission.mjs','scripts/browser-cache-profile.mjs',
-  'scripts/browser-owner-admission.mjs','scripts/browser-shards.mjs'
+  'scripts/browser-owner-admission.mjs','scripts/browser-shards.mjs','scripts/js-runtime.mjs',
+  'scripts/bun-historical-bridge.mjs','scripts/bun-historical-bridge.json','scripts/browser-tooling.py','scripts/browser-tooling-pins.json'
 ].sort());
 const sha256=/^[a-f0-9]{64}$/;
 export const artifactName=(group,run,attempt)=>`lab-endurance-main-${group}-${run}-${attempt}`;
@@ -128,12 +130,12 @@ async function historicalOnly(plan){
   try{
     const {declaredFlightDomain}=await import('./browser-owner-admission.mjs');
     const domain=await declaredFlightDomain(ROOT);
-    enduranceDeclaredTarget(await readFile(join(ROOT,WORKFLOW),'utf8'),domain.executionTarget);
+    await declaredEnduranceSourceTarget({root:ROOT,target:domain.executionTarget,environment:domain.environment});
     const inputs=await executionInputs(ROOT,plan,domain.environment);
     const decision=await historicalEnduranceAdmission({root:ROOT,inputs,requestedEnvironment:domain.environment});
     await writeFile(join(out,plan.group+'-reuse.json'),JSON.stringify(decision,null,2)+'\n');
     await output(true);
-    await summary(`Endurance ${plan.group}: REUSED; 0 new browser cycles; HISTORICAL_PINNED owner admission. Original environment and complete report preserved. Performance observations remain ARCHIVAL. [Original execution](${decision.producerURL}).`);
+    await summary(`Endurance ${plan.group}: REUSED; 0 new browser cycles; ${decision.environmentScope} owner admission. Original Node environment and complete report preserved. Performance observations remain ARCHIVAL. [Original execution](${decision.producerURL}).`);
   }catch(error){
     // Only boundary qualification failures may fall through to another evidence
     // path. Programming errors and unexpected failures remain visible failures.
@@ -151,9 +153,7 @@ async function main(){
   const temp=process.env.RUNNER_TEMP;
   assert.ok(temp,'RUNNER_TEMP required for verified browser environment');
   const environment=JSON.parse(await readFile(join(temp,'flight-browser-environment.json'),'utf8'));
-  assert.equal(environment.node,process.version);assert.equal(environment.platform,process.platform);
-  assert.equal(environment.arch,process.arch);assert.equal(environment.imageVersion,process.env.ImageVersion??'local-untrusted');
-  assert.equal(environment.playwright,'1.64.0');assert.match(environment.browserManifestSHA256,sha256);
+  assertLiveBrowserEnvironment(environment);
   const inputs=await executionInputs(ROOT,plan,environment);
   const decision=await findExecution({inputs,token:process.env.GITHUB_TOKEN,
     forceFull:process.env.LAB_ENDURANCE_FORCE_FULL==='true'});

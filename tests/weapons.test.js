@@ -1,4 +1,4 @@
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {WeaponTimer} from '../modules/weapons/index.js';
 const dt=1/120;
