@@ -1,0 +1,50 @@
+name: Editor SDK offline chunk queries
+on:
+  pull_request:
+    paths:
+      - 'authoring/**'
+      - 'scripts/package-authoring.mjs'
+      - 'scripts/check-editor-sdk.mjs'
+      - 'tests/chunk-grid.test.js'
+      - 'docs/CHUNK_GRID.md'
+      - '.github/workflows/editor-sdk.yml'
+      - '.github/actions/flight-tooling/**'
+      - 'scripts/browser-tooling*'
+      - 'scripts/flight-browser-preflight.mjs'
+  push:
+    branches: [main]
+    paths:
+      - 'authoring/**'
+      - 'scripts/package-authoring.mjs'
+      - 'scripts/check-editor-sdk.mjs'
+      - 'tests/chunk-grid.test.js'
+      - 'docs/CHUNK_GRID.md'
+      - '.github/workflows/editor-sdk.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  editor-sdk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: '1.4.5'
+      - name: Build the independent editor SDK and check its inventory
+        run: |
+          bun scripts/js-runtime.mjs --require-qualified
+          bun test ./tests/chunk-grid.test.js
+          bun scripts/package-authoring.mjs "$RUNNER_TEMP/editor-sdk"
+      - uses: ./.github/actions/flight-tooling
+      - name: Exercise only the new editor package in isolated Chromium
+        run: bun scripts/check-editor-sdk.mjs "$RUNNER_TEMP/editor-sdk"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: editor-sdk-${{ github.sha }}
+          path: ${{ runner.temp }}/editor-sdk
+          if-no-files-found: error
+          retention-days: 30
