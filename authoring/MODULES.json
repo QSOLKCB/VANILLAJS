@@ -1,0 +1,12 @@
+{
+  "format": "qsol.vanillajs.authoring.v1",
+  "modules": {
+    "chunk-grid": {
+      "entry": "modules/chunk-grid/index.js",
+      "depends": [],
+      "environment": "pure-js",
+      "status": "experimental",
+      "description": "Sparse 3D static box index with deterministic nearest chunk rings for local detail planning"
+    }
+  }
+}
