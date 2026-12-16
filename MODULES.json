@@ -712,6 +712,13 @@
       "description": "Apache-2.0 DabbleCAD-attributed bounded +Y-up lathe meshes, CAD presets, deterministic OBJ and native XYZ/RGB streams",
       "demo": "demos/editor/index.html"
     },
+    "chunk-grid": {
+      "entry": "modules/chunk-grid/index.js",
+      "depends": [],
+      "environment": "pure-js",
+      "status": "experimental",
+      "description": "Sparse 3D static box index with deterministic nearest chunk rings for local detail planning"
+    },
     "world-vis": {
       "entry": "modules/world-vis/index.js",
       "depends": [

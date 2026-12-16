@@ -29,6 +29,8 @@ working scene, change one thing, test it, and keep the files you create.
 
 **TACTICS-001 review candidate:** [Squadline — Quiet Relay](demos/tactics-lab/index.html) adds a native, deterministic three-versus-three squad intelligence lab with **HOLD, MOVE, SUPPRESS and RETREAT** orders, physical AABB cover selection through SENSE-001, bounded A* path movement, opponent decisions, undo and verified command replay. [Engine contracts and authority boundaries](docs/TACTICS_API.md). No fictional weapon damage, third-party tactical art or external runtime assets.
 
+[Sparse 3D chunks](docs/CHUNK_GRID.md) group static geometry by distance for editor previews and detail planning.
+
 **WORLD-VIS-001 implementation candidate:** [The Retained World](demos/world-vis-lab/index.html) is an opt-in native WebGL1 HORIZON coast study with three independent cameras, conservative AABB/frustum culling, owned GPU buffer retention, predictable draw order, and whole-triangle distance LOD. [Exact engine contract and evidence](docs/WORLD_VIS_001.md). Original HORIZON road physics and existing renderer are untouched; no unmeasured native-GPU performance claim.
 
 **CAD-003 implementation candidate:** [Geometry Forge](docs/CAD_003.md) extends the [Visual Editor](demos/editor/index.html) with original bounded convex polygon extrusions, geometric edge-offset chamfers, read-only workplane preview, **selected mesh topology inspection**, signed volume and independent cross-sectional volume checks. Four industrial structure presets plus numeric convex footprint input use standard offline SHA-256-provenanced OBJ assets. No new renderer/physics runtime or external dependencies.
