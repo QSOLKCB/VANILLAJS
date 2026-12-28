@@ -1,5 +1,35 @@
 # VANILLAJS roadmap
 
+## The refinement phase
+
+**First question. Can the same recorded drive finish identically with the renderer disconnected, running slowly or replaced?** Use the current HORIZON drive and the [replay audit](docs/REPLAY_AUDIT_001.md) to test that boundary before introducing another presentation path.
+
+[v3.6.0 · The Invariant Revolution](https://github.com/QSOLKCB/VANILLAJS/releases/tag/v3.6.0) shipped CI-INVARIANT-002 and BUN-002. The release records 1,686 passing Bun tests and 52 reused Flight checks. It ran zero new endurance cycles. The [sparse chunk query](docs/CHUNK_GRID.md) landed afterwards in the editor SDK. Its distance rings select detail for presentation. Collision and simulation still need the full world.
+
+### First review · Fixed ticks and input
+
+- [ ] Capture a short flat-surface steering and braking sequence within the racing audit's 128-tick limit. Keep the same commands, starting pose, surface and build. Compare every tick with drawing disabled and under steady and uneven presentation intervals. Report the first differing field and tick.
+- [ ] Exercise [input cancellation](tests/input.test.js) while two keys hold one action. Pause, blur and reconnect a controller during a turn. Check for stale steering and duplicate press edges on resume. Log any time discarded by bounded catch-up separately.
+- [ ] Compare mirrored steering and straight braking against [independent vehicle cases](tests/vehicle3d-reference.test.js). State SI units and tolerances. Keep the integer replay's exact checks separate from same-runtime floating-point checks.
+- [ ] Change one command deliberately and locate the first resulting divergence. Keep the small input and both receipts as a regression case. A full HORIZON track needs its own world description before it can use the flat-surface comparison.
+
+### Next reviews · Reuse existing consumers
+
+| Proposed work | Existing place to try it | Evidence for the decision |
+| --- | --- | --- |
+| INTEROP-001 | Draw one recorded HORIZON pose through the native view and an optional, locally vendored Three.js adapter. | Check handedness, +Y up, −Z forward and camera alignment. Remove the adapter and replay offline. Simulation results must survive that removal. |
+| ASSET-001 | Use one small self-contained Blender export and a deliberately linked variant from a local fixture set. | Check dimensions, pivots and bounds in an existing editor. Reject linked content without fetching it or replacing the open scene. Compare with 3D Lab's importer at the same pose. |
+| ANIM-001 and MATERIAL-002 | Use the admitted asset to sample a joint at three times and a material at fixed UVs. | Compare transforms and colour values independently of screenshot differences. Keep a static preview for unsupported features. |
+| PROC-001 | Rebuild a seeded region in two traversal orders. Use the [chunk tests](tests/chunk-grid.test.js) to check negative coordinates and exact cell boundaries. | Match shared edges and stable identities. Changing the preview radius must leave simulation and replay unchanged. |
+
+Keep game rules and DOM layout with each consumer. Start with a failing example in an existing module. Add a public helper only when its behaviour, dependency direction and second use are clear. Record the contract in [MODULES.json](MODULES.json) and the API guide when the interface changes.
+
+### Verification for these proposals
+
+Use the [qualified Bun toolchain](docs/BUN_002.md) for active regression, source, build and offline checks. Verify changed browser behaviour on the packaged path and offline. Apply the [evidence policy](docs/CI_INVARIANT_002_AUTHORITY.md) and report executed, reused, archival, failed and unrun work separately. Physical GPU checks remain owner-dispatched on reviewed main.
+
+The sections below preserve earlier plans, publication states at the time and outstanding checks. The [Third Dimension sequence](#third-dimension-programme--implementation-pending-qualification) tracks the remaining dependencies.
+
 ## After v3.1.0
 
 [v3.1.0](https://github.com/QSOLKCB/VANILLAJS/releases/tag/v3.1.0) shipped all six numbered phases of the [OSS game reuse roadmap](docs/OSS_GAME_REUSE_2026_ROADMAP.md) through REPLAY-AUDIT-001 in PR #148.
@@ -191,16 +221,15 @@ historical execution from this change's results. Evidence and proofs stay intact
 
 ## Third Dimension programme — implementation pending qualification
 
-Dependency order: CI-INVARIANT-002 → BUN-002 → INTEROP-001 → ASSET-001 →
-ANIM-001 / MATERIAL-002 → PROC-001. The first milestone is implemented and hosted-qualified in PR159. BUN-002 is
-next; the remaining five milestones are not yet implemented. [Recovery record](docs/THIRD-DIMENSION-RECOVERY.md) records
-exact boundaries and outstanding work. No future API in this programme exists
-until its own implementation and acceptance evidence is published.
+CI-INVARIANT-002 and BUN-002 shipped in v3.6.0. The remaining proposals follow
+INTEROP-001 → ASSET-001 → ANIM-001 / MATERIAL-002 → PROC-001. The
+[recovery record](docs/THIRD-DIMENSION-RECOVERY.md) preserves the earlier
+qualification attempts. Each proposed API needs its own implementation and
+acceptance evidence.
 
 The owner permits a bounded, optional locally vendored Three.js presentation
 adapter. Native mathematics, physics, collision, input, audio, fixed simulation,
 navigation, scene identity, generation and replay remain authoritative. The core
 must work without loading Three.js. This exception does not authorize arbitrary
-framework or runtime dependencies. Bun is the selected regression runtime from
-3 December 2026; BUN-002 must reconcile its complete original inventory and
-JavaScriptCore numerical evidence before claiming tooling independence.
+framework or runtime dependencies. Keep the original execution inventory and JavaScriptCore numerical evidence
+with the [BUN-002 record](docs/BUN_002.md) when evaluating future toolchain changes.
