@@ -110,3 +110,15 @@ test('chunk reference ceiling is inclusive, negative and out-of-domain probes re
   assert.throws(()=>grid.query([1000001,0,0]));
   assert.throws(()=>chunkGrid([],2048));
 });
+
+test('chunk membership preserves both sides of zero when division would underflow',()=>{
+  const u=Number.MIN_VALUE;
+  for(const size of [2,32,1024]){
+    const grid=chunkGrid([{min:[-u,-u,-u],max:[0,0,0]},
+      {min:[0,0,0],max:[u,u,u]},{min:[-u,-u,-u],max:[u,u,u]}],size);
+    assert.equal(grid.references,10);
+    assert.equal(grid.chunks,8);
+    assert.deepEqual(grid.query([-u,-u,-u],0).map(h=>h.index),[0,2]);
+    for(const x of [-0,0,u])assert.deepEqual(grid.query([x,x,x],0).map(h=>h.index),[1,2]);
+  }
+});
