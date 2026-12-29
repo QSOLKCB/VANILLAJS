@@ -27,6 +27,11 @@ release labels; preserve them unless a separate migration is authorised.
 
 ## Extend a module safely
 
+For [procedural terrain](PROC_001.md), run
+`bun test --timeout 120000 ./tests/terrain-region.test.js ./tests/chunk-grid.test.js`.
+Keep the editor SDK separate. Compare full, coarse and mixed borders,
+off-screen collision probes and the original replay before changing detail policy.
+
 For [surface materials](MATERIAL_002.md), compare the six ramp samples
 with `uv run --no-project python scripts/material-reference.py --check`
 and `bun test --timeout 120000 ./tests/surface-material.test.js`.

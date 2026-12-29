@@ -115,6 +115,11 @@ separately to preserve the original geometry.
 open **Surface material** to light a mesh, sample the paint at three UV
 points and save a recipe. Try the lift rig with the pattern enabled.
 
+**[VJS-R009 — The Procedural World](docs/VJS_R009.md)** adds a
+[seeded terrain region](docs/PROC_001.md). Choose **Seeded terrain** in
+[The Retained World](demos/world-vis-lab/index.html). Move the preview
+window, compare detail levels and watch the ground probe stay fixed.
+
 **Historical milestone: [v2.8.0 — The Game Maker API](https://github.com/QSOLKCB/VANILLAJS/releases/tag/v2.8.0).**
 Published 16 November 2026 from `f7cd8d6a61791128b12fd72f8c94b6481889d197`,
 after owner review and merge of [PR #103](https://github.com/QSOLKCB/VANILLAJS/pull/103).
@@ -297,6 +302,7 @@ module's linked specialist guide before calling an API.
 | Exact simulation | `integer-math`, `integer-vector`, `integer-time`, `integer-physics`, `integer-engine`, `integer-replay` |
 | ALIEN MATH authoring | `exact-rational`, `exact-interval`, `exact-geometry`, `rational-q16`, `exact-d4`, `exact-graph`, `exact-course`, `exact-circuit` |
 | Arcade and FPS | `motion2d`, `combat2d`, `combat3d`, `mod-arcade`, `mod-fps` |
+| Terrain and seeded regions | `terrain`, `terrain-region` |
 | Lit 3D meshes, scenery, vehicles and engine sound | `render-lit`, `surface-material`, `scenic3d`, `vehicle3d`, `vehicle-audio` |
 | Tile worlds and body collision | `tilemap`, `motion2d` |
 | Scene composition and narrative | `scene-graph`, `narrative` |

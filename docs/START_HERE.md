@@ -10,6 +10,10 @@ to [animate the mesh](ANIM_001.md) without changing its saved geometry.
 Open **Surface material** and check **Shade mesh** to try a [procedural
 finish](MATERIAL_002.md). Compare the studio light with unlit colour.
 
+To explore a [seeded mountain region](PROC_001.md), open
+[The Retained World](../demos/world-vis-lab/index.html), select
+**Seeded terrain** and move the East and South sliders.
+
 A **module** is a reusable tool, such as movement, collision or sound. A **Game
 Lab** is a working example showing several tools together. **Game logic** gives
 those tools meaning: collision detects a hit; your rules decide whether it

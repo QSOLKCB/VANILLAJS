@@ -490,6 +490,7 @@
     "modules/symbolic-events/index.js": "2f0905fad5c03dda1894a52288875e344fd06abdb732d82a2a6aacbb36c9c778",
     "modules/ternary-store2d/index.js": "ffea44569e1306853df65a97b86f18e1f328e20dda7e1b43b7eac93723f5847b",
     "modules/terrain/index.js": "500756acf093f44e2e6c7e993a4b8f3f6f720abaf32db99fe0189d9b65fdc186",
+    "modules/terrain/region.js": "55c75a97456a92e5803eddefc0e2b452f98fadc7c38999095d3fc309a4c5713b",
     "modules/time-domains/index.js": "68be8e6d180f815343445af6ef8c055598ae378ada57101e02de06c94ac9205a",
     "modules/time/index.js": "6d181bcb9cfca2233c98cdf97dbc08e95b978a4189dc428145deea9dee84b570",
     "modules/weapons/index.js": "13dc690282c0f14518d1c0bcc1130d1aabe383bad1354de228c7cea36f206839",
@@ -800,7 +801,8 @@
     "demos/tactics-lab/app.js": "5e0e31edbc6335a847bba71c73c7776f9b40f551889996cf13df3c24e6f3a52f",
     "demos/tactics-lab/scenario.js": "6ed5db9a1822037f916edfe457ff440af2cd914dc69a8cfd6cf24c70667d793b",
     "demos/trajectory-lab/app.js": "77b529d53719ae4295b20d59bb4063ec9612d3d3bed3424553276d7e29f4e9e4",
-    "demos/world-vis-lab/app.js": "312b6c42866b1510331f7b22c7c04f4516b3e0ef0ffdf831fcd352b080913805",
+    "demos/world-vis-lab/app.js": "0ac740c2bf50f250a28e67a72f1bfe9449999aa2e5354ca9f462da65f32fd63d",
+    "demos/world-vis-lab/terrain.js": "90442bf097ad88b58e3173ec227a7a98d77ec6295f2de00dd5f007ba0fc3c77d",
     "demos/world-vis-lab/world.js": "0a34b4165428028486433135a81eb3df9c9955a2a6d2f4de28e13de7f343d546",
     "modules/airframe/index.js": "b89efaa15be033de2261fe8cb9285151b200113e9e9df7ce2ad39ce221bd81d9",
     "modules/blit/index.js": "8d9b6f335af47022b318ee9643bbdc5641571ef384e2a499dfd5d8ebba7f71fd",
@@ -2005,6 +2007,13 @@
       "tests/surface-material.test.js",
       "tests/fixtures/asset-gateway/ramp.glb",
       "tests/fixtures/asset-gateway/surface.json"
+    ],
+    "modules/terrain/": [
+      "docs/TERRAIN_BALLISTICS.md",
+      "docs/PROC_001.md",
+      "tests/terrain.test.js",
+      "tests/terrain-region.test.js",
+      "authoring/modules/chunk-grid/index.js"
     ]
   }
 }
