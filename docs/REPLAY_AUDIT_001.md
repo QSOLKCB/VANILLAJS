@@ -23,16 +23,34 @@
 
 `sampleReplayPresentation(plan,renderHz,{present})` interleaves **actual fixed simulation steps and read-only presentation samples** under a deterministic virtual clock (integer accumulation, 30/60/144 sample boundaries). A trusted host-only callback is invoked and awaited for every sampled display frame; callbacks are never fields of imported data and do not receive mutable engine state. Each frame carries the observed accepted tick count, advanced-tick count and a state hash; 144 Hz sampling of 120 Hz physics necessarily includes zero-tick display frames. `auditReplayPresentation(plan,[30,60,144],{present})` exercises all three distinct schedules and compares the entire interleaved authoritative tick/event trace and final hash to an independently sealed baseline. The Evidence Chamber **actually draws every delivered frame on Canvas2D**, and both Compare and its selector build their plan from the active imported or recorded receipt's exact build, kind, model and frames—not a built-in fixture with the same model name. The per-rate audited frame count must match the observed Canvas redraw count. These are deterministic virtual cadence tests, **not hardware-paced 30/60/144 Hz measurements**. Integer mode uses a display-only convention of 60 logical ticks per virtual second; it does not assign an actual temporal tick rate to IntegerEngine. The optional CI-only workload separately measures repeated full-tape host CPU execution and outputs source-identified minimum/median/maximum diagnostic timings; these timings are machine-specific, not native physical-GPU FPS claims.
 
+## Reproduce the independent drive
+
+In a full checkout run `bun scripts/check-independent-drive.mjs` and
+`bun test --timeout 120000 ./tests/independent-drive.test.js`. The first command
+checks the runtime source against the fixture commit. The second verifies both
+Bun receipts in `tests/fixtures/`. These are development tools outside the lab
+distribution. Neither extends the public sampling rates or receipt format.
+
+The recorder samples HORIZON's directional input once per accepted 1/120 s
+step. Frame index 30 controls the interval ending at receipt tick 31 and
+vehicle substep 62. A flat plane has four possible wheel supports and zero
+barriers. Compare each event list and full canonical state digest. A mismatch
+triggers a bounded reconstruction for the first differing component. Input,
+effect, length and terminal differences are reported separately. Only a
+locally executed or independently verified receipt can serve as the reference.
+Compare floating traces within one runtime. Generate a fresh local receipt
+from the plan when moving between engines.
+
 ## Evidence Chamber and quality gates
 
 The original [Evidence Chamber](../demos/replay-audit-lab/index.html) offers FPS, guided-air, flat racing and integer fixtures. Its interactive controls record, verify, export, import, deliberately corrupt a receipt, and compare presentation rates. Canvas rendering is read-only; all event authority remains with the native engines. Example records pin the reviewed baseline SHA as **declared provenance**, not proof of the new PR checkout.
 
 ~~~sh
-node --test tests/replay-audit.test.js tests/integer-replay.test.js tests/combat3d.test.js tests/trajectory.test.js tests/vehicle3d.test.js
-node scripts/replay-audit-workload.mjs --check
-node scripts/check.js
-node scripts/build.js
-node scripts/verify-offline.js
+bun test --timeout 120000 ./tests/replay-audit.test.js ./tests/integer-replay.test.js ./tests/combat3d.test.js ./tests/trajectory.test.js ./tests/vehicle3d.test.js
+bun scripts/replay-audit-workload.mjs --check
+bun scripts/check.js
+bun scripts/build.js
+bun scripts/verify-offline.js
 ~~~
 
 The unfiltered, isolated Chromium workflow must execute the actual complete offline package, independently verify cross-model records, drive the three distinct Canvas2D sample schedules and selector, **await asynchronous tamper-verifier completion**, download/reimport and reject tampering, check JavaScript/network errors, and retain screenshot, manifest SHA-256 and execution receipts. Existing simulation contracts and published historical evidence are preserved. Merge/release require independent exact-head review and owner authorization.
