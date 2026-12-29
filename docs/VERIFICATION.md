@@ -1,5 +1,9 @@
 # Verification — VANILLAJS 1.0.0
 
+The [collision contract](API.md#collision) distinguishes moving bodies from
+closed segment casts. See `docs/VJS_R003.md` in the source checkout for the
+six-face reference cases, numerical limits and qualification results.
+
 See the [math API](API.md#numerical-boundaries-vjs-r002) for numerical limits.
 The source checkout includes independent references and the replay comparison
 in `docs/VJS_R002.md`.

@@ -8,46 +8,59 @@ export function aabb(min, max) {
 }
 // Sweeps the CENTER of an axis-aligned cube against a static AABB. Not a sphere sweep.
 export function sweepBox(origin, displacement, halfSize, box) {
-  return sweepExtents(origin,displacement,[halfSize,halfSize,halfSize],box);
+  return sweepAABB(origin,displacement,[halfSize,halfSize,halfSize],box);
 }
 function sweepExtents(origin, displacement, extents, box) {
-  const min = box.min.map((x,i)=>x-extents[i]), max = box.max.map((x,i)=>x+extents[i]);
-  let near = -Infinity, far = Infinity, normal = [0,0,0];
+  // A body blocks only when motion enters the open interior. A slide on a
+  // shared face or an instantaneous edge graze must not snag at a tile seam.
+  let near = -Infinity, far = Infinity, axis = -1;
   for (let i=0;i<3;i++) {
-    if (Math.abs(displacement[i]) < 1e-12) {
-      if (origin[i] < min[i] || origin[i] > max[i]) return null;
+    const lo=box.min[i]-extents[i], hi=box.max[i]+extents[i], d=displacement[i];
+    if (d===0) {
+      if (origin[i]<=lo || origin[i]>=hi) return null;
       continue;
     }
-    let a = (min[i]-origin[i])/displacement[i], b = (max[i]-origin[i])/displacement[i];
-    const sign = displacement[i] > 0 ? -1 : 1;
-    if (a>b) [a,b] = [b,a];
-    if (a>near) { near=a; normal=[0,0,0]; normal[i]=sign; }
-    far = Math.min(far,b);
-    if (near>far) return null;
+    const entry=((d>0?lo:hi)-origin[i])/d, exit=((d>0?hi:lo)-origin[i])/d;
+    if (entry>=far || exit<=near) return null;
+    if (entry>near) { near=entry; axis=i; }
+    far=Math.min(far,exit);
   }
-  if (near < -1e-10 || near > 1 || far < 0 || dot(displacement,normal) >= 0) return null;
+  if (near<0 || near>1 || far<=0) return null;
+  const normal=[0,0,0];
+  normal[axis]=displacement[axis]>0?-1:1;
   return {time:Math.max(0,near), normal};
 }
 function penetration(position, extents, box) {
-  const min = box.min.map((x,i)=>x-extents[i]), max = box.max.map((x,i)=>x+extents[i]);
-  if (!position.every((x,i)=>x>min[i] && x<max[i])) return null;
-  let distance = Infinity, normal = [0,0,0];
-  for (let i=0;i<3;i++) for (const side of [-1,1]) {
-    const d = side<0 ? position[i]-min[i] : max[i]-position[i];
-    if (d<distance) { distance=d; normal=[0,0,0]; normal[i]=side; }
+  let distance=Infinity,axis=0,side=-1;
+  for (let i=0;i<3;i++) {
+    const low=position[i]-(box.min[i]-extents[i]), high=box.max[i]+extents[i]-position[i];
+    if (low<=0 || high<=0) return null;
+    if (low<distance) { distance=low; axis=i; side=-1; }
+    if (high<distance) { distance=high; axis=i; side=1; }
   }
-  return {distance, normal};
+  const normal=[0,0,0];normal[axis]=side;
+  return {normal};
+}
+// Snap the owned centre to the actual contact plane. The separation bias is
+// optional: cap it at the next opposing face, even for gaps thinner than SKIN.
+function separate(position,extents,boxes,index,normal) {
+  const axis=normal.findIndex(x=>x!==0),sign=normal[axis],box=boxes[index];
+  const face=sign<0?box.min[axis]-extents[axis]:box.max[axis]+extents[axis];
+  let target=face+sign*SKIN;
+  for (const other of boxes) {
+    const limit=sign<0?other.max[axis]+extents[axis]:other.min[axis]-extents[axis];
+    if (sign*(limit-face)<0 || sign*(limit-target)>=0) continue;
+    if (position.every((x,i)=>i===axis || (x>other.min[i]-extents[i] && x<other.max[i]+extents[i])))
+      target=limit;
+  }
+  position[axis]=target;
 }
 function slide(velocity, normal) {
   const into = dot(velocity,normal);
   return into < 0 ? add(velocity,scale(normal,-into)) : velocity;
 }
 export function moveAndSlide(position, velocity, dt, halfSize, boxes, maxSlides = 6) {
-  position = finiteVector(position,3,'position'); velocity = finiteVector(velocity,3,'velocity');
-  if (!(Number.isFinite(dt) && dt>=0 && Number.isFinite(halfSize) && halfSize>0 && Number.isInteger(maxSlides) && maxSlides>0)) {
-    throw new RangeError('invalid sweep parameters');
-  }
-  return solveMovement(position,velocity,dt,[halfSize,halfSize,halfSize],boxes,maxSlides);
+  return moveAndSlideAABB(position,velocity,dt,[halfSize,halfSize,halfSize],boxes,maxSlides);
 }
 function solveMovement(position,velocity,dt,extents,boxes,maxSlides) {
   const contacts=[];
@@ -57,7 +70,7 @@ function solveMovement(position,velocity,dt,extents,boxes,maxSlides) {
     for (let index=0;index<boxes.length;index++) {
       const hit=penetration(position,extents,boxes[index]);
       if (hit) {
-        position=add(position,scale(hit.normal,hit.distance+SKIN));
+        separate(position,extents,boxes,index,hit.normal);
         velocity=slide(velocity,hit.normal); contacts.push({index,normal:hit.normal}); moved=true;
       }
     }
@@ -67,7 +80,7 @@ function solveMovement(position,velocity,dt,extents,boxes,maxSlides) {
     return {position, velocity:[0,0,0], contacts, truncated:true};
   }
   let remaining=dt;
-  for (let pass=0;pass<maxSlides && remaining>1e-10;pass++) {
+  for (let pass=0;pass<maxSlides && remaining>0;pass++) {
     const delta=scale(velocity,remaining);
     let nearest=null;
     for (let index=0;index<boxes.length;index++) {
@@ -75,11 +88,13 @@ function solveMovement(position,velocity,dt,extents,boxes,maxSlides) {
       if (hit && (!nearest || hit.time<nearest.time)) nearest={...hit,index};
     }
     if (!nearest) { position=add(position,delta); remaining=0; break; }
-    position=add(add(position,scale(delta,nearest.time)),scale(nearest.normal,SKIN));
+    position=add(position,scale(delta,nearest.time));
+    separate(position,extents,boxes,nearest.index,nearest.normal);
     velocity=slide(velocity,nearest.normal);
     remaining*=1-nearest.time; contacts.push({index:nearest.index,normal:nearest.normal});
   }
-  return {position,velocity,contacts,truncated:remaining>1e-10};
+  if(!position.every(Number.isFinite))throw new RangeError('movement overflow');
+  return {position,velocity,contacts,truncated:remaining>0};
 }
 
 /** Rectangular axis-aligned body queries. Extents are positive xyz half-widths;
@@ -87,15 +102,17 @@ function solveMovement(position,velocity,dt,extents,boxes,maxSlides) {
 function rectangularInput(origin,delta,halfExtents,boxes) {
   origin=finiteVector(origin,3,'origin');delta=finiteVector(delta,3,'displacement');
   const extents=finiteVector(halfExtents,3,'halfExtents');
-  if(extents.some(x=>x<=0) || !add(origin,delta).every(Number.isFinite))throw new RangeError('invalid body extent');
+  const end=add(origin,delta);
+  if(extents.some(x=>x<=0) || !end.every(Number.isFinite))throw new RangeError('invalid body extent');
   if(!Array.isArray(boxes))throw new TypeError('boxes must be an array');
-  boxes=boxes.map(box=>{
+  if(boxes.length)boxes=Array.from({length:boxes.length},(_,index)=>{
+    const box=boxes[index];
     const checked=aabb(box?.min,box?.max);
     if(!checked.min.every((x,i)=>Number.isFinite(x-extents[i]-origin[i])) ||
        !checked.max.every((x,i)=>Number.isFinite(x+extents[i]-origin[i])))throw new RangeError('body extent overflow');
     return checked;
   });
-  return {origin,delta,extents,boxes};
+  return {origin,delta,extents,boxes,end};
 }
 export function sweepAABB(origin,displacement,halfExtents,box) {
   const v=rectangularInput(origin,displacement,halfExtents,[box]);
@@ -103,8 +120,9 @@ export function sweepAABB(origin,displacement,halfExtents,box) {
 }
 export function moveAndSlideAABB(position,velocity,dt,halfExtents,boxes,maxSlides=6) {
   velocity=finiteVector(velocity,3,'velocity');
-  if(!Number.isFinite(dt) || dt<0 || !Number.isInteger(maxSlides) || maxSlides<1)throw new RangeError('invalid sweep parameters');
+  if(!Number.isFinite(dt) || dt<0 || !Number.isInteger(maxSlides) || maxSlides<1 || maxSlides>32)throw new RangeError('invalid sweep parameters');
   const v=rectangularInput(position,scale(velocity,dt),halfExtents,boxes);
+  if(!v.boxes.length)return {position:dt===0?v.origin:v.end,velocity,contacts:[],truncated:false};
   return solveMovement(v.origin,velocity,dt,v.extents,v.boxes,maxSlides);
 }
 
@@ -119,36 +137,44 @@ export function moveAndSlideMovingAABB(position,velocity,dt,halfExtents,collider
   if(dt===0)return {position,velocity,contacts:[],fraction:1,truncated:false};
   if(!Array.isArray(colliders))throw new TypeError('colliders must be an array');
   const ids=new Set(),world=colliders.map((c,index)=>{
-    if(typeof c?.id!=='string' || !c.id || ids.has(c.id))throw new TypeError('collider ids must be unique nonempty strings');
-    ids.add(c.id);const displacement=finiteVector(c.displacement??[0,0,0],3,'collider displacement');
-    const box=aabb(c.box?.min,c.box?.max),surfaceVelocity=displacement.map(v=>v/dt);
+    const id=c?.id;
+    if(typeof id!=='string' || !id || ids.has(id))throw new TypeError('collider ids must be unique nonempty strings');
+    ids.add(id);const displacement=finiteVector(c.displacement??[0,0,0],3,'collider displacement');
+    const bounds=c.box,box=aabb(bounds?.min,bounds?.max),surfaceVelocity=displacement.map(v=>v/dt);
     rectangularInput(position,scale(velocity,dt),extents,[box,{min:add(box.min,displacement),max:add(box.max,displacement)}]);
     if(!surfaceVelocity.every(Number.isFinite) || !velocity.map((v,i)=>v-surfaceVelocity[i]).every(Number.isFinite))throw new RangeError('relative velocity overflow');
-    return {id:c.id,index,box,displacement,velocity:surfaceVelocity};
+    return {id,index,box,displacement,velocity:surfaceVelocity};
   });
   if(!add(position,scale(velocity,dt)).every(Number.isFinite))throw new RangeError('movement overflow');
-  const at=(c,f)=>({min:add(c.box.min,scale(c.displacement,f)),max:add(c.box.max,scale(c.displacement,f))});
+  const at=f=>world.map(c=>{
+    const shift=scale(c.displacement,f);
+    return {min:add(c.box.min,shift),max:add(c.box.max,shift)};
+  });
+  let current=world.map(c=>c.box);
   const contacts=[];let fraction=0;
   const blocked=()=>({position,velocity:[0,0,0],contacts,fraction,truncated:true});
   for(let pass=0;pass<maxSlides && fraction<1;pass++) {
-    const current=world.map(c=>({...c,box:at(c,fraction)}));
-    if(current.some(c=>penetration(position,extents,c.box)))return blocked();
+    if(current.some(box=>penetration(position,extents,box)))return blocked();
     const remaining=dt*(1-fraction);let nearest=null;
-    for(const c of current) {
+    for(const c of world) {
       const relative=velocity.map((v,i)=>(v-c.velocity[i])*remaining);
       if(!relative.every(Number.isFinite))throw new RangeError('relative travel overflow');
-      const hit=sweepExtents(position,relative,extents,c.box);
+      const hit=sweepExtents(position,relative,extents,current[c.index]);
       if(hit && (!nearest || hit.time<nearest.time || (hit.time===nearest.time && c.id<nearest.id)))nearest={...c,...hit};
     }
-    if(!nearest){position=add(position,scale(velocity,remaining));fraction=1;break;}
-    position=add(add(position,scale(velocity,remaining*nearest.time)),scale(nearest.normal,SKIN));
+    if(!nearest){position=add(position,scale(velocity,remaining));fraction=1;current=at(1);break;}
+    position=add(position,scale(velocity,remaining*nearest.time));
     fraction+= (1-fraction)*nearest.time;
-    const into=dot(velocity.map((v,i)=>v-nearest.velocity[i]),nearest.normal);
-    if(into<0)velocity=add(velocity,scale(nearest.normal,-into));
+    current=at(fraction);
+    separate(position,extents,current,nearest.index,nearest.normal);
+    // Axis-aligned projection equals assignment, without cancelling two
+    // large velocities to recover a small platform speed.
+    const axis=nearest.normal.findIndex(x=>x!==0);
+    velocity[axis]=nearest.velocity[axis];
     contacts.push({id:nearest.id,index:nearest.index,normal:nearest.normal,time:fraction*dt});
   }
   if(![...position,...velocity].every(Number.isFinite))throw new RangeError('movement overflow');
-  if(fraction<1 || world.some(c=>penetration(position,extents,at(c,1))))return blocked();
+  if(fraction<1 || current.some(box=>penetration(position,extents,box)))return blocked();
   return {position,velocity,contacts,fraction,truncated:false};
 }
 
@@ -178,12 +204,12 @@ function cast(origin,displacement,colliders,halfSize,ignoreIds,moving) {
   const ignored=new Set(ignoreIds), ids=new Set();
   let nearest=null;
   for (let index=0;index<colliders.length;index++) {
-    const collider=colliders[index];
-    if (!collider || typeof collider.id!=='string' || !collider.id || ids.has(collider.id)) {
+    const collider=colliders[index],id=collider?.id;
+    if (typeof id!=='string' || !id || ids.has(id)) {
       throw new TypeError('collider ids must be unique nonempty strings');
     }
-    ids.add(collider.id);
-    const box=aabb(collider.box?.min,collider.box?.max);
+    ids.add(id);
+    const bounds=collider.box,box=aabb(bounds?.min,bounds?.max);
     const motion=moving?finiteVector(collider.displacement??[0,0,0],3,'collider displacement'):[0,0,0];
     const relative=displacement.map((v,i)=>v-motion[i]);
     const min=box.min.map(x=>x-halfSize), max=box.max.map(x=>x+halfSize);
@@ -191,7 +217,7 @@ function cast(origin,displacement,colliders,halfSize,ignoreIds,moving) {
       ...min.map((x,i)=>x-origin[i]),...max.map((x,i)=>x-origin[i])].every(Number.isFinite)) {
       throw new RangeError('collider extent overflow');
     }
-    if (ignored.has(collider.id)) continue;
+    if (ignored.has(id)) continue;
     const startedInside=origin.every((x,i)=>x>=min[i] && x<=max[i]);
     let near=0, far=1, normal=[0,0,0], missed=false;
     if (!startedInside) for (let i=0;i<3;i++) {
@@ -206,8 +232,8 @@ function cast(origin,displacement,colliders,halfSize,ignoreIds,moving) {
       if (near>far) {missed=true;break;}
     }
     if (missed || near>1 || far<0) continue;
-    if (!nearest || near<nearest.time || (near===nearest.time && collider.id<nearest.id)) {
-      nearest={id:collider.id,index,time:near,distance:distance*near,
+    if (!nearest || near<nearest.time || (near===nearest.time && id<nearest.id)) {
+      nearest={id,index,time:near,distance:distance*near,
         point:add(origin,scale(displacement,near)),normal,startedInside};
     }
   }

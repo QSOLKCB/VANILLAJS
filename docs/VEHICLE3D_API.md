@@ -137,6 +137,13 @@ rotating mesh or moving-vehicle collision solver. Suspension bottom-out correcti
 uses the same sweep, and impossible ground/ceiling clearance requests recovery.
 Explicit recovery locations must themselves be checked by the consumer.
 
+The [movement sweep](API.md#collision) permits a chassis exactly flush with
+a rail to pass an adjoining segment without losing tangential speed. The
+separation bias cannot consume more than the opposing clearance. Mounts and
+the conservative half-extent are fixed by the frozen recipe. A suspension
+lift reuses the rotated offsets but samples support again at the corrected
+position. This keeps the wheel diagnostics tied to the final chassis pose.
+
 Suspension queries are vertical and use prior/current wheel-mount ceilings during
 landing, so a falling mount cannot simply lose a deck by passing below it. Finite
 substeps and destination queries do not prove contact with every arbitrarily thin

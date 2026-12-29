@@ -37,11 +37,14 @@ export function integrateBody(body, {force=[0,0,0], torque=[0,0,0]}={}, dt, boxe
   if (!Number.isFinite(dt) || dt<0 || dt>0.05) throw new RangeError('body dt must be 0..0.05 seconds');
   force=finiteVector(force,3,'force'); torque=finiteVector(torque,3,'torque');
   if (dt===0) return {contacts:[],truncated:false};
-  body.velocity=body.velocity.map((v,i)=>v+force[i]/body.mass*dt);
+  // Stage the entire tick. A rejected rotation, sweep or overflow must
+  // leave the previously accepted pose and both velocities intact.
+  const velocity=body.velocity.map((v,i)=>v+force[i]/body.mass*dt);
   const w=body.angularVelocity, gyro=cross(w,w.map((v,i)=>v*body.inertia[i]));
-  body.angularVelocity=w.map((v,i)=>v+(torque[i]-gyro[i])/body.inertia[i]*dt);
-  body.orientation=integrateOrientation(body.orientation,body.angularVelocity,dt);
-  const movement=moveAndSlide(body.position,body.velocity,dt,body.halfSize,boxes);
+  const angularVelocity=w.map((v,i)=>v+(torque[i]-gyro[i])/body.inertia[i]*dt);
+  const orientation=integrateOrientation(body.orientation,angularVelocity,dt);
+  const movement=moveAndSlide(body.position,velocity,dt,body.halfSize,boxes);
+  body.angularVelocity=angularVelocity; body.orientation=orientation;
   body.position=movement.position; body.velocity=movement.velocity;
   return movement;
 }
