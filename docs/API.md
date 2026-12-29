@@ -1030,6 +1030,13 @@ Its project export is inert configuration, not a complete race. HORIZON-001
 is merged; [Race Foundry](HORIZON_RACING.md) provides the separate complete race workflow.
 [Compatibility and review gates](HORIZON_001.md).
 
+## ANIM-001 joint animation
+
+The [native rig API](ANIM_001.md) in `scene-graph` samples bounded TRS
+tracks by integer tick, blends local poses and computes skin matrices,
+weighted vertex positions and attachment transforms. Try the two-joint
+preview in [World Foundry](../demos/creator-interop-lab/index.html#gateway).
+
 ## ASSET-001 embedded geometry
 
 The experimental [asset gateway](ASSET_001.md) reads bounded GLB or

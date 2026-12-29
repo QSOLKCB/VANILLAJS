@@ -9,6 +9,10 @@ its children. A component describes a specific role—box mesh, appearance,
 camera or light—without turning data into a script. A prefab is a reusable group
 of nodes, and a track records transforms at chosen times.
 
+For integer-tick joint clips, pose blending, attachment matrices and
+skinning, see [ANIM-001](ANIM_001.md). Its rig data is separate from
+the original scene tracks described here.
+
 ## Make a moving lantern
 
 1. Open the Workbench and expand **Scene Composition · hierarchy & animation**

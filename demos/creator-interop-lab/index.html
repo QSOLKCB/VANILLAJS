@@ -22,6 +22,16 @@ small{color:#9cbec7}@media(max-width:800px){.grid{grid-template-columns:1fr}}
 #model-stats{font:14px/1.6 monospace;color:#b5ebdf;white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0}
 #model-receipt{max-height:245px;overflow:auto}
 @media(max-width:800px){.gateway{grid-template-columns:minmax(0,1fr)}.grid>*{min-width:0}.file{display:block}.file input{max-width:100%}}
+#rig-controls{margin-top:12px;background:#102e3d;padding:14px;border-radius:6px}
+#rig-controls header{gap:8px;flex-wrap:wrap}#rig-controls button{margin:8px 4px 6px 0}
+#rig-controls input[type=range]{accent-color:#7ce1c4;padding:0;cursor:pointer}
+#rig-controls input[type=file]{padding:6px;font-size:.84rem}
+#rig-controls .clips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#rig-controls select{min-width:0}
+#rig-controls b{float:right;color:#b5ebdf;font-weight:500}
+#rig-pose{font:13px/1.6 monospace;min-height:0;max-height:140px;overflow:auto;background:#091f2b;border-radius:5px;padding:10px}
+#rig-play{background:#186662;min-width:75px}
+#rig-status:empty{display:none}
 </style></head><body><header><a href="../../index.html">VANILLAJS</a> / CREATOR-INTEROP-001 <a href="../../docs/CREATOR_INTEROP_001.md">Contract</a> · <a href="#gateway">Import Blender mesh ↓</a></header>
 <main><h1>World Foundry</h1><p>Build original bounded content, create tactical placements and real sight-blocking geometry, then export/import a SHA-256-sealed offline package. Click a tool, then a grid cell. Invalid edits do not commit.</p>
 <div id="toolbar" aria-label="World tools"><button data-tool="prop" aria-pressed="true">Place mesh</button><label>Mesh asset <select id="mesh-asset" aria-label="Mesh asset"></select></label><button data-tool="cad">Place CAD tower</button><button data-tool="target">Place target</button><button data-tool="vehicle">Place vehicle</button><button data-tool="wall">Place wall / cover</button><button data-tool="alpha">Add ally</button><button data-tool="bravo">Add defender</button></div>
@@ -44,6 +54,22 @@ small{color:#9cbec7}@media(max-width:800px){.grid{grid-template-columns:1fr}}
 </form>
 <div><small>SELECTED MESH · WORLD SPACE</small><h2 id="model-name">Mesh preview</h2>
 <canvas id="model-preview" width="720" height="352" aria-label="Axonometric mesh preview with source pivot markers"></canvas>
+<section id="rig-controls" aria-label="Animation preview">
+<header><small>ANIM-001 · JOINT PREVIEW</small><a href="../../docs/ANIM_001.md">Rig guide</a></header>
+<button id="rig-create">Try lift rig</button>
+<small>Preview two joints on the selected mesh.</small>
+<div id="rig-panel" hidden>
+<div class="clips"><label>Clip<select id="rig-first"></select></label><label>Blend toward<select id="rig-second"></select></label></div>
+<label>Blend <b id="rig-percent"></b><input id="rig-blend" type="range" min="0" max="100" value="0"></label>
+<label>Tick <b id="rig-tick"></b><input id="rig-time" type="range" min="0" max="120" step="1" value="0"></label>
+<button id="rig-play">Play</button><button id="rig-rest">Static mesh</button><button id="rig-save">Save rig JSON</button>
+<div><small>Yellow joints · Pink attachments · World XYZ</small></div>
+<pre id="rig-pose"></pre>
+</div>
+<label>Load rig for this mesh<input id="rig-load" type="file" accept=".json,application/json"></label>
+<small>Preview only. World JSON and GLB keep the static mesh.</small>
+<output id="rig-status" role="status"></output>
+</section>
 <div id="model-stats"></div>
 <button id="model-save">Save baked GLB</button>
 <button id="model-sidecar">Save source receipt</button>

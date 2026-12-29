@@ -27,6 +27,11 @@ release labels; preserve them unless a separate migration is authorised.
 
 ## Extend a module safely
 
+For [joint animation](ANIM_001.md), run the absolute-tick and independent
+reference checks in `./tests/animation-rig.test.js`. Check both playback
+and scrubbing on the admitted mesh with `scripts/check-drive-browser.mjs`.
+Keep the R006 gateway static and the rig file separate.
+
 For [asset exchange](ASSET_001.md), run the positive Blender ramp and
 linked rejection together in `./tests/asset-gateway.test.js`. Verify both
 in World Foundry with the pinned local `scripts/check-drive-browser.mjs`.

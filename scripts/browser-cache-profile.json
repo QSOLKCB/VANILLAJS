@@ -541,7 +541,7 @@
     "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/weapon-feel/index.js": "a0adcd145fe35ce085d4fba4e83e5e57c10de8d5bc6287f53e7c2d49afcbfb9f",
     "demos/weapon-feel-lab/runtime-444d37f2ac55103f1a7ae21297fa478295cb527ad892c0deb164c1a121784cd1/modules/weapons/index.js": "13dc690282c0f14518d1c0bcc1130d1aabe383bad1354de228c7cea36f206839",
     "modules/narrative/index.js": "d3e1527a7c48f7976a638cd911a8edf694f197eff6fc5acba1c2c9b2224789b4",
-    "modules/scene-graph/index.js": "8e29926d8bbc216b05974d499cdb9c0aeb3f967f471af103d88d0becd747a56f",
+    "modules/scene-graph/index.js": "7a645f37d7ed7a1054f2e0575288a58acda030c25cbe4e535cdb821bd1cb9d65",
     "api/game-maker/index.js": "1142b1af9d65a576616819fe0093d9ea6eba31a0fe6d406c6cf5bc7d1bc4c159",
     "demos/game-maker-lab/api-example.js": "8908e5366eb74980eca923704c37f4ab40789c1f3a79970f380ebda5c73f40a2",
     "demos/game-maker-lab/app.js": "e17fa7aeb0854fab48d1eb30ab7c17b2511f183764f1cfc178f1d8a1a4e2d038",
@@ -770,8 +770,10 @@
     "demos/cockpit-physics-lab/app.js": "e5cfa9d8f01c464e46768fe61ba2bef7fe977c6c221d5ef5e49df008d4faf492",
     "demos/cockpit-physics-lab/missiles.js": "7334a3a88fda8aefaad13d2d18ca97b8e09ee10fe710fcd34888fe5ad72b4afe",
     "demos/copper-lab/main.js": "29023d2318ded51a7d4935395932b7fcce390696484473ffe93d436ac38f7acc",
-    "demos/creator-interop-lab/app.js": "51778db52b4d85f5cb0ca0bab41474ca1485b86557ba856a4eb3fad42ab4989e",
-    "demos/creator-interop-lab/preview.js": "0dd3a30ba8e5ba51638cb51a29d3866489de47b1560f34409e93159ac6d90b03",
+    "demos/creator-interop-lab/app.js": "65357b81ef3520301c7975f495e709c0717a15a09ae4e934e27accc2857eda29",
+    "demos/creator-interop-lab/animation.js": "9955c2610dee1a8a3eeeeecbb17c333e894f5deba091cb4cb71cc6f804a8293c",
+    "demos/creator-interop-lab/lift.js": "2cf766d5ceb5629a536f79b802c45dafb90f2717c250209b2d49e1621c8c6748",
+    "demos/creator-interop-lab/preview.js": "a84ef2a6a625c1071bcbe5c47afe517f180f39955789ad5d0f409f4d4d16756d",
     "demos/dreamline/app.js": "3183eb95d28a5b16fedb14c3751e5160a0289b44fa6a7b5cb3003f9b49bd0264",
     "demos/dreamline/film.js": "c12ab6077a59114a8877c2bb5d2950137694fa61bb8eba447e55c9c043222047",
     "demos/dreamline/geometry.js": "6331ceb10b7dec8d4ef6fa53007fc32e6cf443cca902375bc3fe03c2961ee477",
@@ -1985,6 +1987,13 @@
     "vendor/three/": [
       "scripts/verify-three-vendor.mjs",
       "tests/three-vendor.test.js"
+    ],
+    "modules/scene-graph/": [
+      "docs/SCENE_COMPOSITION.md",
+      "docs/ANIM_001.md",
+      "tests/scene-graph.test.js",
+      "tests/animation-rig.test.js",
+      "tests/fixtures/asset-gateway/ramp.glb"
     ]
   }
 }

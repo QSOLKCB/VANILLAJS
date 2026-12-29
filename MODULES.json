@@ -601,7 +601,7 @@
       ],
       "environment": "pure-js",
       "status": "experimental",
-      "description": "Bounded hierarchical scene composition, affine transforms, typed descriptors, caller-time animation and nested prefabs"
+      "description": "Bounded hierarchical scene composition, affine transforms, typed descriptors, caller-time animation, nested prefabs and ANIM-001 fixed-tick rigs with local pose blending, skinning and attachments"
     },
     "narrative": {
       "entry": "modules/narrative/index.js",
