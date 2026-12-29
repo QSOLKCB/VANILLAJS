@@ -8,7 +8,7 @@ import {DriveInput} from '../demos/horizon-lab/drive-input.js';
 import {starterDriveProject} from '../demos/horizon-lab/drive-project.js';
 
 // Source for new recordings. The two R001 fixtures retain their original pin.
-export const DRIVE_BUILD='6f6724639ce436fe9007b35a9b437e33ee59da44';
+export const DRIVE_BUILD='74dbdb53281eda95ab542c8188d4d6d4bb5e58c0';
 export const rates=[30,60,90,120,144,165,240];
 
 // A separate consumer of the same public vehicle API. No game world is admitted.

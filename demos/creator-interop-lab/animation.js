@@ -2,6 +2,7 @@
 // One disposable preview per selection. The mesh and world passed by the editor stay static.
 import {AnimationRig,SCENE_GRAPH_BYTES} from '../../modules/scene-graph/index.js';
 import {drawMesh} from './preview.js';
+import {surfacePanel} from './surface-panel.js';
 import {liftRig} from './lift.js';
 
 const $=id=>document.getElementById(id);
@@ -15,6 +16,7 @@ export function animationPreview(save){
   const canvas=$('model-preview'),timeline=$('rig-time'),blend=$('rig-blend');
   const first=$('rig-first'),second=$('rig-second'),status=$('rig-status'),play=$('rig-play');
   let mesh,poses,rig,data,frame=null,generation=0,framing;
+  const surface=surfacePanel(save,()=>rig?render():drawMesh(canvas,mesh,poses,null,[],surface));
   function pause(){
     if(frame!==null)cancelAnimationFrame(frame);
     frame=null;
@@ -27,7 +29,7 @@ export function animationPreview(save){
     $('rig-panel').hidden=true;
     $('rig-pose').textContent='';
     status.textContent='';
-    drawMesh(canvas,mesh,poses);
+    drawMesh(canvas,mesh,poses,null,[],surface);
   }
   function fail(error){
     status.textContent='Preview unavailable. '+error.message;
@@ -39,7 +41,7 @@ export function animationPreview(save){
     if(!rig)return;
     try{
       const tick=Number(timeline.value),pose=sample(tick);
-      drawMesh(canvas,mesh,poses,pose,framing);
+      drawMesh(canvas,mesh,poses,pose,framing,surface);
       $('rig-tick').textContent=tick+' / '+timeline.max+' · '+(tick/data.tickRate).toFixed(3)+' s';
       $('rig-percent').textContent=blend.value+'%';
       $('rig-pose').textContent=[...pose.joints,...pose.attachments].map(j=>
@@ -133,6 +135,7 @@ export function animationPreview(save){
   return (item,source,replace)=>{
     const changed=replace||mesh?.id!==item?.id;
     mesh=item;poses=source;
+    if(changed)surface.select(item);
     $('rig-create').disabled=$('rig-load').disabled=!mesh;
     if(changed||!rig)reset();
     else render();

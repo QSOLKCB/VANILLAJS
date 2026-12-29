@@ -631,6 +631,14 @@
       "description": "Optional owned normal/material lighting, procedural textures, atmosphere and bounded retained native WebGL1 rendering",
       "demo": "demos/horizon-lab/scenery.html"
     },
+    "surface-material": {
+      "entry": "modules/render-lit/surface.js",
+      "depends": ["math"],
+      "environment": "pure-js",
+      "status": "experimental",
+      "description": "MATERIAL-002: renderer-independent procedural UV sampling, linear-light metallic and roughness shading and sRGB output",
+      "demo": "demos/creator-interop-lab/index.html"
+    },
     "scenic3d": {
       "entry": "modules/scenic3d/index.js",
       "depends": [

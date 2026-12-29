@@ -1,5 +1,9 @@
 # Lit rendering API — HORIZON
 
+For CPU sampling of procedural colours in World Foundry, use the separate
+[experimental surface entry](MATERIAL_002.md). The WebGL1 interface below
+retains its own material definitions and lighting model.
+
 [`modules/render-lit/index.js`](../modules/render-lit/index.js) is an optional,
 explicitly owned native **WebGL1** material path. Existing `Renderer` and `WebGLAPI`
 callers, shaders, vertex layouts and defaults are unchanged. This renderer

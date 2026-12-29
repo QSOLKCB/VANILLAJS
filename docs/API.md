@@ -1030,6 +1030,15 @@ Its project export is inert configuration, not a complete race. HORIZON-001
 is merged; [Race Foundry](HORIZON_RACING.md) provides the separate complete race workflow.
 [Compatibility and review gates](HORIZON_001.md).
 
+## MATERIAL-002 surface materials
+
+The experimental pure `surface-material` entry in
+`modules/render-lit/surface.js` exports `SURFACE_FORMAT` and
+`SurfaceSampler`. Construct with an owned recipe and optional light.
+Call `sample(u,v)` for detached linear albedo, lit RGB and display values.
+See the [recipe, lighting model and UV example](MATERIAL_002.md).
+This additive API leaves the existing WebGL and cell simulation APIs unchanged.
+
 ## ANIM-001 joint animation
 
 The [native rig API](ANIM_001.md) in `scene-graph` samples bounded TRS

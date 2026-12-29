@@ -32,6 +32,24 @@ small{color:#9cbec7}@media(max-width:800px){.grid{grid-template-columns:1fr}}
 #rig-pose{font:13px/1.6 monospace;min-height:0;max-height:140px;overflow:auto;background:#091f2b;border-radius:5px;padding:10px}
 #rig-play{background:#186662;min-width:75px}
 #rig-status:empty{display:none}
+#finish{margin:12px 0;background:#102e3d;border:1px solid #315563;border-radius:6px}
+#finish summary{cursor:pointer;padding:13px;color:#b5ebdf;font-weight:600}
+#surface-controls{margin:0;border:0;min-width:0;padding:0 14px 12px}
+#surface-controls header{gap:8px;flex-wrap:wrap}
+#surface-controls .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#surface-controls label{margin:5px 0}
+#surface-controls b{color:#b5ebdf;float:right;font-weight:500}
+#surface-controls input[type=checkbox]{display:inline;width:auto;accent-color:#7ce1c4}
+#surface-controls input[type=range]{padding:0;accent-color:#7ce1c4}
+#surface-controls input[type=color]{height:36px;padding:3px;cursor:pointer}
+#surface-controls input[type=file]{padding:6px}
+#surface-controls table{font:13px/1.55 monospace;width:100%;text-align:left;border-spacing:0 5px;overflow-wrap:anywhere}
+#surface-controls td{padding:3px 5px;background:#091f2b}
+#surface-controls td:last-child{white-space:nowrap}
+#surface-controls th{font-weight:500;color:#9cbec7;padding:3px}
+#surface-controls :disabled{opacity:.55}
+#surface-status:empty{display:none}
+@media(max-width:500px){#surface-controls table{font-size:11px}#surface-controls td{padding:3px}}
 </style></head><body><header><a href="../../index.html">VANILLAJS</a> / CREATOR-INTEROP-001 <a href="../../docs/CREATOR_INTEROP_001.md">Contract</a> · <a href="#gateway">Import Blender mesh ↓</a></header>
 <main><h1>World Foundry</h1><p>Build original bounded content, create tactical placements and real sight-blocking geometry, then export/import a SHA-256-sealed offline package. Click a tool, then a grid cell. Invalid edits do not commit.</p>
 <div id="toolbar" aria-label="World tools"><button data-tool="prop" aria-pressed="true">Place mesh</button><label>Mesh asset <select id="mesh-asset" aria-label="Mesh asset"></select></label><button data-tool="cad">Place CAD tower</button><button data-tool="target">Place target</button><button data-tool="vehicle">Place vehicle</button><button data-tool="wall">Place wall / cover</button><button data-tool="alpha">Add ally</button><button data-tool="bravo">Add defender</button></div>
@@ -54,6 +72,30 @@ small{color:#9cbec7}@media(max-width:800px){.grid{grid-template-columns:1fr}}
 </form>
 <div><small>SELECTED MESH · WORLD SPACE</small><h2 id="model-name">Mesh preview</h2>
 <canvas id="model-preview" width="720" height="352" aria-label="Axonometric mesh preview with source pivot markers"></canvas>
+<details id="finish">
+<summary>Surface material · Light and texture</summary>
+<fieldset id="surface-controls" aria-label="Surface material">
+<header><label><input type="checkbox" id="surface-enabled"> Shade mesh</label>
+<a href="../../docs/MATERIAL_002.md">Material guide</a></header>
+<div class="pair">
+<label>Pattern<select id="surface-pattern"><option value="solid">Solid</option><option value="checker">Checker</option><option value="bands">Diagonal bands</option><option value="stone">Stone grain</option></select></label>
+<label>Lighting<select id="surface-light"><option value="studio">Studio</option><option value="side">Side</option><option value="rim">Rim</option><option value="unlit">Unlit colour</option></select></label>
+<label>Base colour<input id="surface-baseColor" type="color"></label>
+<label>Accent colour<input id="surface-accentColor" type="color"></label>
+<label>Tiles per metre<input id="surface-frequency" type="number" min=".01" max="64" step="any"></label>
+<label>Grain seed<input id="surface-seed" type="number" min="0" max="4294967295"></label>
+<label>Roughness <b id="surface-roughness-value"></b><input id="surface-roughness" type="range" min=".04" max="1" step=".01"></label>
+<label>Metalness <b id="surface-metalness-value"></b><input id="surface-metalness" type="range" min="0" max="1" step=".01"></label>
+<label>Emission <b id="surface-emission-value"></b><input id="surface-emission" type="range" min="0" max="4" step=".01"></label>
+<label>Probe triangle<input id="surface-face" type="number" min="0" value="0"></label>
+</div>
+<small id="surface-plane"></small>
+<table aria-label="Surface samples"><thead><tr><th>UV</th><th>Linear RGB</th><th>sRGB</th></tr></thead><tbody id="surface-probes"></tbody></table>
+<button id="surface-save" type="button">Save material JSON</button>
+<label>Load material<input type="file" id="surface-load" accept=".json,application/json"></label>
+<small>The finish is separate from the mesh, rig and world. Clear Shade mesh to see the original preview.</small>
+<output id="surface-status" role="status"></output>
+</fieldset></details>
 <section id="rig-controls" aria-label="Animation preview">
 <header><small>ANIM-001 · JOINT PREVIEW</small><a href="../../docs/ANIM_001.md">Rig guide</a></header>
 <button id="rig-create">Try lift rig</button>
