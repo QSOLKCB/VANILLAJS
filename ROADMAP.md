@@ -175,18 +175,36 @@ Try the selected mesh in [World Foundry](demos/creator-interop-lab/index.html#ga
 
 ### VJS-R010 — THE AUDIO BRIDGE
 
-**Implemented for review.** [Engineering record](docs/VJS_R010.md) and
+**Merged through [PR #174](https://github.com/QSOLKCB/VANILLAJS/pull/174).**
+[Engineering record](docs/VJS_R010.md) and
 [experimental API](docs/AUDIO_BRIDGE.md).
 
 - [x] Prepare native effects and compact Demolab v1 banks with verified
   stereo WAVs. Keep synthesis, recorded frames and device playback separate.
 - [x] Queue, edit and replay commands in the existing CHIP-AUDIO lab.
   Compare PCM against reverse command history and independent Rust output.
-- [ ] Record hosted PR results and check the subsequent merge separately.
+- [x] All 24 scoped PR workflows passed.
+- [ ] Merged main `e6b640f` had 20 successes and one [Flight run](https://github.com/QSOLKCB/VANILLAJS/actions/runs/52536498334)
+  in progress at the R011 audit. The worlds worker was still in checkout.
   Rust still prepares Demolab recipes. Physical output, device latency
   and real-time callback performance remain unmeasured.
 
-Next in the refinement sequence is VJS-R011, the Agent Engine.
+### VJS-R011 — THE AGENT ENGINE
+
+**Implemented for review.** [Engineering record](docs/VJS_R011.md) and
+[portable API and CLI](docs/AGENT_ENGINE.md).
+
+- [x] Resolve symbols, direct tests and dependencies through the existing
+  module and workflow catalogues. Preserve separate research status.
+- [x] Run bounded JSON requests in the Creator Hub, headless Bun and a
+  portable native SDK. Check the first changed tick and reject tampering.
+- [x] Verify a separate SDK against trusted checkout bytes before use.
+  The existing JS engines supply the calculations. A second native
+  implementation has no demonstrated benefit for these operations.
+- [ ] Record hosted PR verification and review the subsequent merge
+  independently. Other browser engines remain unqualified.
+
+Next in the refinement sequence is VJS-R012, the Final Qualification.
 
 ### Proposed refinement tracking
 
@@ -197,7 +215,6 @@ MATERIAL-002 can then proceed in parallel, and PROC-001 follows both.
 
 | Proposed mission | Scope |
 | --- | --- |
-| VJS-R011 — THE AGENT ENGINE | Improve contract discovery, SDK distribution, headless reports and native CLI tooling where justified. |
 | VJS-R012 — THE FINAL QUALIFICATION | Verify cross-module behaviour, independent references, fault cases, performance, offline output and release readiness. |
 
 ### Next reviews · Reuse existing consumers
@@ -209,7 +226,8 @@ MATERIAL-002 can then proceed in parallel, and PROC-001 follows both.
 | [ANIM-001 merged](docs/VJS_R007.md) | Sample the admitted ramp at three times in World Foundry. | Compare joint and tip coordinates against independent lever arms. Retain the static mesh on unsupported input. |
 | [MATERIAL-002 merged](docs/VJS_R008.md) | Sample a material at fixed UVs using an admitted asset and an explicit mapping. | Compare colour values independently of screenshots. Keep a static preview for unsupported features. |
 | [PROC-001 merged](docs/VJS_R009.md) | Rebuild a seeded region in two traversal orders. Use the [chunk tests](tests/chunk-grid.test.js) to check negative coordinates and exact cell boundaries. | Match shared edges and stable identities. Changing the preview radius must leave simulation and replay unchanged. |
-| [Audio Bridge under review](docs/VJS_R010.md) | Edit a log in the [CHIP-AUDIO lab](demos/chip-audio-lab/index.html#bridge-title) and replay it offline. | Compare complete WAVs and normalized events with Demolab at different block sizes. |
+| [Audio Bridge merged](docs/VJS_R010.md) | Edit a log in the [CHIP-AUDIO lab](demos/chip-audio-lab/index.html#bridge-title) and replay it offline. | Compare complete WAVs and normalized events with Demolab at different block sizes. |
+| [Agent Engine under review](docs/VJS_R011.md) | Run the same request in the [Creator Hub](demos/creator-hub/index.html#agent-engine), headless CLI and separate SDK. | Validate the source closure and match the first differing tick. Reject malformed or substituted receipts. |
 
 Keep game rules and DOM layout with each consumer. Start with a failing example in an existing module. Add a public helper only when its behaviour, dependency direction and second use are clear. Record the contract in [MODULES.json](MODULES.json) and the API guide when the interface changes.
 

@@ -2,9 +2,9 @@
   "schema": "qsol.vanillajs.pr-browser-scope.v1",
   "status": "TASK_SCOPED",
   "repository": "QSOLKCB/VANILLAJS",
-  "pullRequest": 174,
-  "base": "53fc1fa25b4e3f4fce9081147e652c20a794ffc2",
-  "packageManifestSHA256": "ae2900444d407d881a61e5099945b87f29782fe17cef64d10b67437160908887",
+  "pullRequest": 175,
+  "base": "e6b640fe6e4363bde09502806a67eb29150f3835",
+  "packageManifestSHA256": "a00da890486071e1ae4b0a67c68ad0fc1333e44e90a2cffb6d5ecebd1bf82bd5",
   "executionBoundary": "GitHub-hosted ubuntu-24.04 x64 only. Qualified Bun 1.4.5, Playwright 1.64.0 and Chromium 156.0.8078.4.",
   "tooling": [
     {
@@ -163,5 +163,5 @@
     "Receipt promotion",
     "Main dispatch"
   ],
-  "branch": "codex/vjs-r010-audio-bridge"
+  "branch": "codex/vjs-r011-agent-engine"
 }

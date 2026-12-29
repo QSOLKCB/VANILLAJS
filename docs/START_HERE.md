@@ -18,6 +18,11 @@ To try [the Audio Bridge](AUDIO_BRIDGE.md), press **Replay** in the
 [CHIP-AUDIO lab](../demos/chip-audio-lab/index.html#bridge-title).
 Queue an impact at tick 60 and save your run as a log or stereo WAV.
 
+To try [the Agent Engine](AGENT_ENGINE.md), open the
+[Creator Hub](../demos/creator-hub/index.html#agent-engine) and choose
+**Run request**. Compare the steering inputs at tick 31. Save the
+request to run it again with `bun scripts/agent.mjs run < agent-request.json`.
+
 A **module** is a reusable tool, such as movement, collision or sound. A **Game
 Lab** is a working example showing several tools together. **Game logic** gives
 those tools meaning: collision detects a hit; your rules decide whether it

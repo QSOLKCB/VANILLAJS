@@ -47,10 +47,11 @@ export async function localFile(path,base=root){
 }
 export async function validateCatalogue(catalogue,schema,base=root){
   validateSchema(catalogue,schema);
+  await localFile(catalogue.moduleCatalogue,base);
   const modules=JSON.parse(await readFile(resolve(base,catalogue.moduleCatalogue),'utf8'));
   const expected=schema.properties.workflows.items.properties.id.enum;
   assert.deepEqual(catalogue.workflows.map(w=>w.id).sort(),[...expected].sort(),'missing/duplicate workflow');
-  for(const path of [catalogue.moduleCatalogue,...catalogue.policy,catalogue.games2.guide])await localFile(path,base);
+  for(const path of [...catalogue.policy,catalogue.games2.guide])await localFile(path,base);
   for(const workflow of catalogue.workflows){
     for(const name of workflow.modules){assert.ok(Object.hasOwn(modules.modules,name),'unknown module '+name);await localFile(modules.modules[name].entry,base);}
     for(const path of [...workflow.entryPoints,...workflow.examples,...workflow.docs])await localFile(path,base);
@@ -65,6 +66,7 @@ export async function validateCatalogue(catalogue,schema,base=root){
   return catalogue.workflows.length;
 }
 export async function checkCatalogue(){
+  for(const name of ['agents/catalog.json','agents/catalog.schema.json'])await localFile(name);
   const catalogue=JSON.parse(await readFile(resolve(root,'agents/catalog.json'),'utf8'));
   const schema=JSON.parse(await readFile(resolve(root,'agents/catalog.schema.json'),'utf8'));
   return validateCatalogue(catalogue,schema);

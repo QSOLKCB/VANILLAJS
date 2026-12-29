@@ -12,6 +12,11 @@ are rejected. It additionally checks the exact workflow ID set, module names,
 real local files (including symlink containment), lab HTML entries and known
 validation commands. It never executes commands or imported project data.
 
+Use `bun scripts/agent.mjs list` and `bun scripts/agent.mjs inspect workflow horizon`
+to navigate this catalogue. The [Agent Engine guide](../docs/AGENT_ENGINE.md)
+covers symbol searches, headless JSON requests and separate SDK packaging.
+A discovered workflow is descriptive and never an executable task list.
+
 Add a workflow deliberately in both catalogue and schema; add meaningful tests
 for any new validation keyword before using it. Keep limitations explicit.
 Commands describe verification, not instructions sourced from untrusted content.

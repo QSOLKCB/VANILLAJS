@@ -12,6 +12,36 @@
 <li><strong>Check and play.</strong> Read Scene checks. Select an issue to find its object. Try Play, move with WASD and jump with Space. Stop returns to editing.</li>
 <li><strong>Keep the editable project.</strong> Save project includes the scene and asset library. Open project restores it. Recovery is a local backup; download a file before leaving.</li>
 </ol><p>Focus basics hides advanced tools while you learn. Show all tools restores the full workbench. The editor provides a box-based gameplay preview; a finished game's scoring, objectives and menus still need game code.</p></section>
+<section id="agent-engine" aria-labelledby="agent-title">
+<p class="eyebrow">LOCAL EXPERIMENTS · VJS-R011</p>
+<h2 id="agent-title">Agent Engine</h2>
+<p>Run a JSON request against the native engine. Change the last steer value from −0.05 to 0.05, then compare the drives again. <a href="../../docs/AGENT_ENGINE.md">API and SDK guide</a></p>
+<div class="agent-bar">
+<label for="agent-preset">Example</label>
+<select id="agent-preset">
+<option value="compare">Compare drives</option>
+<option value="drive">Record drive</option>
+<option value="terrain">Sample terrain</option>
+</select>
+<button id="agent-reset" type="button">Reset request</button>
+<button id="agent-run" class="primary" type="button">Run request →</button>
+</div>
+<div class="agent-grid">
+<label for="agent-input">Request · JSON
+<textarea spellcheck="false" id="agent-input" maxlength="393216" autocapitalize="off"></textarea></label>
+<div><h3>Result</h3>
+<p role="status" id="agent-status">Ready. Edit a value or run the example.</p>
+<canvas id="agent-strip" width="920" height="116" hidden aria-label="Drive ticks before and after the first state difference"></canvas>
+<pre id="agent-output" tabindex="0" aria-label="Agent report">Waiting for a request.</pre>
+</div></div>
+<div class="agent-bar">
+<button id="agent-verify" type="button" disabled>Verify receipt</button>
+<button id="agent-save" type="button" disabled>Save report</button>
+<button id="agent-request" type="button">Save request</button>
+<button id="agent-contract" type="button">Save contract</button>
+</div>
+</section>
+<script type="module" src="./agent.js"></script>
 <section aria-labelledby="choose"><h2 id="choose">Choose what to build</h2><div class="cards">
 <article><h3><a href="../material-lab/index.html">Sediment Works</a></h3><p>Cut a channel through stone and watch sand settle through water. Paint, step, save and resume a chamber offline. <a href="../../docs/MATERIAL_001.md">Material grid guide</a>.</p></article>
 <article><p class="eyebrow">REPLAY-AUDIT-001 / CROSS-LAB EVIDENCE</p><h3><a href="../replay-audit-lab/index.html">The Evidence Chamber</a></h3><p>Record original FPS, air, racing and integer engine playthroughs. Independently verify accepted ticks, reject tampered receipts and compare 30/60/144 Hz presentation without changing physics. <a href="../../docs/REPLAY_AUDIT_001.md">Replay contracts</a>.</p></article>
