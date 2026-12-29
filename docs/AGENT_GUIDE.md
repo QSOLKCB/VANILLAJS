@@ -27,6 +27,13 @@ release labels; preserve them unless a separate migration is authorised.
 
 ## Extend a module safely
 
+For [input changes](API.md#input-and-rendering), test held controls and
+cancelled edges separately. Run `bun test --timeout 120000 ./tests/universal-controller.test.js ./tests/input.test.js ./tests/mouse-look.test.js ./tests/gamepad.test.js`.
+Record accepted commands with the existing consumer, keep raw devices outside
+the simulation and regenerate Game Maker's embedded input source with
+`bun scripts/game-maker-runtime.mjs --write`. See `docs/VJS_R004.md` in
+the checkout for the pinned offline browser procedure.
+
 Run `bun tests/helpers/physics-reference.mjs` and
 `bun test --timeout 120000 ./tests/physics-foundry.test.js` after changing
 contact handling. Check the [movement and cast contracts](API.md#collision)

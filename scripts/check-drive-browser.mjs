@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// VJS-R001 through R003. Local, fresh Chromium observations, no CI admission or replay
+// VJS-R001 through R004. Local, fresh Chromium observations, no CI admission or replay
 // of historical lab suites. Run against a verified build with existing tooling.
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
@@ -24,7 +24,7 @@ const environment=assertLiveBrowserEnvironment(await Bun.file(join(temp,'flight-
 execFileSync('uv',['run','--no-project','python','scripts/browser-tooling.py','--root',root,'--verify']);
 const {chromium}=loadPinnedTooling({runnerTemp:temp,browsersPath:process.env.PLAYWRIGHT_BROWSERS_PATH});
 execFileSync('git',['diff','--exit-code',DRIVE_BUILD,'--','modules','api','demos/horizon-lab',
-  'demos/editor','demos/game-maker-lab']);
+  'demos/editor','demos/game-maker-lab','demos/block-arena-lab','demos/interaction-lab','demos/flight-lab']);
 const folder=process.argv[2]??'dist';
 const manifest=await readFile('dist/manifest.json'),files=new Map([['manifest.json',manifest]]);
 assert.deepEqual(await readFile(join(folder,'manifest.json')),manifest);
@@ -57,6 +57,91 @@ const server=Bun.serve({hostname:'127.0.0.1',port:0,async fetch(req){
     json:'application/json',svg:'image/svg+xml',png:'image/png'}[name.split('.').at(-1)];
   return new Response(data,{headers:{'Content-Type':mime??'application/octet-stream'}});
 }});
+// Exercise the actual lab entry points and their own event listeners.
+// Only Gamepad readings are emulated. Read accepted commands from the journal.
+async function checkControllers(page,base,offline){
+  async function visit(path){
+    const response=await page.goto(base+path);
+    if(offline)assert.ok(response.fromServiceWorker(),path);
+  }
+  await visit('demos/block-arena-lab/index.html');
+  await page.waitForFunction(()=>globalThis.blockArena);
+  const device=await page.evaluateHandle(()=>{
+    const pad={index:0,id:'local',mapping:'standard',connected:true,axes:[0,0,0,0],
+      buttons:Array.from({length:16},()=>({value:0,pressed:false}))};
+    navigator.getGamepads=()=>[pad];
+    return pad;
+  });
+  await page.click('#run');
+  await page.waitForFunction(()=>blockArena.snapshot().tick>=3);
+  const before=await device.evaluate(pad=>{
+    const start=blockArena.snapshot().tick;
+    for(const i of [0,2,5])pad.buttons[i].value=1;
+    for(const code of ['Space','KeyR'])for(const type of ['keydown','keyup'])
+      window.dispatchEvent(new KeyboardEvent(type,{code}));
+    document.querySelector('[data-action="nextWeapon"]').click();
+    return start;
+  });
+  await page.waitForFunction(start=>blockArena.snapshot().tick>=start+4,before);
+  await page.evaluate(()=>{navigator.getGamepads=()=>{throw new DOMException('denied','SecurityError');};});
+  await page.waitForFunction(()=>!blockArena.running());
+  const first=await page.evaluate(start=>JSON.parse(blockArena.replay()).inputs.slice(start,start+4),before);
+  assert.deepEqual(first,[[0,0,0,0,6,1],...Array(3).fill([0,0,0,0,0,1])]);
+  // A denied browser API must still allow a new keyboard-only session.
+  await page.click('#run');
+  await page.keyboard.down('w');
+  await page.waitForFunction(()=>JSON.parse(blockArena.replay()).inputs.at(-1)[1]===-1000);
+  await page.keyboard.up('w');
+  const verified=await page.evaluate(()=>{
+    const field=document.createElement('div');
+    field.contentEditable='true';document.body.append(field);field.focus();
+    for(const type of ['keydown','keyup'])field.dispatchEvent(new KeyboardEvent(type,{code:'KeyF',bubbles:true}));
+    return blockArena.snapshot().tick;
+  });
+  await page.waitForFunction(t=>blockArena.snapshot().tick>=t+2,verified);
+  await page.click('#pause');
+  const replay=await page.evaluate(t=>{
+    const text=blockArena.replay();
+    return {verified:blockArena.verify(text).match,fire:JSON.parse(text).inputs.slice(t).some(row=>row[4]&1)};
+  },verified);
+  assert.deepEqual(replay,{verified:true,fire:false});
+  await device.dispose();
+
+  await visit('demos/interaction-lab/index.html');
+  await page.click('#launch');
+  // Cancel synchronously, after the lab receives a real captured pointerdown
+  // but before its next physics tick. A normal tap must still fire afterwards.
+  await page.locator('#fire').evaluate(button=>button.addEventListener('pointerdown',e=>{
+    button.dispatchEvent(new PointerEvent('pointercancel',{pointerId:e.pointerId}));
+  },{once:true}));
+  await page.click('#fire');
+  await page.waitForFunction(()=>parseFloat(document.querySelector('#elapsed').textContent)>.2);
+  assert.equal(await page.textContent('#shots'),'0');
+  await page.tap('#fire');
+  await page.waitForFunction(()=>document.querySelector('#shots').textContent==='1');
+
+  await visit('index.html');
+  await page.waitForFunction(()=>document.querySelector('#status').textContent==='READY');
+  await page.click('#launch');
+  await page.click('#pause');
+  const resume=await page.evaluate(async()=>{
+    const pad={index:0,id:'local',mapping:'standard',connected:true,axes:[0,0,0,0],
+      buttons:Array.from({length:16},()=>({value:0}))};
+    navigator.getGamepads=()=>[pad];
+    const frame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+    await frame();await frame();
+    pad.buttons[9].value=1;pad.axes[1]=-1;
+    await frame();
+    const status=document.querySelector('#status').textContent;
+    for(let i=0;i<10;i++)await frame();
+    const speed=parseFloat(document.querySelector('#speed').textContent);
+    window.dispatchEvent(Object.assign(new Event('gamepaddisconnected'),{gamepad:pad}));
+    return {status,speed,after:document.querySelector('#status').textContent};
+  });
+  assert.deepEqual(resume,{status:'RUNNING',speed:0,after:'PAUSED'});
+  return {first,replay,resume};
+}
+
 let browser;
 try{
   browser=await chromium.launch({headless:true,env:browserChildEnvironment(process.env),
@@ -264,7 +349,8 @@ try{
       assert.ok(observation.match);
       assert.equal(observation.ticks,120);
       assert.deepEqual(observation.added,[]);
-      sessions.push({project,math,physics,touchCancel,...observation});
+      const controllers=await checkControllers(page,base,offline);
+      sessions.push({project,math,physics,touchCancel,controllers,...observation});
     }else{
       await page.click(project==='maker'?'#play':'#race-start');
       await page.waitForFunction(maker=>maker?Number(document.querySelector('#ticks').textContent.split(' ')[1])>0:
@@ -276,8 +362,10 @@ try{
     // Account for the precise request and its console diagnostic per origin.
     if(offline){
       const url=base+'manifest.json';
-      assert.deepEqual(failed,[[true,url,'net::ERR_INTERNET_DISCONNECTED']]);
-      assert.deepEqual(messages,[[true,url,'Failed to load resource: net::ERR_INTERNET_DISCONNECTED']]);
+      // The package also visits Block Arena and Flight, both with the registrar.
+      const count=lab?3:1;
+      assert.deepEqual(failed,Array(count).fill([true,url,'net::ERR_INTERNET_DISCONNECTED']));
+      assert.deepEqual(messages,Array(count).fill([true,url,'Failed to load resource: net::ERR_INTERNET_DISCONNECTED']));
       probes.push({project,failed,messages});
     }else{
       assert.deepEqual(failed,[]);

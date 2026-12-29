@@ -63,12 +63,17 @@ without requiring `mapping === 'standard'`. Unsupported/missing device samples
 return neutral controls; axes/buttons are bounded arrays of at most 32/128 entries.
 
 `captureGamepadBinding(pad, baseline)` accepts one button or one axis excursion
-of at least 0.5; ambiguous samples return null. `gamepadReleased` requires every
+of at least 0.5. VJS-R004 rejects simultaneous button and axis excursions,
+holes, missing boolean `pressed` states and nonfinite or out-of-range axes.
+An ambiguous reading returns null. Release and repeat the calibration step
+with just one control. `gamepadReleased` requires every
 button released and axes within 0.15 of the confirmed baseline. The baseline
 must cover every sampled axis. The consuming application owns the calibration
 steps, labels, persistence, device identity, focus cancellation and reconnect
 release gate. SubHunt Lab demonstrates all of those, including a swapped face
-layout and a nonzero raw hat centre. Existing `input.FlightGamepad` is unchanged.
+layout and a nonzero raw hat centre. The mapper computes the spacing and
+wrap period once when compiling the profile. [FlightGamepad](API.md#input-and-rendering)
+has its own standard layout and neutral gate.
 
 ## Pure multi-phrase soundtracks
 

@@ -57,7 +57,7 @@ records independent rotation, transform, projection and integer references.
 
 ### VJS-R003 — THE PHYSICS FOUNDRY
 
-**Implemented for review.** The [physics report](docs/VJS_R003.md) covers
+**Merged in [PR #167](https://github.com/QSOLKCB/VANILLAJS/pull/167).** The [physics report](docs/VJS_R003.md) covers
 movement, contact response and independent numerical references.
 
 - [x] Cross tile seams without snagging, bound contact separation by the
@@ -66,13 +66,33 @@ movement, contact response and independent numerical references.
   zero-turn headings and reuse vehicle transforms during suspension lift.
 - [x] Check all six face directions across 1,024 seeded cases, both drive
   receipts, the offline package and the exported players.
-- [ ] Record the exact candidate's hosted results in the PR. A later merge
-  needs separate protected-main observations. Contacts remain axis-aligned
-  and frictionless. General dynamic body pairs and mesh contacts stay outside
-  this contract.
+- [x] All 24 workflows passed on PR head `bb4a418`, including
+  [52 fresh Flight checks](https://github.com/QSOLKCB/VANILLAJS/actions/runs/52467949834)
+  and [8,000 Endurance cycles](https://github.com/QSOLKCB/VANILLAJS/actions/runs/52467949844).
+  All 21 workflows passed separately on merge `9e9dcc9`, including
+  [Flight](https://github.com/QSOLKCB/VANILLAJS/actions/runs/52473745197)
+  and [Endurance](https://github.com/QSOLKCB/VANILLAJS/actions/runs/52473745065).
+  Contacts remain axis-aligned and frictionless. General dynamic body pairs
+  and mesh contacts stay outside this contract.
 
-VJS-R004 is next in refinement tracking. INTEROP-001 remains the next
-Third Dimension implementation milestone.
+### VJS-R004 — THE UNIVERSAL CONTROLLER
+
+**Implemented for review.** The [controller report](docs/VJS_R004.md) covers
+shared controls and the existing Block Arena command journal.
+
+- [x] Track simultaneous keys and pointers, preserve completed taps, cancel
+  stale input and keep pointer lock acquisition separate from firing.
+- [x] Recheck neutral controls after invalid readings or replacement, handle
+  denied gamepad access and reject ambiguous USB calibration.
+- [x] Compare 1,024 seeded commands across keyboard, touch and standard pad.
+  Re-execute 16 mixed-device recordings and reject 16 altered tapes.
+- [x] Check Chromium from source and the extracted offline package with real
+  browser events and supplied controller samples.
+- [ ] Record the exact hosted results on the PR. A merge needs separate main
+  verification. Physical controllers, native touch hardware and cross-browser
+  parity remain unqualified.
+
+VJS-R005 tracks INTEROP-001, the next established Third Dimension milestone.
 
 ### Proposed refinement tracking
 
@@ -83,7 +103,6 @@ MATERIAL-002 can then proceed in parallel, and PROC-001 follows both.
 
 | Proposed mission | Scope |
 | --- | --- |
-| VJS-R004 — THE UNIVERSAL CONTROLLER | Review keyboard, mouse, touch, analogue calibration, mappings and device-independent command recording. |
 | VJS-R005 — THE PRESENTATION BRIDGE | INTEROP-001. Exercise the optional locally vendored Three.js view with an existing consumer and retain native physics, collision and replay. |
 | VJS-R006 — THE ASSET GATEWAY | ASSET-001. Bound embedded GLB/glTF exchange, geometry, transforms and Blender integration using 3DLab and Weapon Model Foundry studies. |
 | VJS-R007 — THE ANIMATION ENGINE | ANIM-001. Sample joints and keyframes, blend poses and resolve attachments at deterministic times. |

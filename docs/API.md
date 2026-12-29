@@ -736,15 +736,41 @@ them at impact and applies hits in chronological order against updated state.
 
 ## Input and rendering
 
-`Actions` provides `set(name,down)`, `value(name)`, `axis(negative,positive)`,
-`consume(name)`, `clear()` and a flight command via `flight()`. Edges are consumed
-once; clearing cancels both edges and held inputs. `attachKeyboard(target,actions,
-options)` takes optional bindings/enabled predicate and returns `clear/dispose`.
+`Actions` provides `set(name,down,source=name)`, `cancel(name,source=name)`,
+`value(name)`, `axis(negative,positive)`, `consume(name)`, `clear()` and a
+detached flight command via `flight()`. Existing two-argument calls keep one
+source per action. Use a stable distinct ID per simultaneous key or pointer.
+Use a finite game-owned action vocabulary and end each source on release or
+cancellation. Storage follows active sources and unconsumed action names.
+
+The first hold queues a press. Additional holds keep the action down until
+all release. A normal release preserves a quick tap for the next simulation
+tick. Cancelling the last hold drops a pending press unless a tap already
+completed. Duplicate releases do nothing. Presses coalesce until `consume`
+returns true once. `clear()` cancels everything. Opposite holds give axis zero.
+
+```js
+import {Actions} from '../modules/input/index.js';
+const touch = new Actions();
+touch.set('jump', true, 7);
+touch.set('jump', true, 8);
+touch.cancel('jump', 7);      // pointer 8 still holds jump
+touch.set('jump', false, 8);  // normal release before the tick
+const jump = touch.consume('jump'); // true once
+```
+
+`attachKeyboard(target,actions,options)` takes optional bindings/enabled
+predicate and returns `clear/dispose`. Give the adapter its own Actions
+instance. Blur, focus entering a form control or editable region, and
+document hiding clear it. Only own binding fields count. Editing a binding
+applies to the next fresh keydown. Keyup releases its original action even
+if the binding disappeared or the adapter became disabled.
 After adapter `clear()` or blur, auto-repeat cannot re-arm an untracked key:
 release it and press again. Repeats of a tracked key retain its held state without
 creating another action edge. Ignored repeats still suppress gameplay-key browser
 defaults while the adapter is enabled and focus is outside an editable control.
-Text fields, controls and buttons retain their ordinary keyboard behaviour.
+Text fields, controls, buttons and IME composition retain their ordinary
+keyboard behaviour. Call the adapter's `clear()` when pausing.
 
 `attachMouseLook(canvas, options)` is an opt-in browser adapter. Options:
 `enabled=()=>true`, positive finite `sensitivity=0.0025` radians per pixel, and
@@ -766,7 +792,10 @@ document and ordinary focus/pointer-capture methods.
   input and calls `onUnlock`; apps must pause and clear other adapters there.
 - Call `release()` on pause, blur, hidden tabs, reset and mode switches. Resume
   requires a new canvas press. Late acquisition after cancellation is exited.
-  A matching pointer cancellation during a pending drag cancels acquisition.
+  A matching pointer cancellation revokes pending acquisition even after loss
+  of pointer capture. Capture loss alone can accompany successful lock.
+  Invalid drag coordinates leave the last valid CSS pixel position intact.
+  Release also relinquishes any drag capture still owned by the adapter.
   Cancelling a locked mouse press clears movement and firing.
   `dispose()` releases capture and removes listeners (pending legacy requests
   retain only settlement listeners until they finish). Promise rejection and
@@ -791,11 +820,33 @@ sprint, arrows to pitch/yaw, F to fire and R to reload. `flightBindings` is
 unchanged. FPS consumers use `Actions.axis` and consume jump/reload/fire edges;
 `Actions.flight()` remains a flight-specific convenience.
 
-`FlightGamepad.sample(pads)` returns a flight command plus `connected/pause`.
-It accepts only the standard mapping, selects the first valid controller, and
-requires finite neutral controls after connection or `reset()`. It does not query the
-browser itself. `pause` is a rising edge. `deadzone(value,zone)` handles analog
-axis deadzones and returns zero for invalid samples/zones.
+`new FlightGamepad().sample(pads)` reads supplied data without polling.
+Keep one instance per player. It returns fresh `thrust` and `turn` triples
+plus `brake`, `connected` and rising-edge `pause`. The first connected
+standard pad in the first 16 slots of an iterable or array-like list owns
+the sample. `poll(navigator)` calls the supplied host once. Missing or
+denied polling produces a disconnect. `disconnect(event.gamepad)` clears a
+matching index and ID, returning true once. Forward that event even when
+an identical controller can return between polls. Call `reset()` at pause.
+
+**VJS-R004 admission.** Supply dense arrays of 4–32 finite axes and 10–128
+buttons with numeric levels in [0,1] or a boolean `pressed` when value is
+absent. Short or invalid readings leave a selected device connected but
+disarmed. Connection, replacement, reset and invalid samples require one
+neutral poll with every axis in the dead zone, every level ≤0.1 and no
+pressed buttons. That poll emits zero. Use the [raw profile mapper](SUBHUNT_INTEGRATION.md#pure-gamepad-mapping)
+for partial layouts, custom centres and USB hats. Update abbreviated
+standard-pad fixtures to supply all four axes and at least ten buttons.
+
+On an armed poll, `button(i)` reads a copied level until the next sample,
+reset or disconnect. Missing and invalid indices return zero. Thrust uses
+axes 0 and 1 on X and Z, and buttons 7 minus 6 on Y. Pitch and yaw negate
+axes 3 and 2. Roll uses buttons 4 minus 5. Brake and pause use buttons 0
+and 9 above 0.5. `deadzone(x,z=0.16)` returns positive zero for invalid
+samples, invalid zones or |x| ≤ z. Otherwise it restores the sign of x
+after clamping (|x| − z)/(1 − z) to [0,1]. Valid zones satisfy 0 ≤ z < 1.
+The [arena journal](FPS_FOUNDATION_001.md#replay-and-source-identity)
+records movement and aim after sensitivity, inversion and quantisation.
 
 `new Renderer(canvas)` requires WebGL 1. `mesh(data,primitive)` uploads
 interleaved XYZ/RGB vertices with `triangles`, `lines` or `points`.
