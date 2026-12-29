@@ -27,6 +27,12 @@ release labels; preserve them unless a separate migration is authorised.
 
 ## Extend a module safely
 
+For [asset exchange](ASSET_001.md), run the positive Blender ramp and
+linked rejection together in `./tests/asset-gateway.test.js`. Verify both
+in World Foundry with the pinned local `scripts/check-drive-browser.mjs`.
+The checkout has the fixture and reproduction steps in `docs/VJS_R006.md`.
+Do not resolve links or derive collision from visible triangles.
+
 For [optional presentation](INTEROP_THREE_API.md), keep imports out of core.
 Run `bun scripts/verify-three-vendor.mjs` and the three INTEROP test files
 listed in `docs/VJS_R005.md` in the checkout. Compare the matrices and the

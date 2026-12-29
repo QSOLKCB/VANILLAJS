@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// VJS-R001 through R005. Local, fresh Chromium observations, no CI admission or replay
+// VJS-R001 through R006. Local, fresh Chromium observations, no CI admission or replay
 // of historical lab suites. Run against a verified build with existing tooling.
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
@@ -10,6 +10,7 @@ import {assertQualifiedBun} from './js-runtime.mjs';
 import {loadPinnedTooling,assertLiveBrowserEnvironment} from './flight-browser-preflight.mjs';
 import {browserChildEnvironment} from './ci-targeted-browser.mjs';
 import {compareDriveViews,replayWithoutAdapter} from './check-drive-bridge.mjs';
+import {checkAssetGateway} from './check-asset-gateway.mjs';
 import {checkDriveTouchCancel} from './browser-horizon-drive.js';
 import {recordDrive,DRIVE_BUILD,flatDrive,difference} from './independent-drive.mjs';
 import {sealReplayReceipt} from '../modules/replay-audit/index.js';
@@ -24,7 +25,7 @@ const temp=process.env.RUNNER_TEMP,root=join(temp,'flight-browser');
 const environment=assertLiveBrowserEnvironment(await Bun.file(join(temp,'flight-browser-environment.json')).json());
 execFileSync('uv',['run','--no-project','python','scripts/browser-tooling.py','--root',root,'--verify']);
 const {chromium}=loadPinnedTooling({runnerTemp:temp,browsersPath:process.env.PLAYWRIGHT_BROWSERS_PATH});
-execFileSync('git',['diff','--exit-code',DRIVE_BUILD,'--','modules','api','vendor/three','demos/horizon-lab',
+execFileSync('git',['diff','--exit-code',DRIVE_BUILD,'--','modules','api','demos/creator-interop-lab','vendor/three','demos/horizon-lab',
   'demos/editor','demos/game-maker-lab','demos/block-arena-lab','demos/interaction-lab','demos/flight-lab']);
 const folder=process.argv[2]??'dist';
 const manifest=await readFile('dist/manifest.json'),files=new Map([['manifest.json',manifest]]);
@@ -353,9 +354,10 @@ try{
       assert.equal(observation.ticks,120);
       assert.deepEqual(observation.added,[]);
       const comparison=await compareDriveViews(page,plan,observation);
+      const gateway=await checkAssetGateway(page,base,offline);
       const controllers=await checkControllers(page,base,offline);
       const stripped=offline?await replayWithoutAdapter(page,base,plan,observation):null;
-      sessions.push({project,math,physics,touchCancel,controllers,comparison,stripped,...observation});
+      sessions.push({project,math,physics,touchCancel,controllers,gateway,comparison,stripped,...observation});
     }else{
       await page.click(project==='maker'?'#play':'#race-start');
       await page.waitForFunction(maker=>maker?Number(document.querySelector('#ticks').textContent.split(' ')[1])>0:

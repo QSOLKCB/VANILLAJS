@@ -96,7 +96,7 @@ shared controls and the existing Block Arena command journal.
 
 ### VJS-R005 — THE PRESENTATION BRIDGE
 
-**Implemented for review.** [INTEROP-001](docs/VJS_R005.md) compares the
+**Merged in [PR #169](https://github.com/QSOLKCB/VANILLAJS/pull/169).** [INTEROP-001](docs/VJS_R005.md) compares the
 [HORIZON drive](demos/horizon-lab/drive.html) with its optional
 [Three.js consumer](docs/INTEROP_THREE_API.md).
 
@@ -106,11 +106,25 @@ shared controls and the existing Block Arena command journal.
 - [x] Submit the recorded pose through both canvases in three camera modes.
   Lose and restore WebGL 2, remove the adapter and both vendor executables
   from the isolated offline cache, reload and repeat all 120 ticks.
-- [ ] Record current hosted checks on the PR and verify any later main
-  merge independently. Physical GPU, other browsers, pixel equivalence and
-  cross-runtime floating-point identity remain unqualified.
+- [x] All 25 PR workflows passed on the scoped head. All 21 workflows
+  passed separately on merge `6648971`. Physical GPU, other browsers,
+  pixel equivalence and cross-runtime floating-point identity remain unqualified.
 
-After INTEROP-001 acceptance the next milestone is VJS-R006 / ASSET-001.
+### VJS-R006 — THE ASSET GATEWAY
+
+**Implemented for review.** [ASSET-001](docs/VJS_R006.md) brings
+[bounded static exchange](docs/ASSET_001.md) to [World Foundry](demos/creator-interop-lab/index.html#gateway).
+
+- [x] Admit embedded GLB and glTF directly, validate expanded geometry and
+  record poses, declarations and byte identity separately from the world.
+- [x] Compare the original ramp with Blender and 3DLab at the exported pose.
+  Reopen a baked GLB in both tools. Test the linked variant and seeded faults.
+- [ ] Review the scoped hosted results on the PR and check any later merge
+  independently. General material, texture, animation and rig imports remain
+  outside the static profile.
+
+ANIM-001 and MATERIAL-002 can proceed in parallel after ASSET-001 acceptance.
+PROC-001 follows both.
 
 ### Proposed refinement tracking
 
@@ -121,7 +135,6 @@ MATERIAL-002 can then proceed in parallel, and PROC-001 follows both.
 
 | Proposed mission | Scope |
 | --- | --- |
-| VJS-R006 — THE ASSET GATEWAY | ASSET-001. Bound embedded GLB/glTF exchange, geometry, transforms and Blender integration using 3DLab and Weapon Model Foundry studies. |
 | VJS-R007 — THE ANIMATION ENGINE | ANIM-001. Sample joints and keyframes, blend poses and resolve attachments at deterministic times. |
 | VJS-R008 — THE MATERIAL ENGINE | MATERIAL-002. Define materials, lighting, procedural textures, surface properties, colour spaces and optional enhanced rendering. |
 | VJS-R009 — THE PROCEDURAL WORLD | PROC-001. Check seeded geometry, terrain seams, sparse indices, streaming and detail selection. |
@@ -133,8 +146,8 @@ MATERIAL-002 can then proceed in parallel, and PROC-001 follows both.
 
 | Proposed work | Existing place to try it | Evidence for the decision |
 | --- | --- | --- |
-| [INTEROP-001 under review](docs/VJS_R005.md) | Compare the recorded HORIZON pose through native WebGL 1 and optional Three.js. | Check handedness, +Y up, −Z forward, camera alignment and replay after offline removal. |
-| ASSET-001 | Use one small self-contained Blender export and a deliberately linked variant from a local fixture set. | Check dimensions, pivots and bounds in an existing editor. Reject linked content without fetching it or replacing the open scene. Compare with 3D Lab's importer at the same pose. |
+| [INTEROP-001 merged](docs/VJS_R005.md) | Compare the recorded HORIZON pose through native WebGL 1 and optional Three.js. | Check handedness, +Y up, −Z forward, camera alignment and replay after offline removal. |
+| [ASSET-001 under review](docs/VJS_R006.md) | Use one small self-contained Blender export and a deliberately linked variant from a local fixture set. | Check dimensions, pivots and bounds in an existing editor. Reject linked content without fetching it or replacing the open scene. Compare with 3D Lab's importer at the same pose. |
 | ANIM-001 and MATERIAL-002 | Use the admitted asset to sample a joint at three times and a material at fixed UVs. | Compare transforms and colour values independently of screenshot differences. Keep a static preview for unsupported features. |
 | PROC-001 | Rebuild a seeded region in two traversal orders. Use the [chunk tests](tests/chunk-grid.test.js) to check negative coordinates and exact cell boundaries. | Match shared edges and stable identities. Changing the preview radius must leave simulation and replay unchanged. |
 

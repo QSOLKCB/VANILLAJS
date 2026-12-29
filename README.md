@@ -98,6 +98,12 @@ native pose. The [optional adapter](docs/INTEROP_THREE_API.md) loads the local
 [MIT-licensed Three.js r182](vendor/three/LICENSE) on demand. Native WebGL 1
 remains the default. The full offline package includes the vendor files.
 
+**[VJS-R006 — The Asset Gateway](docs/VJS_R006.md)** lets you place a small
+Blender export in [World Foundry](demos/creator-interop-lab/index.html#gateway).
+Inspect its dimensions and source pivots, then save a baked GLB or the
+sealed world. The [static profile](docs/ASSET_001.md) accepts embedded
+geometry and rejects linked resources before changing the scene.
+
 **Historical milestone: [v2.8.0 — The Game Maker API](https://github.com/QSOLKCB/VANILLAJS/releases/tag/v2.8.0).**
 Published 16 November 2026 from `f7cd8d6a61791128b12fd72f8c94b6481889d197`,
 after owner review and merge of [PR #103](https://github.com/QSOLKCB/VANILLAJS/pull/103).

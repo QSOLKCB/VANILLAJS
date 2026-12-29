@@ -770,7 +770,8 @@
     "demos/cockpit-physics-lab/app.js": "e5cfa9d8f01c464e46768fe61ba2bef7fe977c6c221d5ef5e49df008d4faf492",
     "demos/cockpit-physics-lab/missiles.js": "7334a3a88fda8aefaad13d2d18ca97b8e09ee10fe710fcd34888fe5ad72b4afe",
     "demos/copper-lab/main.js": "29023d2318ded51a7d4935395932b7fcce390696484473ffe93d436ac38f7acc",
-    "demos/creator-interop-lab/app.js": "d647b115fb0a8de73d9662a82dd7cfbb44d8756b0719a768eda8aacca3d56a8b",
+    "demos/creator-interop-lab/app.js": "51778db52b4d85f5cb0ca0bab41474ca1485b86557ba856a4eb3fad42ab4989e",
+    "demos/creator-interop-lab/preview.js": "0dd3a30ba8e5ba51638cb51a29d3866489de47b1560f34409e93159ac6d90b03",
     "demos/dreamline/app.js": "3183eb95d28a5b16fedb14c3751e5160a0289b44fa6a7b5cb3003f9b49bd0264",
     "demos/dreamline/film.js": "c12ab6077a59114a8877c2bb5d2950137694fa61bb8eba447e55c9c043222047",
     "demos/dreamline/geometry.js": "6331ceb10b7dec8d4ef6fa53007fc32e6cf443cca902375bc3fe03c2961ee477",
@@ -802,7 +803,8 @@
     "modules/chip-audio/index.js": "7602c958dc91953e043cf11dd52c7b6e0274abba8e01841e6a30947be5ed6385",
     "modules/cockpit-rig/index.js": "f82c9e39bb63ca924bedd11bc9b2407cccf6965ec2b83b506a560dc5149dfe50",
     "modules/copper/index.js": "3a0986e6377f334c9042ef25603fb390ad35452af82ee1423016801465a08131",
-    "modules/creator-interop/index.js": "472abec525cb292a89fc3dad41f649ca039c6600b8f1fe78d06434bd4905bea8",
+    "modules/creator-interop/index.js": "885e8a23b46785b64c473e3305b83b4edf20eca9837fd5f815acd3ff496e5e76",
+    "modules/creator-interop/glb.js": "be98d4fed83ef2a27484da09a0832d5c9a65e799018c0c48ed022158b29ce4cb",
     "modules/material-grid/index.js": "493fa9cedafcc476cb00f82a03fa69a9b0b909c7876bfea1c17b61394d14556d",
     "modules/projection25d/index.js": "92ed66b8eb9e7a2d3159bfddbc5bed29a1a58ff506eca37982faa1bd1abcbd87",
     "modules/replay-audit/index.js": "8f3fa6840d76c21d99f1f34ad6a7279acdef851175eec672ce777a2a415a9bda",
@@ -1928,8 +1930,12 @@
       "tests/copper.test.js"
     ],
     "modules/creator-interop/": [
+      "docs/ASSET_001.md",
       "docs/CREATOR_INTEROP_001.md",
-      "tests/creator-interop.test.js"
+      "tests/asset-gateway.test.js",
+      "tests/creator-interop.test.js",
+      "tests/fixtures/asset-gateway/linked.gltf",
+      "tests/fixtures/asset-gateway/ramp.glb"
     ],
     "modules/material-grid/": [
       "docs/MATERIAL_001.md",
