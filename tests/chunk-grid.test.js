@@ -79,3 +79,34 @@ test('the editor SDK scope is hosted, read-only and limited to fresh authoring c
     'scripts/package-authoring.mjs "$RUNNER_TEMP/editor-sdk"','scripts/check-editor-sdk.mjs "$RUNNER_TEMP/editor-sdk"'
   ]);
 });
+
+test('preview rings, detached edits and rebuilding never cull the collision world',()=>{
+  const world=[{min:[-1024,0,0],max:[0,1,1]},{min:[0,0,0],max:[1,1,1]},
+    {min:[999999,0,0],max:[1000000,1,1]}];
+  const original=structuredClone(world);
+  for(const size of [1,1024]){
+    const grid=chunkGrid(world,size);
+    assert.deepEqual(grid.query([-size,0,0],0),[{index:0,ring:0}]);
+    assert.deepEqual(grid.query([0,0,0],0),[{index:1,ring:0}]);
+    const hits=grid.query([0,0,0],8);
+    assert.deepEqual(hits,[{index:0,ring:1},{index:1,ring:0}]);
+    hits[0].index=999;
+    assert.equal(grid.query([0,0,0],8)[0].index,0);
+    assert.deepEqual(world,original);
+    assert.equal(grid.query([999999,0,0],0)[0].index,2);
+  }
+  const old=chunkGrid(world);
+  world[1]={min:[16,0,0],max:[17,1,1]};
+  assert.equal(old.query([0,0,0],0).length,1);
+  assert.deepEqual(chunkGrid(world).query([0,0,0],0),[]);
+});
+
+test('chunk reference ceiling is inclusive, negative and out-of-domain probes reject',()=>{
+  const box={min:[-32,-32,-8],max:[32,32,8]};
+  const grid=chunkGrid([box],1);
+  assert.equal(grid.references,65536);
+  assert.throws(()=>chunkGrid([box,{min:[0,0,0],max:[1,1,1]}],1),/budget/);
+  assert.throws(()=>grid.query([0,0,0],-1));
+  assert.throws(()=>grid.query([1000001,0,0]));
+  assert.throws(()=>chunkGrid([],2048));
+});

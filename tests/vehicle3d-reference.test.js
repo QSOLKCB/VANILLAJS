@@ -324,3 +324,41 @@ test('drive surface reference: collision boxes are represented by the visible ba
     for(let axis=0;axis<3;axis++){close(min[axis],barrier.min[axis],2e-6,'barrier visible minimum');close(max[axis],barrier.max[axis],2e-6,'barrier visible maximum');}
   }
 });
+
+test('VJS-R001: equal springs and saturated AWD match analytic flat-plane speed and stopping impulse at every tick',()=>{
+  const value=recipe(),friction=.15;
+  value.drive='all';
+  const car=createVehicle(value),world=plane({friction});
+  // At this low grip each powered or braked tyre saturates. Symmetric mounts
+  // keep net vertical support at mg even as pitch redistributes front/rear load.
+  for(const [initial,throttle,brake] of [[0,0,0],[0,1,0],[8,0,1]]){
+    let state=levelStart(car,value,{velocity:[0,0,-initial]});
+    const acceleration=(throttle-brake)*friction*G;
+    for(let tick=1;tick<=120;tick++){
+      state=car.step(state,{throttle,brake},world,VEHICLE_STEP);
+      const t=tick/120,label='tick '+tick+' from '+initial+' m/s, a='+acceleration;
+      close(-state.velocity[2],initial+acceleration*t,1e-10,label+' speed');
+      // Right-endpoint integration of constant acceleration has error |a|th/2.
+      close(-state.position[2],initial*t+acceleration*t*t/2,Math.abs(acceleration)*t/480+1e-10,label+' travel');
+      close(state.position[0],0,1e-12,label+' lateral drift');
+      close(state.position[1],equilibrium(value),1e-12,label+' static height');
+      assert.ok(state.wheels.every(w=>w.grounded),label);
+      close(state.wheels.reduce((sum,w)=>sum+w.load,0),value.mass*G,1e-8,label+' weight');
+    }
+  }
+});
+
+test('VJS-R001: mirror the steering, polar and axial vectors and paired wheel loads at every tick',()=>{
+  const value=recipe(),car=createVehicle(value),world=plane({friction:.15});
+  let left=levelStart(car,value,{velocity:[0,0,-8]}),right=structuredClone(left);
+  for(let tick=1;tick<=120;tick++){
+    left=car.step(left,{steer:-.23},world);
+    right=car.step(right,{steer:.23},world);
+    for(const [field,sign] of Object.entries({position:[-1,1,1],velocity:[-1,1,1],
+      angularVelocity:[1,-1,-1],orientation:[1,-1,-1,1]})){
+      sign.forEach((s,i)=>close(left[field][i],s*right[field][i],1e-11,'tick '+tick+' '+field+'.'+i));
+    }
+    left.wheels.forEach((w,i)=>close(w.load,right.wheels[i^1].load,1e-8,'tick '+tick+' wheel '+i));
+  }
+  assert.ok(right.position[0]>.5 && right.angularVelocity[1]<0);
+});
