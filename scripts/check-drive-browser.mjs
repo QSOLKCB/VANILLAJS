@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// VJS-R001 / R002. Local, fresh Chromium observations, no CI admission or replay
+// VJS-R001 through R003. Local, fresh Chromium observations, no CI admission or replay
 // of historical lab suites. Run against a verified build with existing tooling.
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
@@ -139,6 +139,31 @@ try{
       assert.deepEqual(math.rejects,[true,true,true]);
       assert.equal(math.midpoint,0);
       assert.equal(math.depth,-2);
+      const physics=await page.evaluate(async()=>{
+        const {moveAndSlideMovingAABB}=await import('../../modules/collision/index.js');
+        const {StaticAABBIndex}=await import('../../modules/geometry/index.js');
+        const {createBody,integrateBody}=await import('../../modules/flight/index.js');
+        const {createTrajectoryWorld,launchTrajectory,stepTrajectory}=await import('../../modules/trajectory/index.js');
+        const tile={min:[0,-1,-2],max:[5,0,2]},p=[-1,.5,0];
+        const ship=createBody({position:p,halfSize:.5,velocity:[40,0,0]});
+        integrateBody(ship,{},.05,[tile]);
+        const prior=JSON.stringify(ship);
+        let rejected=false;
+        try{integrateBody(ship,{force:[1,0,0]},.01,[{min:p,max:p}]);}catch(e){rejected=e instanceof RangeError;}
+        const platform={id:'tile',box:tile,displacement:[0,1,0]};
+        const lift=moveAndSlideMovingAABB([1,1,0],[0,0,0],1,[.5,.5,.5],[platform]);
+        const cast=new StaticAABBIndex([platform]).castSegment(p,[2,0,0],{halfSize:.5});
+        const actor=(id,x,z)=>({id,position:[x,0,z],velocity:[0,0,0],halfExtents:[.5,.5,.5]});
+        const world=createTrajectoryWorld({actors:[actor('a',0,0),actor('b',1e-7,-100)],walls:[]});
+        const {state}=launchTrajectory(world,{ownerId:'a',targetId:'b',position:[0,0,0],
+          direction:[0,0,-1],speed:120,turnRate:0,ttlTicks:100,halfSize:0});
+        const result=stepTrajectory(world,state,100);
+        return {seam:ship.position,atomic:rejected&&JSON.stringify(ship)===prior,
+          platform:[lift.contacts[0].time,lift.velocity[1],lift.truncated],cast:cast.time,
+          trajectory:[result.status,result.position[0],result.event.tick,result.event.fraction]};
+      });
+      assert.deepEqual(physics,{seam:[1,.5,0],atomic:true,platform:[.5,1,false],
+        cast:.25,trajectory:['hit',0,100,.5]});
       const throttle=page.locator('[data-drive="throttle"]');
       await throttle.scrollIntoViewIfNeeded();
       const points=[];
@@ -239,7 +264,7 @@ try{
       assert.ok(observation.match);
       assert.equal(observation.ticks,120);
       assert.deepEqual(observation.added,[]);
-      sessions.push({project,math,touchCancel,...observation});
+      sessions.push({project,math,physics,touchCancel,...observation});
     }else{
       await page.click(project==='maker'?'#play':'#race-start');
       await page.waitForFunction(maker=>maker?Number(document.querySelector('#ticks').textContent.split(' ')[1])>0:

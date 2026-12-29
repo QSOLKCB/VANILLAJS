@@ -24,7 +24,7 @@
       ],
       "environment": "pure-js",
       "status": "experimental",
-      "description": "Static and translating AABB sweeps, body sliding, finite shots and bounded kinematic contacts"
+      "description": "Static and translating AABB sweeps, sliding with bounded separation, closed segment casts and kinematic contacts"
     },
     "flight": {
       "entry": "modules/flight/index.js",

@@ -74,6 +74,8 @@ stable ID tie-breaks and the original collider index. It is **not** safe to
 reuse after moving, resizing or replacing world collision boxes: create a new
 index from the new snapshot. This implementation covers static segments only,
 not translating targets, rotated bodies or general rigid-body collision.
+Queries copy three indexed coordinates per vector. Both phases of a cast use
+that same snapshot. Custom iterators cannot substitute different coordinates.
 
 `classifyAABBPlane(box,[nx,ny,nz,d])` and
 `classifyAABBFrustum(box,planes)` use classical ternary containment status:
@@ -325,6 +327,10 @@ and body-space torque in N·m. It applies acceleration `force/mass` and body-spa
 angular acceleration `I⁻¹(torque − ω × Iω)`. Translation is semi-implicit Euler.
 Orientation uses the updated angular velocity. `dt` is in `[0,0.05]` seconds;
 zero leaves the body unchanged. Use fixed ticks and validated static geometry.
+On an ordinary mutable body returned by `createBody`, a rejected integration
+leaves position, orientation and both velocities unchanged. A returned
+`truncated` movement is a committed partial result. Inspect that flag before
+advancing the rest of the world.
 
 `stepFlight` clamps each input channel to `[-1,1]` and limits each three-axis
 command to magnitude one. It builds force/torque then calls `integrateBody`.
@@ -524,12 +530,25 @@ sweep does not recover initial overlap; use `moveAndSlide` for movement.
 
 `moveAndSlide(position,velocity,dt,halfSize,boxes,maxSlides=6)` returns cloned
 `position`, `velocity`, `contacts: [{index,normal}]`, and `truncated`. It resolves
-strict initial penetration, sweeps and slides. A 1e-6 metre contact separation
-avoids repeated inward contacts. Box order breaks exact time/depth ties.
+strict initial penetration, sweeps and slides. Separation is at most 1e-6 m,
+limited by the nearest opposing face. Box order breaks exact time/depth ties.
 There is no friction, restitution, rotating collider or dynamic-body collision.
 Colliders are not spheres: corner contacts are intentionally box-shaped.
 An impossible overlap may remain unresolved; `truncated` is a caller-visible
 failure to complete motion, not a promise that every supplied world is solvable.
+
+**VJS-R003 movement rules.** A body blocks when it would enter the interior
+of the expanded box. Flush travel along a face and a single instant grazing
+an edge are free. An inward entry at the interval endpoint counts as contact.
+Only exactly zero travel is parallel. A positive interval is processed even
+when shorter than 1e-10 s. Segment and projectile casts still count closed
+boundary touches. Collider IDs used for tie breaking are read once per query.
+
+Both static movers now require an integer slide budget from 1 to 32, as
+for moving bodies. Retain the defaults or reduce larger custom budgets and
+handle `truncated`. Scalar cube queries also validate extents, finite travel
+and box bounds. Supply dense arrays of positive-volume boxes. Empty worlds
+still check for endpoint overflow.
 
 ### Rectangular body queries (0.3.0)
 
@@ -557,7 +576,8 @@ input pose/velocity with empty contacts, fraction one and no geometry query.
 
 For each remaining subinterval it sweeps relative body/surface displacement,
 chooses earliest contact (exact ties by string id), advances both on the same
-clock, nudges the body by 1 µm and removes only inward **relative normal velocity**.
+clock, nudges the body by at most 1 µm and copies the contacted surface's
+normal velocity component directly, avoiding subtractive cancellation.
 Tangential surface velocity is not automatically inherited: the character layer
 supplies riding behaviour. Initial penetration is not recovered; it returns a
 truncated attempt. No friction, restitution, mass, angular motion or mutual push

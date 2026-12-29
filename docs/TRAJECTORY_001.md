@@ -10,4 +10,12 @@
 - World ownership and shot ownership are separately protected by WeakMap; forged states and unknown IDs reject. Nested inputs use property descriptors and prohibit accessors, sparse arrays, prototype pollution and invalid finite values.
 - Collisions are swept point/cube versus AABB, not rocket/gravity physics; this module does not alter ProjectileSystem, Combat3D, cockpit-rig or existing GFTA6 game rules.
 
-Run `node --test tests/trajectory.test.js`, `node scripts/check.js`, `node scripts/build.js` and `node scripts/verify-offline.js`. Open `demos/trajectory-lab/index.html` locally and verify lock → launch → fixed ticks → contact receipt, then reset. Owner and CI evidence are separate requirements before merge. This phase is independent of P5 creator import/export.
+With zero turn rate, the shot retains the launch heading and skips lead
+calculation. Actors still move and can intercept it. Positive rates cap
+each turn at `turnRate / 120` radians. The tangent and dot product supply
+both arguments to `atan2` so a tiny target offset can survive a dot product
+rounded to one. A collinear reversal uses a deterministic perpendicular.
+
+Run `bun test --timeout 120000 ./tests/trajectory.test.js ./tests/physics-foundry.test.js`,
+`bun scripts/check.js`, `bun scripts/build.js` and `bun scripts/verify-offline.js`.
+Open `demos/trajectory-lab/index.html` locally and verify lock → launch → fixed ticks → contact receipt, then reset. Owner and CI evidence are separate requirements before merge. This phase is independent of P5 creator import/export.

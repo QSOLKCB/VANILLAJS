@@ -38,7 +38,7 @@ difference between Bun and Chromium was right-front wheel slip at tick 34.
 
 ### VJS-R002 — THE MATHEMATICAL CORE
 
-**Implemented for review.** The [numerical report](docs/VJS_R002.md)
+**Merged in [PR #164](https://github.com/QSOLKCB/VANILLAJS/pull/164).** The [numerical report](docs/VJS_R002.md)
 records independent rotation, transform, projection and integer references.
 
 - [x] Keep finite directions usable when their norm overflows, preserve exact
@@ -47,18 +47,32 @@ records independent rotation, transform, projection and integer references.
   Reject singular inputs even when cancellation produces a nonzero determinant.
 - [x] Check 1,024 seeded cases, editor ray round trips, both retained drives,
   the offline HORIZON workshop and exported players.
-- [ ] Complete [PR #164](https://github.com/QSOLKCB/VANILLAJS/pull/164)
-  hosted browser qualification. The [proposed scope](evidence/VJS-R002/proposed-targeted-browser-scope.json)
-  covers 52 Flight checks, all eight Endurance labs including visual (8,000
-  cycles) and 15 standalone jobs. Thirteen require a matching whole package.
-  [FX-PIPE](https://github.com/QSOLKCB/VANILLAJS/actions/runs/52433659119)
-  depends on the changed math. [Racing](https://github.com/QSOLKCB/VANILLAJS/actions/runs/52433659177)
-  received HTTP 404 for artifact `15920813519` and its original math input
-  also differs. PR #163's decision cannot authorize these executions. Keep
-  BLIT and COPPER outside that scope while their inputs qualify for reuse.
+- [x] All 24 workflows passed on the final PR head `5141d32`, including
+  [Flight](https://github.com/QSOLKCB/VANILLAJS/actions/runs/52441973511)
+  and [8,000 fresh Endurance cycles](https://github.com/QSOLKCB/VANILLAJS/actions/runs/52441973564).
+  The [initial gate failures](docs/VJS_R002.md#hosted-qualification-on-pr-164)
+  remain part of the record. [PR #165](https://github.com/QSOLKCB/VANILLAJS/pull/165)
+  and [PR #166](https://github.com/QSOLKCB/VANILLAJS/pull/166) established
+  routine scoped hosted verification and separate protected-main checks.
 
-VJS-R003 is next in refinement tracking. INTEROP-001 remains independently
-available as the next Third Dimension milestone.
+### VJS-R003 — THE PHYSICS FOUNDRY
+
+**Implemented for review.** The [physics report](docs/VJS_R003.md) covers
+movement, contact response and independent numerical references.
+
+- [x] Cross tile seams without snagging, bound contact separation by the
+  opposing clearance and retain normal speed on moving platforms.
+- [x] Stage flight updates, share a single indexed cast snapshot, preserve
+  zero-turn headings and reuse vehicle transforms during suspension lift.
+- [x] Check all six face directions across 1,024 seeded cases, both drive
+  receipts, the offline package and the exported players.
+- [ ] Record the exact candidate's hosted results in the PR. A later merge
+  needs separate protected-main observations. Contacts remain axis-aligned
+  and frictionless. General dynamic body pairs and mesh contacts stay outside
+  this contract.
+
+VJS-R004 is next in refinement tracking. INTEROP-001 remains the next
+Third Dimension implementation milestone.
 
 ### Proposed refinement tracking
 
@@ -69,7 +83,6 @@ MATERIAL-002 can then proceed in parallel, and PROC-001 follows both.
 
 | Proposed mission | Scope |
 | --- | --- |
-| VJS-R003 — THE PHYSICS FOUNDRY | Refine vehicles, rigid bodies, contacts, collision, spatial acceleration, trajectories and flight. |
 | VJS-R004 — THE UNIVERSAL CONTROLLER | Review keyboard, mouse, touch, analogue calibration, mappings and device-independent command recording. |
 | VJS-R005 — THE PRESENTATION BRIDGE | INTEROP-001. Exercise the optional locally vendored Three.js view with an existing consumer and retain native physics, collision and replay. |
 | VJS-R006 — THE ASSET GATEWAY | ASSET-001. Bound embedded GLB/glTF exchange, geometry, transforms and Blender integration using 3DLab and Weapon Model Foundry studies. |
