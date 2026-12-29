@@ -6,12 +6,52 @@
 
 [v3.6.0 · The Invariant Revolution](https://github.com/QSOLKCB/VANILLAJS/releases/tag/v3.6.0) shipped CI-INVARIANT-002 and BUN-002. The release records 1,686 passing Bun tests and 52 reused Flight checks. It ran zero new endurance cycles. The [sparse chunk query](docs/CHUNK_GRID.md) landed afterwards in the editor SDK. Its distance rings select detail for presentation. Collision and simulation still need the full world.
 
-### First review · Fixed ticks and input
+### VJS-R001 — THE INDEPENDENT ENGINE
 
-- [ ] Capture a short flat-surface steering and braking sequence within the racing audit's 128-tick limit. Keep the same commands, starting pose, surface and build. Compare every tick with drawing disabled and under steady and uneven presentation intervals. Report the first differing field and tick.
-- [ ] Exercise [input cancellation](tests/input.test.js) while two keys hold one action. Pause, blur and reconnect a controller during a turn. Check for stale steering and duplicate press edges on resume. Log any time discarded by bounded catch-up separately.
-- [ ] Compare mirrored steering and straight braking against [independent vehicle cases](tests/vehicle3d-reference.test.js). State SI units and tolerances. Keep the integer replay's exact checks separate from same-runtime floating-point checks.
-- [ ] Change one command deliberately and locate the first resulting divergence. Keep the small input and both receipts as a regression case. A full HORIZON track needs its own world description before it can use the flat-surface comparison.
+**Implemented for review.** In the [one-second HORIZON experiment](docs/VJS_R001.md)
+all 120 accepted commands produced the same per-tick states and events within
+each tested runtime. The steering fault first changed X at tick 31. The first
+difference between Bun and Chromium was right-front wheel slip at tick 34.
+
+- [x] Record a flat drive within the existing 128-tick racing limit. Exercise
+  headless, seven virtual rates, a stalled view and a replacement camera.
+- [x] Exercise two bindings, pause, blur, touch cancellation and controller
+  rearming. Account for 350 ms of discarded time separately from pause.
+- [x] Check stationary support, acceleration, braking and mirrored turns
+  against [independent cases](tests/vehicle3d-reference.test.js).
+- [x] Keep [both receipts and the fault test](tests/independent-drive.test.js)
+  separate from integer-exact replay and historical browser workloads.
+- [ ] Qualify the changed package under the existing evidence policies.
+  Its manifest differs from the original Flight and whole-package receipts.
+  Changes to time and input also affect active Endurance closures. Local
+  Chromium observations cannot admit those workloads. Unresolved gates stay
+  NOT RUN pending authorized evidence or scoped owner execution on reviewed
+  main. No historical reruns were dispatched. Offline startup still produces
+  one failed optional manifest probe per package under the pinned registrar.
+- [ ] A complete track, rivals, collisions and recovery need separate world
+  authority. Physical devices, native GPU and cross-browser numerical
+  equivalence remain unqualified.
+
+### Proposed refinement tracking
+
+These identifiers track work alongside the established missions. They add no
+prerequisites. CI-INVARIANT-002 and BUN-002 shipped. INTEROP-001 remains the
+next Third Dimension implementation. ASSET-001 follows it, ANIM-001 and
+MATERIAL-002 can then proceed in parallel, and PROC-001 follows both.
+
+| Proposed mission | Scope |
+| --- | --- |
+| VJS-R002 — THE MATHEMATICAL CORE | Review vectors, matrices, quaternions, frames, interpolation, integer calculations and independent stability references. |
+| VJS-R003 — THE PHYSICS FOUNDRY | Refine vehicles, rigid bodies, contacts, collision, spatial acceleration, trajectories and flight. |
+| VJS-R004 — THE UNIVERSAL CONTROLLER | Review keyboard, mouse, touch, analogue calibration, mappings and device-independent command recording. |
+| VJS-R005 — THE PRESENTATION BRIDGE | INTEROP-001. Exercise the optional locally vendored Three.js view with an existing consumer and retain native physics, collision and replay. |
+| VJS-R006 — THE ASSET GATEWAY | ASSET-001. Bound embedded GLB/glTF exchange, geometry, transforms and Blender integration using 3DLab and Weapon Model Foundry studies. |
+| VJS-R007 — THE ANIMATION ENGINE | ANIM-001. Sample joints and keyframes, blend poses and resolve attachments at deterministic times. |
+| VJS-R008 — THE MATERIAL ENGINE | MATERIAL-002. Define materials, lighting, procedural textures, surface properties, colour spaces and optional enhanced rendering. |
+| VJS-R009 — THE PROCEDURAL WORLD | PROC-001. Check seeded geometry, terrain seams, sparse indices, streaming and detail selection. |
+| VJS-R010 — THE AUDIO BRIDGE | Investigate Demolab sample scheduling, interactive synthesis, compact banks and audio-event replay. Preserve CHIP-AUDIO and existing players. |
+| VJS-R011 — THE AGENT ENGINE | Improve contract discovery, SDK distribution, headless reports and native CLI tooling where justified. |
+| VJS-R012 — THE FINAL QUALIFICATION | Verify cross-module behaviour, independent references, fault cases, performance, offline output and release readiness. |
 
 ### Next reviews · Reuse existing consumers
 

@@ -60,18 +60,18 @@ experimental API will never change.
 
 ## Published milestones
 
-**Latest published release: [v3.5.0](https://github.com/QSOLKCB/VANILLAJS/releases/tag/v3.5.0).**
-Published 22 November 2026 at `9d95d74b355ec17add32db0b55f0f71130f9c004`.
-The private package and catalogue `1.0.0` fields are historical metadata.
+**Latest published release** [v3.6.0 — The Invariant Revolution](https://github.com/QSOLKCB/VANILLAJS/releases/tag/v3.6.0)
+was published on 5 December 2026 at `a44fba969df9af058d778e92fea87824ffb574f8`.
+It shipped [CI-INVARIANT-002](docs/CI_INVARIANT_002.md) and
+[BUN-002](docs/BUN_002.md). The [editor SDK](docs/CHUNK_GRID.md) landed later.
 
-**Third Dimension qualification candidate:** [CI-INVARIANT-002](docs/CI_INVARIANT_002.md)
-adds owner-controlled authority, explicit historical admission and dependency
-closure checks. Human approvals are optional under the stronger review policy;
-owner-admitted reuse preserves original producer identities and reports zero new
-browser cycles. Hosted PR1 qualification passed; the three explicitly authorized
-ALIEN/Racing/Dreamline checks executed successfully.
-The six-part engine programme is incomplete; no Three.js or new asset pipeline
-is included in this candidate.
+**[VJS-R001 — The Independent Engine](docs/VJS_R001.md)** tests a recorded
+one-second HORIZON drive on a trusted flat plane. In a full checkout, run
+`bun scripts/check-independent-drive.mjs` to compare every accepted tick
+headless, at seven virtual display rates and through a pause and stall.
+Change one steering command and the report identifies the first affected
+position component. This experiment leaves the public replay format and
+the Third Dimension implementation sequence intact.
 
 **Historical milestone: [v2.8.0 — The Game Maker API](https://github.com/QSOLKCB/VANILLAJS/releases/tag/v2.8.0).**
 Published 16 November 2026 from `f7cd8d6a61791128b12fd72f8c94b6481889d197`,
@@ -98,7 +98,7 @@ with research unchanged.
 [MODULES.json](MODULES.json) is authoritative. Its `release` and the private
 `package.json` version retain historical `1.0.0` metadata, not GitHub release numbers.
 
-**HORIZON Racing Foundry — merged through HORIZON-010, awaiting v2.9.0:** [Race Foundry](demos/horizon-lab/index.html)
+**HORIZON Racing Foundry — merged through HORIZON-010, released in v2.9.0:** [Race Foundry](demos/horizon-lab/index.html)
 combines elevated route editing, vehicle and sound tuning, retained history and
 an original scenic race against a physics-driven rival. Drive through ordered
 checkpoints, switch cameras and export the complete local race package.
@@ -118,7 +118,7 @@ For a local checkout, use Python's standard-library HTTP server:
 ```sh
 git clone https://github.com/QSOLKCB/VANILLAJS.git
 cd VANILLAJS
-python3 -m http.server 8000 --bind 127.0.0.1
+uv run --no-project python -m http.server 8000 --bind 127.0.0.1
 ```
 
 Open `http://127.0.0.1:8000/demos/creator-hub/` in a modern browser.
@@ -208,7 +208,7 @@ With pinned Bun 1.4.5, package a saved project into a **new** folder:
 ```sh
 bun scripts/export-game.js /path/to/first-scene.vproject.json --out /path/to/new-game
 cd /path/to/new-game
-python3 -m http.server 8000 --bind 127.0.0.1
+uv run --no-project python -m http.server 8000 --bind 127.0.0.1
 ```
 
 The exporter provides the playable box preview, required runtime, licences,
@@ -277,7 +277,7 @@ Build the entire lab site using pinned Bun tooling:
 ```sh
 bun scripts/build.js
 bun scripts/verify-offline.js
-python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
+uv run --no-project python -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
 Serve the complete `dist/` folder. The generated worker binds the packaged assets
@@ -319,24 +319,20 @@ bun scripts/audit-docs.mjs
 git diff --check
 ```
 
-Changed browser surfaces require packaged Chromium interactions and offline
-startup checks. With the existing external Playwright tooling configured:
+Use the [current authority policies](docs/CI_INVARIANT_002_AUTHORITY.md)
+for browser evidence. Changed surfaces require scoped packaged Chromium
+interactions and offline startup checks. An unknown closure or missing receipt
+leaves the gate unresolved. Historical suites require explicit execution
+authority and owner hardware stays on reviewed main.
 
-```sh
-bun scripts/browser-check.js --suites=editor
-```
-
-The source-bound browser CI policy remains in force. Unknown changes force real
-browser execution; owner-only physical runners must not execute PR code.
-[Browser cache operation and activation requirements](docs/BROWSER_CACHE.md).
 [Verification history](docs/VERIFICATION.md) and the
 [Creator Gateway execution record](docs/CREATOR_GATEWAY_VERIFICATION.md) distinguish
 actual execution, historical evidence and unavailable hardware coverage.
 
 ## Games2 relationship and roadmap
 
-[ROADMAP.md](ROADMAP.md) records the Creator Gateway planning baseline and future
-capability proposals. The Creator Gateway is now published as v2.5.0.
+[ROADMAP.md](ROADMAP.md) tracks the refinement phase and the established
+Third Dimension sequence.
 [Games2 integration](docs/GAMES2_INTEGRATION.md)
 records every current concept, donor reference and previously proposed candidate.
 
