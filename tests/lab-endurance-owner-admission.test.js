@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import {test} from 'bun:test';
+import {historicalControl,withHistoricalControls} from './fixtures/historical-ci-controls.mjs';
 import assert from 'node:assert/strict';
 import {readFile,mkdtemp,rm} from 'node:fs/promises';
 import {spawnSync} from 'node:child_process';
@@ -16,7 +17,7 @@ import {verifyBunSourceDelta,BUN_BRIDGE_DOMAIN} from '../scripts/bun-historical-
 async function historicalWorkflow(){
   const manifest=JSON.parse(await readFile(new URL('../scripts/bun-historical-bridge.json',import.meta.url)));
   const row=manifest.files.find(row=>row.path==='.github/workflows/lab-endurance.yml');
-  return verifyBunSourceDelta(row,await readFile(new URL('../.github/workflows/lab-endurance.yml',import.meta.url))).toString();
+  return verifyBunSourceDelta(row,await historicalControl('.github/workflows/lab-endurance.yml')).toString();
 }
 
 const register=await readFile(new URL('../offline/register.js',import.meta.url),'utf8');
@@ -133,7 +134,7 @@ test('declared Endurance target rejects runtime, browser, operating-system and c
 test('current Endurance Bun controls qualify only the original source domain with a separate orchestration observation',async()=>{
   const root=fileURLToPath(new URL('../',import.meta.url));
   const registry=JSON.parse(await readFile(join(root,'scripts/owner-evidence-admissions.json')));
-  const result=await declaredEnduranceSourceTarget({root,target:registry.flight.executionTarget,environment:registry.flight.environment});
+  const result=await withHistoricalControls(root=>declaredEnduranceSourceTarget({root,target:registry.flight.executionTarget,environment:registry.flight.environment}));
   assert.equal(result.kind,BUN_BRIDGE_DOMAIN);assert.equal(result.sourceBridge.historicalExecution.environment.node,'v22.23.5');
   assert.equal(result.sourceBridge.historicalExecution.executed,false);assert.equal(result.sourceBridge.orchestrationQualification.status,'EXECUTED');
   assert.equal(result.sourceBridge.currentHostedEnvironment.status,'NOT RUN');

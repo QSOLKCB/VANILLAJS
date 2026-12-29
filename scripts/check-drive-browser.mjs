@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// VJS-R001 only. Local, fresh Chromium observations, no CI admission or replay
+// VJS-R001 / R002. Local, fresh Chromium observations, no CI admission or replay
 // of historical lab suites. Run against a verified build with existing tooling.
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
@@ -23,7 +23,8 @@ const temp=process.env.RUNNER_TEMP,root=join(temp,'flight-browser');
 const environment=assertLiveBrowserEnvironment(await Bun.file(join(temp,'flight-browser-environment.json')).json());
 execFileSync('uv',['run','--no-project','python','scripts/browser-tooling.py','--root',root,'--verify']);
 const {chromium}=loadPinnedTooling({runnerTemp:temp,browsersPath:process.env.PLAYWRIGHT_BROWSERS_PATH});
-execFileSync('git',['diff','--exit-code',DRIVE_BUILD,'--','modules','demos/horizon-lab']);
+execFileSync('git',['diff','--exit-code',DRIVE_BUILD,'--','modules','api','demos/horizon-lab',
+  'demos/editor','demos/game-maker-lab']);
 const folder=process.argv[2]??'dist';
 const manifest=await readFile('dist/manifest.json'),files=new Map([['manifest.json',manifest]]);
 assert.deepEqual(await readFile(join(folder,'manifest.json')),manifest);
@@ -112,6 +113,32 @@ try{
         return __horizonDrive.snapshot().inputs.input.steer;
       }),0);
       await page.keyboard.up('ArrowLeft');
+      const math=await page.evaluate(async()=>{
+        const {mix,normalize,perspective,normalMatrix3}=await import('../../modules/math/index.js');
+        const {inverseSceneMatrix}=await import('../../modules/scene-graph/index.js');
+        const {litNormalMatrix}=await import('../../modules/render-lit/index.js');
+        const {cameraMatrix,cameraRay}=await import('../editor/viewport.js');
+        const camera={yaw:33,pitch:21,target:[2,-4,8],distance:16};
+        const vp=cameraMatrix(camera,1280,720);
+        let pixelError=0;
+        for(const x of [0,640,1280])for(const y of [0,360,720]){
+          const {origin,dir}=cameraRay(camera,x,y,1280,720);
+          const p=origin.map((n,i)=>n+dir[i]*20);
+          const row=i=>vp[i]*p[0]+vp[i+4]*p[1]+vp[i+8]*p[2]+vp[i+12];
+          pixelError=Math.max(pixelError,Math.abs(640*(1+row(0)/row(3))-x),Math.abs(360*(1-row(1)/row(3))-y));
+        }
+        const bad=[100,100,100.001,0,102,102,102,0,103,103,102.999,0,0,0,0,1];
+        const rejects=[normalMatrix3,inverseSceneMatrix,litNormalMatrix].map(fn=>{
+          try{fn(bad);return false;}catch(error){return error instanceof RangeError;}
+        });
+        const max=Number.MAX_VALUE;
+        return {pixelError,rejects,midpoint:mix([max],[-max],.5)[0],
+          unit:Math.hypot(...normalize([max,-max,0])),depth:perspective(1,1,1,max)[14]};
+      });
+      assert.ok(math.pixelError<.01 && Math.abs(math.unit-1)<1e-14);
+      assert.deepEqual(math.rejects,[true,true,true]);
+      assert.equal(math.midpoint,0);
+      assert.equal(math.depth,-2);
       const throttle=page.locator('[data-drive="throttle"]');
       await throttle.scrollIntoViewIfNeeded();
       const points=[];
@@ -212,7 +239,7 @@ try{
       assert.ok(observation.match);
       assert.equal(observation.ticks,120);
       assert.deepEqual(observation.added,[]);
-      sessions.push({project,touchCancel,...observation});
+      sessions.push({project,math,touchCancel,...observation});
     }else{
       await page.click(project==='maker'?'#play':'#race-start');
       await page.waitForFunction(maker=>maker?Number(document.querySelector('#ticks').textContent.split(' ')[1])>0:
@@ -237,7 +264,7 @@ try{
   assert.deepEqual(errors,[]);
   assert.equal(sessions[0].hash,sessions[1].hash);
   assert.equal(sessions[0].trace,sessions[1].trace);
-  console.log(JSON.stringify({status:'EXECUTED',historicalCycles:0,environment,
+  console.log(JSON.stringify({status:'EXECUTED',modelBuild:DRIVE_BUILD,historicalCycles:0,environment,
     manifestSha256:sha(manifest),sessions,crossRuntime,probes},null,2));
 }finally{
   if(errors.length || missing.length)console.error({errors,missing});

@@ -109,11 +109,12 @@ jobs:
         id: explicit-execution-scope
         if: steps.historical.outputs.historical-reused != 'true' && !(github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.full_run == true)
         run: |
-          if [[ "$GITHUB_REF" != refs/pull/163/merge ]]; then
-            echo 'Browser NOT RUN (0 workload cycles): no explicit execution scope.' | tee -a "$GITHUB_STEP_SUMMARY"
-            exit 1
+          if [[ "$GITHUB_REF" == refs/pull/163/merge ]]; then
+            scope=scripts/ci-pr163-scope.mjs
+          else
+            scope=scripts/ci-pr-scope.mjs
           fi
-          bun scripts/ci-pr163-scope.mjs endurance "${{ matrix.group }}"
+          bun "$scope" endurance "${{ matrix.group }}" || exit 1
       - name: Configure isolated pinned Chromium
         if: steps.historical.outputs.historical-reused != 'true'
         run: echo "PLAYWRIGHT_BROWSERS_PATH=$RUNNER_TEMP/flight-browser/browsers" >> "$GITHUB_ENV"

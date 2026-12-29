@@ -73,6 +73,12 @@ Change one steering command and the report identifies the first affected
 position component. This experiment leaves the public replay format and
 the Third Dimension implementation sequence intact.
 
+**[VJS-R002 — The Mathematical Core](docs/VJS_R002.md)** checks rotations,
+lighting normals, scene inversion and editor picking against independent
+references. Run `bun tests/helpers/math-reference.mjs` for measured errors
+across 1,024 seeded cases. See the [numerical boundaries](docs/API.md#numerical-boundaries-vjs-r002)
+before importing camera or model transforms.
+
 **Historical milestone: [v2.8.0 — The Game Maker API](https://github.com/QSOLKCB/VANILLAJS/releases/tag/v2.8.0).**
 Published 16 November 2026 from `f7cd8d6a61791128b12fd72f8c94b6481889d197`,
 after owner review and merge of [PR #103](https://github.com/QSOLKCB/VANILLAJS/pull/103).

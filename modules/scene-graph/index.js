@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // Owned, inert scene composition. Metres; right-handed +Y up / -Z forward.
-import {quatNormalize,quatInterpolate} from '../math/index.js';
+import {quatNormalize,quatInterpolate,normalMatrix3,mix} from '../math/index.js';
 export const SCENE_GRAPH_FORMAT='qsol.vanillajs.scene-graph.v1';
 export const SCENE_GRAPH_BYTES=262144;
 const ID=/^[a-z][a-z0-9-]{0,31}$/,MAX_NODES=128,MAX_DEPTH=16;
@@ -100,16 +100,15 @@ export function transformMatrix(value){
 function affine(m){list(m,16,'matrix');if(m.length!==16||m.some(v=>typeof v!=='number'||!Number.isFinite(v)||Math.abs(v)>1e7)||m[3]!==0||m[7]!==0||m[11]!==0||m[15]!==1)throw new RangeError('bounded affine matrix required');return m;}
 export function multiplySceneMatrices(a,b){affine(a);affine(b);const m=Array(16).fill(0);for(let c=0;c<4;c++)for(let r=0;r<4;r++)for(let k=0;k<4;k++)m[c*4+r]+=a[k*4+r]*b[c*4+k];return affine(m);}
 export function inverseSceneMatrix(m){
-  affine(m);const [a,b,c,,d,e,f,,g,h,i]=m,det=a*(e*i-f*h)-d*(b*i-c*h)+g*(b*f-c*e);
-  if(Math.abs(det)<1e-10)throw new RangeError('singular or ill-conditioned scene transform');
-  const out=[(e*i-f*h)/det,(c*h-b*i)/det,(b*f-c*e)/det,0,(f*g-d*i)/det,(a*i-c*g)/det,(c*d-a*f)/det,0,(d*h-e*g)/det,(b*g-a*h)/det,(a*e-b*d)/det,0,0,0,0,1];
+  const n=normalMatrix3(affine(m));
+  const out=[n[0],n[3],n[6],0, n[1],n[4],n[7],0, n[2],n[5],n[8],0, 0,0,0,1];
   for(let r=0;r<3;r++)out[12+r]=-(out[r]*m[12]+out[4+r]*m[13]+out[8+r]*m[14]);return affine(out);
 }
 export function transformPoint(matrix,point){affine(matrix);const p=vector(point,3,-1e7,1e7,'point');return [0,1,2].map(r=>number(matrix[r]*p[0]+matrix[4+r]*p[1]+matrix[8+r]*p[2]+matrix[12+r],-1e7,1e7,'transformed point'));}
 function sampled(t,time){
   if(time<=t.keys[0].time)return t.keys[0].transform;if(time>=t.keys.at(-1).time)return t.keys.at(-1).transform;
-  const end=t.keys.findIndex(k=>k.time>=time),a=t.keys[end-1],b=t.keys[end],f=(time-a.time)/(b.time-a.time),lerp=(x,y)=>x.map((n,i)=>n+(y[i]-n)*f);
-  return {position:lerp(a.transform.position,b.transform.position),rotation:quatInterpolate(a.transform.rotation,b.transform.rotation,f),scale:lerp(a.transform.scale,b.transform.scale)};
+  const end=t.keys.findIndex(k=>k.time>=time),a=t.keys[end-1],b=t.keys[end],f=(time-a.time)/(b.time-a.time);
+  return {position:mix(a.transform.position,b.transform.position,f),rotation:quatInterpolate(a.transform.rotation,b.transform.rotation,f),scale:mix(a.transform.scale,b.transform.scale,f)};
 }
 function sample(graph,time){
   const matrices=new Map(),visibility=new Map(),tracks=new Map(graph.tracks.map(t=>[t.node,t]));

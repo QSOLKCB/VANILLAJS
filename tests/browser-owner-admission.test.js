@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import {test} from 'bun:test';
+import {historicalControl,withHistoricalControls} from './fixtures/historical-ci-controls.mjs';
 import assert from 'node:assert/strict';
 import {readFile,mkdtemp,mkdir,writeFile,rm} from 'node:fs/promises';
 import {spawnSync} from 'node:child_process';
@@ -66,7 +67,7 @@ test('declared domain validates tooling and worker configuration without launchi
   try{
     const bridge=await read(BUN_BRIDGE_MANIFEST);
     for(const path of ['scripts/owner-evidence-admissions.json','.github/workflows/flight-lab.yml','.github/actions/flight-tooling/action.yml','scripts/flight-browser-preflight.mjs']){
-      const actual=await readFile(join(root,path)),delta=bridge.files.find(row=>row.path===path);
+      const actual=await historicalControl(path),delta=bridge.files.find(row=>row.path===path);
       // Exercise the original Node-target negative matrix against its exact
       // frozen declarations. The current Bun domain is qualified separately.
       await mkdir(dirname(join(dir,path)),{recursive:true});await writeFile(join(dir,path),delta?verifyBunSourceDelta(delta,actual):actual);
@@ -81,7 +82,7 @@ test('declared domain validates tooling and worker configuration without launchi
   }finally{await rm(dir,{recursive:true,force:true});}
 });
 test('current Bun source domain retains original Flight execution identity and separately qualified orchestration',async()=>{
-  const domain=await declaredFlightDomain(root,{}),f=await fixture();assert.equal(domain.kind,BUN_BRIDGE_DOMAIN);
+  const domain=await withHistoricalControls(dir=>declaredFlightDomain(dir,{})),f=await fixture();assert.equal(domain.kind,BUN_BRIDGE_DOMAIN);
   assert.deepEqual(domain.environment,f.domain.environment);assert.equal(domain.sourceBridge.historicalExecution.executed,false);
   assert.equal(domain.sourceBridge.orchestrationQualification.status,'EXECUTED');
   assert.equal(qualifyFlightHistorical({...f,domain}).executed,false);
@@ -96,7 +97,7 @@ const schedulingFixture=async()=>{
   return {data,context,admission:f.record.flight};
 };
 test('Bun source scheduling retains explicit archival attribution and rejects forged fresh or changed target claims',async()=>{
-  const f=await schedulingFixture(),domain=await declaredFlightDomain(root,{});
+  const f=await schedulingFixture(),domain=await withHistoricalControls(dir=>declaredFlightDomain(dir,{}));
   f.data.executionDomain=structuredClone(domain);f.data.ownerAdmission.domain=structuredClone(domain);
   assert.equal(validateHistoricalPlan(f.data,f.context,f.admission),f.data);
   for(const mutate of [d=>d.sourceBridge.historicalExecution.executed=true,d=>d.sourceBridge.historicalExecution.environment.node='Bun',
@@ -144,4 +145,8 @@ test('manual full override rejects historical scheduling and prepare-history per
     assert.equal(report.status,'NOT RUN');assert.equal(report.reuse,false);assert.equal(report.newCycles,0);assert.match(report.reason,/manual full-browser/);
     await assert.rejects(readFile(join(folder,'flight-suite-evidence/plan.json')),{code:'ENOENT'});
   }finally{await rm(folder,{recursive:true,force:true});}
+});
+
+test('live PR controls cannot qualify the old Flight domain',async()=>{
+  await assert.rejects(declaredFlightDomain(root,{}),/candidate source pin/);
 });

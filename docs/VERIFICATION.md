@@ -1,5 +1,9 @@
 # Verification — VANILLAJS 1.0.0
 
+See the [math API](API.md#numerical-boundaries-vjs-r002) for numerical limits.
+The source checkout includes independent references and the replay comparison
+in `docs/VJS_R002.md`.
+Earlier records below retain their original scopes and execution dates.
 
 ## Distinct GPU / Space labs and freeze-workflow repair — owner review pending
 

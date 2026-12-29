@@ -172,7 +172,9 @@ Sampling depends on supplied time and data, never wall time or prior rendered fr
 It does not change authoritative simulation or extend integer/Q16.16 proofs.
 
 World matrix/point coefficients must stay within ±10⁷; inverses reject determinant
-magnitude below 10⁻¹⁰. Admission checks base/key endpoint poses. **Those checks are
+magnitude below 10⁻¹⁰ and ambiguous signs under the shared
+[roundoff bound](API.md#numerical-boundaries-vjs-r002). Exact interior position
+and scale keys retain the authored coordinates. Admission checks base/key endpoint poses. **Those checks are
 not a proof of every continuous intermediate pose.** `sample()` also validates
 its actual evaluated transforms and may reject an extreme intermediate result.
 The accepted graph stays intact, and the preview stops with a recoverable message.

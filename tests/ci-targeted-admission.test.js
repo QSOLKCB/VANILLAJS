@@ -17,7 +17,8 @@ beforeAll(async()=>{
  const qualificationRaw=await read(manifest.qualification.path),qualification=JSON.parse(qualificationRaw);
  for(const entry of manifest.entries){
   const archive=JSON.parse(execFileSync('python3',['scripts/read-flight-owner-archive.py','--archive',entry.artifact.path,'--member',entry.report.member],{cwd:root,maxBuffer:16*1024*1024}));const member=archive.members[entry.report.member],report=member.json;
-  const currentFiles=Object.fromEntries(await Promise.all(entry.closure.map(async r=>[r.path,await read(r.path)])));
+  const currentFiles=Object.fromEntries(await Promise.all(entry.closure.map(async r=>[r.path,
+    await read(r.path==='modules/math/index.js'?'tests/fixtures/horizon-004-reference/'+r.path:r.path)])));
   // Host fixture bytes are independently checked against immutable execution pins;
   // synthetic promotion inventories make unit tests independent of Git depth.
   for(const row of entry.closure)assert.equal(hash(currentFiles[row.path]),row.sha256);
@@ -25,10 +26,17 @@ beforeAll(async()=>{
   const originalInventory=[...entry.closure.map(row=>({path:row.path,mode:'100644',gitBlob:row.gitBlob})),{path:'scripts/build.js',mode:'100644',gitBlob:gitBlob(await read('scripts/build.js'))},{path:'README.md',mode:'100644',gitBlob:'a'.repeat(40)}];
   const promotedInventory=clone(originalInventory);
   const targetFiles=Object.fromEntries(await Promise.all(entry.targets.map(async r=>[r.path,await read(r.path)])));
+  if(entry.workflow==='.github/workflows/racing-lab.yml'){
+    targetFiles[entry.workflow]=await read('tests/fixtures/pr159-racing-workflow.yml');
+    assert.equal(hash(targetFiles[entry.workflow]),entry.targets.find(r=>r.path===entry.workflow).sha256);
+  }
   // Restore only the BUN-002 workflow in the synthetic PR159 fixture. Check
   // its exact pinned identity even in shallow Actions checkouts.
   if(entry.workflow==='.github/workflows/alien-math-freeze.yml'){
-    const current=targetFiles[entry.workflow].toString();
+    const current=targetFiles[entry.workflow].toString().replace('bun scripts/ci-pr-browser.mjs','bun scripts/ci-targeted-browser.mjs').replace(`          if [[ "$GITHUB_REF" == refs/pull/164/merge || "$GITHUB_REF" == refs/pull/165/merge ]]; then
+            bun scripts/ci-pr-scope.mjs browser
+          fi
+`,'');
     const scoped=`          python3 scripts/browser-tooling.py --root "$RUNNER_TEMP/flight-browser" --verify
           bun scripts/flight-browser-preflight.mjs
           if [[ "$GITHUB_REF" == refs/pull/163/merge ]]; then
@@ -56,6 +64,12 @@ test('the live PR163 ALIEN workflow cannot authenticate a PR159 execution target
  const {input}=pair(0);
  input.targetFiles[input.entry.workflow]=await read(input.entry.workflow);
  assert.throws(()=>qualifyTargetedSources(input),/declared workflow\/tooling target changed/);
+});
+test('the live VJS-R002 math dependency cannot authenticate the original Racing host closure',async()=>{
+ const path='modules/math/index.js';
+ const {input}=pair(base.findIndex(row=>Object.hasOwn(row.input.currentFiles,path)));
+ input.currentFiles[path]=await read(path);
+ assert.throws(()=>qualifyTargetedSources(input),/host source or new dependency differs: modules\/math/);
 });
 test('three genuine original ZIPs qualify only with separately synthetic promoted-main authority and zero new executions',()=>{
  for(let i=0;i<3;i++){const {admission}=pair(i),r=qualifyTargetedAdmission(admission);assert.equal(r.status,'REUSED');assert.equal(r.environmentScope,TARGETED_ADMISSION_DOMAIN);assert.equal(r.executed,false);assert.equal(r.execute,false);assert.equal(r.cycles,0);assert.equal(r.humanReview,false);assert.equal(r.originalProducer.candidateSHA,source);assert.equal(r.promotion.deliverySHA,delivery);assert.equal(r.environment.node,i===2?'v24.22.3':'v22.23.5');assert.equal(r.orchestrationQualification.historicalWorkloads,0);}

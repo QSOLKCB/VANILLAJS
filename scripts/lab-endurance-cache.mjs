@@ -2,6 +2,7 @@
 // OPT-INV-001: reuse complete observations only when every execution input matches.
 // Authority is an immutable successful owner-controlled main run, never a PR cache.
 import assert from 'node:assert/strict';
+import {authorizePR,hasPRScope,verifyPRBrowser} from './ci-pr-scope.mjs';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -29,7 +30,7 @@ export const HARNESS=Object.freeze([
   'scripts/lab-endurance-plan.mjs','scripts/flight-browser-preflight.mjs',
   'scripts/browser-dependencies.mjs','scripts/browser-receipt-authority.mjs',
   'scripts/browser-receipt-codec.mjs','scripts/browser-package-provenance.mjs',
-  'scripts/pursuit-package.mjs','scripts/ci-pr163-scope.mjs'
+  'scripts/pursuit-package.mjs','scripts/ci-pr163-scope.mjs','scripts/ci-pr-scope.mjs'
   ,'scripts/ci-execution-scope.mjs','scripts/browser-producer-review.mjs',
   'scripts/lab-endurance-identity.mjs','scripts/lab-endurance-owner-admission.mjs','scripts/browser-cache-profile.mjs',
   'scripts/browser-owner-admission.mjs','scripts/browser-shards.mjs','scripts/js-runtime.mjs',
@@ -156,14 +157,19 @@ async function main(){
   assertLiveBrowserEnvironment(environment);
   const inputs=await executionInputs(ROOT,plan,environment);
   let binding;
-  if(process.env.GITHUB_REF==='refs/pull/163/merge'){
+  if(hasPRScope()){
+    binding=authorizePR({kind:'endurance',workflow:WORKFLOW,job:'headless-endurance',plan});
+    verifyPRBrowser();
+    const authority=await auditAuthority(path=>githubJSON(path,process.env.GITHUB_TOKEN));
+    assert.ok(authority.ok,'current Endurance authority required');
+  }else if(process.env.GITHUB_REF==='refs/pull/163/merge'){
     const {authorizePR163,verifyPR163Browser}=await import('./ci-pr163-scope.mjs');
     binding=authorizePR163({kind:'endurance',workflow:WORKFLOW,job:'headless-endurance',plan});
     verifyPR163Browser();
     const authority=await auditAuthority(path=>githubJSON(path,process.env.GITHUB_TOKEN));
     assert.ok(authority.ok,'current Endurance authority required');
   }
-  const decision=binding?{reason:'explicit owner-authorized PR163 group',diagnostics:[]}:await findExecution({inputs,token:process.env.GITHUB_TOKEN,
+  const decision=binding?{reason:'explicit authorized PR group',diagnostics:[]}:await findExecution({inputs,token:process.env.GITHUB_TOKEN,
     forceFull:process.env.LAB_ENDURANCE_FORCE_FULL==='true'});
   for(const reason of decision.diagnostics)console.log('ENDURANCE RECEIPT REJECTED: '+reason);
   const out=join(ROOT,'browser-artifacts/lab-endurance');await mkdir(out,{recursive:true});

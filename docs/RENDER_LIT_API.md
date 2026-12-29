@@ -60,7 +60,8 @@ UVs are dimensionless. There is no implicit index buffer or texture URL.
 
 Draw matrices are finite column-major affine 4×4 arrays, `Float32Array` or
 `Float64Array`. Components are bounded to ±10,000, the bottom row is `[0,0,0,1]`,
-and the 3×3 determinant magnitude must exceed `1e-10`. The inverse-transpose normal
+and the 3×3 determinant magnitude must be at least `1e-10` and exceed the
+[shared cancellation bound](API.md#numerical-boundaries-vjs-r002). The inverse-transpose normal
 matrix is checked within ±100,000. Nonuniform scale and shear use that transform;
 normals are normalized before interpolation and again per fragment.
 `litNormalMatrix(matrix)` exposes the same calculation for independent tests.
