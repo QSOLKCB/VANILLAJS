@@ -1,0 +1,15 @@
+{
+  "bank_sha256": "8457183cb8b8ef5cc32f8659afa9e8a624ff76ae79683d110ffa2379aab24cbc",
+  "bytes": 32816,
+  "channels": 2,
+  "clipped": 133,
+  "events": 10,
+  "format": "demolab.events.v1",
+  "frames": 8193,
+  "log_sha256": "64067b6e425aaab0fc4dcd0826b0ce0de492bcc0ad824a59db32afcecc88bc3e",
+  "max_active": 4,
+  "peak": 32768,
+  "rate": 48000,
+  "replacements": 1,
+  "wav_sha256": "f96ce2004d978ba35fd7e28fe31f8774c86aa6c25f087e8d7c29a271d4ff348f"
+}

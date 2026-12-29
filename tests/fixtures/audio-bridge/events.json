@@ -1,0 +1,17 @@
+{
+  "format": "demolab.events.v1",
+  "bank_sha256": "8457183cb8b8ef5cc32f8659afa9e8a624ff76ae79683d110ffa2379aab24cbc",
+  "frames": 8193,
+  "events": [
+    {"frame":0,"command":{"op":"play","slot":15,"asset":"relay"}},
+    {"frame":13,"command":{"op":"play","slot":0,"asset":"impact"}},
+    {"frame":13,"command":{"op":"play","slot":1,"asset":"impact"}},
+    {"frame":13,"command":{"op":"play","slot":2,"asset":"impact"}},
+    {"frame":317,"command":{"op":"set","slot":15,"gain":89,"pan":-43}},
+    {"frame":800,"command":{"op":"play","slot":0,"asset":"impact","gain":63,"pan":97}},
+    {"frame":2304,"command":{"op":"stop","slot":1}},
+    {"frame":4609,"command":{"op":"stop_all"}},
+    {"frame":4609,"command":{"op":"play","slot":3,"asset":"relay","gain":83,"pan":-17}},
+    {"frame":8192,"command":{"op":"stop","slot":3}}
+  ]
+}
