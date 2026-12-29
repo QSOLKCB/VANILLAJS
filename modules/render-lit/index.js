@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // HORIZON-004: optional native WebGL1 materials. Existing Renderer is unchanged.
-import {perspective,viewMatrix,multiplyMatrices,rotate} from '../math/index.js';
+import {perspective,viewMatrix,multiplyMatrices,normalMatrix3,rotate} from '../math/index.js';
 
 export const LIT_VERTEX_FLOATS=11;
 export const LIT_PROFILES=Object.freeze({
@@ -35,11 +35,7 @@ function transform(value){
   if(typed&&(typedLength.call(value)!==16||Reflect.ownKeys(value).length!==16))throw TypeError('model matrix requires exactly 16 data components');
   const m=vector(typed?Array.from({length:16},(_,i)=>value[i]):value,16,-10000,10000,'model matrix');
   if(m[3]!==0||m[7]!==0||m[11]!==0||m[15]!==1)throw RangeError('model matrix must be affine');
-  const a=m.slice(0,3),b=m.slice(4,7),c=m.slice(8,11);
-  const cross=(u,v)=>[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
-  const bc=cross(b,c),ca=cross(c,a),ab=cross(a,b),det=a.reduce((sum,x,i)=>sum+x*bc[i],0);
-  if(!Number.isFinite(det)||Math.abs(det)<1e-10)throw RangeError('model transform is singular');
-  const normals=[...bc,...ca,...ab].map(x=>number(x/det,-1e5,1e5,'inverse transpose'));
+  const normals=normalMatrix3(m).map(x=>number(x,-1e5,1e5,'inverse transpose'));
   return {matrix:m,normals};
 }
 export function litNormalMatrix(matrix){return Object.freeze(transform(matrix).normals);}

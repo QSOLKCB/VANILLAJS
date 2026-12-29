@@ -17,7 +17,8 @@ beforeAll(async()=>{
  const qualificationRaw=await read(manifest.qualification.path),qualification=JSON.parse(qualificationRaw);
  for(const entry of manifest.entries){
   const archive=JSON.parse(execFileSync('python3',['scripts/read-flight-owner-archive.py','--archive',entry.artifact.path,'--member',entry.report.member],{cwd:root,maxBuffer:16*1024*1024}));const member=archive.members[entry.report.member],report=member.json;
-  const currentFiles=Object.fromEntries(await Promise.all(entry.closure.map(async r=>[r.path,await read(r.path)])));
+  const currentFiles=Object.fromEntries(await Promise.all(entry.closure.map(async r=>[r.path,
+    await read(r.path==='modules/math/index.js'?'tests/fixtures/horizon-004-reference/'+r.path:r.path)])));
   // Host fixture bytes are independently checked against immutable execution pins;
   // synthetic promotion inventories make unit tests independent of Git depth.
   for(const row of entry.closure)assert.equal(hash(currentFiles[row.path]),row.sha256);
@@ -56,6 +57,12 @@ test('the live PR163 ALIEN workflow cannot authenticate a PR159 execution target
  const {input}=pair(0);
  input.targetFiles[input.entry.workflow]=await read(input.entry.workflow);
  assert.throws(()=>qualifyTargetedSources(input),/declared workflow\/tooling target changed/);
+});
+test('the live VJS-R002 math dependency cannot authenticate the original Racing host closure',async()=>{
+ const path='modules/math/index.js';
+ const {input}=pair(base.findIndex(row=>Object.hasOwn(row.input.currentFiles,path)));
+ input.currentFiles[path]=await read(path);
+ assert.throws(()=>qualifyTargetedSources(input),/host source or new dependency differs: modules\/math/);
 });
 test('three genuine original ZIPs qualify only with separately synthetic promoted-main authority and zero new executions',()=>{
  for(let i=0;i<3;i++){const {admission}=pair(i),r=qualifyTargetedAdmission(admission);assert.equal(r.status,'REUSED');assert.equal(r.environmentScope,TARGETED_ADMISSION_DOMAIN);assert.equal(r.executed,false);assert.equal(r.execute,false);assert.equal(r.cycles,0);assert.equal(r.humanReview,false);assert.equal(r.originalProducer.candidateSHA,source);assert.equal(r.promotion.deliverySHA,delivery);assert.equal(r.environment.node,i===2?'v24.22.3':'v22.23.5');assert.equal(r.orchestrationQualification.historicalWorkloads,0);}

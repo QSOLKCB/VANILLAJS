@@ -291,7 +291,9 @@
       "commit": "5a91cd4cc7251c485eaf2fc80d5227a20571fd8c",
       "source": "modules/math/index.js",
       "local": "modules/math/index.js",
-      "sha256": "4f4ebf0786b97342c11004b8830a535890b16693458a0436edb1fc581a411da7"
+      "sha256": "4f4ebf0786b97342c11004b8830a535890b16693458a0436edb1fc581a411da7",
+      "adaptedSHA256": "afa16d222e5f9940e9aff600e07e0c44c53e9c4bff617befc9b991779e24c022",
+      "adaptation": "VJS-R002 updates native vector, quaternion and camera calculations and shares the affine inverse transpose. The original source commit and digest remain above."
     },
     {
       "repository": "QSOLKCB/VANILLAJS",
