@@ -108,3 +108,22 @@ test('cancelled acquisition exits late lock and a cancelled locked press leaves 
   assert.deepEqual(r.input.consume(),zero);
   r.input.dispose();r.input.dispose();
 });
+
+test('lost pointer capture followed by explicit cancellation still revokes the pending mouse lock',()=>{
+  const r=rig();r.down();
+  send(r.canvas,'lostpointercapture',{pointerId:1});
+  send(r.canvas,'pointercancel',{pointerId:1,pointerType:'mouse'});
+  r.lock();assert.equal(r.counts.exits,1);assert.equal(r.input.locked,false);r.input.dispose();
+  const ok=rig();ok.down();send(ok.canvas,'lostpointercapture',{pointerId:1});
+  ok.lock();assert.equal(ok.input.locked,true);ok.input.dispose();
+});
+
+test('invalid absolute coordinates cannot poison the next drag and release returns capture',()=>{
+  const r=rig();let released=0;
+  r.canvas.hasPointerCapture=id=>id===1;r.canvas.releasePointerCapture=()=>released++;
+  r.down({pointerType:'touch'});
+  send(r.canvas,'pointermove',{pointerId:1,clientX:NaN,clientY:2});
+  send(r.canvas,'pointermove',{pointerId:1,clientX:120,clientY:100});
+  const look=r.input.consume();near(look.yaw,-.05);near(look.pitch,0);
+  r.input.release();r.input.dispose();assert.equal(released,1);
+});

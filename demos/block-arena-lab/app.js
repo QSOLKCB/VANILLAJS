@@ -1,17 +1,19 @@
 // SPDX-License-Identifier: Apache-2.0
-import {Actions,attachKeyboard,attachMouseLook,FlightGamepad,fpsBindings} from '../../modules/input/index.js';
+import {ArenaControls} from './controls.js';
+import {attachKeyboard,attachMouseLook,fpsBindings} from '../../modules/input/index.js';
 import {FixedClock} from '../../modules/time/index.js';
 import {FPS_PACK_BYTES,canonicalFPS} from '../../modules/mod-fps/index.js';
 import {FPSSession,verifyFPSReplay,FPS_REPLAY_BYTES} from './replay.js';
 import {starterFPSPack} from './packs.js';
 import {ArenaView} from './render.js';
 import {ArenaAudio} from './audio.js';
-const $=id=>document.getElementById(id),canvas=$('scene'),actions=new Actions(),touch=new Actions(),pad=new FlightGamepad(),audio=new ArenaAudio();
+const $=id=>document.getElementById(id),canvas=$('scene'),audio=new ArenaAudio();
+const controls=new ArenaControls(),{keys:actions,touch,pad}=controls;
 const clock=new FixedClock({step:1/60,maxFrame:.1,maxSteps:6}),view=new ArenaView(canvas),captures=new Map();
-let session=new FPSSession(starterFPSPack()),running=false,raf=0,last=null,selected=0,scoped=false,pendingCancel=true,hadPad=false,previousButtons=[],generation=0,lastUnlock=-Infinity,lastHud=-1,hitUntil=0,hurtUntil=0;
+let session=new FPSSession(starterFPSPack()),running=false,raf=0,last=null,hadPad=false,generation=0,lastUnlock=-Infinity,lastHud=-1,hitUntil=0,hurtUntil=0;
 const keyboard=attachKeyboard(window,actions,{bindings:{...fpsBindings,Digit1:'weapon0',Digit2:'weapon1',Digit3:'weapon2',KeyQ:'scope'},enabled:()=>running});
 const mouse=attachMouseLook(canvas,{enabled:()=>running,onUnlock:e=>{lastUnlock=e.timeStamp;pause('Mouse released.');},onError:()=>{$('match-note').textContent='Mouse capture unavailable: drag the arena to aim, F to fire.';}});
-function clearInput(){keyboard.clear();touch.clear();mouse.release();pad.reset();hadPad=false;previousButtons=[];pendingCancel=true;const held=[...captures];captures.clear();for(const [id,b]of held)if(b.hasPointerCapture(id))b.releasePointerCapture(id);}
+function clearInput(){keyboard.clear();controls.clear();mouse.release();hadPad=false;const held=[...captures];captures.clear();for(const [id,b]of held)if(b.hasPointerCapture(id))b.releasePointerCapture(id);}
 function hud(force=false){
   const w=session.world;if(!force&&w.tick-lastHud<6)return;lastHud=w.tick;
   const s=w.combat.snapshot(),p=s.actors.find(a=>a.id==='player'),enemy=s.actors.filter(a=>a.id!=='player').reduce((n,a)=>n+a.kills,0),weapon=w.pack.arsenal.weapons[w.weapon],timer=s.weapons.find(a=>a.actor==='player').timers.find(t=>t.id===weapon.id);
@@ -26,26 +28,19 @@ function hud(force=false){
   $('overlay-copy').textContent=w.status!=='playing'?`${p.kills} eliminations · ${p.deaths} deaths · ${p.assists} assists. Your full replay is ready to export.`:w.tick?'Release held controls, then resume when ready.':w.mode==='skirmish'?'Outmanoeuvre the bots, control the cover, and race to the score limit. Every weapon is available from the first second.':'Clear the waves with the health and ammunition you can find. There are no respawns. Make each shot count.';
   $('run').textContent=w.status!=='playing'?'PLAY AGAIN':w.tick?'RESUME MATCH':'ENTER THE ARENA';
   for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',String(b.dataset.mode===w.mode));
-  for(const b of document.querySelectorAll('[data-weapon]')){const index=Number(b.dataset.weapon),definition=w.pack.arsenal.weapons[index];b.setAttribute('aria-pressed',String(index===selected));b.querySelector('span').textContent=`0${index+1} / ${definition.id.toUpperCase()}`;b.querySelector('b').textContent={precision:'One clean shot.',automatic:'Keep the pressure on.',projectile:'Make some space.'}[definition.archetype];b.querySelector('small').textContent=`${definition.archetype} · ${definition.damage} damage · ${definition.magazine}-round magazine`;}
+  for(const b of document.querySelectorAll('[data-weapon]')){const index=Number(b.dataset.weapon),definition=w.pack.arsenal.weapons[index];b.setAttribute('aria-pressed',String(index===controls.selected));b.querySelector('span').textContent=`0${index+1} / ${definition.id.toUpperCase()}`;b.querySelector('b').textContent={precision:'One clean shot.',automatic:'Keep the pressure on.',projectile:'Make some space.'}[definition.archetype];b.querySelector('small').textContent=`${definition.archetype} · ${definition.damage} damage · ${definition.magazine}-round magazine`;}
   $('scoreboard').replaceChildren(...s.actors.map(a=>{const row=document.createElement('tr');for(const text of [a.id,a.kills,a.deaths,a.assists])row.append(Object.assign(document.createElement('td'),{textContent:String(text)}));return row;}));
   $('work-counts').textContent=`${view.stats.staticBoxes} retained static boxes · ${view.stats.staticUploads} static uploads · ${w.work.paths} path searches / ${w.work.expanded} cells expanded`;
 }
 function draw(){view.draw(session.world);$('hit').style.opacity=session.world.tick<hitUntil?'1':'0';$('hurt').style.opacity=session.world.tick<hurtUntil?'1':'0';}
 function pause(note){running=false;cancelAnimationFrame(raf);last=null;clock.setPaused(true);clearInput();audio.stop();hud(true);draw();if(typeof note==='string')$('match-note').textContent=note;}
-function reset(mode=session.world.mode,difficulty=session.world.difficulty){const next=new FPSSession(session.pack,mode,difficulty,session.world.seed);pause();generation++;session=next;selected=0;scoped=false;lastHud=-1;hitUntil=hurtUntil=0;$('difficulty').value=difficulty;clock.reset();hud(true);draw();}
+function reset(mode=session.world.mode,difficulty=session.world.difficulty){const next=new FPSSession(session.pack,mode,difficulty,session.world.seed);pause();generation++;session=next;controls.selected=0;controls.scoped=false;lastHud=-1;hitUntil=hurtUntil=0;$('difficulty').value=difficulty;clock.reset();hud(true);draw();}
 function run(){if(session.world.status!=='playing')reset();if(running)return;clearInput();running=true;clock.reset();clock.setPaused(false);last=null;audio.start(session.world.tick);hud(true);canvas.focus({preventScroll:true});raf=requestAnimationFrame(frame);}
 function input(){
-  const pads=navigator.getGamepads?.()??[],g=pad.sample(pads);if(hadPad&&!g.connected||g.pause){pause('Controller paused or disconnected.');return null;}hadPad=g.connected;
-  const raw=Array.from(pads).find(p=>p&&p.connected!==false&&p.mapping==='standard'),button=i=>pad.armed&&!!raw&&(raw.buttons[i]?.value??Number(raw.buttons[i]?.pressed))>.5;
-  const edge=i=>{const down=button(i),result=down&&!previousButtons[i];previousButtons[i]=down;return result;};
-  for(let i=0;i<3;i++)if(actions.consume('weapon'+i))selected=i;
-  if(edge(5)||touch.consume('nextWeapon'))selected=(selected+1)%3;if(actions.consume('scope'))scoped=!scoped;
-  const m=mouse.consume(),held=k=>actions.value(k)||touch.value(k),pressed=k=>{const a=actions.consume(k),b=touch.consume(k);return a||b;};
-  const fireEdge=pressed('fire'),jump=pressed('jump')||edge(0),reload=pressed('reload')||edge(2),sensitivity=Number($('sensitivity').value)*((scoped||button(6))&&session.pack.arsenal.weapons[selected].archetype==='precision'?.4:1),invert=$('invert').checked?-1:1;
-  let bits=(held('fire')||fireEdge||m.primary||m.pressed||button(7)?1:0)|(reload?2:0)|(jump?4:0)|(held('crouch')?8:0)|(held('sprint')?16:0)|((scoped||button(6))?32:0)|(pendingCancel?64:0);pendingCancel=false;
-  const mx=actions.axis('left','right')+touch.axis('left','right')+g.thrust[0],mz=actions.axis('forward','backward')+touch.axis('forward','backward')+g.thrust[2];
-  const yaw=(m.yaw+(actions.axis('yawRight','yawLeft')*1.8+g.turn[1]*2.4)/60)*sensitivity,pitch=(m.pitch+(actions.axis('pitchDown','pitchUp')*1.5+g.turn[0]*2.4)/60)*sensitivity*invert;
-  return [Math.round(Math.max(-1,Math.min(1,mx))*1000),Math.round(Math.max(-1,Math.min(1,mz))*1000),Math.round(Math.max(-Math.PI,Math.min(Math.PI,yaw))*1e6),Math.round(Math.max(-Math.PI,Math.min(Math.PI,pitch))*1e6),bits,selected];
+  const g=pad.poll(navigator);
+  if(hadPad&&!g.connected||g.pause){pause('Controller paused or disconnected.');return null;}
+  hadPad=g.connected;
+  return controls.command(g,mouse.consume(),session.pack.arsenal.weapons,Number($('sensitivity').value),$('invert').checked);
 }
 function tick(){const value=input();if(!value||!running)return;const r=session.advance(value);view.feedback(r.events,session.world.tick);audio.events(r.events);for(const e of r.events)if(e.type==='damage'){if(e.source==='player')hitUntil=session.world.tick+7;if(e.target==='player')hurtUntil=session.world.tick+12;}if(session.world.status!=='playing')pause();else hud();}
 function frame(now){if(!running)return;const dt=last===null?0:Math.max(0,(now-last)/1000);last=now;try{clock.advance(dt,tick);draw();}catch(e){pause('Simulation stopped: '+e.message);}if(running)raf=requestAnimationFrame(frame);}
@@ -68,21 +63,24 @@ function place(x,z){try{const m=draft(),g=data(m,'geometry'),s=data(m,'spawns'),
   else if(tool==='player')s.player=[x,0,z];else if(tool==='bot')s.bots[0]=[x,0,z];else{if(s.pickups.length>=8)throw Error('8 pickup budget');let n=1;while(s.pickups.some(p=>p.id==='pickup-'+n))n++;s.pickups.push({id:'pickup-'+n,position:[x,0,z],kind:tool,amount:40});}
   fillDraft(m);$('pack-note').textContent='Draft changed. Validate & test to apply.';
 }catch(e){$('pack-note').textContent='Edit rejected: '+e.message;}}
-function applyPack(text){const next=new FPSSession(text,session.world.mode,session.world.difficulty,session.world.seed);pause();generation++;session=next;selected=0;scoped=false;lastHud=-1;hitUntil=hurtUntil=0;fillDraft(next.pack.manifest);hud(true);draw();$('pack-note').textContent='Accepted '+next.pack.settings.title+'. Enter the arena to test.';}
+function applyPack(text){const next=new FPSSession(text,session.world.mode,session.world.difficulty,session.world.seed);pause();generation++;session=next;controls.selected=0;controls.scoped=false;lastHud=-1;hitUntil=hurtUntil=0;fillDraft(next.pack.manifest);hud(true);draw();$('pack-note').textContent='Accepted '+next.pack.settings.title+'. Enter the arena to test.';}
 $('run').addEventListener('click',run);$('pause').addEventListener('click',()=>pause());$('restart').addEventListener('click',()=>reset());
 for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>reset(b.dataset.mode));
-for(const b of document.querySelectorAll('[data-weapon]'))b.addEventListener('click',()=>{selected=Number(b.dataset.weapon);hud(true);});
+for(const b of document.querySelectorAll('[data-weapon]'))b.addEventListener('click',()=>{controls.selected=Number(b.dataset.weapon);hud(true);});
 $('difficulty').addEventListener('change',()=>reset(session.world.mode,$('difficulty').value));
 $('sound').addEventListener('click',()=>{audio.enabled=!audio.enabled;$('sound').textContent=audio.enabled?'Sound on':'Sound off';$('sound').setAttribute('aria-pressed',String(audio.enabled));if(running&&audio.enabled)audio.start(session.world.tick);else audio.stop();});
 $('fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('stage').requestFullscreen();draw();}catch{$('match-note').textContent='Fullscreen is unavailable in this browser.';}});
 $('stage-pause').addEventListener('click',()=>pause());$('stage-restart').addEventListener('click',()=>reset());$('exit-fullscreen').addEventListener('click',()=>document.exitFullscreen());
 for(const b of document.querySelectorAll('[data-action]')){
-  b.addEventListener('pointerdown',e=>{if(!running)return;e.preventDefault();captures.set(e.pointerId,b);touch.set(b.dataset.action,true);b.setPointerCapture(e.pointerId);});
-  b.addEventListener('pointerup',e=>{captures.delete(e.pointerId);touch.set(b.dataset.action,[...captures.values()].includes(b));});
+  b.addEventListener('pointerdown',e=>{if(!running)return;e.preventDefault();b.setPointerCapture(e.pointerId);captures.set(e.pointerId,b);touch.set(b.dataset.action,true,e.pointerId);});
+  b.addEventListener('pointerup',e=>{captures.delete(e.pointerId);touch.set(b.dataset.action,false,e.pointerId);});
   b.addEventListener('pointercancel',clearInput);b.addEventListener('lostpointercapture',e=>{if(captures.has(e.pointerId))clearInput();});
   b.addEventListener('click',e=>{if(running&&e.detail===0){touch.set(b.dataset.action,true);touch.set(b.dataset.action,false);}});
 }
 window.addEventListener('keydown',e=>{if(e.code==='Escape'&&!e.repeat&&e.timeStamp-lastUnlock>200){e.preventDefault();running?pause():run();}});
+window.addEventListener('gamepaddisconnected',({gamepad})=>{
+  if(running&&hadPad&&pad.disconnect(gamepad))pause('Controller disconnected.');
+});
 window.addEventListener('blur',()=>pause());window.addEventListener('pagehide',()=>pause());document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
 document.addEventListener('focusin',e=>{if(running&&e.target.matches('input,select,textarea'))pause('Editing settings. Match paused.');});
 window.addEventListener('resize',draw);canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();pause('Graphics context lost. Reload the lab.');$('run').disabled=true;$('status').textContent='GRAPHICS LOST';});

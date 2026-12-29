@@ -1,15 +1,33 @@
 // SPDX-License-Identifier: Apache-2.0
 import {clamp} from '../math/index.js';
 export class Actions {
+  #sources=new Map();
+  #taps=new Set();
   constructor() { this.held=new Set(); this.edges=new Set(); }
-  set(action, down) {
-    if (down && !this.held.has(action)) this.edges.add(action);
-    if (down) this.held.add(action); else this.held.delete(action);
+  set(action,down,source=action) {
+    if (!down) { this.#release(action,source,false);return; }
+    if (!this.held.has(action)) {
+      this.edges.add(action);
+      this.held.add(action);
+      this.#sources.set(action,new Set());
+    }
+    this.#sources.get(action).add(source);
+  }
+  cancel(action,source=action) { this.#release(action,source,true); }
+  #release(action,source,cancelled) {
+    const active=this.#sources.get(action);
+    if (!active?.delete(source)) return;
+    // A finished tap survives cancellation of a second finger before the tick.
+    if (!cancelled && this.edges.has(action)) this.#taps.add(action);
+    if (active.size) return;
+    this.#sources.delete(action);
+    this.held.delete(action);
+    if (cancelled && !this.#taps.has(action)) this.edges.delete(action);
   }
   value(action) { return this.held.has(action) ? 1 : 0; }
   axis(negative, positive) { return this.value(positive)-this.value(negative); }
-  consume(action) { const pressed=this.edges.has(action); this.edges.delete(action); return pressed; }
-  clear() { this.held.clear(); this.edges.clear(); }
+  consume(action) { this.#taps.delete(action); return this.edges.delete(action); }
+  clear() { this.held.clear(); this.edges.clear(); this.#sources.clear(); this.#taps.clear(); }
   flight() {
     return {thrust:[this.axis('left','right'),this.axis('down','up'),this.axis('forward','backward')],
       turn:[this.axis('pitchDown','pitchUp'),this.axis('yawRight','yawLeft'),this.axis('rollRight','rollLeft')],brake:Boolean(this.value('brake'))};
@@ -20,25 +38,33 @@ export const flightBindings={KeyW:'forward',KeyS:'backward',KeyA:'left',KeyD:'ri
 export const fpsBindings={KeyW:'forward',KeyS:'backward',KeyA:'left',KeyD:'right',Space:'jump',ShiftLeft:'sprint',ShiftRight:'sprint',KeyC:'crouch',
   ArrowUp:'pitchUp',ArrowDown:'pitchDown',ArrowLeft:'yawLeft',ArrowRight:'yawRight',KeyF:'fire',KeyR:'reload'};
 export function attachKeyboard(target, actions, {bindings=flightBindings, enabled=()=>true}={}) {
-  const keys=new Set();
-  const editable=event=>event.target?.closest?.('input,select,textarea,button');
-  const change=(event,down)=>{
-    const action=bindings[event.code];
-    if (!action) return;
-    if (down && (!enabled() || editable(event))) return;
-    // Clearing input cancels held keys. OS auto-repeat must not re-arm them.
-    if (down && event.repeat && !keys.has(event.code)) {
-      event.preventDefault();
-      return;
-    }
-    if (down) keys.add(event.code); else keys.delete(event.code);
-    actions.set(action,[...keys].some(code=>bindings[code]===action));
-    if (enabled() && !editable(event)) event.preventDefault();
-  };
-  const down=e=>change(e,true), up=e=>change(e,false);
+  const keys=new Map(),doc=target.document??target.ownerDocument??target;
+  const editable=e=>e.target?.isContentEditable || e.target?.closest?.('input,select,textarea,button');
   const clear=()=>{keys.clear();actions.clear();};
-  target.addEventListener('keydown',down);target.addEventListener('keyup',up);target.addEventListener('blur',clear);
-  return {clear,dispose(){clear();target.removeEventListener('keydown',down);target.removeEventListener('keyup',up);target.removeEventListener('blur',clear);}};
+  const focus=e=>{if(editable(e))clear();};
+  const visibility=()=>{if(doc.hidden)clear();};
+  const change=(event,down)=>{
+    const {code}=event;
+    // A binding edit applies on the next fresh press. Release the original owner.
+    const action=keys.get(code)??(Object.hasOwn(bindings,code)?bindings[code]:null);
+    if (!action) return;
+    const accepts=enabled() && !doc.hidden && !event.isComposing && !editable(event);
+    if (accepts) event.preventDefault();
+    if (down) {
+      if (!accepts || event.repeat || keys.has(code)) return;
+      keys.set(code,action);
+    } else if (!keys.delete(code)) return;
+    actions.set(action,down,code);
+  };
+  const listeners=[[target,'keydown',e=>change(e,true)],[target,'keyup',e=>change(e,false)],
+    [target,'blur',clear],[target,'focusin',focus],[doc,'visibilitychange',visibility]];
+  for (const [node,name,handler] of listeners) node.addEventListener(name,handler);
+  let disposed=false;
+  return {clear,dispose(){
+    if (disposed) return;
+    disposed=true;clear();
+    for (const [node,name,handler] of listeners) node.removeEventListener(name,handler);
+  }};
 }
 /** Relative mouse-look in radians; click to capture, drag as a touch/failure fallback.
  * Consume on a simulation tick (not every render). Call release on pause/focus loss. */
@@ -46,7 +72,7 @@ export function attachMouseLook(target, {enabled=()=>true,sensitivity=.0025,onLo
   if (!Number.isFinite(sensitivity) || sensitivity<=0) throw new RangeError('sensitivity must be positive');
   const doc=target.ownerDocument;
   let pitch=0,yaw=0,primary=false,pressed=false,drag=null,locked=false,wanted=false,disposed=false,suppressPrimary=false;
-  let request=0,capturing=false;
+  let request=0,capturing=false,requestPointer=null;
   const reset=()=>{pitch=0;yaw=0;primary=false;pressed=false;drag=null;};
   const move=(x,y)=>{
     if (!Number.isFinite(x) || !Number.isFinite(y)) return;
@@ -62,11 +88,13 @@ export function attachMouseLook(target, {enabled=()=>true,sensitivity=.0025,onLo
   };
   const down=event=>{
     if (disposed || !enabled() || locked || drag || event.button!==0) return;
+    if (!Number.isFinite(event.clientX) || !Number.isFinite(event.clientY)) return;
     target.focus({preventScroll:true});
     drag={id:event.pointerId,x:event.clientX,y:event.clientY};
-    target.setPointerCapture?.(event.pointerId);
+    try { target.setPointerCapture?.(event.pointerId); }
+    catch { drag=null;return; } // The pointer already ended.
     if (event.pointerType==='mouse' && !capturing) {
-      wanted=true;capturing=true;suppressPrimary=true;const id=++request;
+      wanted=true;capturing=true;requestPointer=event.pointerId;suppressPrimary=true;const id=++request;
       try {
         if (!target.requestPointerLock) throw new Error('Pointer lock unavailable');
         const pending=target.requestPointerLock();
@@ -76,6 +104,7 @@ export function attachMouseLook(target, {enabled=()=>true,sensitivity=.0025,onLo
   };
   const dragMove=event=>{
     if (locked || !enabled() || drag?.id!==event.pointerId) return;
+    if (!Number.isFinite(event.clientX) || !Number.isFinite(event.clientY)) return;
     move(event.clientX-drag.x,event.clientY-drag.y);drag.x=event.clientX;drag.y=event.clientY;
   };
   const dragEnd=event=>{if (drag?.id===event.pointerId) drag=null;};
@@ -83,8 +112,8 @@ export function attachMouseLook(target, {enabled=()=>true,sensitivity=.0025,onLo
     // Browsers can release pointer capture as part of a successful lock.
     // Only explicit cancellation revokes the pending lock request.
     if (event.type==='pointercancel' && locked && event.pointerType==='mouse') reset();
+    if (event.type==='pointercancel' && capturing && requestPointer===event.pointerId) wanted=false;
     if (drag?.id!==event.pointerId) return;
-    if (event.type==='pointercancel' && capturing) wanted=false;
     reset();
   };
   const mouseMove=event=>{if (locked && enabled()) move(event.movementX,event.movementY);};
@@ -120,13 +149,15 @@ export function attachMouseLook(target, {enabled=()=>true,sensitivity=.0025,onLo
     }
   }
   const release=()=>{
+    const prior=drag;
     wanted=false;locked=false;reset();suppressPrimary=true;
+    if (prior && target.hasPointerCapture?.(prior.id)) target.releasePointerCapture(prior.id);
     if (doc.pointerLockElement===target) doc.exitPointerLock();
   };
   return {
     get locked(){return locked;},
     consume(){
-      if (!enabled()) {reset();return {pitch:0,yaw:0,primary:false,pressed:false};}
+      if (!enabled()) {release();return {pitch:0,yaw:0,primary:false,pressed:false};}
       const sample={pitch,yaw,primary,pressed};pitch=0;yaw=0;pressed=false;return sample;
     },
     release,
@@ -135,33 +166,84 @@ export function attachMouseLook(target, {enabled=()=>true,sensitivity=.0025,onLo
 }
 export function deadzone(value, zone=0.16) {
   if (!Number.isFinite(value) || !Number.isFinite(zone) || zone<0 || zone>=1) return 0;
-  return Math.sign(value)*clamp((Math.abs(value)-zone)/(1-zone),0,1);
+  if (Math.abs(value)<=zone) return 0;
+  return Math.sign(value)*Math.min(1,(Math.abs(value)-zone)/(1-zone));
 }
+// Stop at the first standard pad, even when the host supplies a lazy list.
+function standardPad(pads) {
+  const valid=p=>p && p.connected!==false && p.mapping==='standard';
+  if (typeof pads?.[Symbol.iterator]==='function') {
+    let count=0;
+    for (const pad of pads) {
+      if (valid(pad)) return pad;
+      if (++count===16) break;
+    }
+  } else if (Number.isSafeInteger(pads?.length)) {
+    for(let i=0;i<Math.min(16,pads.length);i++){
+      const pad=pads[i];
+      if(valid(pad))return pad;
+    }
+  }
+}
+const padId=pad=>pad.index+':'+pad.id;
 export class FlightGamepad {
+  #stick=new Float64Array(4);
+  #buttons=new Float64Array(128);
+  #count=0;
   constructor() { this.reset(); this.identity=''; }
-  reset() { this.armed=false; this.previousPause=false; }
+  reset() { this.armed=false; this.previousPause=false; this.#count=0; }
+  /** Last admitted button level. No retained reference to the host sample. */
+  button(i) { return Number.isInteger(i) && i>=0 && i<this.#count?this.#buttons[i]:0; }
+  disconnect(pad) {
+    if (!pad || this.identity!==padId(pad)) return false;
+    this.identity='';this.reset();return true;
+  }
+  poll(host) {
+    let pads;
+    try { pads=host?.getGamepads?.(); }
+    catch { pads=[]; } // Permissions policy can deny polling.
+    return this.sample(pads);
+  }
   sample(pads=[]) {
     const out={thrust:[0,0,0],turn:[0,0,0],brake:false,pause:false,connected:false};
-    const pad=Array.from(pads).find(p=>p && p.connected!==false && p.mapping==='standard');
+    const pad=standardPad(pads);
     if (!pad) { this.identity='';this.reset();return out; }
     out.connected=true;
-    const identity=`${pad.index}:${pad.id}`;
+    const identity=padId(pad);
     if (identity!==this.identity) { this.identity=identity;this.reset(); }
-    const rawButton=i=>pad.buttons[i]?.value ?? Number(Boolean(pad.buttons[i]?.pressed));
-    const button=i=>{
-      const value=rawButton(i);
-      return Number.isFinite(value)?clamp(value,0,1):0;
-    };
-    const axis=i=>deadzone(pad.axes[i] ?? 0);
-    if (!this.armed) {
-      // Invalid readings are silent, but cannot establish a neutral device.
-      this.armed=pad.buttons.every((_,i)=>Number.isFinite(rawButton(i)) && button(i)<=0.1) &&
-        pad.axes.every(x=>Number.isFinite(x) && deadzone(x)===0);
-      return out;
+    const {axes,buttons}=pad;
+    // A hole is not a neutral control. Check every channel including
+    // game-specific buttons absent from the flight command.
+    if (!Array.isArray(axes) || axes.length<4 || axes.length>32 ||
+        !Array.isArray(buttons) || buttons.length<10 || buttons.length>128) {
+      this.reset();return out;
     }
-    out.thrust=[axis(0),button(7)-button(6),axis(1)];
-    out.turn=[-axis(3),-axis(2),button(4)-button(5)];out.brake=button(0)>0.5;
-    out.pause=button(9)>0.5 && !this.previousPause;this.previousPause=button(9)>0.5;
+    let neutral=true;
+    const stick=this.#stick;
+    for(let i=0,n=axes.length;i<n;i++){
+      const raw=axes[i];
+      if(!Number.isFinite(raw)){this.reset();return out;}
+      const value=deadzone(raw);
+      if(value) neutral=false;
+      if(i<4) stick[i]=value;
+    }
+    const count=buttons.length;
+    for(let i=0;i<count;i++){
+      const b=buttons[i],pressed=b?.pressed,raw=b?.value;
+      const value=raw===undefined && typeof pressed==='boolean'?Number(pressed):raw;
+      if(!Number.isFinite(value) || value<0 || value>1){this.reset();return out;}
+      if(value>.1 || pressed) neutral=false;
+      this.#buttons[i]=value;
+    }
+    if (!this.armed) { this.armed=neutral;return out; }
+    this.#count=count;
+    out.thrust[0]=stick[0];out.thrust[2]=stick[1];
+    out.turn[0]=-stick[3]||0;out.turn[1]=-stick[2]||0;
+    out.thrust[1]=this.button(7)-this.button(6);
+    out.turn[2]=this.button(4)-this.button(5);
+    out.brake=this.button(0)>.5;
+    const pause=this.button(9)>.5;
+    out.pause=pause && !this.previousPause;this.previousPause=pause;
     return out;
   }
 }
