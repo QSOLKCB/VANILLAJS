@@ -54,21 +54,8 @@
   does not alter existing rulesets or permit bypassing them.
   Current protection cannot retroactively qualify old executions:
   historical evidence needs a separate explicit owner admission bound to its
-  original inputs, producer, artifacts and trust limits. Unknown closures,
-  missing receipts or failed authority checks
-  remain unresolved NOT RUN obligations and must fail the acceptance gate;
-  they are never executed PASS or successful skipped verification.
-- Do not automatically rerun historical browser workloads on a cache miss or
-  because a module was added. Frozen archives ordinarily receive integrity and
-  provenance checks. Changed active workloads and new functionality still need
-  appropriate targeted actual browser verification through an explicit qualified
-  execution scope, including packaged/project-relative and offline checks where
-  applicable. Missing scope or evidence is outstanding work, not an exemption.
-- Retain the explicit manual full-browser override on main. Obtain owner
-  authorization for necessary expensive historical reruns; do not launch them
-  merely to manufacture a fresh receipt. Record EXECUTED, REUSED, ARCHIVAL,
-  NOT RUN and FAILED distinctly, with actual cycles and execution domains.
-  Never trigger PR code on the owner's personal self-hosted GPU runner.
+  original inputs, producer, artifacts and trust limits. Unknown inputs,
+  missing receipts and failed authority checks cannot qualify for reuse.
 - Keep public packaging allowlisted. Never include tooling dependencies, secrets,
   browser profiles or temporary preview configuration in the deployed artifact.
 - Future features in ROADMAP.md are not implemented APIs. Mark API maturity
@@ -77,3 +64,37 @@
   release tag as part of implementation work unless the user authorises it.
 
 - QFLOAT-001 is a pure, native decimal-authoring adapter over integer-math, never a new arithmetic backend. Its physical Chromium witness is workflow_dispatch only on owner-approved reviewed main in VANILLAJS; allow only bytes verified against immutable ARCADE commit f29b780734a50171d55ae2f770930db8a487b31c. Never trigger PR code on the user's personal runner or silently reinstall Playwright.
+
+## Routine PR verification
+
+An owner assignment to implement or verify a change includes permission to
+run local tests and affected GitHub-hosted checks on same-repository PRs to
+`main`. Follow any narrower limits the owner sets. Prepare, update and run
+the explicit PR scope for Flight, standalone active regressions and Endurance
+without a separate permission prompt. A shared dependency can require every
+group, including all eight labs at 1,000 cycles each.
+
+- Inspect changed inputs, required checks and eligible evidence. If a required
+  check lacks valid coverage, run it on the current candidate, including
+  packaged, project-relative and offline paths where applicable. Correct scope
+  estimates as logs reveal dependencies or unavailable artifacts. Report the
+  revised counts and continue without a new approval request.
+- Use the policy on the PR's base branch. Bind the scope to this PR, source
+  tree, package, pinned tools, jobs and attempt. If CI only recognises an
+  earlier PR, implement and test an equivalent binding for the current PR.
+  Record the standing policy as the basis for execution. Never transfer an
+  earlier decision or claim a new human approval.
+- Run one pass for the affected work. After a fix or transient infrastructure
+  failure, refresh the binding and retry affected checks as needed. Stop
+  repeating an unchanged failure. A cache miss alone never justifies replaying
+  unrelated archives or starting a measurement programme.
+- Keep authority, runner, integrity and acceptance checks in force. Report
+  EXECUTED, REUSED, ARCHIVAL, NOT RUN and FAILED separately with actual cycles
+  and execution environments. A blocked or unrun required check still fails
+  acceptance. Continue independent work and report the specific blocker.
+
+Keep explicit owner approval for full manual dispatch on `main`, archival
+reruns outside the assigned work, increased workload budgets, admission or
+promotion of evidence, and personal hardware on reviewed `main`. Never run PR
+code on a personal or self-hosted runner. Merge and release decisions stay
+with the owner.
