@@ -47,9 +47,15 @@ records independent rotation, transform, projection and integer references.
   Reject singular inputs even when cancellation produces a nonzero determinant.
 - [x] Check 1,024 seeded cases, editor ray round trips, both retained drives,
   the offline HORIZON workshop and exported players.
-- [ ] Complete hosted qualification for this revision. The math source enters
-  all four Endurance groups, including visual. The PR #163 execution decision
-  cannot authorize these workloads. Record the exact hosted result in the PR.
+- [ ] Complete [PR #164](https://github.com/QSOLKCB/VANILLAJS/pull/164)
+  hosted browser qualification. The [proposed scope](evidence/VJS-R002/proposed-targeted-browser-scope.json)
+  covers 52 Flight checks, all eight Endurance labs including visual (8,000
+  cycles) and 15 standalone jobs. Thirteen require a matching whole package.
+  [FX-PIPE](https://github.com/QSOLKCB/VANILLAJS/actions/runs/52433659119)
+  depends on the changed math. [Racing](https://github.com/QSOLKCB/VANILLAJS/actions/runs/52433659177)
+  received HTTP 404 for artifact `15920813519` and its original math input
+  also differs. PR #163's decision cannot authorize these executions. Keep
+  BLIT and COPPER outside that scope while their inputs qualify for reuse.
 
 VJS-R003 is next in refinement tracking. INTEROP-001 remains independently
 available as the next Third Dimension milestone.

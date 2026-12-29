@@ -179,3 +179,33 @@ Remaining changes were same-length identities. No new public files.
   [roadmap](../ROADMAP.md#vjs-r002--the-mathematical-core) records the
   outstanding hosted scope. Keep the full main and PR results separate.
   Follow up with bounded contact and trajectory references in VJS-R003.
+
+### Hosted qualification on PR #164
+
+The first [PR #164](https://github.com/QSOLKCB/VANILLAJS/pull/164) head
+was `f0c26d449a6748e68a1453bbaf7ff7d6426cd2de`, tree
+`51aff535ffddd5b6997d71fa40e1150f524e3331`. Seven workflows passed.
+Seventeen **FAILED** at evidence gates. The blocked browser checks remain
+**NOT RUN**. Both read-only authority probes passed.
+
+- **EXECUTED**. [Flight preparation](https://github.com/QSOLKCB/VANILLAJS/actions/runs/52433659237/job/162199315112)
+  passed the full 1,732-test inventory and verified the same offline package.
+  A clean local Git archive reproduced its manifest byte for byte. The
+  [research capsule](https://github.com/QSOLKCB/VANILLAJS/actions/runs/52433659209)
+  job succeeded independently of that workflow's blocked browser race.
+- **REUSED**. [BLIT](https://github.com/QSOLKCB/VANILLAJS/actions/runs/52433659214)
+  and [COPPER](https://github.com/QSOLKCB/VANILLAJS/actions/runs/52433659253)
+  each ran the full Bun suite and reused only their unchanged browser
+  inputs in the original domain. Zero fresh browser cycles.
+- **NOT RUN**. Flight and 13 standalone jobs rejected the changed package.
+  FX-PIPE rejected the changed math source. Racing could not retrieve
+  artifact `15920813519` (HTTP 404). Even if recovered, the old Racing
+  closure differs at `modules/math/index.js`. The [Endurance groups](https://github.com/QSOLKCB/VANILLAJS/actions/runs/52433659197)
+  first differed at the HORIZON drive app, Block Arena identity, Game
+  Maker index and Demoscene index. No browser worker started in these jobs.
+
+The [proposal](../evidence/VJS-R002/proposed-targeted-browser-scope.json)
+records the affected harnesses, source, package, tooling and scope for
+review. It grants no permission to execute or reuse results. The visual
+pair now needs qualification along with the other six labs. Main and any
+future promotion still require their own decisions.
