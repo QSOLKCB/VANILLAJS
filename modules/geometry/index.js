@@ -12,10 +12,11 @@ const MAX_INDEXED_BOXES=65536;
 // collider expansion, endpoint addition and relative differences remain finite.
 const MAX_COORD=1e9;
 function triple(v,name,limit=Infinity){
-  if(!v||v.length!==3||!Array.from(v).every(x=>typeof x==='number'&&Number.isFinite(x)&&Math.abs(x)<=limit)){
+  const copy=v?.length===3?[v[0],v[1],v[2]]:null;
+  if(!copy||!copy.every(x=>Number.isFinite(x)&&Math.abs(x)<=limit)){
     throw new TypeError(name+' must contain three finite coordinates within bounds');
   }
-  return Array.from(v);
+  return copy;
 }
 
 /** Pack N legacy box meshes into one owned interleaved Float32 XYZ/RGB array.
@@ -148,12 +149,14 @@ export class StaticAABBIndex{
     if(!Array.isArray(colliders)||colliders.length>MAX_INDEXED_BOXES)throw new RangeError('bounded collider list required');
     const ids=new Set();
     this.#entries=Object.freeze(colliders.map((item,i)=>{
-      if(typeof item?.id!=='string'||!item.id||ids.has(item.id))throw new TypeError('unique nonempty collider ids required');
-      ids.add(item.id);
-      const min=triple(item.box?.min,'collider '+i+' min',MAX_COORD);
-      const max=triple(item.box?.max,'collider '+i+' max',MAX_COORD);
+      const id=item?.id;
+      if(typeof id!=='string'||!id||ids.has(id))throw new TypeError('unique nonempty collider ids required');
+      ids.add(id);
+      const box=item.box;
+      const min=triple(box?.min,'collider '+i+' min',MAX_COORD);
+      const max=triple(box?.max,'collider '+i+' max',MAX_COORD);
       if(min.some((x,j)=>x>=max[j]))throw new RangeError('AABB must have positive volume');
-      return Object.freeze({id:item.id,box:Object.freeze({min:Object.freeze(min),max:Object.freeze(max)})});
+      return Object.freeze({id,box:Object.freeze({min:Object.freeze(min),max:Object.freeze(max)})});
     }));
     this.#root=this.#entries.length?makeNode(this.#entries.map((_,i)=>i),this.#entries):null;
   }
@@ -162,6 +165,9 @@ export class StaticAABBIndex{
   candidates(origin,displacement,{halfSize=0}={}){
     origin=triple(origin,'origin',MAX_COORD);
     displacement=triple(displacement,'displacement',MAX_COORD);
+    return this.#candidates(origin,displacement,halfSize);
+  }
+  #candidates(origin,displacement,halfSize){
     if(origin.some((x,i)=>Math.abs(x+displacement[i])>MAX_COORD))throw new RangeError('segment endpoint exceeds indexed coordinate domain');
     if(!Number.isFinite(halfSize)||halfSize<0||halfSize>MAX_COORD)throw new RangeError('invalid halfSize');
     if(!this.#root)return [];
@@ -217,7 +223,10 @@ export class StaticAABBIndex{
     if(!options||typeof options!=='object')throw new TypeError('options must be an object');
     const {halfSize=0,ignoreIds=[]}=options;
     if(!Array.isArray(ignoreIds)||!ignoreIds.every(x=>typeof x==='string'))throw new TypeError('ignoreIds must be strings');
-    const indices=this.candidates(origin,displacement,{halfSize});
+    // Broad and narrow phases must see the same segment, even with getters.
+    origin=triple(origin,'origin',MAX_COORD);
+    displacement=triple(displacement,'displacement',MAX_COORD);
+    const indices=this.#candidates(origin,displacement,halfSize);
     const colliders=indices.map(i=>this.#entries[i]);
     const hit=narrowCastSegment(origin,displacement,colliders,{halfSize,ignoreIds});
     return hit?{...hit,index:indices[hit.index]}:null;

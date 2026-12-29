@@ -111,7 +111,7 @@ const torqueAt=(engine,rpm)=>{
 function inertiaAcceleration(torque,orientation,inertia){return rotate(orientation,rotate(quatConjugate(orientation),torque).map((x,i)=>x/inertia[i]));}
 function rotateStep(q,w,dt){const speed=length(w),half=speed*dt/2,s=speed>1e-12?Math.sin(half)/speed:dt/2;return quatNormalize(quatMultiply([...scale(w,s),Math.cos(half)],q));}
 
-function advance(s,input,world,r){
+function advance(s,input,world,r,mountRows,radius){
   const forward=rotate(s.orientation,[0,0,-1]),speed=dot(s.velocity,forward),ratio=s.gear>0?r.gearbox.ratios[s.gear-1]:s.gear<0?-r.gearbox.reverseRatio:0;
   let gear=s.gear,shiftRemaining=Math.max(0,s.shiftRemaining-H);
   const mechanicalRPM=Math.abs(speed)/r.wheel.radius*Math.abs(ratio)*r.gearbox.finalDrive*60/TAU;
@@ -125,7 +125,7 @@ function advance(s,input,world,r){
     if(next!==gear){gear=next;shiftRemaining=r.gearbox.shiftTime;}
   }
   const steering=s.steering+clamp(input.steer*r.steering.maxAngle/(1+Math.abs(speed)*r.steering.speedReduction)-s.steering,-r.steering.rate*H,r.steering.rate*H);
-  const mass=r.mass,force=[0,-mass*G,0],torque=[0,0,0],mountRows=mounts(r),priorMounts=mountRows.map(local=>add(s.position,rotate(s.orientation,local))),up=rotate(s.orientation,[0,1,0]);
+  const mass=r.mass,force=[0,-mass*G,0],torque=[0,0,0],priorMounts=mountRows.map(local=>add(s.position,rotate(s.orientation,local))),up=rotate(s.orientation,[0,1,0]);
   const wheels=[],driven=r.drive==='all'?4:2;
   const forceAt=(f,arm)=>{const moment=cross(arm,f);for(let j=0;j<3;j++){force[j]+=f[j];torque[j]+=moment[j];}};
   for(let i=0;i<4;i++){
@@ -164,9 +164,6 @@ function advance(s,input,world,r){
   if(length(velocity)>120){velocity=scale(velocity,120/length(velocity));limited=true;}
   if(length(angularVelocity)>12){angularVelocity=scale(angularVelocity,12/length(angularVelocity));limited=true;}
   const orientation=rotateStep(s.orientation,angularVelocity,H);
-  // A fixed circumscribed box covers every chassis orientation throughout the sweep.
-  // Deliberately conservative: this is not an oriented mesh collision solver.
-  const radius=Math.hypot(r.chassis.width,r.chassis.length,r.chassis.height)/2;
   const moved=moveAndSlideAABB(s.position,velocity,H,[radius,radius,radius],world.barriers,8);
   let position=moved.position;velocity=moved.velocity;
   if(moved.contacts.length)angularVelocity=scale(angularVelocity,.8);
@@ -174,9 +171,11 @@ function advance(s,input,world,r){
   // Clip suspension bottom-out at the destination, retaining the previous query
   // ceiling. A falling mount cannot move below a deck then make that deck disappear.
   // The ceiling still excludes a bridge deck above the vehicle's prior wheel mount.
+  // Bottom-out correction translates the chassis but never rotates it.
+  const upY=rotate(orientation,[0,1,0])[1],offsets=mountRows.map(local=>rotate(orientation,local));
   let correction=0;const stopNormals=[];
-  if(rotate(orientation,[0,1,0])[1]>.15)for(let i=0;i<4;i++){
-    const mount=add(position,rotate(orientation,mountRows[i]));
+  if(upY>.15)for(let i=0;i<4;i++){
+    const mount=add(position,offsets[i]);
     const hit=surface(world,mount[0],mount[2],Math.max(mount[1],priorMounts[i][1])+r.wheel.radius);
     if(hit){const penetration=hit.height+r.wheel.radius+r.suspension.restLength-r.suspension.travel-mount[1];if(penetration>0){correction=Math.max(correction,penetration);stopNormals.push(hit.normal);}}
   }
@@ -189,26 +188,28 @@ function advance(s,input,world,r){
   }
   // Diagnostics describe the accepted end pose; force/slip values are the last
   // internal substep's solved values, not forces integrated a second time.
-  const finalWheels=mountRows.map((local,i)=>{
-    const mount=add(position,rotate(orientation,local)),hit=rotate(orientation,[0,1,0])[1]>.15?surface(world,mount[0],mount[2],Math.max(mount[1],priorMounts[i][1])+r.wheel.radius):null;
+  const finalWheels=offsets.map((offset,i)=>{
+    const mount=add(position,offset),hit=upY>.15?surface(world,mount[0],mount[2],Math.max(mount[1],priorMounts[i][1])+r.wheel.radius):null;
     if(!hit||mount[1]-hit.height-r.wheel.radius>r.suspension.restLength)return emptyWheel(mount,r);
     return {...wheels[i],grounded:true,position:[mount[0],hit.height+r.wheel.radius,mount[2]],contactPoint:[mount[0],hit.height,mount[2]],normal:hit.normal,compression:clamp(r.suspension.restLength+r.wheel.radius+hit.height-mount[1],0,r.suspension.travel),surfaceId:hit.surfaceId};
   });
-  return {tick:s.tick+1,position,orientation,velocity,angularVelocity,steering,gear,rpm,shiftRemaining,wheelSpin:wrap(s.wheelSpin-speed/r.wheel.radius*H),brake:input.brake,wheels:finalWheels,contacts:[...collisionIds],truncated:moved.truncated||supportBlocked,needsRecovery:moved.truncated||supportBlocked||limited||rotate(orientation,[0,1,0])[1]<.2};
+  return {tick:s.tick+1,position,orientation,velocity,angularVelocity,steering,gear,rpm,shiftRemaining,wheelSpin:wrap(s.wheelSpin-speed/r.wheel.radius*H),brake:input.brake,wheels:finalWheels,contacts:[...collisionIds],truncated:moved.truncated||supportBlocked,needsRecovery:moved.truncated||supportBlocked||limited||upY<.2};
 }
 
 /** Explicit state transition. world contains trusted application code, never
  * imported recipe data. Surface results are copied/validated before use. */
 export function createVehicle(value=vehiclePreset()){
-  const recipe=validateVehicle(value);
+  const recipe=validateVehicle(value),mountRows=mounts(recipe);
+  // A fixed conservative cube encloses the immutable chassis at every orientation.
+  const {width,length,height}=recipe.chassis,radius=Math.hypot(width,length,height)/2;
   function spawn(value={}){
-    const base=pose(value,recipe),wheels=mounts(recipe).map(local=>emptyWheel(add(base.position,rotate(base.orientation,local)),recipe));
+    const base=pose(value,recipe),wheels=mountRows.map(local=>emptyWheel(add(base.position,rotate(base.orientation,local)),recipe));
     return {tick:0,...base,angularVelocity:[0,0,0],steering:0,gear:1,rpm:recipe.engine.idleRPM,shiftRemaining:0,wheelSpin:0,brake:0,wheels,contacts:[],truncated:false,needsRecovery:false};
   }
   return Object.freeze({recipe,spawn,step(state,input={},world,dt=VEHICLE_STEP){
     if(![H,VEHICLE_STEP,1/60].includes(dt))throw RangeError('Vehicle dt must be 1/240, 1/120 or 1/60 second');
     let next=checkedState(state,recipe);const control=controls(input,recipe),checkedWorld=environment(world),contacts=new Set();let truncated=false,recovery=false;
-    for(let i=0;i<Math.round(dt/H);i++){next=advance(next,control,checkedWorld,recipe);for(const id of next.contacts)contacts.add(id);truncated||=next.truncated;recovery||=next.needsRecovery;}
+    for(let i=0;i<Math.round(dt/H);i++){next=advance(next,control,checkedWorld,recipe,mountRows,radius);for(const id of next.contacts)contacts.add(id);truncated||=next.truncated;recovery||=next.needsRecovery;}
     next.contacts=[...contacts];next.truncated=truncated;next.needsRecovery=recovery;
     return checkedState(next,recipe);
   },recover(state,value={}){const prior=checkedState(state,recipe),reset=spawn(value);reset.tick=prior.tick;return reset;}});

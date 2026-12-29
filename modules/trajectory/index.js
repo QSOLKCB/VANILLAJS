@@ -35,11 +35,14 @@ const add=(a,b)=>a.map((x,i)=>x+b[i]),scale=(a,s)=>a.map(x=>x*s),sub=(a,b)=>a.ma
 const at=(a,t)=>add(a.position,scale(a.velocity,t));
 const boxAt=(a,t)=>{const p=at(a,t);return {min:sub(p,a.halfExtents),max:add(p,a.halfExtents)};};
 function turn(from,to,angle){
-  const d=Math.max(-1,Math.min(1,dot(from,to))),theta=Math.acos(d);
-  if(theta<=angle)return [...to];
-  if(theta<1e-10)return [...from];
-  let tangent=sub(to,scale(from,d)),m=mag(tangent);
-  if(m<1e-12){const basis=Math.abs(from[0])<.9?[1,0,0]:[0,1,0];tangent=sub(basis,scale(from,dot(basis,from)));m=mag(tangent);}
+  const d=Math.max(-1,Math.min(1,dot(from,to)));
+  // Project with a double cross to avoid subtracting almost equal headings.
+  const [x,y,z]=from,[a,b,c]=to,u=y*c-z*b,v=z*a-x*c,w=x*b-y*a;
+  let tangent=[v*z-w*y,w*x-u*z,u*y-v*x],m=mag(tangent);
+  // acos loses the angle when the dot product rounds to one.
+  if(Math.atan2(m,d)<=angle)return [...to];
+  // Only a genuinely collinear reversal needs a deterministic fallback axis.
+  if(m===0){const basis=Math.abs(from[0])<.9?[1,0,0]:[0,1,0];tangent=sub(basis,scale(from,dot(basis,from)));m=mag(tangent);}
   return unit(add(scale(from,Math.cos(angle)),scale(tangent,Math.sin(angle)/m)));
 }
 /** World actors and walls are independently owned. IDs are globally unique. */
@@ -108,13 +111,15 @@ export function stepTrajectory(world,source,ticks=1){
   if(source.status!=='flying'||ticks===0)return source;
   let s=source;
   for(let i=0;i<ticks&&s.status==='flying';i++){
-    const t=s.tick*TRAJECTORY_TICK,target=w.actors.find(a=>a.id===s.targetId);
-    const targetPosition=at(target,t);
-    const lead=leadIntercept({shooterPosition:s.position,targetPosition,
-      targetVelocity:target.velocity,projectileSpeed:s.speed,maxTime:20});
-    const desiredVector=sub(lead?lead.interceptPoint:targetPosition,s.position);
-    const desired=mag(desiredVector)>1e-12?unit(desiredVector):s.direction;
-    const heading=turn(s.direction,desired,s.turnRate*TRAJECTORY_TICK);
+    const t=s.tick*TRAJECTORY_TICK;
+    let heading=s.direction;
+    if(s.turnRate>0){
+      const target=w.actors.find(a=>a.id===s.targetId),targetPosition=at(target,t);
+      const lead=leadIntercept({shooterPosition:s.position,targetPosition,
+        targetVelocity:target.velocity,projectileSpeed:s.speed,maxTime:20});
+      const desiredVector=sub(lead?lead.interceptPoint:targetPosition,s.position);
+      if(mag(desiredVector)>1e-12)heading=turn(s.direction,unit(desiredVector),s.turnRate*TRAJECTORY_TICK);
+    }
     const delta=scale(heading,s.speed*TRAJECTORY_TICK);
     const wall=castSegment(s.position,delta,w.walls,{halfSize:s.halfSize});
     const moving=w.actors.filter(a=>a.id!==s.ownerId).map(a=>({
