@@ -14,6 +14,10 @@ To explore a [seeded mountain region](PROC_001.md), open
 [The Retained World](../demos/world-vis-lab/index.html), select
 **Seeded terrain** and move the East and South sliders.
 
+To try [the Audio Bridge](AUDIO_BRIDGE.md), press **Replay** in the
+[CHIP-AUDIO lab](../demos/chip-audio-lab/index.html#bridge-title).
+Queue an impact at tick 60 and save your run as a log or stereo WAV.
+
 A **module** is a reusable tool, such as movement, collision or sound. A **Game
 Lab** is a working example showing several tools together. **Game logic** gives
 those tools meaning: collision detects a hit; your rules decide whether it

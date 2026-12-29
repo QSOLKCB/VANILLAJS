@@ -1030,6 +1030,14 @@ Its project export is inert configuration, not a complete race. HORIZON-001
 is merged; [Race Foundry](HORIZON_RACING.md) provides the separate complete race workflow.
 [Compatibility and review gates](HORIZON_001.md).
 
+## Audio Bridge
+
+The experimental [audio-bridge contract and examples](AUDIO_BRIDGE.md)
+cover `audioFrame`, `createAudioBank` and `loadDemolabBank`. Queue
+absolute frames, pull stereo PCM16 and save detached event logs.
+The [existing lab](../demos/chip-audio-lab/index.html#bridge-title) owns
+file selection and playback. Existing players and scores need no migration.
+
 ## PROC-001 seeded terrain
 
 The experimental `terrain-region` entry in `modules/terrain/region.js`

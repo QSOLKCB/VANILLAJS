@@ -1,0 +1,8 @@
+{
+  "format": "demolab.bank.v1",
+  "name": "Switchyard",
+  "assets": [
+    {"id":"relay","looped":true,"recipe":{"format":"demolab.v1","name":"Relay","seed":173,"cues":[{"id":"click","sound":{"kind":"sfx","patch":"lock","duration_ms":48}}]}},
+    {"id":"impact","recipe":{"format":"demolab.v1","name":"Impact","seed":10,"cues":[{"id":"hit","sound":{"kind":"noise","patch":"impact","duration_ms":65}}]}}
+  ]
+}

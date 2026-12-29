@@ -3,6 +3,11 @@
 **Status: experimental and opt-in.** Independently written Apache-2.0 hybrid.
 This is **not** cycle-accurate MOS SID, Paula DMA, MOD replay or Amiga analogue-circuit emulation.
 
+Use the optional [Audio Bridge](AUDIO_BRIDGE.md) to schedule a whole
+prepared score as one stereo effect alongside mono effects. The lab
+shares one playback device and cancels pending playback on focus loss.
+The score API, original test phrase and WAV format are unchanged.
+
 ## Why this is separate
 
 VANILLAJS already has `audio2d` (deterministic mono procedural sound),

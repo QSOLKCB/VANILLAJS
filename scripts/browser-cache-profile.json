@@ -768,7 +768,8 @@
     "api/replay/peer.js": "44f6e892b25432aad183303d4561c3951cd6bd603326b37a0d38d1546b6e9ac6",
     "api/replay/wire.js": "f49ca84a4af80b376faf3d719fbd45fae93edf3a225249a42916101c7143c33c",
     "demos/blit-lab/main.js": "62e8559be9cea2a6a3ba4c6cb8d44a81389504711574a7bb4709e11ceb18887a",
-    "demos/chip-audio-lab/start.js": "bb4c75210607ff8bcb4c16eb1c38d79a5eb9803d3ab1e99052984c9c550b1ff7",
+    "demos/chip-audio-lab/start.js": "8576ddf3ce2689a117b0ca353598ce18136ddd9dc4df31c90a35a21d356b922f",
+    "demos/chip-audio-lab/bridge.js": "ac2a8896b4a99d9fd1f3cf1cd87b1100a2f7f8f15fc5a156c87239f6c0683651",
     "demos/cockpit-physics-lab/app.js": "e5cfa9d8f01c464e46768fe61ba2bef7fe977c6c221d5ef5e49df008d4faf492",
     "demos/cockpit-physics-lab/missiles.js": "7334a3a88fda8aefaad13d2d18ca97b8e09ee10fe710fcd34888fe5ad72b4afe",
     "demos/copper-lab/main.js": "29023d2318ded51a7d4935395932b7fcce390696484473ffe93d436ac38f7acc",
@@ -808,6 +809,7 @@
     "modules/blit/index.js": "8d9b6f335af47022b318ee9643bbdc5641571ef384e2a499dfd5d8ebba7f71fd",
     "modules/cad-geometry/index.js": "c6ebb1b365e1181ed868ee48a0b06d34521af13bb84d5b199ef45528a10fb919",
     "modules/chip-audio/index.js": "7602c958dc91953e043cf11dd52c7b6e0274abba8e01841e6a30947be5ed6385",
+    "modules/audio-bridge/index.js": "379b90a4a753a47637778074c29bfe67cb90f103c865bc57755c55a9dbfce979",
     "modules/cockpit-rig/index.js": "f82c9e39bb63ca924bedd11bc9b2407cccf6965ec2b83b506a560dc5149dfe50",
     "modules/copper/index.js": "3a0986e6377f334c9042ef25603fb390ad35452af82ee1423016801465a08131",
     "modules/creator-interop/index.js": "885e8a23b46785b64c473e3305b83b4edf20eca9837fd5f815acd3ff496e5e76",
@@ -2014,6 +2016,16 @@
       "tests/terrain.test.js",
       "tests/terrain-region.test.js",
       "authoring/modules/chunk-grid/index.js"
+    ],
+    "modules/audio-bridge/": [
+      "docs/AUDIO_BRIDGE.md",
+      "tests/audio-bridge.test.js",
+      "tests/fixtures/audio-bridge/bank.json",
+      "tests/fixtures/audio-bridge/events.json",
+      "tests/fixtures/audio-bridge/impact.wav",
+      "tests/fixtures/audio-bridge/reference.json",
+      "tests/fixtures/audio-bridge/relay.wav",
+      "tests/fixtures/audio-bridge/switch.dmlb"
     ]
   }
 }

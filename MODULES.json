@@ -683,6 +683,14 @@
       "status": "experimental",
       "description": "Four-channel signed 8-bit Paula-style hard-panned stereo PCM with SID-inspired ADSR envelopes, volume and bounded deterministic WAV"
     },
+    "audio-bridge": {
+      "entry": "modules/audio-bridge/index.js",
+      "depends": ["audio2d", "chip-audio"],
+      "environment": "pure-js",
+      "status": "experimental",
+      "description": "VJS-R010: bounded 48 kHz stereo event replay over native scores or prepared Demolab v1 cartridges",
+      "demo": "demos/chip-audio-lab/index.html"
+    },
     "projection25d": {
       "entry": "modules/projection25d/index.js",
       "depends": [],
