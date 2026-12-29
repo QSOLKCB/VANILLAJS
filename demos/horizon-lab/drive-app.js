@@ -15,7 +15,24 @@ function prepare(next){const nextWorld=createDriveWorld(next.scenery,next.surfac
 const initial=prepare(project);world=initial.world;model=initial.model;state=initial.state;
 function failed(error){get('graphics-error').hidden=false;get('graphics-message').textContent='View unavailable: '+error.message+'. Accepted data remains editable and exportable.';}
 function createView(){try{view=new DriveView(canvas,project,world);lost=false;get('graphics-error').hidden=true;}catch(error){view=null;failed(error);}}
-function paint(){if(view&&!lost)try{view.draw(state);}catch(error){running=false;clock.setPaused(true);input.cancel();cancelAnimationFrame(frame);failed(error);}hud();}
+// An optional listener receives detached draw data after native rendering.
+let mirroredRows=null;
+function paint(){
+  const capture=canvas.hasAttribute('data-mirror');
+  let sample;
+  if(view&&!lost)try{
+    sample=view.draw(state,capture?(mirroredRows===view.rows?'pose':'scene'):null);
+  }catch(error){running=false;clock.setPaused(true);input.cancel();cancelAnimationFrame(frame);failed(error);}
+  hud();
+  if(sample){
+    mirroredRows=view.rows;
+    canvas.dispatchEvent(new CustomEvent('horizon-frame',{detail:sample}));
+  }
+}
+canvas.addEventListener('horizon-mirror',()=>{
+  mirroredRows=null;
+  if(canvas.hasAttribute('data-mirror'))paint();
+});
 const wheelNames=['FL','FR','RL','RR'];
 for(const name of wheelNames){const row=document.createElement('tr');for(let i=0;i<5;i++){const cell=i===0?document.createElement('th'):document.createElement('td');if(i===0){cell.textContent=name;cell.scope='row';}row.append(cell);}get('wheel-rows').append(row);}
 function hud(){

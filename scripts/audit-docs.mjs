@@ -46,7 +46,7 @@ const horizon=await readFile(resolve(root,'demos/horizon-lab/index.html'),'utf8'
 assert.ok(horizon.includes('id="race-canvas"')&&horizon.includes('id="race-start"')&&horizon.includes('src="./race-start.js"'),'primary HORIZON entry must mount the real playable race');
 const catalogue=JSON.parse(await readFile(resolve(root,'MODULES.json'),'utf8'));
 // v2.8.0: 67/48; merged HORIZON-001: 69/49; HORIZON-002: 70/50; HORIZON-003 adds vehicle-audio and its race recipe.
-assert.equal(Object.keys(catalogue.modules).length,87);assert.equal(Object.keys(catalogue.recipes).length,52);assert.equal(Object.keys(catalogue.experiments).length,2);
+assert.equal(Object.keys(catalogue.modules).length,88);assert.equal(Object.keys(catalogue.recipes).length,52);assert.equal(Object.keys(catalogue.experiments).length,2);
 assert.ok(Object.values(catalogue.modules).every(m=>m.status==='experimental'));
 const pkg=JSON.parse(await readFile(resolve(root,'package.json'),'utf8'));
 assert.equal(pkg.version,'1.0.0');assert.equal(catalogue.release,'1.0.0');

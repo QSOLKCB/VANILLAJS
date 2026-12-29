@@ -6,12 +6,20 @@ import {verifyGameMakerRuntime} from './game-maker-runtime.mjs';
 import {verifyHorizonRaceRuntime} from './horizon-race-runtime.mjs';
 import {verifyFPSSource} from './fps-source-identity.mjs';
 import {publicDocuments} from './public-documents.mjs';
+import {verifyThreeVendor,THREE_VENDOR} from './verify-three-vendor.mjs';
 await verifyFPSSource();
 await verifyGameMakerRuntime();
 await verifyHorizonRaceRuntime();
 const root=resolve(import.meta.dirname,'..'),out=resolve(root,'dist');
+await verifyThreeVendor(root);
 await rm(out,{recursive:true,force:true});await mkdir(out,{recursive:true});
 for(const path of ['index.html','modules','demos','api','offline','LICENSE','NOTICE','MODULES.json'])await cp(resolve(root,path),resolve(out,path),{recursive:true});
+// Exact optional vendor closure; never recursively publish a donor/tool directory.
+for(const path of ['PROVENANCE.json',...THREE_VENDOR.files.map(row=>row.path)]){
+  const target=resolve(out,'vendor/three',path);
+  await mkdir(resolve(target,'..'),{recursive:true});
+  await cp(resolve(root,'vendor/three',path),target);
+}
 // Offline help is explicitly allowlisted; CI journals/evidence remain local.
 await mkdir(resolve(out,'docs'),{recursive:true});
 const publicDocs=publicDocuments(JSON.parse(await readFile(resolve(root,'scripts/public-documents.json'),'utf8')));

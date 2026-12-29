@@ -1,6 +1,7 @@
 import {readdir,readFile} from 'node:fs/promises';
 import {resolve,dirname,relative} from 'node:path';
 import assert from 'node:assert/strict';
+import {verifyThreeVendor} from './verify-three-vendor.mjs';
 import {checkJavaScript} from './js-syntax.mjs';
 import {verifyGameMakerRuntime} from './game-maker-runtime.mjs';
 import {verifyHorizonRaceRuntime} from './horizon-race-runtime.mjs';
@@ -9,6 +10,7 @@ await verifyFPSSource();
 await verifyGameMakerRuntime();
 await verifyHorizonRaceRuntime();
 const root=resolve(import.meta.dirname,'..');
+await verifyThreeVendor(root);
 async function walk(dir){
   const files=[];for(const entry of await readdir(dir,{withFileTypes:true})){
     const path=resolve(dir,entry.name);if(entry.isDirectory())files.push(...await walk(path));else files.push(path);
