@@ -2,6 +2,10 @@
 
 **Status:** experimental source implementation for review, not an accepted stable interchange standard. Original Apache-2.0 code; source baseline `3c77c0a3da5b62a41eba69ee71da5ebeb40127f1`. No cloud, remote fetches, executable imports, third-party assets or runtime package dependency.
 
+[ASSET-001](ASSET_001.md) adds static embedded mesh exchange.
+`validateCreatorAsset(value)` returns an owned, deeply frozen single asset
+or throws under the same rules used by the full project.
+
 ## Data contracts
 - `qsol.vanillajs.creator-world.v1`: exact inert project fields `format,version,name,scene,assets,placements,zones,tactical`. Existing `validateSceneGraph` validates the scene rather than introducing a shadow scene implementation. Experimental scene-graph format and transforms are not silently migrated.
 - `creatorCADAsset({id,kind,options})` consumes a real CAD-001 lathe or CAD-003 Geometry Forge preset through the existing `cad-geometry` authority. It welds identical XYZ vertices and emits an inert indexed asset, rejecting models outside the creator budget; it never copies executable CAD callbacks, introduces a new triangulator or mislabels code-attribution obligations. The CAD procedure's DabbleCAD provenance stays in `docs/DABBLECAD_NOTICE.md`.
@@ -18,10 +22,11 @@
 
 ## Verification commands
 ```sh
-node --test tests/creator-interop.test.js
-node scripts/check.js
-node scripts/build.js
-node scripts/verify-offline.js
+bun scripts/js-runtime.mjs --require-qualified
+bun test --timeout 120000 ./tests/creator-interop.test.js ./tests/asset-gateway.test.js
+bun scripts/check.js
+bun scripts/build.js
+bun scripts/verify-offline.js
 ```
 
 Existing scene, geometry, mod, tactics and SENSE modules retain their contracts; this opt-in adapter changes none of their authoritative behaviour. Owner browser play-through, independent code review, CI evidence and release sign-off are separate. The milestone does not import proprietary or donor-game art/code or promise universal editor-format compatibility.

@@ -1030,6 +1030,13 @@ Its project export is inert configuration, not a complete race. HORIZON-001
 is merged; [Race Foundry](HORIZON_RACING.md) provides the separate complete race workflow.
 [Compatibility and review gates](HORIZON_001.md).
 
+## ASSET-001 embedded geometry
+
+The experimental [asset gateway](ASSET_001.md) reads bounded GLB or
+embedded glTF bytes with `importCreatorModel` and writes a single baked
+mesh with `exportCreatorGLB`. [World Foundry](../demos/creator-interop-lab/index.html#gateway)
+uses this pure path independently of any renderer.
+
 ## INTEROP-001 optional presentation
 
 The experimental [Three.js adapter](INTEROP_THREE_API.md) consumes copied

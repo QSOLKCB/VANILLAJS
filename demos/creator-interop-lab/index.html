@@ -11,11 +11,43 @@ button[aria-pressed=true]{background:#1a7777;outline:2px solid #b6efc8}button:di
 canvas{width:100%;background:#102637;border:1px solid #467889;cursor:crosshair}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:15px;background:#112e3b;min-height:110px}
 small{color:#9cbec7}@media(max-width:800px){.grid{grid-template-columns:1fr}}
-</style></head><body><header><a href="../../index.html">VANILLAJS</a> / CREATOR-INTEROP-001 <a href="../../docs/CREATOR_INTEROP_001.md">Contract</a></header>
+.gateway{border-top:1px solid #467889;margin:30px 0;padding-top:24px;display:grid;gap:28px;grid-template-columns:1fr 1.25fr}
+.gateway>*{min-width:0}.gateway h2{margin:5px 0}.gateway p{margin:8px 0 18px}
+.gateway label{display:block;margin:10px 0;color:#c0dbe5;font-size:.9rem}
+.gateway input,.gateway select{display:block;box-sizing:border-box;width:100%;background:#0c2330;color:#e3f6fc;border:1px solid #467889;border-radius:5px;margin-top:4px;padding:10px;font:inherit}
+.gateway button{margin-left:0}.gateway button[type=submit]{background:#186662}
+.gateway output{display:block;overflow-wrap:anywhere;color:#ffcb85;margin:8px 0}
+.gateway header{display:flex;justify-content:space-between;align-items:center;padding:0}
+#model-preview{cursor:default;border-radius:6px;box-sizing:border-box}
+#model-stats{font:14px/1.6 monospace;color:#b5ebdf;white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0}
+#model-receipt{max-height:245px;overflow:auto}
+@media(max-width:800px){.gateway{grid-template-columns:minmax(0,1fr)}.grid>*{min-width:0}.file{display:block}.file input{max-width:100%}}
+</style></head><body><header><a href="../../index.html">VANILLAJS</a> / CREATOR-INTEROP-001 <a href="../../docs/CREATOR_INTEROP_001.md">Contract</a> · <a href="#gateway">Import Blender mesh ↓</a></header>
 <main><h1>World Foundry</h1><p>Build original bounded content, create tactical placements and real sight-blocking geometry, then export/import a SHA-256-sealed offline package. Click a tool, then a grid cell. Invalid edits do not commit.</p>
 <div id="toolbar" aria-label="World tools"><button data-tool="prop" aria-pressed="true">Place mesh</button><label>Mesh asset <select id="mesh-asset" aria-label="Mesh asset"></select></label><button data-tool="cad">Place CAD tower</button><button data-tool="target">Place target</button><button data-tool="vehicle">Place vehicle</button><button data-tool="wall">Place wall / cover</button><button data-tool="alpha">Add ally</button><button data-tool="bravo">Add defender</button></div>
 <button id="export">Export offline JSON</button>
 <label class="file">Import sealed JSON <input id="import" type="file" accept=".json,application/json"></label>
 <button id="reset">Reset workshop</button>
-<div class="grid"><canvas id="field" width="720" height="540" aria-label="Interactive 12 by 10 world grid"></canvas><div><h2>World authority</h2><pre id="receipt" role="status"></pre><small>Targets use SENSE-001; squad scenario uses TACTICS-001. Geometry and integrity receipts are data only. No scripts are executed from imported files.</small></div></div></main>
+<div class="grid"><canvas id="field" width="720" height="540" aria-label="Interactive 12 by 10 world grid"></canvas><div><h2>World authority</h2><pre id="receipt" role="status"></pre><small>Targets use SENSE-001; squad scenario uses TACTICS-001. Geometry and integrity receipts are data only. No scripts are executed from imported files.</small></div></div>
+<section id="gateway" class="gateway" aria-label="Asset Gateway">
+<form id="model-form">
+<header><small>ASSET-001 · STATIC MESH</small><a href="../../docs/ASSET_001.md">Export guide</a></header>
+<h2>Asset Gateway</h2>
+<p>Bring in a small Blender mesh and place it on the grid. Use embedded triangles without materials or textures. Walls and cover stay separate.</p>
+<label>Local GLB or embedded glTF · 256 KiB file, 128 KiB JSON
+<input id="model-file" required type="file" accept=".glb,.gltf"></label>
+<label>Origin<select required id="model-origin"><option value="">Declare rights…</option><option value="original">My original geometry</option><option value="verified-third-party">Verified third party</option></select></label>
+<label>Licence<select required id="model-license"><option value="">Select licence…</option><option>Apache-2.0</option><option>MIT</option><option>CC0-1.0</option><option>BSD-2-Clause</option><option>BSD-3-Clause</option></select></label>
+<label>Source and attribution<input id="model-source" maxlength="160" required placeholder="Creator, work and revision"></label>
+<button type="submit">Add mesh</button>
+<output id="model-status" role="status"></output>
+</form>
+<div><small>SELECTED MESH · WORLD SPACE</small><h2 id="model-name">Mesh preview</h2>
+<canvas id="model-preview" width="720" height="352" aria-label="Axonometric mesh preview with source pivot markers"></canvas>
+<div id="model-stats"></div>
+<button id="model-save">Save baked GLB</button>
+<button id="model-sidecar">Save source receipt</button>
+<details id="model-details"><summary>Source transforms and integrity</summary><pre id="model-receipt"></pre></details>
+<small>Save the source receipt separately. World JSON stores the baked mesh and your declaration. The GLB contains geometry only.</small>
+</div></section></main>
 <script type="module" src="./app.js"></script></body></html>

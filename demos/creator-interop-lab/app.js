@@ -2,7 +2,9 @@
 // Original offline world editor: authority comes from the imported modules, not canvas.
 import {createSceneGraph} from '../../modules/scene-graph/index.js';
 import {querySight} from '../../modules/sensing/index.js';
-import {CREATOR_FORMAT,createCreatorProject,creatorCADAsset,createCreatorSightWorld,createCreatorTacticsWorld,
+import {importCreatorModel,exportCreatorGLB} from '../../modules/creator-interop/glb.js';
+import {drawMesh} from './preview.js';
+import {CREATOR_LIMITS,CREATOR_FORMAT,createCreatorProject,creatorCADAsset,createCreatorSightWorld,createCreatorTacticsWorld,
  sealCreatorPackage,creatorPackageJSON,openCreatorPackage} from '../../modules/creator-interop/index.js';
 const $=id=>document.getElementById(id),ctx=$('field').getContext('2d');
 const asset={id:'mesh-1',dimension:'2d',vertices:[[0,0,0],[1,0,0],[0,1,0]],
@@ -18,6 +20,32 @@ function initial(){return createCreatorProject({format:CREATOR_FORMAT,version:1,
  objective:[10,5],seed:7}});}
 let project=initial(),tool='prop',message='Select a tool and edit the grid. All state changes validate first.';
 let selectedAssetId=project.assets[0]?.id??null;
+const receipts=new Map();
+let revision=0;
+function interrupt(){
+ revision++;
+ $('model-status').textContent='';
+ return revision;
+}
+function selected(){return project.assets.find(a=>a.id===selectedAssetId);}
+function preview(){
+ const item=selected(),source=receipts.get(selectedAssetId);
+ $('model-name').textContent=item?.id??'No mesh selected';
+ $('model-save').disabled=!item;
+ $('model-sidecar').disabled=!source;
+ $('model-details').hidden=!source;
+ $('model-receipt').textContent=source?JSON.stringify(source,null,2):'';
+ drawMesh($('model-preview'),item,source?.poses??[]);
+ if(!item){$('model-stats').textContent='';return;}
+ const xyz=[0,1,2].map(i=>item.vertices.map(p=>p[i]));
+ const min=xyz.map(a=>Math.min(...a)),max=xyz.map(a=>Math.max(...a));
+ const metres=v=>v.map(n=>Number(n.toPrecision(6))).join('  ')+' m';
+ const stats=[item.vertices.length+' vertices · '+item.triangles.length+' triangles',
+  'Size XYZ   '+metres(max.map((n,i)=>n-min[i])),
+  'Min        '+metres(min),'Max        '+metres(max),'Anchor     0  0  0 m'];
+ for(const pose of source?.poses??[])if(pose.mesh!==null)stats.push('● Pivot '+pose.index+'  '+metres(pose.pivot));
+ $('model-stats').textContent=stats.join('\n');
+}
 const left=120,top=60,cell=40;
 const metresOf=p=>p.tactical?.cellMetres??2;
 const coord=(x,z,metres)=>[(x+.5)*metres,1,-(z+.5)*metres];
@@ -30,6 +58,7 @@ function render(){
  }));
  meshSelector.disabled=selectedAssetId===null;
  if(selectedAssetId!==null)meshSelector.value=selectedAssetId;
+ preview();
  if(project.tactical===null&&(tool==='alpha'||tool==='bravo'))tool='prop';
  if(tool==='prop'&&selectedAssetId===null)tool='target';
  for(const button of document.querySelectorAll('[data-tool]')){
@@ -65,12 +94,16 @@ function render(){
 function nextId(prefix,used){
  let i=1;while(used.has(prefix+'-'+i))i++;return prefix+'-'+i;
 }
-function edit(x,z){
- const draft=structuredClone(project);
- try{
-  const used=new Set([
+function identifiers(draft){
+ return new Set([
    ...draft.assets.map(a=>a.id),...draft.placements.map(a=>a.id),...draft.zones.map(a=>a.id),
    ...(draft.tactical?.cover??[]).map(a=>a.id),...(draft.tactical?.units??[]).map(a=>a.id)]);
+}
+function edit(x,z){
+ interrupt();
+ const draft=structuredClone(project);
+ try{
+  const used=identifiers(draft);
   const metres=metresOf(draft),position=coord(x,z,metres);
   if(tool==='wall'){
    draft.zones.push({id:nextId('wall',used),kind:'occluder',
@@ -94,7 +127,7 @@ function edit(x,z){
  render();
 }
 $('mesh-asset').addEventListener('change',event=>{
- selectedAssetId=event.target.value;render();
+ interrupt();selectedAssetId=event.target.value;render();
 });
 $('field').addEventListener('click',e=>{
  const box=$('field').getBoundingClientRect(),px=(e.clientX-box.left)*720/box.width,py=(e.clientY-box.top)*540/box.height;
@@ -102,25 +135,66 @@ $('field').addEventListener('click',e=>{
  if(x>=0&&x<12&&z>=0&&z<10)edit(x,z);
 });
 for(const button of document.querySelectorAll('[data-tool]'))button.addEventListener('click',()=>{
- tool=button.dataset.tool;for(const b of document.querySelectorAll('[data-tool]'))
+ interrupt();tool=button.dataset.tool;for(const b of document.querySelectorAll('[data-tool]'))
  b.setAttribute('aria-pressed',String(b===button));render();
+});
+function save(data,name,type){
+ const url=URL.createObjectURL(new Blob([data],{type}));
+ const link=document.createElement('a');link.download=name;link.href=url;
+ document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),0);
+}
+$('model-form').addEventListener('input',interrupt);
+$('model-form').addEventListener('submit',async event=>{
+ event.preventDefault();
+ const ticket=interrupt();
+ try{
+  const file=$('model-file').files[0];
+  if(!file||file.size>CREATOR_LIMITS.bytes)throw RangeError('Choose one file up to 256 KiB.');
+  const metadata={id:nextId('mesh',identifiers(project)),origin:$('model-origin').value,
+   license:$('model-license').value,sourceRef:$('model-source').value.trim()};
+  $('model-status').textContent='Checking geometry…';
+  const data=await file.arrayBuffer();
+  if(revision!==ticket)return;
+  const result=await importCreatorModel(data,metadata);
+  if(revision!==ticket)return;
+  const draft=createCreatorProject({...project,assets:[...project.assets,result.asset]});
+  await sealCreatorPackage(draft);
+  if(revision!==ticket)return;
+  project=draft;selectedAssetId=result.asset.id;tool='prop';
+  receipts.set(selectedAssetId,result.receipt);
+  message='Added '+selectedAssetId+'. Click a cell to place the mesh.';
+  $('model-status').textContent=message;
+  $('model-form').reset();
+  render();
+ }catch(error){
+  if(revision===ticket)$('model-status').textContent='Mesh rejected. '+error.message;
+ }
+});
+$('model-save').addEventListener('click',()=>{
+ try{save(exportCreatorGLB(selected()),selectedAssetId+'.glb','model/gltf-binary');}
+ catch(error){$('model-status').textContent='Export failed. '+error.message;}
+});
+$('model-sidecar').addEventListener('click',()=>{
+ save(JSON.stringify(receipts.get(selectedAssetId),null,2),selectedAssetId+'.source.json','application/json');
 });
 $('export').addEventListener('click',async()=>{
  try{const sealed=await sealCreatorPackage(project),json=creatorPackageJSON(sealed);
-  const url=URL.createObjectURL(new Blob([json],{type:'application/json'}));
-  const link=document.createElement('a');link.download='world-foundry-v1.json';link.href=url;
-  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),0);
+  save(json,'world-foundry-v1.json','application/json');
   message='Exported SHA-256 '+sealed.sha256+'.';}
  catch(e){message='Export failed: '+e.message;}render();
 });
 $('import').addEventListener('change',async e=>{
- try{const file=e.target.files?.[0];if(!file)return;
+ const file=e.target.files?.[0];if(!file)return;
+ const ticket=interrupt();
+ e.target.value='';
+ try{
   if(file.size>262144)throw RangeError('file exceeds 256 KiB');
   const imported=await openCreatorPackage(await file.text());
   // Only replace after the entire import and every available sidecar validate.
-  project=imported;message='Imported verified inert world. No code executed.';}
- catch(error){message='Import rejected without mutation: '+error.message;}
- e.target.value='';render();
+  if(revision!==ticket)return;
+  receipts.clear();project=imported;message='Imported verified inert world. No code executed.';}
+ catch(error){if(revision!==ticket)return;message='Import rejected without mutation: '+error.message;}
+ render();
 });
-$('reset').addEventListener('click',()=>{project=initial();message='Workshop reset.';render();});
+$('reset').addEventListener('click',()=>{interrupt();receipts.clear();project=initial();message='Workshop reset.';render();});
 render();

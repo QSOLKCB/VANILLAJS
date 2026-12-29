@@ -4,6 +4,9 @@ You can begin without knowing the engine architecture. A browser is enough to
 try the [published Creator Hub](https://qsolkcb.github.io/VANILLAJS/demos/creator-hub/).
 For this change's new lesson, serve a checkout as explained in the [README](../README.md#run-the-labs).
 
+To place a Blender mesh, open [World Foundry](../demos/creator-interop-lab/index.html#gateway)
+and follow the [static export guide](ASSET_001.md).
+
 A **module** is a reusable tool, such as movement, collision or sound. A **Game
 Lab** is a working example showing several tools together. **Game logic** gives
 those tools meaning: collision detects a hit; your rules decide whether it
