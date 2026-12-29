@@ -5,7 +5,8 @@ try the [published Creator Hub](https://qsolkcb.github.io/VANILLAJS/demos/creato
 For this change's new lesson, serve a checkout as explained in the [README](../README.md#run-the-labs).
 
 To place a Blender mesh, open [World Foundry](../demos/creator-interop-lab/index.html#gateway)
-and follow the [static export guide](ASSET_001.md).
+and follow the [static export guide](ASSET_001.md). Choose **Try lift rig**
+to [animate the mesh](ANIM_001.md) without changing its saved geometry.
 
 A **module** is a reusable tool, such as movement, collision or sound. A **Game
 Lab** is a working example showing several tools together. **Game logic** gives

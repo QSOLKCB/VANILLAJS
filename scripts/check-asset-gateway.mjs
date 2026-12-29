@@ -70,6 +70,7 @@ export async function checkAssetGateway(page,base,offline){
   const baked=await download('#model-save');
   const model=await importCreatorModel(Uint8Array.from(baked).buffer,{id:'mesh-2',...metadata});
   assert.deepEqual(model.asset,JSON.parse(before).project.assets[1]);
+  const animation=await checkAnimation(page,download,preview,before,baked,rendered);
   await submit({name:'baked.glb',mimeType:ramp.mimeType,buffer:baked},'Added mesh-3');
   assert.deepEqual(JSON.parse(await text('#model-receipt')).bounds,receipt.bounds);
   // A reset wins even if the previous successful read resolves after it.
@@ -93,5 +94,75 @@ export async function checkAssetGateway(page,base,offline){
   page.off('request',watch);
   assert.deepEqual(requests,[]);
   return {offline,source:receipt.sha256,bounds:receipt.bounds,meshPivot:receipt.poses[1].pivot,
-    linkedRejected:true,sceneUnchanged:true,requests,roundTrip:model.receipt.sha256};
+    linkedRejected:true,sceneUnchanged:true,requests,animation,roundTrip:model.receipt.sha256};
+}
+
+// Inspect the displayed transforms independently of the canvas and native sampler.
+async function checkAnimation(page,download,preview,before,baked,rendered){
+  const input=async(selector,value)=>page.locator(selector).evaluate((el,v)=>{
+    el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));
+  },value);
+  const pose=async()=>Object.fromEntries((await page.textContent('#rig-pose')).trim().split('\n').map(line=>{
+    const [id,x,y,z]=line.trim().split(/\s+/);
+    return [id,[x,y,z].map(Number)];
+  }));
+  const load=async bytes=>page.setInputFiles('#rig-load',{name:'ramp.rig.json',mimeType:'application/json',buffer:bytes});
+  const near=(v,ref)=>ref.forEach((x,i)=>assert.ok(Math.abs(x-v[i])<2e-6));
+  await page.click('#rig-create');
+  const observations=[];
+  for(const tick of [0,60,120]){
+    await input('#rig-time',tick);
+    const view=await pose(),a=Math.PI*tick/360;
+    near(view.elbow,[2.5,1.5+3*Math.sin(a),-4-3*Math.cos(a)]);
+    near(view.tip,[2.5,1.5+3*Math.sin(a)+3*Math.sin(a/2),-4-3*Math.cos(a)-3*Math.cos(a/2)]);
+    observations.push({tick,...view});
+  }
+  const final=await preview();
+  assert.notEqual(final,rendered);
+  await input('#rig-blend',50);
+  const mixed=await pose();
+  near(mixed.elbow,[2.5,3,-4-3*Math.cos(Math.PI/6)]);
+  near(mixed.tip,[2.5,3+3*Math.sin(Math.PI/3),-4-3*Math.cos(Math.PI/6)-1.5]);
+  assert.notEqual(await preview(),final);
+  await input('#rig-blend',100);
+  near((await pose()).tip,[2.5,4.5,-7]);
+  await page.selectOption('#rig-first','fold');
+  assert.equal(await page.getAttribute('#rig-time','max'),'60');
+  const saved=await download('#rig-save');
+  const packet=JSON.parse(saved);
+  assert.equal(packet.rig.format,'qsol.vanillajs.animation.v1');
+  assert.equal(packet.rig.weights.length,18);
+  await page.click('#rig-rest');
+  assert.equal(await preview(),rendered);
+  await load(saved);
+  await page.waitForSelector('#rig-panel');
+  await input('#rig-time',120);
+  assert.equal(await preview(),final);
+  const bad=structuredClone(packet);
+  bad.rig.joints[0].parent='elbow';
+  await load(Buffer.from(JSON.stringify(bad)));
+  await page.waitForFunction(()=>document.querySelector('#rig-status').textContent.includes('cycle'));
+  assert.equal(await preview(),final);
+  assert.deepEqual(await download('#model-save'),baked);
+  assert.deepEqual(await download('#export'),before);
+  await input('#rig-time',0);
+  await page.click('#rig-play');
+  await page.waitForFunction(()=>Number(document.querySelector('#rig-time').value)>0);
+  await page.evaluate(()=>window.dispatchEvent(new Event('blur')));
+  assert.equal(await page.textContent('#rig-play'),'Play');
+  const stopped=await pose();
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+  assert.deepEqual(await pose(),stopped);
+  await page.click('#rig-play');
+  await page.waitForFunction(()=>document.querySelector('#rig-time').value==='120'&&
+    document.querySelector('#rig-play').textContent==='Play');
+  assert.equal(await preview(),final);
+  await page.selectOption('#mesh-asset','mesh-1');
+  assert.ok(await page.isHidden('#rig-panel'));
+  await load(saved);
+  await page.waitForFunction(()=>document.querySelector('#rig-status').textContent.includes('this mesh'));
+  assert.ok(await page.isHidden('#rig-panel'));
+  await page.selectOption('#mesh-asset','mesh-2');
+  assert.equal(await preview(),rendered);
+  return {observations,mixed,geometrySHA256:packet.sha256,staticExportsUnchanged:true};
 }

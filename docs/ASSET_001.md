@@ -2,6 +2,10 @@
 
 **Experimental v1** · [World Foundry](../demos/creator-interop-lab/index.html#gateway) · [Creator project contract](CREATOR_INTEROP_001.md)
 
+To exercise a static mesh with a separate native rig, see the
+[animation preview](ANIM_001.md). Embedded animation channels and skins
+remain outside this GLB profile.
+
 ## From Blender to a placed prop
 
 1. Model a small static mesh in metres. Set its object origin deliberately.

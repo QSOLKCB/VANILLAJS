@@ -104,6 +104,12 @@ Inspect its dimensions and source pivots, then save a baked GLB or the
 sealed world. The [static profile](docs/ASSET_001.md) accepts embedded
 geometry and rejects linked resources before changing the scene.
 
+**[VJS-R007 — The Animation Engine](docs/VJS_R007.md)** adds an experimental
+[native rig sampler](docs/ANIM_001.md). Choose **Try lift rig** in
+[World Foundry](demos/creator-interop-lab/index.html#gateway) to scrub,
+blend and inspect two joints and a tip attachment. Save the animation
+separately to preserve the original geometry.
+
 **Historical milestone: [v2.8.0 — The Game Maker API](https://github.com/QSOLKCB/VANILLAJS/releases/tag/v2.8.0).**
 Published 16 November 2026 from `f7cd8d6a61791128b12fd72f8c94b6481889d197`,
 after owner review and merge of [PR #103](https://github.com/QSOLKCB/VANILLAJS/pull/103).
