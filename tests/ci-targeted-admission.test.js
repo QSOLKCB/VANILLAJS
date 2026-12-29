@@ -30,24 +30,10 @@ beforeAll(async()=>{
     targetFiles[entry.workflow]=await read('tests/fixtures/pr159-racing-workflow.yml');
     assert.equal(hash(targetFiles[entry.workflow]),entry.targets.find(r=>r.path===entry.workflow).sha256);
   }
-  // Restore only the BUN-002 workflow in the synthetic PR159 fixture. Check
-  // its exact pinned identity even in shallow Actions checkouts.
+  // Read the pinned PR159 control directly. Live workflow changes must never
+  // authenticate the historical execution or require reversing YAML edits.
   if(entry.workflow==='.github/workflows/alien-math-freeze.yml'){
-    const current=targetFiles[entry.workflow].toString().replace('bun scripts/ci-pr-browser.mjs','bun scripts/ci-targeted-browser.mjs').replace(`          if [[ "$GITHUB_REF" == refs/pull/164/merge || "$GITHUB_REF" == refs/pull/165/merge ]]; then
-            bun scripts/ci-pr-scope.mjs browser
-          fi
-`,'');
-    const scoped=`          python3 scripts/browser-tooling.py --root "$RUNNER_TEMP/flight-browser" --verify
-          bun scripts/flight-browser-preflight.mjs
-          if [[ "$GITHUB_REF" == refs/pull/163/merge ]]; then
-            bun scripts/ci-pr163-scope.mjs browser
-            bun scripts/alien-math-browser-regression.mjs
-          else
-            bun scripts/ci-targeted-browser.mjs alien-math-freeze.yml
-          fi`;
-    assert.equal(current.split(scoped).length,2);
-    targetFiles[entry.workflow]=Buffer.from(current.replace(scoped,
-      '          bun scripts/flight-browser-preflight.mjs\n          bun scripts/ci-targeted-browser.mjs alien-math-freeze.yml'));
+    targetFiles[entry.workflow]=await read('tests/fixtures/pr159-alien-workflow.yml');
     assert.equal(hash(targetFiles[entry.workflow]),entry.targets.find(r=>r.path===entry.workflow).sha256);
   }
   const run=JSON.parse(await read(dir+'/'+entry.run+'-run-final.json')),jobs=JSON.parse(await read(dir+'/'+entry.run+'-jobs-final.json'));

@@ -11,7 +11,7 @@ import {gunzipSync} from 'node:zlib';
 import {hash,gitBlob,identity} from './browser-dependencies.mjs';
 import {auditAuthority,githubJSON,OWNER_CONTROLLED_MODEL} from './browser-receipt-authority.mjs';
 import {targetedExecutionScope,actionContext} from './ci-targeted-browser.mjs';
-import {authorizePR,hasPRScope,standaloneInScope as currentStandaloneInScope} from './ci-pr-scope.mjs';
+import {authorizeHosted,hasHostedScope,standaloneInScope as currentStandaloneInScope} from './ci-pr-scope.mjs';
 import {authorizePR163,standaloneInScope} from './ci-pr163-scope.mjs';
 
 export const HISTORICAL_WORKLOAD_SCHEMA='qsol.vanillajs.owner-workload-admissions.v1';
@@ -335,12 +335,12 @@ async function main(){
       const route=targetedEvidenceRoute({workflow:entry.workflow,job:entry.job,context:actualContext});
       const scoped=route==='PR159_EXECUTION_AUTHORIZATION'?
         await targetedExecutionScope({root,workflow:entry.workflow,job:entry.job,context:actualContext}):null;
-      if(hasPRScope()&&currentStandaloneInScope(entry.workflow,entry.job)){
-        const binding=authorizePR({kind:'standalone',workflow:entry.workflow,job:entry.job});
+      if(hasHostedScope()&&currentStandaloneInScope(entry.workflow,entry.job)){
+        const binding=await authorizeHosted({kind:'standalone',workflow:entry.workflow,job:entry.job});
         const authority=await auditAuthority(api,{model:OWNER_CONTROLLED_MODEL});
         need(authority.ok,'current owner-controlled protection qualification failed');
         result={...baseResult(),execute:true,scopeSatisfied:true,authority,binding,
-          reason:'Task-authorized current PR execution pending. No historical result admitted.'};
+          reason:'Scoped '+binding.event+' execution pending. No historical result admitted.'};
       }else if(actualContext.event==='pull_request'&&actualContext.pullRequest===163&&standaloneInScope(entry.workflow,entry.job)){
         const binding=authorizePR163({kind:'standalone',workflow:entry.workflow,job:entry.job});
         const authority=await auditAuthority(api,{model:OWNER_CONTROLLED_MODEL});

@@ -55,6 +55,7 @@ jobs:
         if: steps.historical-scope.outputs.execute == 'true'
         env:
           NODE_PATH: ${{ runner.temp }}/flight-browser/node_modules
+          GITHUB_TOKEN: ${{ github.event_name == 'push' && github.token || '' }}
         run: bun scripts/ci-pr-browser.mjs racing-lab.yml
       - name: Retain observed screenshots and package manifest
         if: always()

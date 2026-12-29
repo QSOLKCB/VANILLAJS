@@ -210,6 +210,8 @@ jobs:
       - name: Require explicit execution scope before browser provisioning
         id: explicit-execution-scope
         if: steps.historical.outputs.reused != 'true' && !(github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.full_browser == true)
+        env:
+          GITHUB_TOKEN: ${{ github.event_name == 'push' && github.token || '' }}
         run: |
           if [[ "$GITHUB_REF" == refs/pull/163/merge ]]; then
             scope=scripts/ci-pr163-scope.mjs
@@ -281,14 +283,15 @@ jobs:
         env:
           SHARD: ${{ matrix.shard }}
         run: bun scripts/ci-pr163-scope.mjs flight "$SHARD"
-      - name: Bind the current PR shard before browser provisioning
-        if: github.event_name == 'pull_request' && github.ref != 'refs/pull/163/merge'
+      - name: Bind the scoped shard before browser provisioning
+        if: (github.event_name == 'pull_request' && github.ref != 'refs/pull/163/merge') || (github.event_name == 'push' && github.ref == 'refs/heads/main')
         env:
           SHARD: ${{ matrix.shard }}
+          GITHUB_TOKEN: ${{ github.event_name == 'push' && github.token || '' }}
         run: bun scripts/ci-pr-scope.mjs flight "$SHARD"
       - uses: ./.github/actions/flight-tooling
-      - name: Confirm current PR browser identity
-        if: github.event_name == 'pull_request' && github.ref != 'refs/pull/163/merge'
+      - name: Confirm scoped browser identity
+        if: (github.event_name == 'pull_request' && github.ref != 'refs/pull/163/merge') || (github.event_name == 'push' && github.ref == 'refs/heads/main')
         run: bun scripts/ci-pr-scope.mjs browser
       - name: Confirm PR163 browser identity
         if: github.ref == 'refs/pull/163/merge'

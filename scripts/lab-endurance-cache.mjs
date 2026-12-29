@@ -2,7 +2,7 @@
 // OPT-INV-001: reuse complete observations only when every execution input matches.
 // Authority is an immutable successful owner-controlled main run, never a PR cache.
 import assert from 'node:assert/strict';
-import {authorizePR,hasPRScope,verifyPRBrowser} from './ci-pr-scope.mjs';
+import {authorizeHosted,hasHostedScope,verifyPRBrowser} from './ci-pr-scope.mjs';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -157,8 +157,8 @@ async function main(){
   assertLiveBrowserEnvironment(environment);
   const inputs=await executionInputs(ROOT,plan,environment);
   let binding;
-  if(hasPRScope()){
-    binding=authorizePR({kind:'endurance',workflow:WORKFLOW,job:'headless-endurance',plan});
+  if(hasHostedScope()){
+    binding=await authorizeHosted({kind:'endurance',workflow:WORKFLOW,job:'headless-endurance',plan});
     verifyPRBrowser();
     const authority=await auditAuthority(path=>githubJSON(path,process.env.GITHUB_TOKEN));
     assert.ok(authority.ok,'current Endurance authority required');
@@ -169,7 +169,7 @@ async function main(){
     const authority=await auditAuthority(path=>githubJSON(path,process.env.GITHUB_TOKEN));
     assert.ok(authority.ok,'current Endurance authority required');
   }
-  const decision=binding?{reason:'explicit authorized PR group',diagnostics:[]}:await findExecution({inputs,token:process.env.GITHUB_TOKEN,
+  const decision=binding?{reason:'scoped '+process.env.GITHUB_EVENT_NAME+' group',diagnostics:[]}:await findExecution({inputs,token:process.env.GITHUB_TOKEN,
     forceFull:process.env.LAB_ENDURANCE_FORCE_FULL==='true'});
   for(const reason of decision.diagnostics)console.log('ENDURANCE RECEIPT REJECTED: '+reason);
   const out=join(ROOT,'browser-artifacts/lab-endurance');await mkdir(out,{recursive:true});
@@ -201,7 +201,7 @@ async function main(){
   if(result.error||result.status!==0)throw Error('Endurance browser execution failed');
   const report=JSON.parse(await readFile(join(out,plan.group+'.json'),'utf8'));
   assert.ok(reportComplete(report,inputs,process.env.GITHUB_SHA??null),'incomplete endurance report');
-  if(binding)await writeFile(join(out,plan.group+'-pr163.json'),JSON.stringify({binding,environment,status:'EXECUTED',cycles:plan.iterations*plan.labs.length})+'\n');
+  if(binding)await writeFile(join(out,plan.group+'-execution.json'),JSON.stringify({binding,environment,status:'EXECUTED',cycles:plan.iterations*plan.labs.length})+'\n');
   await summary(`Endurance ${plan.group}: EXECUTED ${plan.labs.length} labs × ${plan.iterations} browser cycles; ${decision.reason}.`);
   const source={repository:process.env.GITHUB_REPOSITORY,ref:process.env.GITHUB_REF,event:process.env.GITHUB_EVENT_NAME};
   if(producerAllowed(source)){
