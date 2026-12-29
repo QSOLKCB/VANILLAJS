@@ -160,7 +160,7 @@ Try the selected mesh in [World Foundry](demos/creator-interop-lab/index.html#ga
 
 ### VJS-R009 — THE PROCEDURAL WORLD
 
-**Implemented for review.** [PROC-001](docs/VJS_R009.md) adds
+**Merged through [PR #173](https://github.com/QSOLKCB/VANILLAJS/pull/173).** [PROC-001](docs/VJS_R009.md) adds
 [seeded terrain regions](docs/PROC_001.md) to
 [The Retained World](demos/world-vis-lab/index.html).
 
@@ -170,10 +170,23 @@ Try the selected mesh in [World Foundry](demos/creator-interop-lab/index.html#ga
   Keep the editor SDK independent and correct subnormal chunk ownership.
 - [x] Reproduce stalled Git transfers. Bound low-speed fetches inside
   the existing Proof of Speed and QGAME-MATH checkout retries.
-- [ ] Record hosted results on the PR and verify any subsequent merge
-  separately. Disk streaming and procedural gameplay remain out of scope.
+- [x] All 25 scoped PR workflows and 22 workflows on merged main
+  `53fc1fa` passed. Disk streaming and procedural gameplay remain out of scope.
 
-Next in the refinement sequence is VJS-R010, the Audio Bridge.
+### VJS-R010 — THE AUDIO BRIDGE
+
+**Implemented for review.** [Engineering record](docs/VJS_R010.md) and
+[experimental API](docs/AUDIO_BRIDGE.md).
+
+- [x] Prepare native effects and compact Demolab v1 banks with verified
+  stereo WAVs. Keep synthesis, recorded frames and device playback separate.
+- [x] Queue, edit and replay commands in the existing CHIP-AUDIO lab.
+  Compare PCM against reverse command history and independent Rust output.
+- [ ] Record hosted PR results and check the subsequent merge separately.
+  Rust still prepares Demolab recipes. Physical output, device latency
+  and real-time callback performance remain unmeasured.
+
+Next in the refinement sequence is VJS-R011, the Agent Engine.
 
 ### Proposed refinement tracking
 
@@ -184,7 +197,6 @@ MATERIAL-002 can then proceed in parallel, and PROC-001 follows both.
 
 | Proposed mission | Scope |
 | --- | --- |
-| VJS-R010 — THE AUDIO BRIDGE | Investigate Demolab sample scheduling, interactive synthesis, compact banks and audio-event replay. Preserve CHIP-AUDIO and existing players. |
 | VJS-R011 — THE AGENT ENGINE | Improve contract discovery, SDK distribution, headless reports and native CLI tooling where justified. |
 | VJS-R012 — THE FINAL QUALIFICATION | Verify cross-module behaviour, independent references, fault cases, performance, offline output and release readiness. |
 
@@ -196,7 +208,8 @@ MATERIAL-002 can then proceed in parallel, and PROC-001 follows both.
 | [ASSET-001 merged](docs/VJS_R006.md) | Use one small self-contained Blender export and a deliberately linked variant from a local fixture set. | Check dimensions, pivots and bounds in an existing editor. Reject linked content without fetching it or replacing the open scene. Compare with 3D Lab's importer at the same pose. |
 | [ANIM-001 merged](docs/VJS_R007.md) | Sample the admitted ramp at three times in World Foundry. | Compare joint and tip coordinates against independent lever arms. Retain the static mesh on unsupported input. |
 | [MATERIAL-002 merged](docs/VJS_R008.md) | Sample a material at fixed UVs using an admitted asset and an explicit mapping. | Compare colour values independently of screenshots. Keep a static preview for unsupported features. |
-| [PROC-001 under review](docs/VJS_R009.md) | Rebuild a seeded region in two traversal orders. Use the [chunk tests](tests/chunk-grid.test.js) to check negative coordinates and exact cell boundaries. | Match shared edges and stable identities. Changing the preview radius must leave simulation and replay unchanged. |
+| [PROC-001 merged](docs/VJS_R009.md) | Rebuild a seeded region in two traversal orders. Use the [chunk tests](tests/chunk-grid.test.js) to check negative coordinates and exact cell boundaries. | Match shared edges and stable identities. Changing the preview radius must leave simulation and replay unchanged. |
+| [Audio Bridge under review](docs/VJS_R010.md) | Edit a log in the [CHIP-AUDIO lab](demos/chip-audio-lab/index.html#bridge-title) and replay it offline. | Compare complete WAVs and normalized events with Demolab at different block sizes. |
 
 Keep game rules and DOM layout with each consumer. Start with a failing example in an existing module. Add a public helper only when its behaviour, dependency direction and second use are clear. Record the contract in [MODULES.json](MODULES.json) and the API guide when the interface changes.
 

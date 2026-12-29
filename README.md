@@ -120,6 +120,11 @@ points and save a recipe. Try the lift rig with the pattern enabled.
 [The Retained World](demos/world-vis-lab/index.html). Move the preview
 window, compare detail levels and watch the ground probe stay fixed.
 
+**[VJS-R010 — The Audio Bridge](docs/VJS_R010.md)** adds experimental
+[48 kHz event replay](docs/AUDIO_BRIDGE.md). In the [CHIP-AUDIO lab](demos/chip-audio-lab/index.html#bridge-title),
+queue effects by simulation tick, save the log and compare stereo WAVs.
+Use native effects or a local Demolab cartridge with its verified clips.
+
 **Historical milestone: [v2.8.0 — The Game Maker API](https://github.com/QSOLKCB/VANILLAJS/releases/tag/v2.8.0).**
 Published 16 November 2026 from `f7cd8d6a61791128b12fd72f8c94b6481889d197`,
 after owner review and merge of [PR #103](https://github.com/QSOLKCB/VANILLAJS/pull/103).
@@ -307,7 +312,7 @@ module's linked specialist guide before calling an API.
 | Tile worlds and body collision | `tilemap`, `motion2d` |
 | Scene composition and narrative | `scene-graph`, `narrative` |
 | Sprites and game feel | `sprite2d`, `weapon-feel` |
-| Sound and visuals | `audio2d`, `soundtrack`, `render-webgl`, `render-optional`, `demo-timeline`, `demo-scene`, `mod-demo` |
+| Sound and visuals | `audio2d`, `chip-audio`, `audio-bridge`, `soundtrack`, `render-webgl`, `render-optional`, `demo-timeline`, `demo-scene`, `mod-demo` |
 | Data-only modding | `mod-sdk`, `mod-course`, `mod-experiment`, `mod-football` |
 
 These are experimental APIs. New reusable behaviour belongs in a module only
