@@ -16,6 +16,9 @@ canvas{width:100%;height:auto;display:block;background:#0f2232}.desk{padding:17p
 .desk select{background:#1d3943;border:1px solid #5b7c7d;border-radius:4px;color:#e3f2e7;padding:9px 10px}
 .desk input[type=range]{display:block;width:100%;accent-color:var(--mint);margin:12px 0}
 .desk .checkbox{display:flex;align-items:center;gap:9px}.desk input[type=checkbox]{accent-color:#8fe1c1;width:18px;height:18px}
+.desk input[type=number]{width:100%;padding:9px;margin-top:6px;background:#0c2027;border:1px solid #5b7c7d;border-radius:4px;color:var(--mint)}
+#terrain-controls a,#terrain-controls b{color:var(--mint);float:right}
+#terrain-error{color:#ffb794}
 .buttons{display:flex;gap:7px;margin:16px 0}.buttons button{flex:1;cursor:pointer;font-size:12px;border:1px solid #63817d;background:#31525b;color:#eff9ed;border-radius:5px;padding:9px}
 .buttons button:hover{background:#456b73}
 .subnote{color:var(--muted);font-size:11px;line-height:1.6;margin:12px 0}
@@ -25,4 +28,5 @@ canvas{width:100%;height:auto;display:block;background:#0f2232}.desk{padding:17p
 .comparison{display:grid;gap:6px}.compare-row{display:flex;justify-content:space-between;gap:8px;background:#17343c;padding:8px;border-left:2px solid #79cdb6;font:11px ui-monospace,monospace}
 footer{text-align:center;padding:24px;color:#7b9d9e;letter-spacing:.09em;font-size:11px}
 @media(max-width:1080px){.workspace{grid-template-columns:1fr}.desk{max-width:none}}
+@media(max-width:560px) and (min-height:720px){.workspace:has(#terrain-controls:not([hidden])) .screen{position:sticky;top:0;z-index:1}}
 @media(max-width:560px){.masthead>span{display:none}.screenhead,.screenfoot{font-size:10px}.metrics{grid-template-columns:1fr 1fr}}

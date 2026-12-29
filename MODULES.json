@@ -141,6 +141,14 @@
       "status": "experimental",
       "description": "Bounded immutable triangulated heightfield, sampling and ridge-safe continuous segment crossings"
     },
+    "terrain-region": {
+      "entry": "modules/terrain/region.js",
+      "depends": ["terrain"],
+      "environment": "pure-js",
+      "status": "experimental",
+      "description": "PROC-001: sparse seeded terrain, shared borders, full heightfield samples and detached mixed-detail meshes",
+      "demo": "demos/world-vis-lab/index.html"
+    },
     "ballistics": {
       "entry": "modules/ballistics/index.js",
       "depends": [],
