@@ -96,6 +96,11 @@ export function qualifyHistoricalEndurance({entry,record,receipt,archive,inputs,
   assert.equal(archive.inputArchiveSHA256,entry.inputArchive.sha256,'original package artifact changed');
   assert.equal(archive.packageManifestSHA256,receipt.inputs.packageManifestSHA256,'original package/report mismatch');
   assert.equal(record.packageManifestSHA256,receipt.inputs.packageManifestSHA256);
+  // Reject a changed group member before applying today's executable pins to
+  // archived bytes. Matching paths alone never admit an incomplete closure.
+  const prior=new Map(archive.packageFiles.map(file=>[file.path,file.sha256]));
+  for(const file of inputs.runtime)
+    assert.equal(prior.get(file.path),file.sha256,'historical runtime differs at '+file.path);
   const sources=Object.fromEntries(Object.entries(archive.packageSources).map(([path,value])=>[path,Buffer.from(value,'base64')]));
   const original=dependencyClosure({files:archive.packageFiles,sources,plan:inputs.plan,policy});
   assert.deepEqual(original.runtime,inputs.runtime,'historical runtime closure changed');

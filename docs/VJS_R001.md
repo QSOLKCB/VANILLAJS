@@ -304,7 +304,7 @@ another collection. These include the harness, retained objects and runtime.
 No allocation rate, long-term leak conclusion, startup latency, speedup,
 native GPU performance or physical FPS is inferred.
 
-| Measured inventory | Starting main | Candidate |
+| Measured inventory | Starting main | Initial submission (`eca5ccf`) |
 | --- | ---: | ---: |
 | Active named Bun tests / files | 1,691 / 218 | 1,709 / 220 |
 | Failures after environment qualification | 0 | 0 |
@@ -365,6 +365,43 @@ browser tools, profiles and editor distribution.
   An unknown or changed closure cannot inherit earlier qualification. The
   PR159 exception cannot authorize a new execution. Targeted artifact expiry
   still requires the applicable retention decision. No acceptance is inferred.
+
+### PR #163 browser qualification
+
+At `eca5ccfc8c9cde9c120c4b704feffc86c8bf7f64`, [Flight preparation](https://github.com/QSOLKCB/VANILLAJS/actions/runs/52416132808/job/162140189741)
+passed all 1,709 tests and verified the package. The browser gate rejected
+the new manifest. Thirteen standalone checks also observe the complete
+package. [Endurance](https://github.com/QSOLKCB/VANILLAJS/actions/runs/52416133051)
+reused visual and rejected racing, combat and creator. Both authority probes
+qualified. The resulting 15 failed workflows ran zero historical cycles.
+
+The [live profile](../scripts/browser-cache-profile.json) still named the
+previous bytes of six checked-in files. Review found no change to the import
+graph. The clock and input changes use existing dependencies. The workshop
+adds cancellation listeners. Independent regeneration reproduced both
+HORIZON archives and the Game Maker archive byte for byte. Only these six
+source pins changed. Generated copies still require package provenance.
+
+The [checkout regression](../tests/browser-live-inputs.test.js) reported all
+six stale paths with the old profile. It checks 325 runtime sources and 64
+harness inputs before packaging. It runs separately from the smaller research
+capsule fixture, which lacks the full engine tree. With the updated pins, all
+seven Flight suites and four Endurance groups resolve statically. This permits
+inspection of the changed code. It cannot establish historical equivalence.
+
+The Endurance qualifier now checks each current group member against the
+archived inventory before applying the live pins to old files. Otherwise an
+old file could appear to be an unreviewed live dependency. The first changed
+paths were `demos/horizon-lab/drive-app.js` for racing, `demos/block-arena-lab/index.html`
+for combat and `demos/game-maker-lab/index.html` for creator. The latter two
+select new content-addressed runtimes. Matching members still require the
+full original dependency graph, including checks for omitted files.
+
+The [proposed execution scope](../evidence/VJS-R001/proposed-targeted-browser-scope.json)
+identifies the package, 13 standalone harnesses, 52 Flight checks and six labs
+at 1,000 cycles each. Visual stays outside the proposal. The file grants no
+permission to run or promote evidence. See [PR #163](https://github.com/QSOLKCB/VANILLAJS/pull/163)
+for current qualification.
 
 ### Recheck the package
 

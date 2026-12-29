@@ -86,6 +86,18 @@ test('missing owner decision, forged report, wrong producer, failed run, foreign
   for(const mutation of mutations){const f=fixture();mutation(f);assert.throws(()=>qualifyHistoricalEndurance(f),undefined,String(mutation));}
 });
 
+test('a newly audited runtime still invalidates the old Endurance package at the changed path',()=>{
+  const f=fixture(),path='modules/math/index.js',changed=hash('export const value=2;');
+  f.policy.auditedRuntime[path]=changed;
+  f.inputs.runtime.find(row=>row.path===path).sha256=changed;
+  f.inputs.dependencyAudits.find(row=>row.path===path).sha256=changed;
+  assert.throws(()=>qualifyHistoricalEndurance(f),/historical runtime differs at modules\/math\/index\.js/);
+  // Matching current paths cannot prove the archived graph complete.
+  const omitted=fixture();
+  omitted.inputs.runtime=omitted.inputs.runtime.filter(row=>row.path!==path);
+  assert.throws(()=>qualifyHistoricalEndurance(omitted),/historical runtime closure changed/);
+});
+
 test('every requested browser/toolchain environment field remains binding for historical admission',()=>{
   for(const field of Object.keys(fixture().requestedEnvironment)){
     const f=fixture();f.requestedEnvironment[field]+='-changed';f.inputs.environment=structuredClone(f.requestedEnvironment);
