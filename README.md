@@ -1,43 +1,72 @@
 <p align="center"><img src="assets/vanillajs-hero.svg" width="100%" alt="VANILLAJS — Build games. Extend the engine. Own your creations." /></p>
 
-# VANILLAJS 👽
+<a id="vanillajs-"></a>
 
-**Build games. Extend the engine. Own your creations.**
+# VANILLAJS v4.0.0 — THE INDEPENDENT ENGINE 👽
 
-VANILLAJS is a native JavaScript engine workshop: reusable physics and maths,
-playable Game Labs, visual tools, data-only mods and education. Start with a
-working scene, change one thing, test it, and keep the files you create.
+[![Release v4.0.0](https://img.shields.io/badge/release-v4.0.0-7c3aed?style=flat-square)](https://github.com/QSOLKCB/VANILLAJS/releases/tag/v4.0.0)
+[![Offline ZIP · 10.93 MiB](https://img.shields.io/badge/offline_ZIP-10.93_MiB-0e7490?style=flat-square)](https://github.com/QSOLKCB/VANILLAJS/releases/download/v4.0.0/offline.zip)
+[![92 experimental modules](https://img.shields.io/badge/modules-92_experimental-1d4ed8?style=flat-square)](MODULES.json)
+[![Apache 2.0 licence](https://img.shields.io/badge/licence-Apache_2.0-475569?style=flat-square)](LICENSE)
 
-**QSOL-IMC — THIS IS NOT A PRODUCT. THIS IS INDEPENDENCE.**
+**[Open the Game Labs](https://qsolkcb.github.io/VANILLAJS/)** ·
+[Start here](docs/START_HERE.md) · [Tutorial](https://qsolkcb.github.io/VANILLAJS/demos/tutorial-lab/) · [Creator Hub](https://qsolkcb.github.io/VANILLAJS/demos/creator-hub/) ·
+[Downloads](#release-downloads) · [Build with AI](#build-with-an-ai-agent) · [Roadmap](ROADMAP.md)
 
-[Play the published labs](https://qsolkcb.github.io/VANILLAJS/) ·
-[Start here](docs/START_HERE.md) · [Creator Hub](demos/creator-hub/index.html) ·
-[Interactive Tutorial Lab](demos/tutorial-lab/index.html) ·
-[Build with AI](#build-with-an-ai-agent) · [Modules](#modules)
+VANILLAJS is a native JavaScript game engine and workshop. Drive a car, edit a
+world or build a game in the browser. Keep the files and run them locally.
+The [catalogue](#modules) includes 92 experimental modules and 52 recipes.
 
-**Merged into main:** [CHIP-AUDIO-001 — SID-style ADSR × Paula mixer](docs/CHIP_AUDIO_API.md) is an opt-in, deterministic four-channel 8-bit PCM stereo synthesizer and [offline listening lab](demos/chip-audio-lab/index.html). No existing sound module or game is modified.
+In v4.0.0 the simulation keeps its own clock. A one-second HORIZON drive
+produced the same states and events at **all 120 ticks** across nine schedules
+in Bun, even with the renderer switched off. [See what changed at tick 31](#try-the-tick-31-experiment).
 
-**Merged into main:** [VANILLAJS-25D-001](docs/PROJECTION25D_API.md) provides experimental, opt-in pure projection geometry, an [offline 2.5D demonstration](demos/projection25d-lab/index.html) and a bounded authoring-only OBJ conversion tool. This does not alter existing simulation or HORIZON rendering.
+| [Race at Cape Aster](https://qsolkcb.github.io/VANILLAJS/demos/horizon-lab/) | [Explore seeded terrain](https://qsolkcb.github.io/VANILLAJS/demos/world-vis-lab/) |
+| :---: | :---: |
+| <img src="assets/v4/horizon.webp" alt="An orange car and a turquoise rival approach the first checkpoint in HORIZON" width="640" /> | <img src="assets/v4/terrain.webp" alt="The Retained World shows the mountain region for seed 876 beside its tile and mesh counts" width="640" /> |
+| **[Animate a mesh in World Foundry](https://qsolkcb.github.io/VANILLAJS/demos/creator-interop-lab/index.html#gateway)** | **[Play The Machine Remembers](https://qsolkcb.github.io/VANILLAJS/demos/demoscene-lab/)** |
+| <img src="assets/v4/world-foundry.webp" alt="A jointed ramp with a teal and gold checker material and three coloured markers" width="640" /> | <img src="assets/v4/demoscene.webp" alt="A spiral of coloured blocks in the Geometry Unleashed scene" width="640" /> |
 
-**Merged:** [COCKPIT-001 — Cockpit & Physics Lab](docs/COCKPIT_PHYSICS_001.md) pairs pure camera/sight validation with existing 6DOF flight and four-wheel vehicle physics plus a bounded arcade airframe. [Try the original Spitfire-inspired prop fighter, spacecraft and car demo](demos/cockpit-physics-lab/index.html). No existing physics or game rules are replaced.
+*Captured from the v4.0.0 offline build. The links open the live labs.*
 
-**COCKPIT-002 candidate:** [TOO CLOSE FOR GUNS — SWITCHING TO MISSILES!](demos/cockpit-physics-lab/index.html) upgrades the same cockpit with four game-owned, fixed-tick homing missiles, physical lock/cooldown/impact tests, and a preserved F-key gunsight. [Implementation and limits](docs/COCKPIT_PHYSICS_001.md). This is an experimental review branch, not a tagged release.
+## Release downloads
 
-**Proposed next-engine roadmap:** [OSS-GAME-REUSE-001 — source-pinned eight-collection audit and VANILLAJS milestones](docs/OSS_GAME_REUSE_2026_ROADMAP.md). It prioritises shared visibility/perception, guided combat integration and retained-world LOD, with explicit code-vs-asset licensing gates. No third-party code has been imported.
+[Release notes](https://github.com/QSOLKCB/VANILLAJS/releases/tag/v4.0.0) ·
+[Changes since v3.6.0](https://github.com/QSOLKCB/VANILLAJS/compare/v3.6.0...v4.0.0) ·
+[Qualification and limits](docs/VJS_R012.md)
 
-**SENSE-001 implementation candidate:** [Shadowline Tactics](demos/sensing-lab/index.html) is an original turn-based infiltration game powered by a [pure visibility/perception API](docs/SENSING_API.md). Static AABB cover, immutable guard detection, fixed turns, a 38-step real-command training route and grounded/FPS/radar views share one authoritative world. No external runtime code or assets imported.
+| Download | What's inside |
+| --- | --- |
+| [Offline Game Labs](https://github.com/QSOLKCB/VANILLAJS/releases/download/v4.0.0/offline.zip) | The complete site, including its service worker, manifest and local dependencies. |
+| [Agent SDK](https://github.com/QSOLKCB/VANILLAJS/releases/download/v4.0.0/agent.zip) | Native JavaScript, a Bun runner and [example requests](docs/AGENT_ENGINE.md) for terrain, driving and replay comparison. |
+| [Authoring SDK](https://github.com/QSOLKCB/VANILLAJS/releases/download/v4.0.0/authoring.zip) | A [sparse 3D chunk index](docs/CHUNK_GRID.md) for selecting detail in editor previews. |
+| [Qualification report](https://github.com/QSOLKCB/VANILLAJS/releases/download/v4.0.0/qualification.json) | The tagged commit, runtime, local CPU checks, measurements and archive digests in JSON. |
+| [SHA256SUMS](https://github.com/QSOLKCB/VANILLAJS/releases/download/v4.0.0/SHA256SUMS) | SHA-256 checksums for all three ZIPs and the JSON report. |
 
-**TACTICS-001 review candidate:** [Squadline — Quiet Relay](demos/tactics-lab/index.html) adds a native, deterministic three-versus-three squad intelligence lab with **HOLD, MOVE, SUPPRESS and RETREAT** orders, physical AABB cover selection through SENSE-001, bounded A* path movement, opponent decisions, undo and verified command replay. [Engine contracts and authority boundaries](docs/TACTICS_API.md). No fictional weapon damage, third-party tactical art or external runtime assets.
+**Run the offline edition.** Download `offline.zip` and `SHA256SUMS` into
+the same directory. On Linux, run these commands there. The checksum command
+verifies every listed file present, so you can download the SDKs separately.
 
-[Sparse 3D chunks](docs/CHUNK_GRID.md) group static geometry by distance for editor previews and detail planning.
+```sh
+sha256sum --check --ignore-missing SHA256SUMS &&
+  uv run --no-project python -m zipfile -e offline.zip vanillajs-v4 &&
+  uv run --no-project python -m http.server 8000 --bind 127.0.0.1 --directory vanillajs-v4
+```
 
-**WORLD-VIS-001 implementation candidate:** [The Retained World](demos/world-vis-lab/index.html) is an opt-in native WebGL1 HORIZON coast study with three independent cameras, conservative AABB/frustum culling, owned GPU buffer retention, predictable draw order, and whole-triangle distance LOD. [Exact engine contract and evidence](docs/WORLD_VIS_001.md). Original HORIZON road physics and existing renderer are untouched; no unmeasured native-GPU performance claim.
+Open `http://127.0.0.1:8000/` and let the offline installation
+finish before disconnecting. For a source checkout, see [Run the labs](#run-the-labs).
 
-**CAD-003 implementation candidate:** [Geometry Forge](docs/CAD_003.md) extends the [Visual Editor](demos/editor/index.html) with original bounded convex polygon extrusions, geometric edge-offset chamfers, read-only workplane preview, **selected mesh topology inspection**, signed volume and independent cross-sectional volume checks. Four industrial structure presets plus numeric convex footprint input use standard offline SHA-256-provenanced OBJ assets. No new renderer/physics runtime or external dependencies.
+## Try the tick 31 experiment
 
-**CAD-002 review candidate:** [Editable radial profiles](docs/CAD_002.md) extend the [Visual Editor](demos/editor/index.html) with draggable Canvas2D ring handles, dimension snapping, preview-only pan/zoom, and the ability to reopen an existing CAD-001/002 mesh as an editable sketch. Generate a new immutable mesh variant via the standard offline SHA-256 Asset Foundry path; older meshes, source-bound histories and gameplay collision remain unchanged.
+1. Open the [Agent Engine](https://qsolkcb.github.io/VANILLAJS/demos/creator-hub/index.html#agent-engine), select **Compare drives** and press **Run request**.
+2. The two drives match for 30 ticks. At tick 31, the steering inputs have opposite signs. The yellow mark shows the first change in state.
+3. Change the last `steer` value from `-0.05` to `0.05` and run again. All 60 states now match.
 
-**CAD-001 review candidate:** [Apache-2.0 DabbleCAD-attributed Parametric Foundry](docs/CAD_001.md) provides a pure native **+Y-up lathe and primitive geometry module** with a new *Generate & Place CAD* tool inside the [Visual Editor](demos/editor/index.html). Creates bounded columns, cones and urns, attaches strict SHA-256-provenanced OBJ assets, renders them through existing WebGL and saves them in standard offline projects. No Three.js, Electron, Manifold or downloaded runtime assets.
+![Creator Hub showing the changed steering value and the first state difference highlighted at tick 31 of 60](assets/v4/agent-engine.webp)
+
+This short example runs locally. The separate [120-tick qualification](docs/VJS_R012.md)
+compares nine schedules within Bun. In the original HORIZON trace, Bun and
+Chromium first differed at tick 34 in right-front wheel slip by 2.22 × 10⁻¹⁶.
 
 ## Welcome to the foundry
 
@@ -60,10 +89,10 @@ experimental API will never change.
 
 ## Published milestones
 
-**Latest published release** [v3.6.0 — The Invariant Revolution](https://github.com/QSOLKCB/VANILLAJS/releases/tag/v3.6.0)
-was published on 5 December 2026 at `a44fba969df9af058d778e92fea87824ffb574f8`.
-It shipped [CI-INVARIANT-002](docs/CI_INVARIANT_002.md) and
-[BUN-002](docs/BUN_002.md). The [editor SDK](docs/CHUNK_GRID.md) landed later.
+[v4.0.0 — THE INDEPENDENT ENGINE](https://github.com/QSOLKCB/VANILLAJS/releases/tag/v4.0.0)
+ships all twelve refinement missions from [`5cbb360`](https://github.com/QSOLKCB/VANILLAJS/commit/5cbb36099015dbc24bd08876a1548447e7d650a3).
+The [release record](ROADMAP.md#release-verification) separates local checks,
+hosted browser tests and outstanding hardware work.
 
 **[VJS-R001 — The Independent Engine](docs/VJS_R001.md)** tests a recorded
 one-second HORIZON drive on a trusted flat plane. In a full checkout, run
@@ -137,6 +166,10 @@ sample-indexed effects. Run `bun scripts/check-refinement.mjs` to compare
 nine schedules and locate an injected fault. The [local packaging check](docs/VJS_R012.md#reproduce)
 rebuilds committed source and stages the offline site and two SDKs separately.
 
+[v3.6.0 — The Invariant Revolution](https://github.com/QSOLKCB/VANILLAJS/releases/tag/v3.6.0)
+shipped [CI-INVARIANT-002](docs/CI_INVARIANT_002.md) and [BUN-002](docs/BUN_002.md)
+on 5 December 2026 at `a44fba969df9af058d778e92fea87824ffb574f8`.
+
 **Historical milestone: [v2.8.0 — The Game Maker API](https://github.com/QSOLKCB/VANILLAJS/releases/tag/v2.8.0).**
 Published 16 November 2026 from `f7cd8d6a61791128b12fd72f8c94b6481889d197`,
 after owner review and merge of [PR #103](https://github.com/QSOLKCB/VANILLAJS/pull/103).
@@ -206,6 +239,14 @@ contracts, even when the demonstrations are playable.
 
 | Build or investigate | Working entry point | Guide |
 | --- | --- | --- |
+| Record a drive or verify a receipt | [Agent Engine](demos/creator-hub/index.html#agent-engine) | [API and SDK](docs/AGENT_ENGINE.md) |
+| Import a static GLB, preview a rig and shade a mesh | [World Foundry](demos/creator-interop-lab/index.html#gateway) | [Asset Gateway](docs/ASSET_001.md), [rigs](docs/ANIM_001.md), [materials](docs/MATERIAL_002.md) |
+| Compare three coastal views or stream seeded mountains | [The Retained World](demos/world-vis-lab/index.html) | [Culling and detail](docs/WORLD_VIS_001.md), [terrain](docs/PROC_001.md) |
+| Mix four 8-bit PCM channels or replay effects by tick | [CHIP-AUDIO](demos/chip-audio-lab/index.html) | [SID-style ADSR and Paula mixer](docs/CHIP_AUDIO_API.md), [Audio Bridge](docs/AUDIO_BRIDGE.md) |
+| Project 2.5D geometry and convert OBJ files for authoring | [2.5D Lab](demos/projection25d-lab/index.html) | [Projection API](docs/PROJECTION25D_API.md) |
+| Test camera alignment, a gunsight and missile lock | [Cockpit & Physics Lab](demos/cockpit-physics-lab/index.html) | [COCKPIT-001 and 002](docs/COCKPIT_PHYSICS_001.md) |
+| Test detection behind cover | [Shadowline Tactics](demos/sensing-lab/index.html) | [Sensing API](docs/SENSING_API.md) |
+| Give squad orders, undo and replay a turn | [Squadline — Quiet Relay](demos/tactics-lab/index.html) | [Tactics API](docs/TACTICS_API.md) |
 | Paint, simulate and save sand and water chambers | [Sediment Works](demos/material-lab/index.html) | [Material grid API and tutorial](docs/MATERIAL_001.md) |
 | Build, race and export a scenic 3D route | [HORIZON Race Foundry](demos/horizon-lab/index.html) | [Author your first race](docs/HORIZON_RACING.md) |
 | World-space driving, gearing and suspension | [HORIZON Driving](demos/horizon-lab/drive.html) | [Tune and test a vehicle](docs/HORIZON_DRIVING.md) |
@@ -235,6 +276,12 @@ a soundtrack recipe, FPS pack and Workbench project are different contracts.
 The [Visual Workbench](demos/editor/index.html) includes starter scenes, hierarchy,
 transform editing, components, scene checks, undo, local recovery, assets and
 prefabs. Its 4X and Visual FX panels support their own authoring workflows.
+
+In the Visual Workbench, use **Generate & Place CAD** to make a primitive
+or a lathed mesh with the [DabbleCAD-attributed Parametric Foundry](docs/CAD_001.md).
+Reopen a [radial profile](docs/CAD_002.md) to edit its rings, or use
+[Geometry Forge](docs/CAD_003.md) to extrude a convex footprint, chamfer
+edges and inspect topology. Edits create a new mesh variant.
 
 **Save project** keeps the scene and asset library together. **Open project**
 restores them. Download a copy before closing the browser; local recovery is
@@ -400,8 +447,9 @@ actual execution, historical evidence and unavailable hardware coverage.
 
 ## Games2 relationship and roadmap
 
-[ROADMAP.md](ROADMAP.md) tracks the refinement phase and the established
-Third Dimension sequence.
+[ROADMAP.md](ROADMAP.md) records the twelve v4.0.0 missions and the checks still open.
+The [source-pinned reuse audit](docs/OSS_GAME_REUSE_2026_ROADMAP.md) covers eight collections
+and the licence checks for proposed work on perception, guidance and scene detail.
 [Games2 integration](docs/GAMES2_INTEGRATION.md)
 records every current concept, donor reference and previously proposed candidate.
 
