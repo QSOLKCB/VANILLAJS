@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Qualify the refinement series with a recorded drive, animation and stereo
+  timing checks. Verify the complete offline worker against its template and
+  compare local output with a clean rebuild. Prepare separate site, Agent
+  and editor archives using the [R012 instructions](docs/VJS_R012.md).
+
 - Add RACING-002B Track Foundry: native/offline four-section road and eight-gate
   circuit editor, selectable environment, draggable gate schematic, bounded
   inert JSON import/export, real left/right touring centreline divergence and

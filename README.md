@@ -131,6 +131,12 @@ Use native effects or a local Demolab cartridge with its verified clips.
 fixed drives, verify a receipt or query a seeded landscape without
 rendering or network access.
 
+**[VJS-R012 — The Final Qualification](docs/VJS_R012.md)** follows 120
+recorded HORIZON commands through the Agent Engine, a moving ramp and
+sample-indexed effects. Run `bun scripts/check-refinement.mjs` to compare
+nine schedules and locate an injected fault. The [local packaging check](docs/VJS_R012.md#reproduce)
+rebuilds committed source and stages the offline site and two SDKs separately.
+
 **Historical milestone: [v2.8.0 — The Game Maker API](https://github.com/QSOLKCB/VANILLAJS/releases/tag/v2.8.0).**
 Published 16 November 2026 from `f7cd8d6a61791128b12fd72f8c94b6481889d197`,
 after owner review and merge of [PR #103](https://github.com/QSOLKCB/VANILLAJS/pull/103).
