@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// VJS-R001 through R004. Local, fresh Chromium observations, no CI admission or replay
+// VJS-R001 through R005. Local, fresh Chromium observations, no CI admission or replay
 // of historical lab suites. Run against a verified build with existing tooling.
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
@@ -9,6 +9,7 @@ import {createHash} from 'node:crypto';
 import {assertQualifiedBun} from './js-runtime.mjs';
 import {loadPinnedTooling,assertLiveBrowserEnvironment} from './flight-browser-preflight.mjs';
 import {browserChildEnvironment} from './ci-targeted-browser.mjs';
+import {compareDriveViews,replayWithoutAdapter} from './check-drive-bridge.mjs';
 import {checkDriveTouchCancel} from './browser-horizon-drive.js';
 import {recordDrive,DRIVE_BUILD,flatDrive,difference} from './independent-drive.mjs';
 import {sealReplayReceipt} from '../modules/replay-audit/index.js';
@@ -23,7 +24,7 @@ const temp=process.env.RUNNER_TEMP,root=join(temp,'flight-browser');
 const environment=assertLiveBrowserEnvironment(await Bun.file(join(temp,'flight-browser-environment.json')).json());
 execFileSync('uv',['run','--no-project','python','scripts/browser-tooling.py','--root',root,'--verify']);
 const {chromium}=loadPinnedTooling({runnerTemp:temp,browsersPath:process.env.PLAYWRIGHT_BROWSERS_PATH});
-execFileSync('git',['diff','--exit-code',DRIVE_BUILD,'--','modules','api','demos/horizon-lab',
+execFileSync('git',['diff','--exit-code',DRIVE_BUILD,'--','modules','api','vendor/three','demos/horizon-lab',
   'demos/editor','demos/game-maker-lab','demos/block-arena-lab','demos/interaction-lab','demos/flight-lab']);
 const folder=process.argv[2]??'dist';
 const manifest=await readFile('dist/manifest.json'),files=new Map([['manifest.json',manifest]]);
@@ -39,6 +40,8 @@ for(const row of JSON.parse(manifest).files){
 const drive='demos/horizon-lab/drive.html';
 const projects={package:files,race:await exportHorizonRaceFiles(starterRaceProject()),
   maker:await exportGameMakerFiles(starterProject())};
+for(const project of [projects.race,projects.maker])
+  for(const path of project.keys())assert.doesNotMatch(path,/^(?:vendor\/three|modules\/interop)\//);
 const plan=recordDrive(),bunReceipt=await sealReplayReceipt(plan);
 const missing=[],errors=[],sessions=[],probes=[];
 let crossRuntime=null;
@@ -349,8 +352,10 @@ try{
       assert.ok(observation.match);
       assert.equal(observation.ticks,120);
       assert.deepEqual(observation.added,[]);
+      const comparison=await compareDriveViews(page,plan,observation);
       const controllers=await checkControllers(page,base,offline);
-      sessions.push({project,math,physics,touchCancel,controllers,...observation});
+      const stripped=offline?await replayWithoutAdapter(page,base,plan,observation):null;
+      sessions.push({project,math,physics,touchCancel,controllers,comparison,stripped,...observation});
     }else{
       await page.click(project==='maker'?'#play':'#race-start');
       await page.waitForFunction(maker=>maker?Number(document.querySelector('#ticks').textContent.split(' ')[1])>0:
@@ -362,8 +367,8 @@ try{
     // Account for the precise request and its console diagnostic per origin.
     if(offline){
       const url=base+'manifest.json';
-      // The package also visits Block Arena and Flight, both with the registrar.
-      const count=lab?3:1;
+      // The package also visits Block Arena, Flight and a fresh native-only drive.
+      const count=lab?4:1;
       assert.deepEqual(failed,Array(count).fill([true,url,'net::ERR_INTERNET_DISCONNECTED']));
       assert.deepEqual(messages,Array(count).fill([true,url,'Failed to load resource: net::ERR_INTERNET_DISCONNECTED']));
       probes.push({project,failed,messages});
