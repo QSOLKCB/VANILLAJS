@@ -25,6 +25,23 @@ beforeAll(async()=>{
   const originalInventory=[...entry.closure.map(row=>({path:row.path,mode:'100644',gitBlob:row.gitBlob})),{path:'scripts/build.js',mode:'100644',gitBlob:gitBlob(await read('scripts/build.js'))},{path:'README.md',mode:'100644',gitBlob:'a'.repeat(40)}];
   const promotedInventory=clone(originalInventory);
   const targetFiles=Object.fromEntries(await Promise.all(entry.targets.map(async r=>[r.path,await read(r.path)])));
+  // Restore only the BUN-002 workflow in the synthetic PR159 fixture. Check
+  // its exact pinned identity even in shallow Actions checkouts.
+  if(entry.workflow==='.github/workflows/alien-math-freeze.yml'){
+    const current=targetFiles[entry.workflow].toString();
+    const scoped=`          python3 scripts/browser-tooling.py --root "$RUNNER_TEMP/flight-browser" --verify
+          bun scripts/flight-browser-preflight.mjs
+          if [[ "$GITHUB_REF" == refs/pull/163/merge ]]; then
+            bun scripts/ci-pr163-scope.mjs browser
+            bun scripts/alien-math-browser-regression.mjs
+          else
+            bun scripts/ci-targeted-browser.mjs alien-math-freeze.yml
+          fi`;
+    assert.equal(current.split(scoped).length,2);
+    targetFiles[entry.workflow]=Buffer.from(current.replace(scoped,
+      '          bun scripts/flight-browser-preflight.mjs\n          bun scripts/ci-targeted-browser.mjs alien-math-freeze.yml'));
+    assert.equal(hash(targetFiles[entry.workflow]),entry.targets.find(r=>r.path===entry.workflow).sha256);
+  }
   const run=JSON.parse(await read(dir+'/'+entry.run+'-run-final.json')),jobs=JSON.parse(await read(dir+'/'+entry.run+'-jobs-final.json'));
   // Promotion is explicitly synthetic in unit tests. Original run/job/artifact
   // bytes are real retained observations. Production always reads live GitHub.
@@ -35,6 +52,11 @@ beforeAll(async()=>{
  }
 });
 function pair(index=0){const {input,admission}=clone(base[index]);admission.sourceProof=qualifyTargetedSources(input);return {input,admission};}
+test('the live PR163 ALIEN workflow cannot authenticate a PR159 execution target',async()=>{
+ const {input}=pair(0);
+ input.targetFiles[input.entry.workflow]=await read(input.entry.workflow);
+ assert.throws(()=>qualifyTargetedSources(input),/declared workflow\/tooling target changed/);
+});
 test('three genuine original ZIPs qualify only with separately synthetic promoted-main authority and zero new executions',()=>{
  for(let i=0;i<3;i++){const {admission}=pair(i),r=qualifyTargetedAdmission(admission);assert.equal(r.status,'REUSED');assert.equal(r.environmentScope,TARGETED_ADMISSION_DOMAIN);assert.equal(r.executed,false);assert.equal(r.execute,false);assert.equal(r.cycles,0);assert.equal(r.humanReview,false);assert.equal(r.originalProducer.candidateSHA,source);assert.equal(r.promotion.deliverySHA,delivery);assert.equal(r.environment.node,i===2?'v24.22.3':'v22.23.5');assert.equal(r.orchestrationQualification.historicalWorkloads,0);}
 });

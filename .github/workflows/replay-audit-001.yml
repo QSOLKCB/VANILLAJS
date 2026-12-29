@@ -47,7 +47,12 @@ jobs:
           bun "$RUNNER_TEMP/flight-browser/node_modules/playwright/cli.js" install --only-shell chromium
       - name: Verify pinned actual Chromium runtime
         if: steps.historical-scope.outputs.execute == 'true'
-        run: bun scripts/flight-browser-preflight.mjs
+        run: |
+          python3 scripts/browser-tooling.py --root "$RUNNER_TEMP/flight-browser" --verify
+          bun scripts/flight-browser-preflight.mjs
+          if [[ "$GITHUB_REF" == refs/pull/163/merge ]]; then
+            bun scripts/ci-pr163-scope.mjs browser
+          fi
       - name: Exercise source-packaged Evidence Chamber
         if: steps.historical-scope.outputs.execute == 'true'
         env:

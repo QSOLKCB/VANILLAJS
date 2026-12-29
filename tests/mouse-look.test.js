@@ -94,3 +94,17 @@ test('WASD, arrows and roll keys retain their original bindings and torque behav
   assert.equal(flightBindings.ArrowUp,'pitchUp');const b=createBody();stepFlight(b,{turn:[0,1,0]},1/120,flightConfig());
   assert.ok(b.angularVelocity[1]>0);keys.dispose();
 });
+
+test('cancelled acquisition exits late lock and a cancelled locked press leaves no stale shot',()=>{
+  const r=rig();
+  r.down();
+  send(r.canvas,'pointercancel',{pointerId:1,pointerType:'mouse'});
+  r.lock();
+  assert.equal(r.input.locked,false);
+  assert.equal(r.counts.locks,0);
+  r.down();r.lock();r.up();
+  send(r.doc,'mousedown',{button:0});r.move(1,2);
+  send(r.canvas,'pointercancel',{pointerId:5,pointerType:'mouse'});
+  assert.deepEqual(r.input.consume(),zero);
+  r.input.dispose();r.input.dispose();
+});

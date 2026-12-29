@@ -204,16 +204,26 @@ async function prepare(){
     return data;
   }
   const {policy,profiles}=await sourceProfile(),token=process.env.GITHUB_TOKEN;
-  const {authority,executions,diagnostics,producerReviews=[]}=token?await loadMainExecutions({token,policy}):{authority:{ok:false,reason:'GitHub token unavailable'},executions:[],diagnostics:[]};
+  let binding;
+  if(process.env.GITHUB_REF==='refs/pull/163/merge'){
+    const {authorizePR163,verifyPR163Browser}=await import('./ci-pr163-scope.mjs');
+    binding=authorizePR163({kind:'flight',workflow:policy.workflow,job:'prepare'});
+    verifyPR163Browser();
+    for(const profile of Object.values(profiles))assert.deepEqual(profile.issues,[],'unqualified Flight inputs');
+  }
+  const {authority,executions,diagnostics,producerReviews=[]}=binding?
+    {authority:await auditAuthority(path=>githubJSON(path,token)),executions:[],diagnostics:[]}:
+    token?await loadMainExecutions({token,policy}):{authority:{ok:false,reason:'GitHub token unavailable'},executions:[],diagnostics:[]};
+  if(binding)assert.ok(token&&authority.ok,'current Flight authority required');
   const plan=executionPlan(profiles,authority,executions,process.env.BROWSER_FORCE_FULL==='true',policy.qualification);
   const stale=SUITES.filter(g=>!plan[g].reuse);
-  const scope=executionDisposition({fullRun:process.env.BROWSER_FORCE_FULL==='true',
+  const scope=binding?'EXECUTE':executionDisposition({fullRun:process.env.BROWSER_FORCE_FULL==='true',
     event:process.env.GITHUB_EVENT_NAME,ref:process.env.GITHUB_REF});
   const temp=process.env.RUNNER_TEMP;if(!temp)throw Error('RUNNER_TEMP required');
   const out=join(temp,'flight-suite-evidence');await mkdir(out,{recursive:true});
   for(const g of SUITES)console.log(`${g}: ${plan[g].reuse?'REUSED':scope} — ${plan[g].reason}; qualifying runs: ${plan[g].runs.join(", ")||"none"}; changed: ${plan[g].changed.join(', ')}`);
   for(const d of diagnostics)console.log('RECEIPT REJECTED: '+d);
-  const data={protocol:PROFILE,workflow:policy.workflow,source:runContext(),authority,plan,diagnostics,producerReviews,profiles};
+  const data={protocol:PROFILE,workflow:policy.workflow,source:runContext(),authority,plan,diagnostics,producerReviews,profiles,binding};
   await writeFile(join(out,'plan.json'),JSON.stringify(data,null,2)+'\n');
   if(stale.length&&scope==='NOT RUN'){
     const message=`NOT RUN: ${stale.length} historical suite obligations lack qualified evidence. Zero workload cycles; no automatic execution on a cache miss. Review admission or authorize the manual main full-browser override.`;

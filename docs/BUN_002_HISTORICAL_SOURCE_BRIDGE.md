@@ -8,13 +8,21 @@ orchestration observation. It emits no execution receipt and starts no browser.
 The explicit domain is
 `ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1`.
 `scripts/bun-historical-bridge.mjs` checks the exact manifest
-`scripts/bun-historical-bridge.json`, whose SHA-256 is
+`scripts/bun-historical-bridge.json`. The original BUN-002 revision has SHA-256
 `8f85477109adfad3819d56cc12cbda5b5aa200827870bc65bf0ab5b5f6bfa5dc`.
 Its 52 bounded file deltas cover 18 workflow identities. Original control and
 test source bytes come from the PR1 candidate
 `75c5ffce268632195692489bbb218eb71b8dd4dc`, tree
 `50dbf6682d29d23229861afb96987c312b4e0464`. These are the source projection's
 basis, not replacement identities for any original execution producer.
+
+[PR #163](VJS_R001.md#pr-163-browser-qualification) updates the live manifest
+to `12f908745a5a8265039cf5728e896a197772cd47913db847c4e176d673e3c9b0`.
+Only the candidate identities and reversible control edits for 14 workflows
+and the Flight planner changed. The original source bytes and identities,
+test imports, tool pins, environment records and seven synthetic observations
+are unchanged. The execution decision for that PR cannot admit any result
+as a historical execution.
 
 The manifest admits 29 native test import changes. Each one reverses exactly
 to its original source file; test registrations, assertion arguments, hooks

@@ -8,6 +8,31 @@ const snapshot=page=>page.evaluate(()=>__horizonDrive.snapshot());
 const speed=s=>Math.hypot(...s.state.velocity);
 async function ticks(page,count){const before=(await snapshot(page)).ticks;await page.waitForFunction(n=>__horizonDrive.snapshot().ticks>=n,before+count);}
 async function pixels(page){return page.evaluate(()=>{dispatchEvent(new Event('resize'));const c=document.querySelector('#scene'),gl=c.getContext('webgl'),bytes=new Uint8Array(c.width*c.height*4);gl.readPixels(0,0,c.width,c.height,gl.RGBA,gl.UNSIGNED_BYTE,bytes);let hash=2166136261,lit=0;const colors=new Set();for(let i=0;i<bytes.length;i+=4){hash=Math.imul(hash^bytes[i],16777619);hash=Math.imul(hash^bytes[i+1],16777619);if(bytes[i]+bytes[i+1]+bytes[i+2]>100)lit++;if(i%64===0)colors.add((bytes[i]>>4)*256+(bytes[i+1]>>4)*16+(bytes[i+2]>>4));}return {hash:hash>>>0,lit,colors:colors.size,error:gl.getError()};});}
+// CDP command completion is not a DOM event barrier. Sample inside the
+// first cancellation, after the app listener, before any later release.
+export async function checkDriveTouchCancel(page,client){
+  const held=(await snapshot(page)).inputs;
+  assert.equal(held.pointers,2);
+  assert.deepEqual(held.input,{throttle:1,brake:0,steer:-1,reverse:0});
+  const observation=await page.evaluateHandle(()=>{
+    const result={};
+    window.addEventListener('touchcancel',event=>{
+      const {running,inputs}=__horizonDrive.snapshot();
+      result.sample={trusted:event.isTrusted,running,pointers:inputs.pointers,input:inputs.input};
+    },{once:true});
+    return result;
+  });
+  try{
+    await client.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]});
+    const delivered=await page.waitForFunction(result=>!!result.sample,observation,{timeout:5000});
+    await delivered.dispose();
+    const {sample}=await observation.jsonValue();
+    const neutral={throttle:0,brake:0,steer:0,reverse:0};
+    assert.deepEqual(sample,{trusted:true,running:true,pointers:0,input:neutral});
+    assert.deepEqual((await snapshot(page)).inputs.input,neutral);
+    return sample;
+  }finally{await observation.dispose();}
+}
 export async function checkHorizonDrive(browser,base){
   const context=await browser.newContext({viewport:{width:1440,height:1100},hasTouch:true}),page=await context.newPage(),errors=[];page.on('pageerror',error=>errors.push(error.message));page.setDefaultTimeout(20000);await mkdir('browser-artifacts',{recursive:true});
   const evidence={scope:'Packaged native headless Chromium; simulation assertions independent of pixels. No physical GPU/controller/mobile claim.'};
@@ -47,7 +72,17 @@ export async function checkHorizonDrive(browser,base){
     await page.locator('#quality').selectOption('low');assert.equal((await snapshot(page)).view.graphics.profile,'low');assert.ok((await snapshot(page)).view.graphics.vertices<=180000);evidence.lowGraphics=(await snapshot(page)).view.graphics;
     const retained=(await snapshot(page)).project,stateBeforeLoss=(await snapshot(page)).state;await page.locator('#scene').evaluate(canvas=>{globalThis.driveLoss=canvas.getContext('webgl').getExtension('WEBGL_lose_context');if(!driveLoss)throw Error('Native context loss required');driveLoss.loseContext();});await page.waitForFunction(()=>__horizonDrive.snapshot().lost);assert.equal(await page.locator('#graphics-error').isVisible(),true);await page.waitForTimeout(100);await page.evaluate(()=>driveLoss.restoreContext());await page.waitForFunction(()=>!__horizonDrive.snapshot().lost&&__horizonDrive.snapshot().view?.graphics.frames>0);assert.equal((await snapshot(page)).project,retained);assert.deepEqual((await snapshot(page)).state,stateBeforeLoss);assert.equal((await snapshot(page)).running,false);assert.equal((await pixels(page)).error,0);
     await page.locator('#defaults').click();await page.setViewportSize({width:320,height:900});await page.emulateMedia({reducedMotion:'reduce'});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.locator('#drive').tap();await page.locator('[data-drive="throttle"]').scrollIntoViewIfNeeded();
-    const throttle=await page.locator('[data-drive="throttle"]').boundingBox(),left=await page.locator('[data-drive="left"]').boundingBox(),client=await context.newCDPSession(page);await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:throttle.x+throttle.width/2,y:throttle.y+throttle.height/2,id:1},{x:left.x+left.width/2,y:left.y+left.height/2,id:2}]});await ticks(page,30);assert.deepEqual((await snapshot(page)).inputs.input,{throttle:1,brake:0,steer:-1,reverse:0});await client.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]});assert.deepEqual((await snapshot(page)).inputs.input,{throttle:0,brake:0,steer:0,reverse:0});await client.detach();
+    const throttle=await page.locator('[data-drive="throttle"]').boundingBox();
+    const left=await page.locator('[data-drive="left"]').boundingBox();
+    const client=await context.newCDPSession(page);
+    try{
+      await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[
+        {x:throttle.x+throttle.width/2,y:throttle.y+throttle.height/2,id:1},
+        {x:left.x+left.width/2,y:left.y+left.height/2,id:2}
+      ]});
+      await ticks(page,30);
+      evidence.touchCancel=await checkDriveTouchCancel(page,client);
+    }finally{await client.detach();}
     await page.locator('[data-drive="throttle"]').focus();await page.keyboard.down('Space');await ticks(page,20);assert.equal((await snapshot(page)).inputs.input.throttle,1);await page.keyboard.up('Space');assert.equal((await snapshot(page)).inputs.input.throttle,0);await page.keyboard.press('Escape');await page.screenshot({path:'browser-artifacts/horizon-drive-mobile.png',fullPage:true});
     await page.waitForFunction(async scope=>(await navigator.serviceWorker.getRegistrations()).some(r=>r.scope===scope&&r.active?.state==='activated'),base,{timeout:45000});await context.setOffline(true);const offline=await context.newPage(),response=await offline.goto(base+'demos/horizon-lab/drive.html');assert.equal(response.fromServiceWorker(),true);await ready(offline);await offline.locator('#drive').click();await offline.keyboard.down('KeyW');await ticks(offline,70);await offline.keyboard.up('KeyW');await offline.keyboard.press('Escape');assert.ok(speed(await snapshot(offline))>1);const offlineExport=offline.waitForEvent('download');await offline.locator('#export-vehicle').click();assert.ok((await readFile(await (await offlineExport).path())).length>500);evidence.offline={fromServiceWorker:response.fromServiceWorker(),position:(await snapshot(offline)).state.position};assert.deepEqual(errors,[]);
     await writeFile('browser-artifacts/horizon-drive-diagnostics.json',JSON.stringify(evidence,null,2)+'\n');

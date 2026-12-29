@@ -87,6 +87,9 @@ for(const button of document.querySelectorAll('[data-drive]')){
   button.addEventListener('keyup',event=>{if(['Space','Enter'].includes(event.code)){event.preventDefault();input.release('key:'+button.dataset.drive);hud();}});
   button.addEventListener('blur',()=>{input.release('key:'+button.dataset.drive);hud();});
 }
+// A cancelled gesture may never deliver the individual button releases.
+window.addEventListener('touchcancel',()=>{if(activePointers.size){clear();hud();}});
+canvas.addEventListener('blur',()=>{if(running){clear();hud();}});
 window.addEventListener('blur',()=>pause('Driving paused after focus loss.'));document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
 window.addEventListener('resize',paint);
 get('retry-graphics').onclick=()=>{pause();view?.dispose();view=null;createView();paint();if(view)status('Graphics rebuilt. The accepted trial remains paused.');};
