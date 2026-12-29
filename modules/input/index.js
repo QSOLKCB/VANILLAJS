@@ -79,7 +79,14 @@ export function attachMouseLook(target, {enabled=()=>true,sensitivity=.0025,onLo
     move(event.clientX-drag.x,event.clientY-drag.y);drag.x=event.clientX;drag.y=event.clientY;
   };
   const dragEnd=event=>{if (drag?.id===event.pointerId) drag=null;};
-  const dragCancel=event=>{if (drag?.id===event.pointerId) reset();};
+  const dragCancel=event=>{
+    // Browsers can release pointer capture as part of a successful lock.
+    // Only explicit cancellation revokes the pending lock request.
+    if (event.type==='pointercancel' && locked && event.pointerType==='mouse') reset();
+    if (drag?.id!==event.pointerId) return;
+    if (event.type==='pointercancel' && capturing) wanted=false;
+    reset();
+  };
   const mouseMove=event=>{if (locked && enabled()) move(event.movementX,event.movementY);};
   const mouseDown=event=>{
     if (locked && enabled() && event.button===0 && !suppressPrimary) {
@@ -140,13 +147,16 @@ export class FlightGamepad {
     out.connected=true;
     const identity=`${pad.index}:${pad.id}`;
     if (identity!==this.identity) { this.identity=identity;this.reset(); }
+    const rawButton=i=>pad.buttons[i]?.value ?? Number(Boolean(pad.buttons[i]?.pressed));
     const button=i=>{
-      const value=pad.buttons[i]?.value ?? Number(Boolean(pad.buttons[i]?.pressed));
+      const value=rawButton(i);
       return Number.isFinite(value)?clamp(value,0,1):0;
     };
     const axis=i=>deadzone(pad.axes[i] ?? 0);
     if (!this.armed) {
-      this.armed=!pad.buttons.some((_,i)=>button(i)>0.1) && pad.axes.every(x=>Math.abs(deadzone(x))===0);
+      // Invalid readings are silent, but cannot establish a neutral device.
+      this.armed=pad.buttons.every((_,i)=>Number.isFinite(rawButton(i)) && button(i)<=0.1) &&
+        pad.axes.every(x=>Number.isFinite(x) && deadzone(x)===0);
       return out;
     }
     out.thrust=[axis(0),button(7)-button(6),axis(1)];

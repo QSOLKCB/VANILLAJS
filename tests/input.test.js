@@ -71,3 +71,38 @@ test('non-finite controller button values cannot poison flight commands',()=>{
   const g=new FlightGamepad(),p=pad();g.sample([p]);p.buttons[7].value=NaN;
   assert.deepEqual(g.sample([p]).thrust,[0,0,0]);
 });
+
+test('invalid neutral samples cannot arm a reconnecting gamepad during a turn',()=>{
+  const gamepad=new FlightGamepad(),p=pad();
+  gamepad.sample([p]);p.axes[0]=1;
+  assert.equal(gamepad.sample([p]).thrust[0],1);
+  gamepad.sample([]);
+  for(const broken of ['stick','trigger']){
+    gamepad.reset();
+    p.axes[0]=broken==='stick'?NaN:0;
+    p.buttons[7].value=broken==='trigger'?Infinity:0;
+    gamepad.sample([p]);
+    p.axes[0]=-1;p.buttons[7].value=1;
+    assert.deepEqual(gamepad.sample([p]).thrust,[0,0,0]);
+    p.axes[0]=0;p.buttons[7].value=0;gamepad.sample([p]);
+    p.axes[0]=-1;
+    assert.equal(gamepad.sample([p]).thrust[0],-1);
+  }
+});
+
+test('opposed steering, two keys, pause, focus loss and rapid re-press preserve one pending edge',()=>{
+  const target=new EventTarget(),a=new Actions();
+  const device=attachKeyboard(target,a,{bindings:{KeyA:'left',ArrowLeft:'left',KeyD:'right'}});
+  for(const code of ['KeyA','ArrowLeft','KeyD'])sendKey(target,'keydown',code);
+  assert.equal(a.axis('left','right'),0);
+  sendKey(target,'keyup','KeyA');
+  assert.equal(a.value('left'),1);
+  device.clear();target.dispatchEvent(new Event('blur'));
+  for(const code of ['KeyA','ArrowLeft','KeyD'])sendKey(target,'keydown',code,true);
+  assert.equal(a.consume('left'),false);
+  assert.equal(a.value('right'),0);
+  for(let i=0;i<3;i++){sendKey(target,'keydown','KeyA');sendKey(target,'keyup','KeyA');}
+  assert.equal(a.consume('left'),true);
+  assert.equal(a.consume('left'),false);
+  device.dispose();
+});

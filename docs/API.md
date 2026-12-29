@@ -246,6 +246,17 @@ work. `setPaused` clears the accumulator, while `reset` also clears tick count.
 The caller must reset its wall-clock timestamp on resume; see the build guide.
 An update can pause the clock to stop the current catch-up batch.
 
+Use a positive safe integer for `maxSteps`. The clock classifies whole ticks
+once before splitting the update budget from discarded time. A boundary can
+round up by at most the smaller of 1 ps and 1e−10 of a step. Keep the total
+tick count and the whole ticks due per call within safe integer range.
+Unrepresentable counts or nonfinite discarded time throw before updates.
+For precise sub-tick phases use ordinary frame sizes well below that limit.
+Recursive advance and reset inside an update throw. If an update throws,
+completed ticks remain counted, the clock pauses and clears its backlog,
+and the error propagates. Restore any caller-owned state before resuming.
+Pause clears pending time separately from frame and step budget losses.
+
 ## Flight
 
 ```js
@@ -689,6 +700,8 @@ document and ordinary focus/pointer-capture methods.
   input and calls `onUnlock`; apps must pause and clear other adapters there.
 - Call `release()` on pause, blur, hidden tabs, reset and mode switches. Resume
   requires a new canvas press. Late acquisition after cancellation is exited.
+  A matching pointer cancellation during a pending drag cancels acquisition.
+  Cancelling a locked mouse press clears movement and firing.
   `dispose()` releases capture and removes listeners (pending legacy requests
   retain only settlement listeners until they finish). Promise rejection and
   `pointerlockerror` report failure once; arrows remain available.
@@ -714,7 +727,7 @@ unchanged. FPS consumers use `Actions.axis` and consume jump/reload/fire edges;
 
 `FlightGamepad.sample(pads)` returns a flight command plus `connected/pause`.
 It accepts only the standard mapping, selects the first valid controller, and
-requires neutral controls after connection or `reset()`. It does not query the
+requires finite neutral controls after connection or `reset()`. It does not query the
 browser itself. `pause` is a rising edge. `deadzone(value,zone)` handles analog
 axis deadzones and returns zero for invalid samples/zones.
 
