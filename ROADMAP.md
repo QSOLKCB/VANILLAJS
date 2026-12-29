@@ -23,11 +23,12 @@ difference between Bun and Chromium was right-front wheel slip at tick 34.
   separate from integer-exact replay and historical browser workloads.
 - [ ] Qualify the changed package under the existing evidence policies.
   Its manifest differs from the original Flight and whole-package receipts.
-  Changes to time and input also affect active Endurance closures. Local
-  Chromium observations cannot admit those workloads. Unresolved gates stay
-  NOT RUN pending authorized evidence or scoped owner execution on reviewed
-  main. No historical reruns were dispatched. Offline startup still produces
-  one failed optional manifest probe per package under the pinned registrar.
+  The [first authorized PR #163 pass](docs/VJS_R001.md#hosted-touch-cancellation)
+  ran 13 standalone checks and 6,000 Endurance cycles. Flight failed at
+  HORIZON two-touch cancellation. Verify the corrected event check on the
+  exact candidate. Reusable main evidence still requires separate admission.
+  Offline startup still produces one failed optional manifest probe per
+  package under the pinned registrar.
 - [ ] A complete track, rivals, collisions and recovery need separate world
   authority. Physical devices, native GPU and cross-browser numerical
   equivalence remain unqualified.

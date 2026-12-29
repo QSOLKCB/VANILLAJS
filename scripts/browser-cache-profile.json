@@ -186,7 +186,7 @@
     "scripts/game-maker-runtime.mjs": "e3f7b3e4413df3ce7e288b522eba91d3c6e96c882aa35ef971718557b98871ad",
     "scripts/browser-render-lit.js": "d4292d9946ab8c10f7c296e577e69cdd4f09f991ae90ccf9fd39ebca4fcbe61f",
     "scripts/browser-horizon.js": "81d1457f61fc7352c630c760cae4f6268b533f2762274104318428f59ce926d9",
-    "scripts/browser-horizon-drive.js": "9dc1a0b37b506f3b734f02629c7bf20a2b5916c508bf429caef352675351740f",
+    "scripts/browser-horizon-drive.js": "7e632b4684d37ae0f33deda84b833f1616dc2c590bb8e46a3aa4c0c474325c8e",
     "scripts/browser-horizon-race.js": "60db0792dbab49a30d9901b498cf5dd275adafa958aab2496e220c46dc58fe15",
     "scripts/browser-horizon-export.js": "50a106446a0abd31ae2dc0a4ca39f32c13a20160bbc7604440b26545c7c0e093",
     "scripts/browser-home.js": "ec19098bebd6e443c15b8bdcaf3d7665db6a70a7f6ef67945eed1d6b02f8ce54",

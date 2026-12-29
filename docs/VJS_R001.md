@@ -47,7 +47,8 @@ zero new endurance cycles are historical. The active baseline was measured
 again. Local effective rules required a PR, zero approvals, no force push or
 deletion. The [authority contract](CI_INVARIANT_002_AUTHORITY.md) distinguishes
 the optional independent review model. A local check does not establish
-Actions-token authority. No policy, workflow, admission or protection changed.
+Actions-token authority. The PR added a source-bound workflow execution path.
+Existing evidence policies, admissions and repository protections remain intact.
 
 ## The drive
 
@@ -417,6 +418,44 @@ each lab's count and terminal report. The updated execution controls cannot
 publish PR results as reusable main evidence, authorize a later PR or alter
 the manual main overrides. See [PR #163](https://github.com/QSOLKCB/VANILLAJS/pull/163)
 for the actual execution results. Main still needs its own qualification.
+
+### Hosted touch cancellation
+
+The first owner-authorized run tested `1e9407f80ff0379ddaaff53bd9a519b6a278cfa5`,
+tree `0e646edb3727437d0ce48b061f9087cc5dd74a38`. [Flight preparation](https://github.com/QSOLKCB/VANILLAJS/actions/runs/52424878438/job/162169897675)
+passed 1,717 Bun tests in 222 files. All 13 standalone workflows passed.
+[Endurance](https://github.com/QSOLKCB/VANILLAJS/actions/runs/52424878190)
+**EXECUTED** 6,000 cycles across six labs at seed 7337. The visual group
+**REUSED** the admitted Node result with zero new cycles. Its performance
+remains **ARCHIVAL**.
+
+**FAILED** in [Flight Foundry](https://github.com/QSOLKCB/VANILLAJS/actions/runs/52424878438/job/162171334645).
+At 320 × 900, hold throttle and left for 30 ticks, then cancel both touches
+through Chromium. The immediate read still reported throttle 1 and steer −1.
+The harness assumed the command reply proved page dispatch. That read had no
+event witness, so the original log cannot distinguish delayed delivery from
+stuck controls. Across all seven workers, 36 checks passed and one failed.
+The 15 remaining scenarios in that worker were **NOT RUN**. [Final verification](https://github.com/QSOLKCB/VANILLAJS/actions/runs/52424878438/job/162175998514)
+rejected the incomplete inventory. The other 20 workflows succeeded.
+
+The [updated check](../scripts/browser-horizon-drive.js) arms a one-shot
+listener after the app's listener. It snapshots the first cancellation
+synchronously and allows five seconds for delivery. It requires a trusted
+event, a running drive, zero held pointers and all four commands neutral at
+dispatch. It then repeats the original neutral-state check. A later release
+cannot repair the first sample. No runtime or packaged bytes changed.
+
+**EXECUTED** locally in the pinned browser. The immediate read succeeded in
+16 normal and 32 CPU-throttled probes. These did not reproduce the hosted
+failure. The corrected check passed on source and offline builds. At 320 × 900
+the 30-tick gesture and subsequent 20-tick Space press passed four times at
+normal speed and four times with Chromium CPU throttling set to 8.
+The source diagnostic injected throttle for one task during cancellation
+and confirmed rejection of that sample and subsequent release of the key.
+A separate gesture still tests the synthetic fallback. Isolated probes
+accepted a deliberately early acknowledgement and rejected untrusted and
+missing events. All 1,717 local Bun tests passed in 222 files. Only the
+hosted workflow can establish the outcome for its own checkout.
 
 ### Recheck the package
 

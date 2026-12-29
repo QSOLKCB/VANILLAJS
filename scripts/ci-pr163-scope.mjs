@@ -44,7 +44,7 @@ export function validateScope({env,event,authorization,proposal,checkout,parents
   const scope=JSON.parse(proposal),pr=event.pull_request;
   assert.deepEqual(authorization,{
     schema:'qsol.vanillajs.pr163-execution.v1',status:'OWNER_AUTHORIZED',repository:REPO,pullRequest:163,
-    proposalSHA256:proposalHash,sourceSHA256:source,previousHead:'e1be867e60b832d6402944180730810812492238',
+    proposalSHA256:proposalHash,sourceSHA256:source,previousHead:'1e9407f80ff0379ddaaff53bd9a519b6a278cfa5',
     runAttempt:1,promote:false
   },'missing or changed PR163 authorization or source');
   assert.equal(env.GITHUB_ACTIONS,'true');assert.equal(env.GITHUB_REPOSITORY,REPO);

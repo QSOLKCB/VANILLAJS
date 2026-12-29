@@ -9,6 +9,7 @@ import {createHash} from 'node:crypto';
 import {assertQualifiedBun} from './js-runtime.mjs';
 import {loadPinnedTooling,assertLiveBrowserEnvironment} from './flight-browser-preflight.mjs';
 import {browserChildEnvironment} from './ci-targeted-browser.mjs';
+import {checkDriveTouchCancel} from './browser-horizon-drive.js';
 import {recordDrive,DRIVE_BUILD,flatDrive,difference} from './independent-drive.mjs';
 import {sealReplayReceipt} from '../modules/replay-audit/index.js';
 import {starterRaceProject} from '../demos/horizon-lab/race-project.js';
@@ -119,12 +120,35 @@ try{
         points.push({x:x+width/2,y:y+height/2,id:points.length+1});
       }
       const touch=await context.newCDPSession(page);
-      await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:points});
-      await page.waitForFunction(()=>__horizonDrive.snapshot().inputs.pointers===2);
-      await page.evaluate(()=>window.dispatchEvent(new Event('touchcancel')));
-      assert.equal(await page.evaluate(()=>__horizonDrive.snapshot().inputs.pointers),0);
-      await touch.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]});
-      await touch.detach();
+      const startGesture=async()=>{
+        await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:points});
+        await page.waitForFunction(()=>__horizonDrive.snapshot().inputs.pointers===2);
+      };
+      let touchCancel;
+      try{
+        await startGesture();
+        touchCancel=await checkDriveTouchCancel(page,touch);
+        if(project==='source'){
+          // Inject throttle only during cancellation. A check that waits for
+          // eventual neutrality would miss this invalid first sample.
+          await startGesture();
+          await page.evaluate(()=>window.addEventListener('touchcancel',()=>{
+            const canvas=document.querySelector('#scene');
+            const key=type=>canvas.dispatchEvent(new KeyboardEvent(type,{bubbles:true,code:'KeyW'}));
+            key('keydown');
+            setTimeout(()=>key('keyup'),0);
+          },{once:true}));
+          await assert.rejects(()=>checkDriveTouchCancel(page,touch),
+            error=>error instanceof assert.AssertionError && error.actual?.input?.throttle===1);
+          await page.waitForFunction(()=>__horizonDrive.snapshot().inputs.input.throttle===0);
+        }
+        // A separate gesture tests the fallback with no pointer releases.
+        await startGesture();
+        await page.evaluate(()=>window.dispatchEvent(new Event('touchcancel')));
+        assert.equal(await page.evaluate(()=>__horizonDrive.snapshot().inputs.pointers),0);
+        assert.deepEqual(await page.evaluate(()=>__horizonDrive.snapshot().inputs.input),touchCancel.input);
+        await touch.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]});
+      }finally{await touch.detach();}
       await page.evaluate(()=>window.dispatchEvent(new Event('blur')));
       assert.equal(await page.evaluate(()=>__horizonDrive.snapshot().running),false);
       // A real capture click, then an interrupted primary press on an isolated
@@ -188,7 +212,7 @@ try{
       assert.ok(observation.match);
       assert.equal(observation.ticks,120);
       assert.deepEqual(observation.added,[]);
-      sessions.push({project,...observation});
+      sessions.push({project,touchCancel,...observation});
     }else{
       await page.click(project==='maker'?'#play':'#race-start');
       await page.waitForFunction(maker=>maker?Number(document.querySelector('#ticks').textContent.split(' ')[1])>0:

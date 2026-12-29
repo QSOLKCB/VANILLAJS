@@ -4,8 +4,8 @@
   "repository": "QSOLKCB/VANILLAJS",
   "pullRequest": 163,
   "proposalSHA256": "76ae80c40b73580d642e6f26522e2dbb650de65db2e694676bd178e51ff4e10e",
-  "sourceSHA256": "e5923174adc057d5783c494e31bb4393874d9793a59ecb6d38b2d69d020f2de2",
-  "previousHead": "e1be867e60b832d6402944180730810812492238",
+  "sourceSHA256": "2196d72905b9cd22b7904be58b4fa43c9cbba1a15ce7483d8eccbd63c3413197",
+  "previousHead": "1e9407f80ff0379ddaaff53bd9a519b6a278cfa5",
   "runAttempt": 1,
   "promote": false
 }
