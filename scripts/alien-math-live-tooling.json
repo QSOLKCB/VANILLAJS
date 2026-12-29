@@ -14,7 +14,7 @@
     },
     ".github/workflows/flight-lab.yml": {
       "historicalSHA256": "104b7bdc9956fa1c6ac93d99600a8a1e655bdeab69e5aa0c7a22785d98c9371f",
-      "candidateSHA256": "2a8531f02db4fbaab2cc1b0fa2f8a7c7693a72e53a74679c3d64c0a4212cbd87"
+      "candidateSHA256": "e80da76c7c446ce1a4b4b94aa7e92b5d8588d311561a049b4eac6baa11188563"
     },
     ".github/workflows/q16-formal.yml": {
       "historicalSHA256": "7bc3e6b4043c6d5c140996e78abdf6c6b3520cd49d22c3bd1fa66957ece05b71",
@@ -22,7 +22,7 @@
     },
     "AGENTS.md": {
       "historicalSHA256": "57eb9dcab057bb1adbc5e019a1a37ffd9bfe1b1ad183930c5bba49f097640329",
-      "candidateSHA256": "4b3bca363a411d89fb397fa916f3ed184ff8766d03b534a7f6c5a1495a9b16a2"
+      "candidateSHA256": "a64175e1dc13152002b386e23acbeffe6310c7fa97ca67caf2ada5b71d175cf3"
     },
     "scripts/verify_alien_math_006.py": {
       "historicalSHA256": "f2c7a92bb002bf0e7fcd7400699d5d178480b61f342f3d951457e328269042be",

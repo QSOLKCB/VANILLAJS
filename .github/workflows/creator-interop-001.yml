@@ -48,7 +48,7 @@ jobs:
         run: |
           python3 scripts/browser-tooling.py --root "$RUNNER_TEMP/flight-browser" --verify
           bun scripts/flight-browser-preflight.mjs
-          if [[ "$GITHUB_REF" == refs/pull/164/merge || "$GITHUB_REF" == refs/pull/165/merge ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == pull_request || "$GITHUB_EVENT_NAME" == push ]]; then
             bun scripts/ci-pr-scope.mjs browser
           fi
           if [[ "$GITHUB_REF" == refs/pull/163/merge ]]; then

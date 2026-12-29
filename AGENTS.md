@@ -93,6 +93,15 @@ group, including all eight labs at 1,000 cycles each.
   and execution environments. A blocked or unrun required check still fails
   acceptance. Continue independent work and report the specific blocker.
 
+## Post-merge CI
+
+The first protected `main` push for an explicitly scoped PR may run the same
+active checks on GitHub-hosted runners. Verify the merged PR, original base,
+head tree, package, job and attempt first. A changed tree, unrelated push or
+missing proof cannot use this path. Run fresh checks and keep PR results
+separate from observations on `main`. The existing manual override, archival
+admission and Pages verification rules still apply.
+
 Keep explicit owner approval for full manual dispatch on `main`, archival
 reruns outside the assigned work, increased workload budgets, admission or
 promotion of evidence, and personal hardware on reviewed `main`. Never run PR
