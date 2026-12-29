@@ -47,43 +47,68 @@ export function defaultGamepadProfile(buttons={primary:0,secondary:1,pause:9,men
   return validateGamepadProfile({version:1,buttons,directions:{left:axis(0,-1,14),right:axis(0,1,15),up:axis(1,-1,12),down:axis(1,1,13)}});
 }
 function sample(pad){return !!pad?.connected&&Array.isArray(pad.buttons)&&pad.buttons.length<=128&&Array.isArray(pad.axes)&&pad.axes.length<=32;}
-/** Accept one unambiguous button or axis excursion against an explicitly confirmed centre. */
-export function captureGamepadBinding(pad,baseline){
-  if(!sample(pad)||!Array.isArray(baseline)||baseline.length!==pad.axes.length||!Array.from(baseline).every(finite))return null;
-  const buttons=pad.buttons.map((b,i)=>b?.pressed?i:-1).filter(i=>i>=0);
-  if(buttons.length===1)return {kind:'button',index:buttons[0]};if(buttons.length>1)return null;
-  const changed=pad.axes.map((value,i)=>({kind:'axis',index:i,value,neutral:baseline[i]})).filter(b=>finite(b.value)&&Math.abs(b.value-b.neutral)>=.5);
-  return changed.length===1?changed[0]:null;
+// Capture and release must agree about missing channels and the centre.
+function scan(pad,baseline,releasing){
+  if(!sample(pad)||!Array.isArray(baseline)||baseline.length!==pad.axes.length)return null;
+  const threshold=releasing ? .15 : .5;
+  let binding=null;
+  for(let i=0;i<pad.buttons.length;i++){
+    const pressed=pad.buttons[i]?.pressed;
+    if(typeof pressed!=='boolean')return null;
+    if(pressed){
+      if(releasing||binding)return null;
+      binding={kind:'button',index:i};
+    }
+  }
+  for(let i=0;i<baseline.length;i++){
+    const value=pad.axes[i],neutral=baseline[i];
+    if(!finite(value)||!finite(neutral))return null;
+    if(Math.abs(value-neutral)>=threshold){
+      if(releasing||binding)return null;
+      binding={kind:'axis',index:i,value,neutral};
+    }
+  }
+  return releasing?true:binding;
 }
-export function gamepadReleased(pad,baseline){
-  return sample(pad)&&Array.isArray(baseline)&&baseline.length===pad.axes.length&&Array.from(baseline).every(finite)&&
-    !pad.buttons.some(b=>b?.pressed)&&Array.from(pad.axes).every((v,i)=>finite(v)&&Math.abs(v-baseline[i])<.15);
+/** Accept one unambiguous button or axis excursion against an explicitly confirmed centre. */
+export function captureGamepadBinding(pad,baseline){return scan(pad,baseline,false);}
+export function gamepadReleased(pad,baseline){return scan(pad,baseline,true)===true;}
+
+function direction(b,directions){
+  if(b.kind==='button')return pad=>pad.buttons[b.index]?.pressed?1:0;
+  // Spacing, wrap and response denominators depend only on the frozen profile.
+  const values=directions.filter(d=>d.kind==='axis'&&d.index===b.index).map(d=>d.value).sort((a,b)=>a-b);
+  const span=b.value-b.neutral,spacing=values.length===4?values[1]-values[0]:0;
+  const circular=values.length===4&&values.slice(1).every((v,i)=>Math.abs(v-values[i]-spacing)<.03);
+  const period=spacing*4;
+  return pad=>{
+    if(b.button!==undefined&&pad.buttons[b.button]?.pressed)return 1;
+    const value=pad.axes[b.index];
+    if(!finite(value))return 0;
+    if(values.length<=2){
+      const strength=(value-b.neutral)/span;
+      return strength>.22?Math.min(1,strength):0;
+    }
+    if(Math.abs(value-b.neutral)<.15)return 0;
+    let distance=Math.abs(value-b.value);
+    if(circular){distance%=period;distance=Math.min(distance,period-distance);}
+    return distance<=(circular?spacing/2+.02:.12)?1:0;
+  };
 }
 /** Compile once, then read many samples without exposing mutable caller-owned profile data. */
 export function createGamepadMapper(input=defaultGamepadProfile()){
   const profile=validateGamepadProfile(input),actions=Object.keys(profile.buttons);
+  const directions=GAMEPAD_DIRECTIONS.map(key=>profile.directions[key]);
+  const [left,right,up,down]=directions.map(b=>direction(b,directions));
   return Object.freeze({profile,
     read(pad){
-      const result={x:0,y:0,...Object.fromEntries(actions.map(k=>[k,false]))};
-      if(!sample(pad))return result;
-      for(const key of actions)result[key]=!!pad.buttons[profile.buttons[key]]?.pressed;
-      const active={};
-      for(const key of GAMEPAD_DIRECTIONS){
-        const b=profile.directions[key];
-        if(b.kind==='button'){active[key]=pad.buttons[b.index]?.pressed?1:0;continue;}
-        const value=pad.axes[b.index];
-        if(b.button!==undefined&&pad.buttons[b.button]?.pressed){active[key]=1;continue;}
-        if(!finite(value)){active[key]=0;continue;}
-        const sameAxis=Object.values(profile.directions).filter(d=>d.kind==='axis'&&d.index===b.index);
-        if(sameAxis.length>2){
-          const values=[...new Set(sameAxis.map(d=>d.value))].sort((a,b)=>a-b),spacing=values[1]-values[0];
-          const circular=values.length===4&&values.slice(1).every((v,i)=>Math.abs(v-values[i]-spacing)<.03),period=spacing*4;
-          let distance=Math.abs(value-b.value);
-          if(circular){distance%=period;distance=Math.min(distance,period-distance);}
-          active[key]=Math.abs(value-b.neutral)<.15?0:distance<=(circular?spacing/2+.02:.12)?1:0;
-        }else{const strength=(value-b.neutral)/(b.value-b.neutral);active[key]=strength>.22?Math.min(1,strength):0;}
+      const result={x:0,y:0},connected=sample(pad);
+      for(const key of actions)result[key]=connected&&!!pad.buttons[profile.buttons[key]]?.pressed;
+      if(connected){
+        result.x=right(pad)-left(pad);
+        result.y=down(pad)-up(pad);
       }
-      result.x=active.right-active.left;result.y=active.down-active.up;return result;
+      return result;
     }
   });
 }

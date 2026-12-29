@@ -1,5 +1,10 @@
 # Verification — VANILLAJS 1.0.0
 
+The [input contract](API.md#input-and-rendering) covers source cancellation,
+controller neutral admission and detached readings. The VJS-R004 report in
+`docs/VJS_R004.md` separates 1,024 seeded command comparisons, the existing
+arena replay verifier and actual Chromium interactions from device testing.
+
 The [collision contract](API.md#collision) distinguishes moving bodies from
 closed segment casts. See `docs/VJS_R003.md` in the source checkout for the
 six-face reference cases, numerical limits and qualification results.

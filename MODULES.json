@@ -43,7 +43,7 @@
       ],
       "environment": "pure state with opt-in browser adapter",
       "status": "experimental",
-      "description": "Action state, keyboard/mouse lifecycle and standard gamepad mapping"
+      "description": "Source-aware actions, keyboard and pointer lifecycle, bounded standard gamepad polling and neutral rearming"
     },
     "render-webgl": {
       "entry": "modules/render-webgl/index.js",
@@ -463,7 +463,7 @@
       "depends": [],
       "environment": "pure-js",
       "status": "experimental",
-      "description": "Owned action profiles, raw USB axes and hats, pure calibration capture and mapping"
+      "description": "Owned action profiles, raw USB axes and hats, unambiguous calibration and compiled direction mapping"
     },
     "soundtrack": {
       "entry": "modules/soundtrack/index.js",

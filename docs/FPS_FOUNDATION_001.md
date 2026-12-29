@@ -183,6 +183,13 @@ and gamepad disconnect clear held/pending input and drop clock debt. Resume
 requires a neutral gamepad. Sensitivity/inversion affect accepted aim commands,
 so replay does not depend on the later browser settings. Fullscreen is optional.
 
+VJS-R004 separates the arena command calculation in
+`demos/block-arena-lab/controls.js` from DOM event handling. Each tick reads
+all jump, reload and next-weapon edges even if a second device supplies the
+same press. A simultaneous press advances the selection only once. Missing
+controller access permits keyboard play. Loss during controller play pauses
+the match. The journal and simulation source contract below are unchanged.
+
 ## Replay and source identity
 
 `FPSSession` and `ArenaWorld` are demo recipes, not stable public engine APIs.

@@ -10,7 +10,6 @@ const $=id=>document.getElementById(id), canvas=$('flight');
 const clock=new FixedClock(), actions=new Actions(), touch=new Actions(), gamepad=new FlightGamepad();
 let session=createSession(), running=false, started=false, previousTime=null, renderer, meshes, lastHud=0, frameHandle;
 let padConnected=false, unavailable=false;
-const touchPointers=new Map();
 const keyboard=attachKeyboard(window,actions,{enabled:()=>running});
 let mouseExitAt=-Infinity;
 const mouse=attachMouseLook(canvas,{enabled:()=>running&&!unavailable,
@@ -21,7 +20,7 @@ const mouse=attachMouseLook(canvas,{enabled:()=>running&&!unavailable,
   onUnlock:event=>{mouseExitAt=event.timeStamp;pause('Mouse released. Resume, then click the view to capture it again.');},
   onError:()=>{$('hint').textContent='Mouse capture unavailable · drag to look or use arrows';}
 });
-function clearInput(){keyboard.clear();mouse.release();touch.clear();gamepad.reset();touchPointers.clear();document.querySelectorAll('.pressed').forEach(b=>b.classList.remove('pressed'));}
+function clearInput(){keyboard.clear();mouse.release();touch.clear();gamepad.reset();document.querySelectorAll('.pressed').forEach(b=>b.classList.remove('pressed'));}
 function announce(text){$('announcement').textContent=text;}
 function buildMeshes(){
   renderer.clearMeshes();
@@ -90,11 +89,17 @@ function render(alpha){
   }else $('bearing').textContent='ALL SIGNALS ACQUIRED';
 }
 function frame(now){
-  const delta=previousTime===null?0:Math.max(0,(now-previousTime)/1000);previousTime=now;
-  const pad=gamepad.sample(navigator.getGamepads?.()??[]);
+  let delta=previousTime===null?0:Math.max(0,(now-previousTime)/1000);previousTime=now;
+  const pad=gamepad.poll(navigator);
   if(padConnected&&!pad.connected)pause('Controller disconnected. Reconnect or continue with the keyboard.');
   padConnected=pad.connected;
-  if(pad.pause&&started){if(running)pause();else launch();}
+  if(pad.pause&&started){
+    if(running)pause();
+    else if(!document.hidden&&document.hasFocus()){
+      // Launch disarms the pad. Never integrate the resume press or paused time.
+      launch();previousTime=now;delta=0;
+    }
+  }
   const key=actions.flight(),screen=touch.flight();
   const input={thrust:key.thrust.map((v,i)=>clamp(v+screen.thrust[i]+pad.thrust[i],-1,1)),
     turn:key.turn.map((v,i)=>clamp(v+screen.turn[i]+pad.turn[i],-1,1)),brake:key.brake||screen.brake||pad.brake};
@@ -126,9 +131,23 @@ window.addEventListener('keydown',event=>{
 window.addEventListener('blur',()=>pause('The window lost focus. Resume when you are ready.'));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause('The tab was hidden. No simulation time passed while you were away.');});
 document.querySelectorAll('[data-action]').forEach(button=>{
-  button.addEventListener('pointerdown',event=>{if(!running)return;event.preventDefault();button.setPointerCapture(event.pointerId);touchPointers.set(event.pointerId,button.dataset.action);touch.set(button.dataset.action,true);button.classList.add('pressed');});
-  const release=event=>{touchPointers.delete(event.pointerId);const held=[...touchPointers.values()].includes(button.dataset.action);touch.set(button.dataset.action,held);if(!held)button.classList.remove('pressed');};
+  const action=button.dataset.action;
+  button.addEventListener('pointerdown',event=>{
+    if(!running)return;
+    event.preventDefault();button.setPointerCapture(event.pointerId);
+    touch.set(action,true,event.pointerId);button.classList.add('pressed');
+  });
+  const release=event=>{
+    if(event.type==='pointerup')touch.set(action,false,event.pointerId);
+    else touch.cancel(action,event.pointerId);
+    if(!touch.value(action))button.classList.remove('pressed');
+  };
   for(const name of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(name,release);
+});
+window.addEventListener('gamepaddisconnected',({gamepad:lost})=>{
+  if(padConnected&&gamepad.disconnect(lost)){
+    padConnected=false;pause('Controller disconnected. Reconnect or continue with the keyboard.');
+  }
 });
 window.addEventListener('pagehide',()=>pause());
 canvas.addEventListener('webglcontextlost',event=>{

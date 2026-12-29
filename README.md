@@ -85,6 +85,12 @@ flight rollback on rejected steps and small-angle guidance. Run
 The [movement contract](docs/API.md#collision) explains why a body can glide
 across a tile edge that a closed segment cast still detects.
 
+**[VJS-R004 — The Universal Controller](docs/VJS_R004.md)** compares the
+commands that keyboard, touch and gamepad produce in [Block Arena](demos/block-arena-lab/index.html).
+Try `bun test --timeout 120000 ./tests/universal-controller.test.js` for
+1,024 seeded inputs and 16 replay checks. The [input guide](docs/API.md#input-and-rendering)
+shows how to cancel one finger while another still holds an action.
+
 **Historical milestone: [v2.8.0 — The Game Maker API](https://github.com/QSOLKCB/VANILLAJS/releases/tag/v2.8.0).**
 Published 16 November 2026 from `f7cd8d6a61791128b12fd72f8c94b6481889d197`,
 after owner review and merge of [PR #103](https://github.com/QSOLKCB/VANILLAJS/pull/103).

@@ -8,7 +8,7 @@ import {Renderer,boxVertices,ringVertices} from '../../modules/render-webgl/inde
 import {createLab,stepLab,focusTarget,LABS} from './recipes.js';
 
 const $=id=>document.getElementById(id),canvas=$('range-view');
-const clock=new FixedClock(),actions=new Actions(),screen=new Actions(),pointers=new Map(),buttonKeys=new Set();
+const clock=new FixedClock(),actions=new Actions(),screen=new Actions();
 let session=createLab(),renderer,staticMesh,geometryMesh,lineMesh,labels=[],running=false,started=false,unavailable=false;
 let previousTime=null,frameHandle,lastHud=0,shownReceipt=null,pendingFire=false;
 const keyboard=attachKeyboard(window,actions,{bindings:{...flightBindings,KeyF:'fire'},enabled:()=>running});
@@ -22,7 +22,7 @@ const mouse=attachMouseLook(canvas,{enabled:()=>running&&!unavailable,
   onError:()=>{$('flight-hint').textContent='Mouse capture unavailable · drag to look or use arrows';}
 });
 function clearInput(){
-  keyboard.clear();mouse.release();screen.clear();pointers.clear();buttonKeys.clear();pendingFire=false;
+  keyboard.clear();mouse.release();screen.clear();pendingFire=false;
   document.querySelectorAll('.pressed').forEach(b=>b.classList.remove('pressed'));
 }
 function overlay(title,copy,label){
@@ -150,16 +150,27 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause('The 
 window.addEventListener('pagehide',()=>pause());
 document.querySelectorAll('[data-action]').forEach(button=>{
   const action=button.dataset.action;
-  const sync=()=>{const held=[...pointers.values()].includes(action)||buttonKeys.has(action);screen.set(action,held);button.classList.toggle('pressed',held);};
-  button.addEventListener('pointerdown',event=>{if(!running)return;event.preventDefault();button.setPointerCapture(event.pointerId);pointers.set(event.pointerId,action);if(action==='fire')pendingFire=true;sync();});
-  const release=event=>{pointers.delete(event.pointerId);sync();};
+  const sync=()=>button.classList.toggle('pressed',!!screen.value(action));
+  button.addEventListener('pointerdown',event=>{
+    if(!running)return;
+    event.preventDefault();button.setPointerCapture(event.pointerId);
+    screen.set(action,true,event.pointerId);sync();
+  });
+  const release=event=>{
+    if(event.type==='pointerup')screen.set(action,false,event.pointerId);
+    else screen.cancel(action,event.pointerId);
+    sync();
+  };
   for(const name of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(name,release);
   button.addEventListener('keydown',event=>{
     if(!['Space','Enter'].includes(event.code))return;
-    event.preventDefault();if(!running || (event.repeat&&!buttonKeys.has(action)))return;buttonKeys.add(action);sync();
+    event.preventDefault();if(!running || event.repeat)return;
+    screen.set(action,true,event.code);sync();
   });
-  button.addEventListener('keyup',event=>{if(['Space','Enter'].includes(event.code)){event.preventDefault();buttonKeys.delete(action);sync();}});
-  button.addEventListener('blur',()=>{buttonKeys.delete(action);sync();});
+  button.addEventListener('keyup',event=>{
+    if(['Space','Enter'].includes(event.code)){event.preventDefault();screen.set(action,false,event.code);sync();}
+  });
+  button.addEventListener('blur',()=>{screen.cancel(action,'Space');screen.cancel(action,'Enter');sync();});
   // Assistive activation may have no pointer/keyboard event sequence.
   button.addEventListener('click',event=>{if(running && action==='fire' && event.detail===0)pendingFire=true;});
 });

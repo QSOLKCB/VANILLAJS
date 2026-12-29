@@ -57,7 +57,7 @@ function reset(mode=session.state.mode,difficulty=session.state.difficulty) {
   pause();session=next;view?.clear();clock.reset();status();draw();
 }
 function input() {
-  const gamepad=pad.sample(navigator.getGamepads?.()??[]);
+  const gamepad=pad.poll(navigator);
   if(hadPad&&!gamepad.connected||gamepad.pause){pause();return null;}hadPad=gamepad.connected;
   const flags={left:1,right:2,up:4,down:8,jump:16,primary:32,secondary:64};let word=pending;pending=0;
   for(const [key,bit] of Object.entries(flags)) {const edge=actions.consume(key);if(actions.value(key)||(edge&&bit>=16))word|=bit;}
@@ -104,6 +104,9 @@ for(const button of document.querySelectorAll('[data-input]')) {
   button.addEventListener('lostpointercapture',e=>{if(pointers.has(e.pointerId))clearInput();});
 }
 window.addEventListener('keydown',e=>{if(e.code==='Escape'&&!e.repeat){e.preventDefault();if(running)pause();else run();}});
+window.addEventListener('gamepaddisconnected',({gamepad})=>{
+  if(running&&hadPad&&pad.disconnect(gamepad))pause();
+});
 window.addEventListener('blur',pause);window.addEventListener('pagehide',pause);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
 $('load-starter').addEventListener('click',()=>{fillDraft(starterPack($('starter').value));$('pack-note').textContent='Starter draft loaded. Validate & apply to play it.';});
