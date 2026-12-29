@@ -50,7 +50,12 @@ jobs:
           bun "$RUNNER_TEMP/flight-browser/node_modules/playwright/cli.js" install --only-shell chromium
       - name: Verify exact hosted browser toolchain
         if: steps.historical-scope.outputs.execute == 'true'
-        run: bun scripts/flight-browser-preflight.mjs
+        run: |
+          python3 scripts/browser-tooling.py --root "$RUNNER_TEMP/flight-browser" --verify
+          bun scripts/flight-browser-preflight.mjs
+          if [[ "$GITHUB_REF" == refs/pull/163/merge ]]; then
+            bun scripts/ci-pr163-scope.mjs browser
+          fi
       - name: Generate and persist real parametric WebGL assets through Visual Editor
         if: steps.historical-scope.outputs.execute == 'true'
         env:

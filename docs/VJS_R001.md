@@ -399,9 +399,24 @@ full original dependency graph, including checks for omitted files.
 
 The [proposed execution scope](../evidence/VJS-R001/proposed-targeted-browser-scope.json)
 identifies the package, 13 standalone harnesses, 52 Flight checks and six labs
-at 1,000 cycles each. Visual stays outside the proposal. The file grants no
-permission to run or promote evidence. See [PR #163](https://github.com/QSOLKCB/VANILLAJS/pull/163)
-for current qualification.
+at 1,000 cycles each. Visual stays outside the proposal. The owner separately
+[authorized this execution](../scripts/ci-pr163-authorization.json) for PR #163.
+The [scope check](../scripts/ci-pr163-scope.mjs) requires the exact proposal,
+changed package manifest, repository, branch, PR, base, previous head, workflow,
+job, hosted Ubuntu 24.04 runner and first attempt. Material and Replay Transport
+check out the actual PR head. Other jobs use GitHub's two-parent merge checkout.
+The source digest covers the NUL-delimited recursive Git tree listing except
+the decision file containing that digest. Its fields are validated separately.
+The preflight checks the Playwright file inventory and Chromium version.
+
+The original BUN-002 and PR #159 observations retain their producer identities.
+The ALIEN fixture reverses the one workflow change in memory and verifies the
+original digest. A negative control rejects the live workflow as historical
+evidence. Flight still verifies every assigned shard. Endurance still checks
+each lab's count and terminal report. The updated execution controls cannot
+publish PR results as reusable main evidence, authorize a later PR or alter
+the manual main overrides. See [PR #163](https://github.com/QSOLKCB/VANILLAJS/pull/163)
+for the actual execution results. Main still needs its own qualification.
 
 ### Recheck the package
 

@@ -9,7 +9,7 @@ import {assertQualifiedBun,QUALIFIED_BUN} from './js-runtime.mjs';
 export const BUN_BRIDGE_SCHEMA='qsol.vanillajs.bun-historical-source-bridge.v1';
 export const BUN_BRIDGE_DOMAIN='ORIGINAL_NODE_SOURCE_INFERENCE_WITH_SEPARATE_BUN_ORCHESTRATION_V1';
 export const BUN_BRIDGE_MANIFEST='scripts/bun-historical-bridge.json';
-export const BUN_BRIDGE_MANIFEST_SHA256='8f85477109adfad3819d56cc12cbda5b5aa200827870bc65bf0ab5b5f6bfa5dc';
+export const BUN_BRIDGE_MANIFEST_SHA256='12f908745a5a8265039cf5728e896a197772cd47913db847c4e176d673e3c9b0';
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const blob=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
 const safe=p=>typeof p==='string'&&/^[A-Za-z0-9._/-]+$/.test(p)&&!p.startsWith('/')&&!p.split('/').some(x=>!x||x==='.'||x==='..');

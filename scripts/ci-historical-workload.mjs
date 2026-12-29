@@ -11,6 +11,7 @@ import {gunzipSync} from 'node:zlib';
 import {hash,gitBlob,identity} from './browser-dependencies.mjs';
 import {auditAuthority,githubJSON,OWNER_CONTROLLED_MODEL} from './browser-receipt-authority.mjs';
 import {targetedExecutionScope,actionContext} from './ci-targeted-browser.mjs';
+import {authorizePR163,standaloneInScope} from './ci-pr163-scope.mjs';
 
 export const HISTORICAL_WORKLOAD_SCHEMA='qsol.vanillajs.owner-workload-admissions.v1';
 export const PRESERVED_ARTIFACT_POLICY='qsol.vanillajs.owner-preserved-artifact.v1';
@@ -333,7 +334,13 @@ async function main(){
       const route=targetedEvidenceRoute({workflow:entry.workflow,job:entry.job,context:actualContext});
       const scoped=route==='PR159_EXECUTION_AUTHORIZATION'?
         await targetedExecutionScope({root,workflow:entry.workflow,job:entry.job,context:actualContext}):null;
-      if(route==='PROMOTED_TARGETED_EVIDENCE'){
+      if(actualContext.event==='pull_request'&&actualContext.pullRequest===163&&standaloneInScope(entry.workflow,entry.job)){
+        const binding=authorizePR163({kind:'standalone',workflow:entry.workflow,job:entry.job});
+        const authority=await auditAuthority(api,{model:OWNER_CONTROLLED_MODEL});
+        need(authority.ok,'current owner-controlled protection qualification failed');
+        result={...baseResult(),execute:true,scopeSatisfied:true,authority,binding,
+          reason:'Owner-authorized PR163 execution pending. No historical result admitted.'};
+      }else if(route==='PROMOTED_TARGETED_EVIDENCE'){
         const {admittedTargetedWorkload}=await import('./ci-targeted-admission.mjs');
         result=await admittedTargetedWorkload({root,workflow:entry.workflow,job:entry.job,api});
       }else if(scoped){

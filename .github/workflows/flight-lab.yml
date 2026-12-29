@@ -211,8 +211,11 @@ jobs:
         id: explicit-execution-scope
         if: steps.historical.outputs.reused != 'true' && !(github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.full_browser == true)
         run: |
-          echo 'Browser NOT RUN (0 workload cycles): historical qualification is unresolved; only explicit main full-run dispatch authorizes this workload.' | tee -a "$GITHUB_STEP_SUMMARY"
-          exit 1
+          if [[ "$GITHUB_REF" != refs/pull/163/merge ]]; then
+            echo 'Browser NOT RUN (0 workload cycles): no explicit execution scope.' | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          bun scripts/ci-pr163-scope.mjs flight
       - uses: ./.github/actions/flight-tooling
         if: steps.historical.outputs.reused != 'true'
       - name: Authenticate previous main executions and plan the browser work once
@@ -272,7 +275,15 @@ jobs:
         with:
           artifact-id: ${{ needs.prepare.outputs.artifact-id }}
           sha256: ${{ needs.prepare.outputs.sha256 }}
+      - name: Bind the PR163 shard before browser provisioning
+        if: github.ref == 'refs/pull/163/merge'
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: bun scripts/ci-pr163-scope.mjs flight "$SHARD"
       - uses: ./.github/actions/flight-tooling
+      - name: Confirm PR163 browser identity
+        if: github.ref == 'refs/pull/163/merge'
+        run: bun scripts/ci-pr163-scope.mjs browser
       - name: Run assigned scenarios on the verified package
         env:
           SHARD: ${{ matrix.shard }}
