@@ -5,7 +5,7 @@ It is a small driving experiment, with real forces and contacts, for learning wh
 the new vehicle model does. It is not yet the complete HORIZON racing game.
 
 ```sh
-python3 -m http.server 8000 --bind 127.0.0.1
+uv run --no-project python -m http.server 8000 --bind 127.0.0.1
 ```
 
 Visit `http://127.0.0.1:8000/demos/horizon-lab/drive.html`. Native modules require
@@ -26,10 +26,25 @@ There are no accounts, downloaded assets or package-install requirements.
    **Restart** begins the same accepted trial again. **Return to start** provides
    explicit recovery after leaving the course, overturning or hitting model limits.
 
-The four on-screen driving buttons also accept held mouse/touch gestures and
+The five on-screen driving buttons also accept held mouse/touch gestures and
 keyboard Space/Enter. Releasing or cancelling a pointer releases its control.
 Leaving the window pauses and clears controls. Choose Start/Resume and release
 previously held keys before applying fresh input.
+
+## Compare two views
+
+Pause mid-turn and choose **Compare Three.js**. Drag the slider or focus it
+and use the arrow keys. Native WebGL 1 is on the left and Three.js r182 on
+the right. Switch between **Chase**, **Bonnet** and **Overlook**. Check the
+silhouette, wheels and road markings across the split. Lighting, sky and
+surface patterns differ. The fixed tick counter stays still while paused.
+Resume to compare in motion, or **Close comparison** to release the extra
+meshes and renderer.
+
+The [optional view](INTEROP_THREE_API.md) requires a second canvas with WebGL 2.
+If it cannot open, a message explains why. Continue driving in the native view.
+The full offline download includes the local renderer. Study and vehicle exports
+retain their original data formats.
 
 ## Make a change you can feel
 

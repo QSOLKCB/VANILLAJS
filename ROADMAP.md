@@ -77,7 +77,7 @@ movement, contact response and independent numerical references.
 
 ### VJS-R004 — THE UNIVERSAL CONTROLLER
 
-**Implemented for review.** The [controller report](docs/VJS_R004.md) covers
+**Merged in [PR #168](https://github.com/QSOLKCB/VANILLAJS/pull/168).** The [controller report](docs/VJS_R004.md) covers
 shared controls and the existing Block Arena command journal.
 
 - [x] Track simultaneous keys and pointers, preserve completed taps, cancel
@@ -88,22 +88,39 @@ shared controls and the existing Block Arena command journal.
   Re-execute 16 mixed-device recordings and reject 16 altered tapes.
 - [x] Check Chromium from source and the extracted offline package with real
   browser events and supplied controller samples.
-- [ ] Record the exact hosted results on the PR. A merge needs separate main
-  verification. Physical controllers, native touch hardware and cross-browser
-  parity remain unqualified.
+- [x] All 24 PR workflows passed on the scoped head. The merge at
+  `ec7e1c8` had 20 successful workflows out of 21.
+- [ ] [CAD-002 on main](https://github.com/QSOLKCB/VANILLAJS/actions/runs/52489590924)
+  timed out during checkout. Its browser work was NOT RUN. Physical controllers,
+  native touch hardware and cross-browser parity remain unqualified.
 
-VJS-R005 tracks INTEROP-001, the next established Third Dimension milestone.
+### VJS-R005 — THE PRESENTATION BRIDGE
+
+**Implemented for review.** [INTEROP-001](docs/VJS_R005.md) compares the
+[HORIZON drive](demos/horizon-lab/drive.html) with its optional
+[Three.js consumer](docs/INTEROP_THREE_API.md).
+
+- [x] Verify the exact local r182 inventory and preserve native startup.
+- [x] Compare 17 transforms at every recorded tick, check 1,024 seeded
+  cameras and run 1,000 CPU resource lifecycles.
+- [x] Submit the recorded pose through both canvases in three camera modes.
+  Lose and restore WebGL 2, remove the adapter and both vendor executables
+  from the isolated offline cache, reload and repeat all 120 ticks.
+- [ ] Record current hosted checks on the PR and verify any later main
+  merge independently. Physical GPU, other browsers, pixel equivalence and
+  cross-runtime floating-point identity remain unqualified.
+
+After INTEROP-001 acceptance the next milestone is VJS-R006 / ASSET-001.
 
 ### Proposed refinement tracking
 
 These identifiers track work alongside the established missions. They add no
-prerequisites. CI-INVARIANT-002 and BUN-002 shipped. INTEROP-001 remains the
-next Third Dimension implementation. ASSET-001 follows it, ANIM-001 and
+prerequisites. CI-INVARIANT-002 and BUN-002 shipped. ASSET-001 follows
+INTEROP-001, ANIM-001 and
 MATERIAL-002 can then proceed in parallel, and PROC-001 follows both.
 
 | Proposed mission | Scope |
 | --- | --- |
-| VJS-R005 — THE PRESENTATION BRIDGE | INTEROP-001. Exercise the optional locally vendored Three.js view with an existing consumer and retain native physics, collision and replay. |
 | VJS-R006 — THE ASSET GATEWAY | ASSET-001. Bound embedded GLB/glTF exchange, geometry, transforms and Blender integration using 3DLab and Weapon Model Foundry studies. |
 | VJS-R007 — THE ANIMATION ENGINE | ANIM-001. Sample joints and keyframes, blend poses and resolve attachments at deterministic times. |
 | VJS-R008 — THE MATERIAL ENGINE | MATERIAL-002. Define materials, lighting, procedural textures, surface properties, colour spaces and optional enhanced rendering. |
@@ -116,7 +133,7 @@ MATERIAL-002 can then proceed in parallel, and PROC-001 follows both.
 
 | Proposed work | Existing place to try it | Evidence for the decision |
 | --- | --- | --- |
-| INTEROP-001 | Draw one recorded HORIZON pose through the native view and an optional, locally vendored Three.js adapter. | Check handedness, +Y up, −Z forward and camera alignment. Remove the adapter and replay offline. Simulation results must survive that removal. |
+| [INTEROP-001 under review](docs/VJS_R005.md) | Compare the recorded HORIZON pose through native WebGL 1 and optional Three.js. | Check handedness, +Y up, −Z forward, camera alignment and replay after offline removal. |
 | ASSET-001 | Use one small self-contained Blender export and a deliberately linked variant from a local fixture set. | Check dimensions, pivots and bounds in an existing editor. Reject linked content without fetching it or replacing the open scene. Compare with 3D Lab's importer at the same pose. |
 | ANIM-001 and MATERIAL-002 | Use the admitted asset to sample a joint at three times and a material at fixed UVs. | Compare transforms and colour values independently of screenshot differences. Keep a static preview for unsupported features. |
 | PROC-001 | Rebuild a seeded region in two traversal orders. Use the [chunk tests](tests/chunk-grid.test.js) to check negative coordinates and exact cell boundaries. | Match shared edges and stable identities. Changing the preview radius must leave simulation and replay unchanged. |
@@ -320,7 +337,7 @@ historical execution from this change's results. Evidence and proofs stay intact
 
 ## Third Dimension programme — implementation pending qualification
 
-CI-INVARIANT-002 and BUN-002 shipped in v3.6.0. The remaining proposals follow
+CI-INVARIANT-002 and BUN-002 shipped in v3.6.0. The dependency order is
 INTEROP-001 → ASSET-001 → ANIM-001 / MATERIAL-002 → PROC-001. The
 [recovery record](docs/THIRD-DIMENSION-RECOVERY.md) preserves the earlier
 qualification attempts. Each proposed API needs its own implementation and

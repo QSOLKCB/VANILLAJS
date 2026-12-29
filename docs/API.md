@@ -1030,6 +1030,16 @@ Its project export is inert configuration, not a complete race. HORIZON-001
 is merged; [Race Foundry](HORIZON_RACING.md) provides the separate complete race workflow.
 [Compatibility and review gates](HORIZON_001.md).
 
+## INTEROP-001 optional presentation
+
+The experimental [Three.js adapter](INTEROP_THREE_API.md) consumes copied
+geometry, stable native IDs and column-major world matrices on a separate
+WebGL 2 canvas. Import `modules/interop/three/index.js` explicitly and await
+`loadThreePresentation()` only when requested. Keep the native view available
+if the import or context fails. The [HORIZON comparison](HORIZON_DRIVING.md#compare-two-views)
+shows how to reuse native poses without advancing simulation. Existing
+WebGL, scene, vehicle and replay consumers need no migration.
+
 ## HORIZON-002 vehicle dynamics
 
 The experimental [vehicle3d API](VEHICLE3D_API.md) adds strict versioned vehicle
