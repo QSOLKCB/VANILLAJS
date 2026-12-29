@@ -70,6 +70,7 @@ export async function checkAssetGateway(page,base,offline){
   const baked=await download('#model-save');
   const model=await importCreatorModel(Uint8Array.from(baked).buffer,{id:'mesh-2',...metadata});
   assert.deepEqual(model.asset,JSON.parse(before).project.assets[1]);
+  const surface=await checkSurface(page,download,preview,before,baked,rendered);
   const animation=await checkAnimation(page,download,preview,before,baked,rendered);
   await submit({name:'baked.glb',mimeType:ramp.mimeType,buffer:baked},'Added mesh-3');
   assert.deepEqual(JSON.parse(await text('#model-receipt')).bounds,receipt.bounds);
@@ -94,7 +95,69 @@ export async function checkAssetGateway(page,base,offline){
   page.off('request',watch);
   assert.deepEqual(requests,[]);
   return {offline,source:receipt.sha256,bounds:receipt.bounds,meshPivot:receipt.poses[1].pivot,
-    linkedRejected:true,sceneUnchanged:true,requests,animation,roundTrip:model.receipt.sha256};
+    linkedRejected:true,sceneUnchanged:true,requests,animation,surface,roundTrip:model.receipt.sha256};
+}
+
+// Compare the displayed samples with a Python Decimal fixture, independently of rasterisation.
+async function checkSurface(page,download,preview,before,baked,rendered){
+  const refs=JSON.parse(await readFile('tests/fixtures/asset-gateway/surface.json','utf8'));
+  const load=buffer=>page.setInputFiles('#surface-load',{name:'surface.json',mimeType:'application/json',buffer});
+  const rows=()=>page.locator('#surface-probes tr').evaluateAll(list=>
+    list.map(row=>Array.from(row.cells,cell=>cell.textContent)));
+  async function compare(pattern){
+    const probes=await rows();
+    assert.equal(probes.length,3);
+    refs.filter(r=>r.pattern===pattern).forEach((ref,i)=>{
+      const [uv,linear,hex]=probes[i];
+      assert.deepEqual(uv.split(', ').map(Number),ref.uv);
+      const v=linear.split(' ').map(Number);
+      ref.linear.forEach((x,j)=>assert.ok(Math.abs(x-v[j])<=5.1e-7));
+      assert.deepEqual(hex.slice(1).match(/../g).map(x=>parseInt(x,16)),ref.rgb8);
+    });
+    return probes.map(p=>p[2]);
+  }
+  await page.click('#finish summary');
+  await page.check('#surface-enabled');
+  const checker=await compare('checker'),first=await preview();
+  assert.notEqual(first,rendered);
+  await page.selectOption('#surface-light','unlit');
+  assert.deepEqual((await rows()).map(r=>r[2]),['#17898f','#ffbd63','#ffbd63']);
+  await page.selectOption('#surface-light','studio');
+  await page.selectOption('#surface-pattern','stone');
+  await page.fill('#surface-frequency','0.75');
+  await page.press('#surface-frequency','Enter');
+  const stone=await compare('stone'),grain=await preview();
+  assert.notEqual(grain,first);
+  const saved=await download('#surface-save'),material=JSON.parse(saved);
+  assert.equal(material.format,'qsol.vanillajs.surface.v1');
+  assert.equal(material.frequency,.75);
+  await page.locator('#surface-emission').press('End');
+  assert.notEqual(await preview(),grain);
+  await load(saved);
+  await page.waitForFunction(()=>document.querySelector('#surface-emission').value==='0');
+  assert.equal(await preview(),grain);
+  assert.deepEqual(await download('#surface-save'),saved);
+  for(const [bytes,reason] of [[Buffer.alloc(2049),'2 KiB'],
+    [Buffer.from(JSON.stringify({...material,uri:'linked.png'})),'exact fields']]){
+    await load(bytes);
+    await page.waitForFunction(s=>document.querySelector('#surface-status').textContent.includes(s),reason);
+    assert.equal(await preview(),grain);
+    assert.deepEqual(await download('#surface-save'),saved);
+  }
+  await page.click('#rig-create');
+  const start=await preview();
+  await page.locator('#rig-time').evaluate(el=>{el.value=60;el.dispatchEvent(new Event('input'));});
+  assert.notEqual(await preview(),start);
+  await compare('stone');
+  assert.deepEqual(await download('#model-save'),baked);
+  assert.deepEqual(await download('#export'),before);
+  await page.click('#rig-rest');
+  assert.equal(await preview(),grain);
+  await page.uncheck('#surface-enabled');
+  assert.deepEqual(await rows(),[]);
+  await page.click('#finish summary');
+  assert.equal(await preview(),rendered);
+  return {checker,stone,posedTick:60,invalidRejected:true,staticRestored:true};
 }
 
 // Inspect the displayed transforms independently of the canvas and native sampler.

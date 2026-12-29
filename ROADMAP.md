@@ -128,7 +128,7 @@ shared controls and the existing Block Arena command journal.
 
 ### VJS-R007 — THE ANIMATION ENGINE
 
-**Implemented for review.** [ANIM-001](docs/VJS_R007.md) adds a
+**Merged in [PR #171](https://github.com/QSOLKCB/VANILLAJS/pull/171).** [ANIM-001](docs/VJS_R007.md) adds a
 [native fixed-tick rig](docs/ANIM_001.md) to the existing scene graph.
 Try the selected mesh in [World Foundry](demos/creator-interop-lab/index.html#gateway).
 
@@ -137,12 +137,28 @@ Try the selected mesh in [World Foundry](demos/creator-interop-lab/index.html#ga
 - [x] Compare the Blender ramp at ticks 0, 60 and 120. Check 1,024 seeded
   reference poses and 1,024 faults. Preserve static exports and check
   preview cancellation and rig restoration from source and offline.
-- [ ] Record current hosted checks on the PR and verify a later merge
-  independently. No general glTF rig import or animated material support.
+- [x] All 24 PR workflows passed. The merged tree matched the tested tree.
+- [ ] On merge `5097fa7`, 20 workflows passed. [QGAME-MATH-001](https://github.com/QSOLKCB/VANILLAJS/actions/runs/52513333519)
+  was cancelled during checkout. Its local oracle and 12 Bun tests passed
+  separately. Hosted execution for that merge remains unverified.
 
-VJS-R008 / MATERIAL-002 is next in the refinement sequence. It shares
-ASSET-001 as its prerequisite with ANIM-001 and can proceed independently.
-PROC-001 follows both.
+### VJS-R008 — THE MATERIAL ENGINE
+
+**Implemented for review.** [MATERIAL-002](docs/VJS_R008.md) adds
+[procedural surface materials](docs/MATERIAL_002.md) to the existing
+[World Foundry preview](demos/creator-interop-lab/index.html#gateway).
+
+- [x] Sample an admitted static mesh at fixed UVs. Check linear-light
+  mixing, metallic and roughness response and sRGB bytes against an
+  independent Decimal reference.
+- [x] Keep rest coordinates while posing the mesh. Isolate editable
+  recipes, lighting and the optional depth buffer from world exports.
+- [ ] Verify the hosted PR and a later merge separately. Embedded GLB
+  material import, texture files and hardware qualification stay out of scope.
+
+VJS-R009 / PROC-001 follows ANIM-001 and MATERIAL-002. Start with
+traversal-independent terrain seams and stable identities. Keep preview
+distance separate from collision and replay.
 
 ### Proposed refinement tracking
 
@@ -153,7 +169,6 @@ MATERIAL-002 can then proceed in parallel, and PROC-001 follows both.
 
 | Proposed mission | Scope |
 | --- | --- |
-| VJS-R008 — THE MATERIAL ENGINE | MATERIAL-002. Define materials, lighting, procedural textures, surface properties, colour spaces and optional enhanced rendering. |
 | VJS-R009 — THE PROCEDURAL WORLD | PROC-001. Check seeded geometry, terrain seams, sparse indices, streaming and detail selection. |
 | VJS-R010 — THE AUDIO BRIDGE | Investigate Demolab sample scheduling, interactive synthesis, compact banks and audio-event replay. Preserve CHIP-AUDIO and existing players. |
 | VJS-R011 — THE AGENT ENGINE | Improve contract discovery, SDK distribution, headless reports and native CLI tooling where justified. |
@@ -165,8 +180,8 @@ MATERIAL-002 can then proceed in parallel, and PROC-001 follows both.
 | --- | --- | --- |
 | [INTEROP-001 merged](docs/VJS_R005.md) | Compare the recorded HORIZON pose through native WebGL 1 and optional Three.js. | Check handedness, +Y up, −Z forward, camera alignment and replay after offline removal. |
 | [ASSET-001 merged](docs/VJS_R006.md) | Use one small self-contained Blender export and a deliberately linked variant from a local fixture set. | Check dimensions, pivots and bounds in an existing editor. Reject linked content without fetching it or replacing the open scene. Compare with 3D Lab's importer at the same pose. |
-| [ANIM-001 under review](docs/VJS_R007.md) | Sample the admitted ramp at three times in World Foundry. | Compare joint and tip coordinates against independent lever arms. Retain the static mesh on unsupported input. |
-| MATERIAL-002 | Sample a material at fixed UVs using an admitted asset and an explicit mapping. | Compare colour values independently of screenshots. Keep a static preview for unsupported features. |
+| [ANIM-001 merged](docs/VJS_R007.md) | Sample the admitted ramp at three times in World Foundry. | Compare joint and tip coordinates against independent lever arms. Retain the static mesh on unsupported input. |
+| [MATERIAL-002 under review](docs/VJS_R008.md) | Sample a material at fixed UVs using an admitted asset and an explicit mapping. | Compare colour values independently of screenshots. Keep a static preview for unsupported features. |
 | PROC-001 | Rebuild a seeded region in two traversal orders. Use the [chunk tests](tests/chunk-grid.test.js) to check negative coordinates and exact cell boundaries. | Match shared edges and stable identities. Changing the preview radius must leave simulation and replay unchanged. |
 
 Keep game rules and DOM layout with each consumer. Start with a failing example in an existing module. Add a public helper only when its behaviour, dependency direction and second use are clear. Record the contract in [MODULES.json](MODULES.json) and the API guide when the interface changes.

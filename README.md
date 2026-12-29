@@ -110,6 +110,11 @@ geometry and rejects linked resources before changing the scene.
 blend and inspect two joints and a tip attachment. Save the animation
 separately to preserve the original geometry.
 
+**[VJS-R008 — The Material Engine](docs/VJS_R008.md)** adds optional
+[procedural surface materials](docs/MATERIAL_002.md). In [World Foundry](demos/creator-interop-lab/index.html#gateway),
+open **Surface material** to light a mesh, sample the paint at three UV
+points and save a recipe. Try the lift rig with the pattern enabled.
+
 **Historical milestone: [v2.8.0 — The Game Maker API](https://github.com/QSOLKCB/VANILLAJS/releases/tag/v2.8.0).**
 Published 16 November 2026 from `f7cd8d6a61791128b12fd72f8c94b6481889d197`,
 after owner review and merge of [PR #103](https://github.com/QSOLKCB/VANILLAJS/pull/103).
@@ -292,7 +297,7 @@ module's linked specialist guide before calling an API.
 | Exact simulation | `integer-math`, `integer-vector`, `integer-time`, `integer-physics`, `integer-engine`, `integer-replay` |
 | ALIEN MATH authoring | `exact-rational`, `exact-interval`, `exact-geometry`, `rational-q16`, `exact-d4`, `exact-graph`, `exact-course`, `exact-circuit` |
 | Arcade and FPS | `motion2d`, `combat2d`, `combat3d`, `mod-arcade`, `mod-fps` |
-| Lit 3D meshes, scenery, vehicles and engine sound | `render-lit`, `scenic3d`, `vehicle3d`, `vehicle-audio` |
+| Lit 3D meshes, scenery, vehicles and engine sound | `render-lit`, `surface-material`, `scenic3d`, `vehicle3d`, `vehicle-audio` |
 | Tile worlds and body collision | `tilemap`, `motion2d` |
 | Scene composition and narrative | `scene-graph`, `narrative` |
 | Sprites and game feel | `sprite2d`, `weapon-feel` |

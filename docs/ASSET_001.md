@@ -4,7 +4,9 @@
 
 To exercise a static mesh with a separate native rig, see the
 [animation preview](ANIM_001.md). Embedded animation channels and skins
-remain outside this GLB profile.
+remain outside this GLB profile. The [material preview](MATERIAL_002.md)
+uses its own recipe and derives UVs from baked vertices. Keep material
+export off in Blender.
 
 ## From Blender to a placed prop
 

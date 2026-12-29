@@ -27,6 +27,12 @@ release labels; preserve them unless a separate migration is authorised.
 
 ## Extend a module safely
 
+For [surface materials](MATERIAL_002.md), compare the six ramp samples
+with `uv run --no-project python scripts/material-reference.py --check`
+and `bun test --timeout 120000 ./tests/surface-material.test.js`.
+Use the pinned local browser check below for editable recipes and static
+fallback. Keep the colour reference independent of canvas screenshots.
+
 For [joint animation](ANIM_001.md), run the absolute-tick and independent
 reference checks in `./tests/animation-rig.test.js`. Check both playback
 and scrubbing on the admitted mesh with `scripts/check-drive-browser.mjs`.

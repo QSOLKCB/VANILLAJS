@@ -558,6 +558,7 @@
     "demos/horizon-lab/start.js": "fd3f25ccb640cef88a5525c98f9ce27a8b2ee881aa05ff5f560b4cf4e2c08f27",
     "demos/horizon-lab/view.js": "6e4e475e39eb14c9270068b8c0e51616c9b50434bb3c370b78581215f331c024",
     "modules/render-lit/index.js": "b1c8c39b5640c83fcefa330510caa6fb0f9e8b30c3f673fe37a6187a9ef3d7f7",
+    "modules/render-lit/surface.js": "8e41dcb3ae36d68b03af595d078ff2d53e62cb358d0271fc2b994fad8ce186a0",
     "modules/scenic3d/index.js": "dfed00913da27f97806c39ddc5d472de1d9382994fed51101048b24d0775a30e",
     "demos/horizon-lab/scenery.js": "f6618721b2ad4365292300d0ff534f1ce2f47712ebc5c740381b250a32068acf",
     "demos/horizon-lab/drive-app.js": "5c14d2c9697278dd6246b4bbc07a900889cf111dac001076b4b399c0916d6c80",
@@ -771,9 +772,11 @@
     "demos/cockpit-physics-lab/missiles.js": "7334a3a88fda8aefaad13d2d18ca97b8e09ee10fe710fcd34888fe5ad72b4afe",
     "demos/copper-lab/main.js": "29023d2318ded51a7d4935395932b7fcce390696484473ffe93d436ac38f7acc",
     "demos/creator-interop-lab/app.js": "65357b81ef3520301c7975f495e709c0717a15a09ae4e934e27accc2857eda29",
-    "demos/creator-interop-lab/animation.js": "9955c2610dee1a8a3eeeeecbb17c333e894f5deba091cb4cb71cc6f804a8293c",
+    "demos/creator-interop-lab/animation.js": "22d7bda2ae145bf6e094e0d7305f71df9eef5f7856b3081653798bde72211f51",
     "demos/creator-interop-lab/lift.js": "2cf766d5ceb5629a536f79b802c45dafb90f2717c250209b2d49e1621c8c6748",
-    "demos/creator-interop-lab/preview.js": "a84ef2a6a625c1071bcbe5c47afe517f180f39955789ad5d0f409f4d4d16756d",
+    "demos/creator-interop-lab/preview.js": "5bc52722e7c724c19f9ba045c2da7eed3f417dce2032aec3d33b1b93969e6197",
+    "demos/creator-interop-lab/surface-panel.js": "b9ff44e0e44465351c37ce2102d8b87d048c4ccdddd55aca8e5f09b80335d4d7",
+    "demos/creator-interop-lab/surface-view.js": "e8b8b66c160835b113eae0dbaf26223a9f71207cced48ff502588a2f9ba533fc",
     "demos/dreamline/app.js": "3183eb95d28a5b16fedb14c3751e5160a0289b44fa6a7b5cb3003f9b49bd0264",
     "demos/dreamline/film.js": "c12ab6077a59114a8877c2bb5d2950137694fa61bb8eba447e55c9c043222047",
     "demos/dreamline/geometry.js": "6331ceb10b7dec8d4ef6fa53007fc32e6cf443cca902375bc3fe03c2961ee477",
@@ -1994,6 +1997,14 @@
       "tests/scene-graph.test.js",
       "tests/animation-rig.test.js",
       "tests/fixtures/asset-gateway/ramp.glb"
+    ],
+    "modules/render-lit/": [
+      "docs/RENDER_LIT_API.md",
+      "docs/MATERIAL_002.md",
+      "tests/render-lit.test.js",
+      "tests/surface-material.test.js",
+      "tests/fixtures/asset-gateway/ramp.glb",
+      "tests/fixtures/asset-gateway/surface.json"
     ]
   }
 }
