@@ -1,8 +1,53 @@
 # VANILLAJS roadmap
 
+## v4.0.0 — THE INDEPENDENT ENGINE
+
+**Published** from [`5cbb360`](https://github.com/QSOLKCB/VANILLAJS/commit/5cbb36099015dbc24bd08876a1548447e7d650a3)
+after [PR #176](https://github.com/QSOLKCB/VANILLAJS/pull/176).
+All twelve refinement missions shipped. The [92 engine modules](MODULES.json)
+remain experimental.
+
+[Release notes](https://github.com/QSOLKCB/VANILLAJS/releases/tag/v4.0.0) ·
+[Downloads and checksums](README.md#release-downloads) ·
+[Reproduce the checks](docs/VJS_R012.md#reproduce) ·
+[Changes since v3.6.0](https://github.com/QSOLKCB/VANILLAJS/compare/v3.6.0...v4.0.0)
+
+### Release verification
+
+| What ran | Result on the release tree |
+| --- | --- |
+| [Recorded drive](docs/VJS_R012.md) | All 120 ticks matched in Bun under nine schedules. Reversing the steering first changed the command and state at tick 31. |
+| [Local checks](docs/VJS_R012.md#verification-ledger) | 1,879 Bun tests passed across 240 files. Independent maths and physics references covered 1,024 cases each. |
+| [PR #176](https://github.com/QSOLKCB/VANILLAJS/pull/176) and [merged main](https://github.com/QSOLKCB/VANILLAJS/commit/5cbb36099015dbc24bd08876a1548447e7d650a3) | 23 of 23 workflows passed on the PR and 20 of 20 on the merge. Both commits have the same Git tree. |
+| [Flight and Pages](https://github.com/QSOLKCB/VANILLAJS/actions/runs/52547742450) | Seven workers ran all 52 browser checks fresh. Pages deployed successfully. |
+| [Endurance](https://github.com/QSOLKCB/VANILLAJS/actions/runs/52547742856) | Eight labs completed 1,000 fresh cycles each, 8,000 in total. |
+| [Release archives](docs/VJS_R012.md#distribution) | The offline site, Agent SDK and authoring SDK reproduced the recorded SHA-256 digests. The site has 1,142 files including its manifest. |
+
+The [downloadable report](https://github.com/QSOLKCB/VANILLAJS/releases/download/v4.0.0/qualification.json)
+records the local staging run. Its `releaseAuthorized: false` field means the
+tool leaves publication to the owner. The hosted results above belong to
+the tagged revision. Earlier workflow failures remain recorded with the
+commits that produced them.
+
+### Open checks after v4.0.0
+
+- **Replay across runtimes.** The original HORIZON trace first differs in
+  right-front wheel slip at tick 34 by 2.22 × 10⁻¹⁶ between Bun and Chromium.
+  Record the first differing field in other browser engines before extending
+  the within-runtime guarantee.
+- **Physical devices.** Measure native touch and controller behaviour, audio
+  latency and GPU frame times on identified hardware. The Chromium checks
+  used software rendering.
+- **Full-race replay.** The [Agent Engine](docs/AGENT_ENGINE.md) runs up to
+  128 ticks on a flat reference surface. A full race would also need to
+  record the course, rivals, collisions and recovery.
+
 ## The refinement phase
 
-**First question. Can the same recorded drive finish identically with the renderer disconnected, running slowly or replaced?** Use the current HORIZON drive and the [replay audit](docs/REPLAY_AUDIT_001.md) to test that boundary before introducing another presentation path.
+The question behind v4.0.0 was whether a recorded drive could finish
+identically with the renderer disconnected, running slowly or replaced.
+The [replay audit](docs/REPLAY_AUDIT_001.md) and the experiments below
+show which inputs and results can be compared.
 
 [v3.6.0 · The Invariant Revolution](https://github.com/QSOLKCB/VANILLAJS/releases/tag/v3.6.0) shipped CI-INVARIANT-002 and BUN-002. The release records 1,686 passing Bun tests and 52 reused Flight checks. It ran zero new endurance cycles. The [sparse chunk query](docs/CHUNK_GRID.md) landed afterwards in the editor SDK. Its distance rings select detail for presentation. Collision and simulation still need the full world.
 
@@ -208,8 +253,8 @@ Try the selected mesh in [World Foundry](demos/creator-interop-lab/index.html#ga
 
 ### VJS-R012 — THE FINAL QUALIFICATION
 
-**Implemented for review.** [Qualification report and reproduction](docs/VJS_R012.md).
-The local tools stage review artifacts without publishing them.
+**Released in v4.0.0 via [PR #176](https://github.com/QSOLKCB/VANILLAJS/pull/176).**
+[Engineering report](docs/VJS_R012.md) · [Release verification](#release-verification)
 
 - [x] Compare all 120 accepted drive ticks across nine schedules. Exercise
   the Agent Engine, lift rig and audio clock. Detect altered steering,
@@ -217,9 +262,9 @@ The local tools stage review artifacts without publishing them.
 - [x] Repeat independent numerical checks, CPU measurements, offline
   Chromium checks and separate SDK imports. Check the complete worker
   template and compare all package bytes with a clean rebuild.
-- [ ] Review the scoped PR checks and fresh protected-main results after
-  merge. Rebuild the chosen release commit and verify its digests before
-  owner approval, version selection or publication.
+- [x] Check the PR and merged tree separately, rebuild the tagged source
+  and verify all three archives. The [release](https://github.com/QSOLKCB/VANILLAJS/releases/tag/v4.0.0)
+  includes the archives, qualification report and checksums.
 - [ ] Other browser engines, physical controllers, audio devices and GPU
   performance remain unqualified. The original HORIZON drive still differs
   between Bun and Chromium at tick 34. Keep floating claims runtime-local.
@@ -231,9 +276,11 @@ The local tools stage review artifacts without publishing them.
 The VJS-R identifiers track work alongside established missions. They add
 no prerequisites. Experimental APIs retain their documented boundaries.
 
-### Next reviews · Reuse existing consumers
+<a id="next-reviews--reuse-existing-consumers"></a>
 
-| Proposed work | Existing place to try it | Evidence for the decision |
+### Recheck the released features in their labs
+
+| Feature | Where to try it | What to verify |
 | --- | --- | --- |
 | [INTEROP-001 merged](docs/VJS_R005.md) | Compare the recorded HORIZON pose through native WebGL 1 and optional Three.js. | Check handedness, +Y up, −Z forward, camera alignment and replay after offline removal. |
 | [ASSET-001 merged](docs/VJS_R006.md) | Use one small self-contained Blender export and a deliberately linked variant from a local fixture set. | Check dimensions, pivots and bounds in an existing editor. Reject linked content without fetching it or replacing the open scene. Compare with 3D Lab's importer at the same pose. |
@@ -245,7 +292,9 @@ no prerequisites. Experimental APIs retain their documented boundaries.
 
 Keep game rules and DOM layout with each consumer. Start with a failing example in an existing module. Add a public helper only when its behaviour, dependency direction and second use are clear. Record the contract in [MODULES.json](MODULES.json) and the API guide when the interface changes.
 
-### Verification for these proposals
+<a id="verification-for-these-proposals"></a>
+
+### Verification for future changes
 
 Use the [qualified Bun toolchain](docs/BUN_002.md) for active regression, source, build and offline checks. Verify changed browser behaviour on the packaged path and offline. Apply the [evidence policy](docs/CI_INVARIANT_002_AUTHORITY.md) and report executed, reused, archival, failed and unrun work separately. Physical GPU checks remain owner-dispatched on reviewed main.
 
@@ -448,8 +497,8 @@ CI-INVARIANT-002 and BUN-002 shipped in v3.6.0. The dependency order is
 INTEROP-001 → ASSET-001 → ANIM-001 / MATERIAL-002 → PROC-001. The
 [recovery record](docs/THIRD-DIMENSION-RECOVERY.md) preserves the earlier
 qualification attempts. The five implementations merged in R005–R009.
-Their individual reports above set the experimental limits. R012 checks
-their interactions and distribution ahead of the owner's release decision.
+Their individual reports above set the experimental limits. R012 checked
+their interactions and distribution for [v4.0.0](#release-verification).
 
 The owner permits a bounded, optional locally vendored Three.js presentation
 adapter. Native mathematics, physics, collision, input, audio, fixed simulation,
