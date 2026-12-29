@@ -104,7 +104,11 @@ export function inverseSceneMatrix(m){
   const out=[n[0],n[3],n[6],0, n[1],n[4],n[7],0, n[2],n[5],n[8],0, 0,0,0,1];
   for(let r=0;r<3;r++)out[12+r]=-(out[r]*m[12]+out[4+r]*m[13]+out[8+r]*m[14]);return affine(out);
 }
-export function transformPoint(matrix,point){affine(matrix);const p=vector(point,3,-1e7,1e7,'point');return [0,1,2].map(r=>number(matrix[r]*p[0]+matrix[4+r]*p[1]+matrix[8+r]*p[2]+matrix[12+r],-1e7,1e7,'transformed point'));}
+export function transformPoint(matrix,point){
+  affine(matrix);
+  return applyPoint(matrix,vector(point,3,-1e7,1e7,'point'));
+}
+function applyPoint(matrix,p){return [0,1,2].map(r=>number(matrix[r]*p[0]+matrix[4+r]*p[1]+matrix[8+r]*p[2]+matrix[12+r],-1e7,1e7,'transformed point'));}
 function sampled(t,time){
   if(time<=t.keys[0].time)return t.keys[0].transform;if(time>=t.keys.at(-1).time)return t.keys.at(-1).transform;
   const end=t.keys.findIndex(k=>k.time>=time),a=t.keys[end-1],b=t.keys[end],f=(time-a.time)/(b.time-a.time);
@@ -130,4 +134,185 @@ export class SceneGraph {
   replace(value){const next=validateSceneGraph(value);this.#graph=next;}
   snapshot(){return clone(this.#graph);}
   sample(time=0){number(time,0,this.#graph.duration,'sample time');return sample(this.#graph,time);}
+}
+
+// ANIM-001. Native companion data to a static mesh. No change to scene-graph v1.
+export const ANIMATION_FORMAT='qsol.vanillajs.animation.v1';
+
+function tick(value,max,label){
+  if(!Number.isSafeInteger(value)||value<0||value>max)throw new RangeError(label+' outside tick range');
+  return value===0?0:value;
+}
+function unique(items,label){
+  const byId=new Map(items.map(item=>[item.id,item]));
+  if(!items.length||items.length!==byId.size)throw new TypeError(label+' requires distinct IDs');
+  return byId;
+}
+function animationData(value,count){
+  record(value,['format','tickRate','joints','attachments','clips','weights'],'animation');
+  if(value.format!==ANIMATION_FORMAT)throw new TypeError('unsupported animation format');
+  const tickRate=tick(value.tickRate,1000,'tick rate');
+  if(!tickRate)throw new RangeError('positive tick rate required');
+  const joints=list(value.joints,32,'joints').map(j=>{
+    record(j,['id','parent','transform'],'joint');
+    return {id:id(j.id,'joint'),parent:j.parent===null?null:id(j.parent,'parent'),transform:transform(j.transform)};
+  });
+  const byId=unique(joints,'joints');
+  container(joints,[]);
+  function joint(key){
+    if(!byId.has(key))throw new TypeError('missing joint');
+    return key;
+  }
+  const attachments=list(value.attachments,32,'attachments').map(a=>{
+    record(a,['id','joint','transform'],'attachment');
+    return {id:id(a.id,'attachment'),joint:joint(a.joint),transform:transform(a.transform)};
+  });
+  unique([...joints,...attachments],'joints and attachments');
+  let total=0;
+  const clips=list(value.clips,8,'clips').map(c=>{
+    record(c,['id','ticks','tracks'],'clip');
+    const ticks=tick(c.ticks,300*tickRate,'duration');
+    if(!ticks)throw new RangeError('positive clip duration required');
+    const targets=new Set();
+    const tracks=list(c.tracks,32,'tracks').map(t=>{
+      record(t,['joint','interpolation','keys'],'track');
+      if(targets.has(t.joint))throw new TypeError('duplicate joint track');
+      targets.add(joint(t.joint));
+      if(!['step','linear'].includes(t.interpolation))throw new TypeError('unknown interpolation');
+      let previous=-1;
+      const keys=list(t.keys,32,'keys').map(k=>{
+        record(k,['tick','transform'],'key');
+        const at=tick(k.tick,ticks,'key');
+        if(at<=previous)throw new RangeError('keys must increase strictly');
+        if(++total>1024)throw new RangeError('animation key budget');
+        previous=at;
+        return {tick:at,transform:transform(k.transform)};
+      });
+      if(!keys.length)throw new RangeError('empty track');
+      return {joint:t.joint,interpolation:t.interpolation,keys};
+    });
+    return {id:id(c.id,'clip'),ticks,tracks};
+  });
+  unique(clips,'clips');
+  const weights=list(value.weights,256,'skin weights').map(row=>{
+    const seen=new Set();
+    let sum=0;
+    const entries=list(row,4,'influences').map(w=>{
+      record(w,['joint','weight'],'influence');
+      const weight=number(w.weight,0,1,'skin weight');
+      if(!weight||seen.has(w.joint))throw new RangeError('positive distinct influences required');
+      seen.add(joint(w.joint));
+      sum+=weight;
+      return {joint:w.joint,weight};
+    });
+    if(Math.abs(sum-1)>1e-6)throw new RangeError('skin weights must sum to one');
+    return entries;
+  });
+  if(weights.length!==count)throw new RangeError('one weight row per bind vertex required');
+  const data={format:ANIMATION_FORMAT,tickRate,joints,attachments,clips,weights};
+  if(new TextEncoder().encode(JSON.stringify(data)).length>SCENE_GRAPH_BYTES)throw new RangeError('animation exceeds 256 KiB');
+  return data;
+}
+
+// Canonical signs resolve an exact half-turn independently of q versus -q.
+function canonical(q){
+  const unit=quatNormalize(q);
+  return (unit[3]||unit[0]||unit[1]||unit[2])<0?unit.map(x=>-x):unit;
+}
+function spherical(a,b,t){
+  const start=canonical(a),end=canonical(b);
+  const dot=start.reduce((sum,x,i)=>sum+x*end[i],0);
+  if(Math.abs(dot)>1-1e-10)return quatInterpolate(start,end,t);
+  const angle=Math.acos(Math.abs(dot)),sine=Math.sin(angle);
+  const left=Math.sin((1-t)*angle)/sine,right=Math.sin(t*angle)/sine*(dot<0?-1:1);
+  return quatNormalize(start.map((x,i)=>left*x+right*end[i]));
+}
+function tween(a,b,t){
+  if(t===0)return a;
+  if(t===1)return b;
+  return {position:mix(a.position,b.position,t),rotation:spherical(a.rotation,b.rotation,t),
+    scale:mix(a.scale,b.scale,t)};
+}
+function keyPose(track,time,rest){
+  if(!track)return rest;
+  const keys=track.keys;
+  const i=keys.findIndex(k=>k.tick>time);
+  if(i===-1)return keys.at(-1).transform;
+  if(!i)return keys[0].transform;
+  const a=keys[i-1],b=keys[i];
+  if(track.interpolation==='step')return a.transform;
+  return tween(a.transform,b.transform,(time-a.tick)/(b.tick-a.tick));
+}
+function skin(matrixById,vertices,weights){
+  return vertices.map((v,i)=>{
+    const p=[0,0,0];
+    for(const {joint,weight} of weights[i]){
+      const q=applyPoint(matrixById.get(joint),v);
+      for(let k=0;k<3;k++)p[k]+=weight*q[k];
+    }
+    return p;
+  });
+}
+
+/** Compile bind inverses once. Every absolute tick returns detached presentation data. */
+export class AnimationRig {
+  #data;
+  #ordered;
+  #clips;
+  #vertices;
+  #weights;
+  #sockets;
+  constructor(definition,vertices=[]){
+    this.#vertices=list(vertices,256,'bind vertices').map(p=>vector(p,3,-2000,2000,'bind vertex'));
+    const data=animationData(definition,this.#vertices.length);
+    this.#data=data;
+    this.#clips=new Map(data.clips.map(c=>[c.id,{ticks:c.ticks,tracks:new Map(c.tracks.map(t=>[t.joint,t]))}]));
+    const bind=new Map();
+    this.#ordered=expand({nodes:data.joints,instances:[],prefabs:[]}).map(j=>{
+      const local=transformMatrix(j.transform);
+      const world=j.parent===null?local:multiplySceneMatrices(bind.get(j.parent),local);
+      bind.set(j.id,world);
+      return {...j,inverse:inverseSceneMatrix(world)};
+    });
+    this.#sockets=data.attachments.map(a=>({...a,local:transformMatrix(a.transform)}));
+    this.#weights=data.weights.map(row=>{
+      const sum=row.reduce((n,w)=>n+w.weight,0);
+      return row.map(w=>({joint:w.joint,weight:w.weight/sum}));
+    });
+  }
+  snapshot(){return clone(this.#data);}
+  sample(clip,at,options={}){
+    record(options,['loop','blend'],'sample options',true);
+    const loop=Object.hasOwn(options,'loop')?bool(options.loop):false;
+    const primary=this.#clips.get(clip);
+    if(!primary)throw new TypeError('unknown clip');
+    const elapsed=tick(at,Number.MAX_SAFE_INTEGER,'sample');
+    const time=loop?elapsed%primary.ticks:Math.min(elapsed,primary.ticks);
+    let secondary,secondTime,weight=0;
+    if(Object.hasOwn(options,'blend')){
+      const blend=options.blend;
+      record(blend,['clip','weight'],'blend');
+      secondary=this.#clips.get(blend.clip);
+      if(!secondary)throw new TypeError('unknown blend clip');
+      weight=number(blend.weight,0,1,'blend weight');
+      // Product is an exact integer (at most 300000 squared), including at step keys.
+      secondTime=time*secondary.ticks/primary.ticks;
+    }
+    const world=new Map(),palette=new Map();
+    const joints=this.#ordered.map(j=>{
+      const a=keyPose(primary.tracks.get(j.id),time,j.transform);
+      const local=weight?tween(a,keyPose(secondary.tracks.get(j.id),secondTime,j.transform),weight):a;
+      const base=transformMatrix(local);
+      const matrix=j.parent===null?base:multiplySceneMatrices(world.get(j.parent),base);
+      const skinMatrix=multiplySceneMatrices(matrix,j.inverse);
+      world.set(j.id,matrix);
+      palette.set(j.id,skinMatrix);
+      return {id:j.id,parent:j.parent,transform:clone(local),matrix,position:matrix.slice(12,15),skinMatrix};
+    });
+    const attachments=this.#sockets.map(a=>{
+      const matrix=multiplySceneMatrices(world.get(a.joint),a.local);
+      return {id:a.id,joint:a.joint,matrix,position:matrix.slice(12,15)};
+    });
+    return {clip,tick:time,joints,attachments,vertices:skin(palette,this.#vertices,this.#weights)};
+  }
 }

@@ -3,7 +3,7 @@
 import {createSceneGraph} from '../../modules/scene-graph/index.js';
 import {querySight} from '../../modules/sensing/index.js';
 import {importCreatorModel,exportCreatorGLB} from '../../modules/creator-interop/glb.js';
-import {drawMesh} from './preview.js';
+import {animationPreview} from './animation.js';
 import {CREATOR_LIMITS,CREATOR_FORMAT,createCreatorProject,creatorCADAsset,createCreatorSightWorld,createCreatorTacticsWorld,
  sealCreatorPackage,creatorPackageJSON,openCreatorPackage} from '../../modules/creator-interop/index.js';
 const $=id=>document.getElementById(id),ctx=$('field').getContext('2d');
@@ -28,14 +28,15 @@ function interrupt(){
  return revision;
 }
 function selected(){return project.assets.find(a=>a.id===selectedAssetId);}
-function preview(){
+const showAnimation=animationPreview(save);
+function preview(replace){
  const item=selected(),source=receipts.get(selectedAssetId);
  $('model-name').textContent=item?.id??'No mesh selected';
  $('model-save').disabled=!item;
  $('model-sidecar').disabled=!source;
  $('model-details').hidden=!source;
  $('model-receipt').textContent=source?JSON.stringify(source,null,2):'';
- drawMesh($('model-preview'),item,source?.poses??[]);
+ showAnimation(item,source?.poses??[],replace);
  if(!item){$('model-stats').textContent='';return;}
  const xyz=[0,1,2].map(i=>item.vertices.map(p=>p[i]));
  const min=xyz.map(a=>Math.min(...a)),max=xyz.map(a=>Math.max(...a));
@@ -49,7 +50,7 @@ function preview(){
 const left=120,top=60,cell=40;
 const metresOf=p=>p.tactical?.cellMetres??2;
 const coord=(x,z,metres)=>[(x+.5)*metres,1,-(z+.5)*metres];
-function render(){
+function render(replace=false){
  const metres=metresOf(project),meshSelector=$('mesh-asset');
  if(!project.assets.some(a=>a.id===selectedAssetId))selectedAssetId=project.assets[0]?.id??null;
  meshSelector.replaceChildren(...project.assets.map(a=>{
@@ -58,7 +59,7 @@ function render(){
  }));
  meshSelector.disabled=selectedAssetId===null;
  if(selectedAssetId!==null)meshSelector.value=selectedAssetId;
- preview();
+ preview(replace);
  if(project.tactical===null&&(tool==='alpha'||tool==='bravo'))tool='prop';
  if(tool==='prop'&&selectedAssetId===null)tool='target';
  for(const button of document.querySelectorAll('[data-tool]')){
@@ -192,9 +193,9 @@ $('import').addEventListener('change',async e=>{
   const imported=await openCreatorPackage(await file.text());
   // Only replace after the entire import and every available sidecar validate.
   if(revision!==ticket)return;
-  receipts.clear();project=imported;message='Imported verified inert world. No code executed.';}
+  receipts.clear();project=imported;message='Imported verified inert world. No code executed.';render(true);return;}
  catch(error){if(revision!==ticket)return;message='Import rejected without mutation: '+error.message;}
  render();
 });
-$('reset').addEventListener('click',()=>{interrupt();receipts.clear();project=initial();message='Workshop reset.';render();});
+$('reset').addEventListener('click',()=>{interrupt();receipts.clear();project=initial();message='Workshop reset.';render(true);});
 render();
