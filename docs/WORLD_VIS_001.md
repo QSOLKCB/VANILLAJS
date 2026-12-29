@@ -4,6 +4,11 @@
 
 **Playable study:** [The Retained World](../demos/world-vis-lab/index.html). Loads the actual original HORIZON Scenic3D coast world at low source profile and partitions it with the existing `partitionRaceWorld` function from HORIZON-009. Only camera-selected render batches change; the original ScenicRoad sampler and its physical geometry are preserved.
 
+The **World** selector also offers [PROC-001 terrain](PROC_001.md).
+That mode uses the same native canvas with its own mesh window and
+continuous tile edges. The coast controls and policies below apply to
+the original HORIZON view.
+
 ## Public module and authority boundary
 
 `modules/world-vis/index.js` exports:

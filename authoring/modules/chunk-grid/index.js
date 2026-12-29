@@ -12,14 +12,18 @@ function vec(v) {
 export function chunkGrid(boxes, cell = 8) {
   if (!Array.isArray(boxes) || boxes.length>8192 || !Number.isInteger(cell) ||
       cell<1 || cell>1024 || (cell & (cell-1))) throw RangeError('Invalid grid budget or cell');
+  // Integer cell sizes allow rounding before division. A tiny nonzero
+  // coordinate divided first can underflow to signed zero in the wrong cell.
+  const first=x=>Math.floor(Math.floor(x)/cell);
+  const past=x=>Math.ceil(Math.ceil(x)/cell);
   const bins = new Map();
   let refs=0;
   for(let i=0; i<boxes.length; i++){
     const box = Object.getOwnPropertyDescriptor(boxes,i)?.value;
     const lo=vec(Object.getOwnPropertyDescriptor(box??{},'min')?.value);
     const hi=vec(Object.getOwnPropertyDescriptor(box??{},'max')?.value);
-    const a=lo.map(x=>Math.floor(x/cell));
-    const b=hi.map(x=>Math.ceil(x/cell));
+    const a=lo.map(first);
+    const b=hi.map(past);
     if(hi.some((x,k)=>x<=lo[k] || b[k]<=a[k])) throw RangeError('Empty or unrepresentable box');
     refs+=(b[0]-a[0])*(b[1]-a[1])*(b[2]-a[2]);
     if(refs>65536) throw RangeError('Chunk reference budget');
@@ -31,7 +35,7 @@ export function chunkGrid(boxes, cell = 8) {
   }
   function query(point, radius=1){
     if(!Number.isInteger(radius)||radius<0||radius>8) throw RangeError('Chunk radius');
-    const [a,b,c]=vec(point).map(x=>Math.floor(x/cell));
+    const [a,b,c]=vec(point).map(first);
     const found=new Map();
     for(let x=a-radius;x<=a+radius;x++) for(let y=b-radius;y<=b+radius;y++)
       for(let z=c-radius;z<=c+radius;z++){

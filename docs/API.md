@@ -1030,6 +1030,14 @@ Its project export is inert configuration, not a complete race. HORIZON-001
 is merged; [Race Foundry](HORIZON_RACING.md) provides the separate complete race workflow.
 [Compatibility and review gates](HORIZON_001.md).
 
+## PROC-001 seeded terrain
+
+The experimental `terrain-region` entry in `modules/terrain/region.js`
+exports `TerrainRegion` and `TERRAIN_REGION_FORMAT`. Pass a uint32 seed
+and 1–128 signed tile pairs. Use `sample` for authoritative ground and
+`query` and `mesh` for a disposable view. See the [terrain contract and
+example](PROC_001.md) for half-open bounds, ownership and reconstruction.
+
 ## MATERIAL-002 surface materials
 
 The experimental pure `surface-material` entry in

@@ -11,6 +11,9 @@
 
 Both modules are **adaptations with additional validation and independent tests**, not entire copies of donor games. No source assets, audio, models, campaigns, browser packages, external runtimes or optional Ski-Shooter LibreQuake artwork are included. The Apache-2.0 repository licence and attribution remain intact.
 
+For seeded regions, the separate [PROC-001 entry](PROC_001.md) builds
+complete Heightfields and offers disposable mixed-detail meshes.
+
 ## Terrain contract
 
 Heightfield constructor accepts cellsX, cellsZ (1–128), cellSize (positive bounded metres), originX, originZ and a dense row-major array of (cellsX+1)×(cellsZ+1) finite heights. It snapshots this array; callers cannot mutate its internal data. All horizontal queries must remain **inside the finite grid**, including both endpoints of a segment.

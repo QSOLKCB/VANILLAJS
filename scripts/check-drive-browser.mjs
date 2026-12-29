@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// VJS-R001 through R008. Local, fresh Chromium observations, no CI admission or replay
+// VJS-R001 through R009. Local, fresh Chromium observations, no CI admission or replay
 // of historical lab suites. Run against a verified build with existing tooling.
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
@@ -25,7 +25,7 @@ const temp=process.env.RUNNER_TEMP,root=join(temp,'flight-browser');
 const environment=assertLiveBrowserEnvironment(await Bun.file(join(temp,'flight-browser-environment.json')).json());
 execFileSync('uv',['run','--no-project','python','scripts/browser-tooling.py','--root',root,'--verify']);
 const {chromium}=loadPinnedTooling({runnerTemp:temp,browsersPath:process.env.PLAYWRIGHT_BROWSERS_PATH});
-execFileSync('git',['diff','--exit-code',DRIVE_BUILD,'--','modules','api','demos/creator-interop-lab','vendor/three','demos/horizon-lab',
+execFileSync('git',['diff','--exit-code',DRIVE_BUILD,'--','modules','api','demos/creator-interop-lab','demos/world-vis-lab','vendor/three','demos/horizon-lab',
   'demos/editor','demos/game-maker-lab','demos/block-arena-lab','demos/interaction-lab','demos/flight-lab']);
 const folder=process.argv[2]??'dist';
 const manifest=await readFile('dist/manifest.json'),files=new Map([['manifest.json',manifest]]);
@@ -61,6 +61,76 @@ const server=Bun.serve({hostname:'127.0.0.1',port:0,async fetch(req){
     json:'application/json',svg:'image/svg+xml',png:'image/png'}[name.split('.').at(-1)];
   return new Response(data,{headers:{'Content-Type':mime??'application/octet-stream'}});
 }});
+// PROC-001 uses real WebGL resources on the existing world viewer.
+async function checkTerrain(page,base,offline){
+  const response=await page.goto(base+'demos/world-vis-lab/index.html');
+  if(offline)assert.ok(response.fromServiceWorker());
+  await page.waitForFunction(()=>globalThis.__worldVis?.frames>0);
+  const snap=()=>page.evaluate(()=>__worldVis);
+  const coast=await snap();
+  const requests=[],watch=req=>requests.push(req.url());
+  page.on('request',watch);
+  async function change(fn){
+    const {frames}=await snap();
+    await fn();
+    await page.waitForFunction(n=>__worldVis.frames>n||__worldVis.error,frames);
+    const result=await snap();
+    assert.equal(result.error,null);
+    assert.deepEqual(result.sample,coast.sample);
+    return result.gpu;
+  }
+  const read=id=>page.textContent('#terrain-'+id);
+  const choose=mode=>change(()=>page.selectOption('#world-source',mode));
+  const slide=(id,v)=>change(()=>page.fill('#terrain-'+id,String(v)));
+  const initial=await choose('terrain');
+  assert.equal(initial.meshes,49);
+  assert.equal(initial.frameDraws,49);
+  assert.equal(initial.vertices,13248*3);
+  assert.equal(initial.bytes,13248*33*4);
+  const peak=await change(()=>page.selectOption('#terrain-detail','full'));
+  assert.equal(peak.vertices,49*512*3);
+  const moved=await slide('x',2);
+  assert.equal(moved.uploads-peak.uploads,14);
+  const tiny=await slide('radius',0);
+  assert.equal(tiny.meshes,1);
+  assert.equal(tiny.frameDraws,1);
+  const probe=Number(await read('probe'));
+  assert.equal(probe,37/256);
+  const low=await change(()=>page.selectOption('#terrain-detail','coarse'));
+  assert.equal(low.vertices,216*3);
+  assert.equal(Number(await read('probe')),probe);
+  const seed=async n=>{
+    await page.fill('#terrain-seed',String(n));
+    await page.click('#terrain-apply');
+  };
+  await seed(-1);
+  assert.match(await read('error'),/whole seed/);
+  assert.equal((await snap()).gpu.uploads,low.uploads);
+  await change(()=>seed(0));
+  assert.equal(Number(await read('probe')),-11.69140625);
+  await change(()=>seed(876));
+  assert.equal(Number(await read('probe')),probe);
+  const context=await page.evaluateHandle(()=>document.querySelector('#world-canvas')
+    .getContext('webgl').getExtension('WEBGL_lose_context'));
+  const supportsLoss=await context.evaluate(ext=>!!ext);
+  if(supportsLoss){
+    await context.evaluate(ext=>ext.loseContext());
+    await page.waitForFunction(()=>document.querySelector('#renderer-status').textContent==='CONTEXT LOST');
+    await context.evaluate(ext=>ext.restoreContext());
+    await page.waitForFunction(()=>__worldVis.error===null&&__worldVis.gpu.meshes===1);
+    assert.equal((await snap()).gpu.vertices,216*3);
+    assert.equal(Number(await read('probe')),probe);
+  }
+  await context.dispose();
+  const back=await choose('coast');
+  assert.equal(back.meshes,coast.gpu.meshes);
+  assert.deepEqual((await snap()).plan,coast.plan);
+  page.off('request',watch);
+  assert.deepEqual(requests,[]);
+  return {offline,probe,mixed:initial.vertices/3,full:peak.vertices/3,coarse:low.vertices/3,
+    movedUploads:moved.uploads-peak.uploads,contextRestored:supportsLoss,restored:true,requests};
+}
+
 // Exercise the actual lab entry points and their own event listeners.
 // Only Gamepad readings are emulated. Read accepted commands from the journal.
 async function checkControllers(page,base,offline){
@@ -354,10 +424,11 @@ try{
       assert.equal(observation.ticks,120);
       assert.deepEqual(observation.added,[]);
       const comparison=await compareDriveViews(page,plan,observation);
+      const terrain=await checkTerrain(page,base,offline);
       const gateway=await checkAssetGateway(page,base,offline);
       const controllers=await checkControllers(page,base,offline);
       const stripped=offline?await replayWithoutAdapter(page,base,plan,observation):null;
-      sessions.push({project,math,physics,touchCancel,controllers,gateway,comparison,stripped,...observation});
+      sessions.push({project,math,physics,touchCancel,controllers,gateway,terrain,comparison,stripped,...observation});
     }else{
       await page.click(project==='maker'?'#play':'#race-start');
       await page.waitForFunction(maker=>maker?Number(document.querySelector('#ticks').textContent.split(' ')[1])>0:

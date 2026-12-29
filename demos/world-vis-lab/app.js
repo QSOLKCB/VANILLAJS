@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // WORLD-VIS-001: one authoritative Scenic3D world, three independent camera
 // visibility decisions, opt-in GPU retention/LOD and no physics mutation.
+import {terrainControls} from './terrain.js';
 import {LitRenderer} from '../../modules/render-lit/index.js';
 import {RetainedLitWorld,selectRetainedView} from '../../modules/world-vis/index.js';
 import {WORLD_CAMERAS,viewCamera,createWorldVisStudy} from './world.js';
@@ -8,6 +9,15 @@ import {WORLD_CAMERAS,viewCamera,createWorldVisStudy} from './world.js';
 const $=id=>document.getElementById(id),canvas=$('world-canvas');
 let renderer=null,retained=null,study=null,frameId=0,frames=0,lastPlan=null,
   cameraId='overlook',lastCompare=[],lastError=null,disposed=false,ready=false;
+const terrain=terrainControls(request);
+$('world-source').addEventListener('change',()=>{
+  const active=$('world-source').value==='terrain';
+  $('terrain-controls').hidden=!active;
+  $('coast-controls').hidden=active;
+  if(active&&retained)retained.rebind(renderer);
+  else terrain.clear();
+  request();
+});
 function settings(){
   return {cull:$('culling').checked,lod:$('lod').value,
     lodDistance:Number($('lod-distance').value)};
@@ -33,6 +43,15 @@ function updateCameraViews(aspect){
 function draw(){
   frameId=0;if(!renderer||disposed||renderer.lost||!study)return;
   try{
+    if($('world-source').value==='terrain'){
+      const r=terrain.draw(renderer);
+      lastPlan=null;lastError=null;frames++;
+      text('view-caption','TERRAIN · SEED '+r.seed);
+      text('renderer-status','WEBGL1 / '+renderer.stats().profile.toUpperCase());
+      text('status','Tile ('+r.x+', '+r.z+') · '+r.tiles+' resident · '+r.triangles+' triangles');
+      text('sample','FULL REGION · 121 TILES');
+      return;
+    }
     const rect=canvas.getBoundingClientRect(),aspect=rect.width/Math.max(1,rect.height),
       camera=viewCamera(cameraId,aspect),opts=settings(),
       plan=selectRetainedView(study.world,camera,opts);
@@ -64,6 +83,7 @@ function draw(){
   }
 }
 function createGraphics(){
+  terrain.clear();
   const next=new LitRenderer(canvas,{profile:'high',pixelRatio:1});
   if(retained){retained.rebind(next);}else retained=new RetainedLitWorld(next,study.world,{
     maxResidentBytes:8*1024*1024,maxMeshes:128
@@ -98,7 +118,7 @@ window.addEventListener('pagehide',event=>{
   cancelAnimationFrame(frameId);frameId=0;
   if(event.persisted)return;
   disposed=true;
-  retained?.dispose();renderer?.dispose();
+  terrain.clear();retained?.dispose();renderer?.dispose();
 });
 window.addEventListener('pageshow',event=>{if(event.persisted)request();});
 try{
