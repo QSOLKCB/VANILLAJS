@@ -184,14 +184,14 @@ Try the selected mesh in [World Foundry](demos/creator-interop-lab/index.html#ga
 - [x] Queue, edit and replay commands in the existing CHIP-AUDIO lab.
   Compare PCM against reverse command history and independent Rust output.
 - [x] All 24 scoped PR workflows passed.
-- [ ] Merged main `e6b640f` had 20 successes and one [Flight run](https://github.com/QSOLKCB/VANILLAJS/actions/runs/52536498334)
-  in progress at the R011 audit. The worlds worker was still in checkout.
-  Rust still prepares Demolab recipes. Physical output, device latency
+- [x] All 21 workflows on merged main `e6b640f` passed. The [Flight run](https://github.com/QSOLKCB/VANILLAJS/actions/runs/52536498334)
+  still in checkout at the R011 audit completed successfully.
+- [ ] Rust still prepares Demolab recipes. Physical output, device latency
   and real-time callback performance remain unmeasured.
 
 ### VJS-R011 — THE AGENT ENGINE
 
-**Implemented for review.** [Engineering record](docs/VJS_R011.md) and
+**Merged through [PR #175](https://github.com/QSOLKCB/VANILLAJS/pull/175).** [Engineering record](docs/VJS_R011.md) and
 [portable API and CLI](docs/AGENT_ENGINE.md).
 
 - [x] Resolve symbols, direct tests and dependencies through the existing
@@ -201,21 +201,35 @@ Try the selected mesh in [World Foundry](demos/creator-interop-lab/index.html#ga
 - [x] Verify a separate SDK against trusted checkout bytes before use.
   The existing JS engines supply the calculations. A second native
   implementation has no demonstrated benefit for these operations.
-- [ ] Record hosted PR verification and review the subsequent merge
-  independently. Other browser engines remain unqualified.
+- [x] All 23 scoped PR workflows passed. The merge preserved the scoped tree.
+- [x] All 20 workflows on merged main `19754bd` passed, including
+  [Flight](https://github.com/QSOLKCB/VANILLAJS/actions/runs/52542758825)
+  and [Endurance](https://github.com/QSOLKCB/VANILLAJS/actions/runs/52542758335).
 
-Next in the refinement sequence is VJS-R012, the Final Qualification.
+### VJS-R012 — THE FINAL QUALIFICATION
 
-### Proposed refinement tracking
+**Implemented for review.** [Qualification report and reproduction](docs/VJS_R012.md).
+The local tools stage review artifacts without publishing them.
 
-These identifiers track work alongside the established missions. They add no
-prerequisites. CI-INVARIANT-002 and BUN-002 shipped. ASSET-001 follows
-INTEROP-001, ANIM-001 and
-MATERIAL-002 can then proceed in parallel, and PROC-001 follows both.
+- [x] Compare all 120 accepted drive ticks across nine schedules. Exercise
+  the Agent Engine, lift rig and audio clock. Detect altered steering,
+  replay, timing and attachment failures.
+- [x] Repeat independent numerical checks, CPU measurements, offline
+  Chromium checks and separate SDK imports. Check the complete worker
+  template and compare all package bytes with a clean rebuild.
+- [ ] Review the scoped PR checks and fresh protected-main results after
+  merge. Rebuild the chosen release commit and verify its digests before
+  owner approval, version selection or publication.
+- [ ] Other browser engines, physical controllers, audio devices and GPU
+  performance remain unqualified. The original HORIZON drive still differs
+  between Bun and Chromium at tick 34. Keep floating claims runtime-local.
 
-| Proposed mission | Scope |
-| --- | --- |
-| VJS-R012 — THE FINAL QUALIFICATION | Verify cross-module behaviour, independent references, fault cases, performance, offline output and release readiness. |
+<a id="proposed-refinement-tracking"></a>
+
+### Refinement tracking
+
+The VJS-R identifiers track work alongside established missions. They add
+no prerequisites. Experimental APIs retain their documented boundaries.
 
 ### Next reviews · Reuse existing consumers
 
@@ -227,7 +241,7 @@ MATERIAL-002 can then proceed in parallel, and PROC-001 follows both.
 | [MATERIAL-002 merged](docs/VJS_R008.md) | Sample a material at fixed UVs using an admitted asset and an explicit mapping. | Compare colour values independently of screenshots. Keep a static preview for unsupported features. |
 | [PROC-001 merged](docs/VJS_R009.md) | Rebuild a seeded region in two traversal orders. Use the [chunk tests](tests/chunk-grid.test.js) to check negative coordinates and exact cell boundaries. | Match shared edges and stable identities. Changing the preview radius must leave simulation and replay unchanged. |
 | [Audio Bridge merged](docs/VJS_R010.md) | Edit a log in the [CHIP-AUDIO lab](demos/chip-audio-lab/index.html#bridge-title) and replay it offline. | Compare complete WAVs and normalized events with Demolab at different block sizes. |
-| [Agent Engine under review](docs/VJS_R011.md) | Run the same request in the [Creator Hub](demos/creator-hub/index.html#agent-engine), headless CLI and separate SDK. | Validate the source closure and match the first differing tick. Reject malformed or substituted receipts. |
+| [Agent Engine merged](docs/VJS_R011.md) | Run the same request in the [Creator Hub](demos/creator-hub/index.html#agent-engine), headless CLI and separate SDK. | Validate the source closure and match the first differing tick. Reject malformed or substituted receipts. |
 
 Keep game rules and DOM layout with each consumer. Start with a failing example in an existing module. Add a public helper only when its behaviour, dependency direction and second use are clear. Record the contract in [MODULES.json](MODULES.json) and the API guide when the interface changes.
 
@@ -235,7 +249,7 @@ Keep game rules and DOM layout with each consumer. Start with a failing example 
 
 Use the [qualified Bun toolchain](docs/BUN_002.md) for active regression, source, build and offline checks. Verify changed browser behaviour on the packaged path and offline. Apply the [evidence policy](docs/CI_INVARIANT_002_AUTHORITY.md) and report executed, reused, archival, failed and unrun work separately. Physical GPU checks remain owner-dispatched on reviewed main.
 
-The sections below preserve earlier plans, publication states at the time and outstanding checks. The [Third Dimension sequence](#third-dimension-programme--implementation-pending-qualification) tracks the remaining dependencies.
+The sections below preserve earlier plans, publication states at the time and outstanding checks. The [Third Dimension sequence](#third-dimension-programme--implementation-pending-qualification) records the implementation order.
 
 ## After v3.1.0
 
@@ -426,13 +440,16 @@ including its original completion states and then-current release wording.
 [Creator Gateway record](docs/CREATOR_GATEWAY_VERIFICATION.md) distinguish
 historical execution from this change's results. Evidence and proofs stay intact.
 
-## Third Dimension programme — implementation pending qualification
+<a id="third-dimension-programme--implementation-pending-qualification"></a>
+
+## Third Dimension programme — refinement review
 
 CI-INVARIANT-002 and BUN-002 shipped in v3.6.0. The dependency order is
 INTEROP-001 → ASSET-001 → ANIM-001 / MATERIAL-002 → PROC-001. The
 [recovery record](docs/THIRD-DIMENSION-RECOVERY.md) preserves the earlier
-qualification attempts. Each proposed API needs its own implementation and
-acceptance evidence.
+qualification attempts. The five implementations merged in R005–R009.
+Their individual reports above set the experimental limits. R012 checks
+their interactions and distribution ahead of the owner's release decision.
 
 The owner permits a bounded, optional locally vendored Three.js presentation
 adapter. Native mathematics, physics, collision, input, audio, fixed simulation,
