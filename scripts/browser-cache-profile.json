@@ -197,6 +197,7 @@
   "auditedRuntime": {
     "api/audio/effects.js": "fc026d3cb208e3a915ad06c6bffae73f267c1ce7d5748ef5a6205b4df594fc5b",
     "api/audio/index.js": "66c37457ca606c41451cfcf1ae744d7fbc636e1c7523812c94ebedbcc920a2a8",
+    "api/agent/index.js": "e13d6f574e6c1412a9e43ead4828e91423d3e24faa41728e33ada11aa472f929",
     "api/demoscene/index.js": "1f7f02574392218f1ed64babbf3eb9e60eeead3e72166bae75b156999069e02c",
     "api/demoscene/transport.js": "29f611e934be035526ebe25530878fc88bfa53fb8e6b2a9fbbb9ac7f81000f53",
     "api/display/index.js": "e062f02ff45ff4402138f90124eb1454e878f1b6ec300278ce75ab0516368f6d",
@@ -770,6 +771,7 @@
     "demos/blit-lab/main.js": "62e8559be9cea2a6a3ba4c6cb8d44a81389504711574a7bb4709e11ceb18887a",
     "demos/chip-audio-lab/start.js": "8576ddf3ce2689a117b0ca353598ce18136ddd9dc4df31c90a35a21d356b922f",
     "demos/chip-audio-lab/bridge.js": "ac2a8896b4a99d9fd1f3cf1cd87b1100a2f7f8f15fc5a156c87239f6c0683651",
+    "demos/creator-hub/agent.js": "1c61f3815fb367d2114042802504d70277c9f1e7e3f910618d1788d20cd417f2",
     "demos/cockpit-physics-lab/app.js": "e5cfa9d8f01c464e46768fe61ba2bef7fe977c6c221d5ef5e49df008d4faf492",
     "demos/cockpit-physics-lab/missiles.js": "7334a3a88fda8aefaad13d2d18ca97b8e09ee10fe710fcd34888fe5ad72b4afe",
     "demos/copper-lab/main.js": "29023d2318ded51a7d4935395932b7fcce390696484473ffe93d436ac38f7acc",
@@ -2026,6 +2028,15 @@
       "tests/fixtures/audio-bridge/reference.json",
       "tests/fixtures/audio-bridge/relay.wav",
       "tests/fixtures/audio-bridge/switch.dmlb"
+    ],
+    "api/agent/": [
+      "docs/AGENT_ENGINE.md",
+      "tests/agent-engine.test.js",
+      "tests/agent-tools.test.js",
+      "scripts/agent-sdk.mjs",
+      "scripts/agent-catalogue.mjs",
+      "scripts/agent-run.mjs",
+      "scripts/agent.mjs"
     ]
   }
 }

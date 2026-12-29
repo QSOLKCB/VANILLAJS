@@ -125,6 +125,12 @@ window, compare detail levels and watch the ground probe stay fixed.
 queue effects by simulation tick, save the log and compare stereo WAVs.
 Use native effects or a local Demolab cartridge with its verified clips.
 
+**[VJS-R011 — The Agent Engine](docs/VJS_R011.md)** connects local
+[contract discovery and the Agent SDK](docs/AGENT_ENGINE.md) to the
+[Creator Hub](demos/creator-hub/index.html#agent-engine). Compare two
+fixed drives, verify a receipt or query a seeded landscape without
+rendering or network access.
+
 **Historical milestone: [v2.8.0 — The Game Maker API](https://github.com/QSOLKCB/VANILLAJS/releases/tag/v2.8.0).**
 Published 16 November 2026 from `f7cd8d6a61791128b12fd72f8c94b6481889d197`,
 after owner review and merge of [PR #103](https://github.com/QSOLKCB/VANILLAJS/pull/103).
@@ -276,7 +282,8 @@ Keep the editable project separately. See [export instructions](docs/HOW_TO_EXPO
 The root policy preserves architecture, numerical contracts, provenance,
 verification and owner-only runner restrictions. The detailed guide maps tasks
 to actual modules, labs, tests and authoring contracts.
-Root `AGENTS.md` retains its historical source pin; new onboarding lives in the guide.
+Read the current policy on the PR base. Frozen evidence retains the
+historical policy under its original source pin.
 
 [agents/catalog.json](agents/catalog.json) is a small declarative workflow index,
 validated against [its schema](agents/catalog.schema.json) and `MODULES.json`.
@@ -285,6 +292,9 @@ It references the authoritative catalogue instead of duplicating engine contract
 ```sh
 bun scripts/validate-agent-catalog.mjs
 bun scripts/audit-docs.mjs
+bun scripts/agent.mjs search audioFrame
+bun scripts/agent.mjs inspect workflow horizon
+bun scripts/agent.mjs example compare | bun scripts/agent.mjs run
 ```
 
 Example assignment: “Build an original 2D platformer. Read AGENTS.md and the

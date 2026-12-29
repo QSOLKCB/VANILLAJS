@@ -1030,6 +1030,15 @@ Its project export is inert configuration, not a complete race. HORIZON-001
 is merged; [Race Foundry](HORIZON_RACING.md) provides the separate complete race workflow.
 [Compatibility and review gates](HORIZON_001.md).
 
+## Agent Engine
+
+The experimental [Agent Engine](AGENT_ENGINE.md) exposes
+`describeAgent()` and asynchronous `runAgent(text)` through
+`api/agent/index.js`. Run the same inert JSON in the [Creator Hub](../demos/creator-hub/index.html#agent-engine)
+or a headless host. Its four operations sample terrain, record a flat
+drive, compare two drives and verify a racing receipt. Existing modules
+retain their authority. The agent never interprets gameplay code.
+
 ## Audio Bridge
 
 The experimental [audio-bridge contract and examples](AUDIO_BRIDGE.md)

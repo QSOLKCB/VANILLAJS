@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// VJS-R001 through R010. Local, fresh Chromium observations, no CI admission or replay
+// VJS-R001 through R011. Local, fresh Chromium observations, no CI admission or replay
 // of historical lab suites. Run against a verified build with existing tooling.
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
@@ -10,6 +10,7 @@ import {assertQualifiedBun} from './js-runtime.mjs';
 import {loadPinnedTooling,assertLiveBrowserEnvironment} from './flight-browser-preflight.mjs';
 import {browserChildEnvironment} from './ci-targeted-browser.mjs';
 import {compareDriveViews,replayWithoutAdapter} from './check-drive-bridge.mjs';
+import {checkAgentHub,checkAgentSdk} from './check-agent-browser.mjs';
 import {checkAudioBridge} from './check-audio-bridge.mjs';
 import {checkAssetGateway} from './check-asset-gateway.mjs';
 import {checkDriveTouchCancel} from './browser-horizon-drive.js';
@@ -26,7 +27,7 @@ const temp=process.env.RUNNER_TEMP,root=join(temp,'flight-browser');
 const environment=assertLiveBrowserEnvironment(await Bun.file(join(temp,'flight-browser-environment.json')).json());
 execFileSync('uv',['run','--no-project','python','scripts/browser-tooling.py','--root',root,'--verify']);
 const {chromium}=loadPinnedTooling({runnerTemp:temp,browsersPath:process.env.PLAYWRIGHT_BROWSERS_PATH});
-execFileSync('git',['diff','--exit-code',DRIVE_BUILD,'--','modules','api','demos/creator-interop-lab','demos/world-vis-lab','demos/chip-audio-lab','vendor/three','demos/horizon-lab',
+execFileSync('git',['diff','--exit-code',DRIVE_BUILD,'--','modules','api','demos/creator-interop-lab','demos/world-vis-lab','demos/chip-audio-lab','demos/creator-hub','vendor/three','demos/horizon-lab',
   'demos/editor','demos/game-maker-lab','demos/block-arena-lab','demos/interaction-lab','demos/flight-lab']);
 const folder=process.argv[2]??'dist';
 const manifest=await readFile('dist/manifest.json'),files=new Map([['manifest.json',manifest]]);
@@ -425,12 +426,13 @@ try{
       assert.equal(observation.ticks,120);
       assert.deepEqual(observation.added,[]);
       const comparison=await compareDriveViews(page,plan,observation);
+      const agent=await checkAgentHub(page,base,offline);
       const audio=await checkAudioBridge(page,base,offline);
       const terrain=await checkTerrain(page,base,offline);
       const gateway=await checkAssetGateway(page,base,offline);
       const controllers=await checkControllers(page,base,offline);
       const stripped=offline?await replayWithoutAdapter(page,base,plan,observation):null;
-      sessions.push({project,math,physics,touchCancel,controllers,gateway,audio,terrain,comparison,stripped,...observation});
+      sessions.push({project,math,physics,touchCancel,controllers,gateway,agent,audio,terrain,comparison,stripped,...observation});
     }else{
       await page.click(project==='maker'?'#play':'#race-start');
       await page.waitForFunction(maker=>maker?Number(document.querySelector('#ticks').textContent.split(' ')[1])>0:
@@ -442,8 +444,8 @@ try{
     // Account for the precise request and its console diagnostic per origin.
     if(offline){
       const url=base+'manifest.json';
-      // The package also visits Block Arena, Flight and a fresh native-only drive.
-      const count=lab?4:1;
+      // The package also visits Creator Hub, Block Arena, Flight and a fresh native-only drive.
+      const count=lab?5:1;
       assert.deepEqual(failed,Array(count).fill([true,url,'net::ERR_INTERNET_DISCONNECTED']));
       assert.deepEqual(messages,Array(count).fill([true,url,'Failed to load resource: net::ERR_INTERNET_DISCONNECTED']));
       probes.push({project,failed,messages});
@@ -453,12 +455,13 @@ try{
     }
     await context.close();
   }
+  const agentSdk=await checkAgentSdk(browser);
   assert.deepEqual(missing,[]);
   assert.deepEqual(errors,[]);
   assert.equal(sessions[0].hash,sessions[1].hash);
   assert.equal(sessions[0].trace,sessions[1].trace);
   console.log(JSON.stringify({status:'EXECUTED',modelBuild:DRIVE_BUILD,historicalCycles:0,environment,
-    manifestSha256:sha(manifest),sessions,crossRuntime,probes},null,2));
+    manifestSha256:sha(manifest),agentSdk,sessions,crossRuntime,probes},null,2));
 }finally{
   if(errors.length || missing.length)console.error({errors,missing});
   await browser?.close();
