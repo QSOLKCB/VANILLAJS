@@ -1,0 +1,34 @@
+{
+  "schema": "qsol.vanillajs.three-vendor.v1",
+  "repository": "https://github.com/mrdoob/three.js",
+  "release": "r182",
+  "version": "0.182.0",
+  "tagObject": "6baa3d075596157987526c0f7c9a28a0fbe230a0",
+  "commit": "a58e9ecf225b50e4a28a934442e854878bc2a959",
+  "tree": "fb20d31059b519ec4991d4503b29ca2d8eafbacb",
+  "gitObjectFormat": "sha1",
+  "upstreamTagSignature": "UNSIGNED",
+  "license": "MIT",
+  "integrationLicense": "Apache-2.0",
+  "qualification": "EXACT_UPSTREAM_SOURCE; browser qualification recorded separately",
+  "files": [
+    {
+      "path": "LICENSE",
+      "bytes": 1081,
+      "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601",
+      "gitBlob": "cf781430404b0ae0ba7d8dea3457a3515dd7c9b9"
+    },
+    {
+      "path": "build/three.module.js",
+      "bytes": 631039,
+      "sha256": "d835eab0b3bca3fdfd51e2ce7d06911f4a089b08db73cc3cd70fe5e3005a623f",
+      "gitBlob": "08dd84044224ad57e10b3edbe7dcaf3a99c89341"
+    },
+    {
+      "path": "build/three.core.js",
+      "bytes": 1408569,
+      "sha256": "283be43b2229e15f46dac84cd19354ede5f06cac7ffb185e765cfcfb2c1eec90",
+      "gitBlob": "7116812350e046ca1bdbcd4cfc1db831446980ca"
+    }
+  ]
+}
