@@ -44,14 +44,22 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          export PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/fx-pipe/browsers"
+          export PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/flight-browser/browsers"
           echo "PLAYWRIGHT_BROWSERS_PATH=$PLAYWRIGHT_BROWSERS_PATH" >> "$GITHUB_ENV"
-          python3 scripts/browser-tooling.py --root "$RUNNER_TEMP/fx-pipe"
-          bun "$RUNNER_TEMP/fx-pipe/node_modules/playwright/cli.js" install --only-shell chromium
+          python3 scripts/browser-tooling.py --root "$RUNNER_TEMP/flight-browser"
+          bun "$RUNNER_TEMP/flight-browser/node_modules/playwright/cli.js" install --only-shell chromium
+      - name: Verify exact browser before the scoped regression
+        if: steps.historical-scope.outputs.execute == 'true'
+        run: |
+          python3 scripts/browser-tooling.py --root "$RUNNER_TEMP/flight-browser" --verify
+          bun scripts/flight-browser-preflight.mjs
+          if [[ "$GITHUB_REF" == refs/pull/164/merge || "$GITHUB_REF" == refs/pull/165/merge ]]; then
+            bun scripts/ci-pr-scope.mjs browser
+          fi
       - name: Verify actual packaged WebGL1 draw pixels
         if: steps.historical-scope.outputs.execute == 'true'
         env:
-          NODE_PATH: ${{ runner.temp }}/fx-pipe/node_modules
+          NODE_PATH: ${{ runner.temp }}/flight-browser/node_modules
         run: |
           bun scripts/fx-pipe-browser.mjs fx-pipe-evidence
           (cd fx-pipe-evidence && sha256sum -c SHA256SUMS)

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Independent static/fixture qualification only. No Chromium or HTTP listener.
 import {test} from 'bun:test';
+import {withHistoricalControls} from './fixtures/historical-ci-controls.mjs';
 import {readBunHistoricalBridge,projectBunHistoricalText} from '../scripts/bun-historical-bridge.mjs';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -134,7 +135,8 @@ test('both actual HTTP wrappers serve equal package bytes/status and equal MIME 
 
 test('the current shared scenario isolates Chromium and reads downloads/fixtures independently from the artifact sink',async()=>{
   const current=await readFile(join(root,'scripts/browser-voidward.js'),'utf8');
-  const bridge=await readBunHistoricalBridge({root,workflow:R.workflow,originalEnvironment:(await fixture()).domain.environment,environment:{}});
+  const environment=(await fixture()).domain.environment;
+  const bridge=await withHistoricalControls(root=>readBunHistoricalBridge({root,workflow:R.workflow,originalEnvironment:environment,environment:{}}));
   const source=projectBunHistoricalText(bridge,'scripts/browser-voidward.js',current);assert.equal(hash(source),R.sourceBindings[0].sha256);
   const options=[...new Set([...source.matchAll(/options\.([A-Za-z]+)/g)].map(m=>m[1]))].sort();
   assert.deepEqual(options,['launchOptions','out','traceGPU']);

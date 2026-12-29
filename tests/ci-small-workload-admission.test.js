@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Static tests only: original ZIPs are data; no archived source is executed.
 import {test} from 'bun:test';
+import {historicalControl} from './fixtures/historical-ci-controls.mjs';
 import assert from 'node:assert/strict';
 import {readFile,writeFile,mkdir,mkdtemp,rm,symlink} from 'node:fs/promises';
 import {join,resolve,dirname} from 'node:path';
@@ -17,7 +18,7 @@ async function originalHostSource(path){
   // Static FX-PIPE fixture only. This retained copy matches the original
   // closed source pin and is never substituted into live admission.
   if(path==='modules/math/index.js')return readFile(join(ROOT,'tests/fixtures/horizon-004-reference',path));
-  const candidate=await readFile(join(ROOT,path)),delta=bridgeManifest.files.find(row=>row.path===path);
+  const candidate=await historicalControl(path),delta=bridgeManifest.files.find(row=>row.path===path);
   return delta?verifyBunSourceDelta(delta,candidate):candidate;
 }
 const entriesPromise=readFile(join(ROOT,'scripts/ci-small-workload-admissions.json'),'utf8').then(JSON.parse).then(r=>r.entries);
