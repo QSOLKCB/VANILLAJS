@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Browser/device ownership belongs to this demo, not the pure chip-audio module.
 import {createChipAudio,makeChipWave,PAULA_CLOCK,CHIP_AUDIO_RATE} from '../../modules/chip-audio/index.js';
+import {setupBridge} from './bridge.js';
 const hzToPeriod=(clock,hz,waveLength)=>Math.max(124,Math.min(65535,Math.round(PAULA_CLOCK[clock]/(hz*waveLength))));
 function score(){
   const clock=document.getElementById('clock').value,filter=document.getElementById('filter').checked?'led-approx':'off';
@@ -43,30 +44,68 @@ function paint(pcm){
     ctx.stroke();ctx.strokeStyle='#5c8792';
   }
 }
-async function play(){
+let ticket=0,output=null;
+function stop(){
+  ticket++;
+  if(current){
+    current.onended=null;
+    current.stop();
+    current.disconnect();
+    current=null;
+  }
+  if(output)output.textContent='Stopped.';
+  output=null;
+}
+async function play(pcm,label,target){
+  stop();
+  const request=ticket;
+  output=target;
+  target.textContent='Starting playback…';
   try{
-    const s=score(),pcm=s.renderAll();paint(pcm);
-    if(!context)context=new AudioContext();await context.resume();
-    if(current){current.stop();current.disconnect();current=null;}
-    const buffer=context.createBuffer(2,s.frames,s.sampleRate);
+    if(!context)context=new AudioContext();
+    await context.resume();
+    if(ticket!==request)return;
+    const frames=pcm.length/2,buffer=context.createBuffer(2,frames,CHIP_AUDIO_RATE);
     for(let side=0;side<2;side++){
       const channel=buffer.getChannelData(side);
-      for(let i=0;i<s.frames;i++)channel[i]=pcm[i*2+side]/32768;
+      for(let i=0;i<frames;i++)channel[i]=pcm[i*2+side]/32768;
     }
-    current=context.createBufferSource();current.buffer=buffer;current.connect(context.destination);current.start();
-    status.textContent='Playing 3-second original test phrase ('+s.clock+', '+s.filter+').';
-  }catch(error){status.textContent='Playback error: '+error.message;}
+    const source=context.createBufferSource();
+    source.buffer=buffer;
+    source.connect(context.destination);
+    source.onended=()=>{
+      source.disconnect();
+      if(request!==ticket)return;
+      current=null;output=null;
+      target.textContent='Playback complete.';
+    };
+    source.start();
+    current=source;
+    target.textContent='Playing '+label+'.';
+  }catch(error){
+    if(ticket===request){output=null;target.textContent='Playback error: '+error.message;}
+  }
 }
-function save(){
+function save(data,name,type='audio/wav'){
+  const url=URL.createObjectURL(new Blob([data],{type}));
+  const link=document.createElement('a');link.href=url;link.download=name;
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),5000);
+}
+document.getElementById('play').addEventListener('click',()=>{
+  const s=score(),pcm=s.renderAll();paint(pcm);
+  play(pcm,'3-second original test phrase ('+s.clock+', '+s.filter+')',status);
+});
+document.getElementById('save').addEventListener('click',()=>{
   try{
-    const s=score(),wav=s.wav(),url=URL.createObjectURL(new Blob([wav],{type:'audio/wav'}));
-    const link=document.createElement('a');link.href=url;link.download='vanillajs-chip-audio-001.wav';
-    document.body.append(link);link.click();link.remove();
-    // This URL belongs only to the click. Revoke after a later browser turn.
-    setTimeout(()=>URL.revokeObjectURL(url),5000);
+    const wav=score().wav();
+    save(wav,'vanillajs-chip-audio-001.wav');
     status.textContent='Stereo WAV generated entirely offline: '+wav.byteLength+' bytes.';
   }catch(error){status.textContent='Export error: '+error.message;}
-}
-document.getElementById('play').addEventListener('click',play);
-document.getElementById('save').addEventListener('click',save);
+});
+document.getElementById('halt').addEventListener('click',stop);
+window.addEventListener('blur',stop);
+window.addEventListener('pagehide',stop);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
 paint(score().renderAll());
+setupBridge({play,stop,save});
