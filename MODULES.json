@@ -777,6 +777,14 @@
       "demo": "demos/replay-audit-lab/index.html",
       "description": "REPLAY-AUDIT-001: source-pinned FPS/air/racing/integer complete command tapes, independently reexecuted per-tick SHA-256 event/state receipts and rendering-cadence parity"
     },
+    "interop-three": {
+      "entry": "modules/interop/three/index.js",
+      "depends": ["math", "scene-graph"],
+      "environment": "browser-webgl2-optional",
+      "status": "experimental",
+      "demo": "demos/horizon-lab/drive.html",
+      "description": "INTEROP-001 optional Three.js r182 presentation of owned geometry, native world matrices and camera snapshots"
+    },
     "material-grid": {
       "entry": "modules/material-grid/index.js",
       "depends": ["integer-math"],
@@ -1362,7 +1370,8 @@
         "render-lit",
         "math",
         "time",
-        "collision"
+        "collision",
+        "interop-three"
       ],
       "description": "Drive and tune a four-wheel vehicle on original test environments; export validated vehicle data"
     },

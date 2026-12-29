@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Generated package rows are never assigned a caller-selected source path.
 // Rebuild the eleven known immutable runtime namespaces from source, then bind
-// their byte-identical copies and twelve narrowly rewritten entry pages to Git blobs.
+// their byte-identical copies and fourteen narrowly rewritten entry pages to Git blobs.
 import {mkdtemp,mkdir,readdir,readFile,writeFile,rm} from 'node:fs/promises';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
@@ -17,6 +17,7 @@ const safe=path=>typeof path==='string'&&/^[a-zA-Z0-9._/-]+$/.test(path)&&!path.
 const row=f=>sameKeys(f,['path','sha256','gitBlob'])&&safe(f.path)&&/^[0-9a-f]{64}$/.test(f.sha256)&&/^[0-9a-f]{40}$/.test(f.gitBlob);
 const generated=path=>path.split('/').some(p=>p.startsWith('runtime-'));
 function allowedCopy(lab,path){
+  if(path==='modules/interop/three/index.js')return false;
   if(lab!=='editor')return new RegExp('^(?:api|modules|demos/'+lab+')/[a-zA-Z0-9_./-]+\\.js$').test(path)&&safe(path);
   return /^(?:api|modules|demos\/editor|demos\/demoscene-lab|demos\/4x-game-lab\/voidward\/js)\/.+\.js$/.test(path)||
     /^demos\/4x-game-lab\/voidward\/mods\/frontier\/.+\.txt$/.test(path)||

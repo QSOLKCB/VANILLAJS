@@ -351,6 +351,11 @@ SDK formats. No schema or metadata migration is implicit.
 
 ## HORIZON-001 rendering/environment boundary
 
+The experimental [INTEROP-001 adapter](INTEROP_THREE_API.md) imports
+`math` and `scene-graph` and explicitly loads the local Three.js build on
+request. HORIZON's comparison entry observes detached native draw data.
+Neither the native startup graph nor the editor copy imports the adapter.
+
 `render-lit` is an optional browser WebGL1 module with explicitly owned retained
 GPU resources. It uses existing maths for camera transforms and does not modify
 `render-webgl`, install a global loop, fetch external resources or advance

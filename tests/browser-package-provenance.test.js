@@ -21,6 +21,7 @@ async function inventory(root,path=''){
 async function fixture(){
   const root=await mkdtemp(join(tmpdir(),'browser-provenance-test-'));
   const put=async(path,content)=>{await mkdir(dirname(join(root,path)),{recursive:true});await writeFile(join(root,path),content);};
+  await put('modules/interop/three/index.js','export const optional = true;\n');
   await put('api/webgl/index.js','export const gl = 1;\n');
   await put('modules/core/index.js','export const value = 1;\n');
   await put('demos/editor/index.html','<link href="./style.css"><script type="module" src="./start.js"></script>\n');
@@ -62,6 +63,8 @@ test('known runtime copies and fourteen exact entry rewrites bind to original Gi
   try{
     assert.equal(sourceBoundToTree(f.receipt,f.tree,f.htmlSources),true);
     assert.equal(provenanceHTMLRecords(f.receipt).length,14);
+    assert.deepEqual(f.files.filter(f=>f.path.includes('modules/interop/')).map(f=>f.path),
+      ['modules/interop/three/index.js'],'one root copy, outside every immutable native namespace');
     assert.equal(sourceBoundToTree(f.receipt,f.tree),false,'HTML bytes are required, not a claimed source hash');
     const entries=new Map(f.tree.tree.map(e=>[e.path,e.sha]));
     const mutate=[

@@ -15,7 +15,7 @@ const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
 const [commit,tree]=git('rev-parse','HEAD','HEAD^{tree}').split('\n');
 // A fixture's declared pin is insufficient. Check working source including
 // staged edits. Use a full checkout for this standalone qualification command.
-git('diff','--exit-code',DRIVE_BUILD,'--','modules','demos/horizon-lab');
+git('diff','--exit-code',DRIVE_BUILD,'--','modules','vendor/three','demos/horizon-lab');
 const plan=recordDrive(),baseline=await sealReplayReceipt(plan);
 const altered=structuredClone(plan);
 altered.frames[30].steer=-1;

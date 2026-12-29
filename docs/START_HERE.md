@@ -15,6 +15,9 @@ costs health, opens a door or wins a match. Keep those rules in your game.
 4. [Export and share](HOW_TO_EXPORT_A_GAME.md). Understand what the output includes.
 5. [Troubleshooting](TROUBLESHOOTING.md). Recover from common failures.
 
+To compare two renderers on one car, try [HORIZON Driving](HORIZON_DRIVING.md#compare-two-views).
+The native view works without the optional renderer.
+
 The [Creator Guide](CREATOR_GUIDE.md) explains more tools. The
 [Workbench reference](EDITOR_WORKBENCH.md), [code recipes](../BUILD_A_GAME.md),
 [API](API.md) and [architecture](ARCHITECTURE.md) are the advanced layer.

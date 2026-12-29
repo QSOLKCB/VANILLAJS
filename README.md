@@ -91,6 +91,13 @@ Try `bun test --timeout 120000 ./tests/universal-controller.test.js` for
 1,024 seeded inputs and 16 replay checks. The [input guide](docs/API.md#input-and-rendering)
 shows how to cancel one finger while another still holds an action.
 
+**[VJS-R005 — The Presentation Bridge](docs/VJS_R005.md)** brings an experimental
+split view to [HORIZON Driving](demos/horizon-lab/drive.html). Choose **Compare
+Three.js** and move the divider across the car. Both canvases draw the same
+native pose. The [optional adapter](docs/INTEROP_THREE_API.md) loads the local
+[MIT-licensed Three.js r182](vendor/three/LICENSE) on demand. Native WebGL 1
+remains the default. The full offline package includes the vendor files.
+
 **Historical milestone: [v2.8.0 — The Game Maker API](https://github.com/QSOLKCB/VANILLAJS/releases/tag/v2.8.0).**
 Published 16 November 2026 from `f7cd8d6a61791128b12fd72f8c94b6481889d197`,
 after owner review and merge of [PR #103](https://github.com/QSOLKCB/VANILLAJS/pull/103).

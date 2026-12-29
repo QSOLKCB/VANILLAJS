@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto';
 import {publicDocuments} from './public-documents.mjs';
 import {resolve,relative} from 'node:path';
 import assert from 'node:assert/strict';
+import {verifyThreeVendor,THREE_VENDOR} from './verify-three-vendor.mjs';
 const root=resolve(import.meta.dirname,'../dist');
 const manifest=JSON.parse(await readFile(resolve(root,'manifest.json'),'utf8'));
 const listed=new Map(manifest.files.map(f=>[f.path,f]));
@@ -18,6 +19,8 @@ async function walk(dir){
   return out;
 }
 const actual=(await walk(root)).filter(p=>p!=='manifest.json').sort();
+await verifyThreeVendor(root);
+assert.deepEqual(actual.filter(p=>p.startsWith('vendor/')).sort(),['PROVENANCE.json',...THREE_VENDOR.files.map(row=>row.path)].map(p=>'vendor/three/'+p).sort(),'only exact admitted Three closure may ship');
 assert.deepEqual(actual,[...listed.keys()].sort(),'allowlisted package membership must be complete');
 const publicDocs=publicDocuments(JSON.parse(await readFile(resolve(import.meta.dirname,'public-documents.json'),'utf8')));
 assert.deepEqual(actual.filter(p=>p.startsWith('docs/')),publicDocs,'only explicit public documentation may ship');

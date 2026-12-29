@@ -39,7 +39,12 @@ LIVE_TOOLING_PATHS = LIVE_TOOLING_SCOPES['qsol.alien-math-006.live-tooling.v3']
 OPTIONAL_EXTRA = ('scripts/browser-producer-review.mjs', 'scripts/browser-owner-admission.mjs',
                   'scripts/public-documents.mjs', 'scripts/public-documents.json',
                   'scripts/js-runtime.mjs', 'scripts/js-syntax.mjs', '.bun-version',
+                  'scripts/verify-three-vendor.mjs',
                   'scripts/bun-historical-bridge.mjs', 'scripts/bun-historical-bridge.json')
+# Only revisions containing the optional renderer verifier need its exact
+# offline build inputs. Never enumerate a vendor tree or alter frozen evidence.
+THREE_BUILD = ('vendor/three/LICENSE', 'vendor/three/PROVENANCE.json',
+               'vendor/three/build/three.module.js', 'vendor/three/build/three.core.js')
 PUBLIC = ('modules/', 'demos/', 'api/', 'offline/')
 EXTRA = (
     'LICENSE', 'NOTICE', 'AGENTS.md', 'README.md', 'ROADMAP.md', 'MODULES.json',
@@ -184,6 +189,8 @@ def scope(objects, revision):
         need(objects.lookup(revision, 'scripts/flight-browser-preflight.mjs') is not None,
              'Bun capsule missing preflight validation dependency')
         optional.add('scripts/flight-browser-preflight.mjs')
+    if 'scripts/verify-three-vendor.mjs' in optional:
+        optional.update(THREE_BUILD)
     paths = sorted(set(EXTRA) | optional | set(manifest['files']) | {FORMAL} | set(objects.public_paths(revision)))
     for path in paths:
         safe(path)

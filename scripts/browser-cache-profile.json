@@ -61,6 +61,7 @@
         "demos/narrative-foundry/",
         "demos/game-maker-lab/",
         "demos/horizon-lab/",
+        "vendor/three/",
         "demos/blit-lab/",
         "demos/chip-audio-lab/",
         "demos/cockpit-physics-lab/",
@@ -559,11 +560,11 @@
     "modules/render-lit/index.js": "b1c8c39b5640c83fcefa330510caa6fb0f9e8b30c3f673fe37a6187a9ef3d7f7",
     "modules/scenic3d/index.js": "dfed00913da27f97806c39ddc5d472de1d9382994fed51101048b24d0775a30e",
     "demos/horizon-lab/scenery.js": "f6618721b2ad4365292300d0ff534f1ce2f47712ebc5c740381b250a32068acf",
-    "demos/horizon-lab/drive-app.js": "11a40dbffffbd9a5b01adb722795a1612a2205a841b9140811243794269e0a0c",
+    "demos/horizon-lab/drive-app.js": "5c14d2c9697278dd6246b4bbc07a900889cf111dac001076b4b399c0916d6c80",
     "demos/horizon-lab/drive-input.js": "88da0b34719a7f07d88deb826ff1db7236fd1d6d28987a76653a0559557792a8",
     "demos/horizon-lab/drive-project.js": "9909a8c717b6c47feecbc5778ac5da6deed760bf045bf47706317d0cf2c90eb2",
     "demos/horizon-lab/drive-start.js": "2d2873fd12fc39f04d11eddc3c079dc0661913671434ea6e082fff7adf537704",
-    "demos/horizon-lab/drive-view.js": "26c0958141a68360d019b747d97bfe5a067354be7c2c95ba60e1979707f3c3c0",
+    "demos/horizon-lab/drive-view.js": "0e6a9959048b5e2423579879fd21177b509f8f8f471c64bde0b3f7ceb0c9ee09",
     "demos/horizon-lab/drive-world.js": "eb15f13452feea227409d2285be4f3b9085c0cfce39d2031836622d957007adb",
     "modules/vehicle3d/index.js": "8b799d02237b6948259cab954787d56bb1bb62ebd2daba45d77703a30c487eac",
     "api/package/zip.js": "4c0c3ec13a1c4b628198c1001ecfbbd9825216d13f6aba7ff8fa52d6077589f3",
@@ -810,7 +811,12 @@
     "modules/trajectory/index.js": "d2af57ed7274a1c7531cc0ec229fa26388ee304d360a4948e594db90908ba462",
     "modules/world-vis/index.js": "bcc25a4cda72b4743c0d5a9a741b2bc3428a66eb6d783ae059e7f6fceccb9cd5",
     "modules/fx-pipe/index.js": "60b399acaf5a11978a2234d98aa6b081f1aaadf64b5e23b31a8da928ce9ffa29",
-    "modules/render-packing/index.js": "c42239a5be626feb53f11243dddaa034821daaa7ca667741495420dca8558733"
+    "modules/render-packing/index.js": "c42239a5be626feb53f11243dddaa034821daaa7ca667741495420dca8558733",
+    "modules/interop/three/index.js": "9700eadbba5147b473365a51b82948019aa2e92c06583f8faa28edb3d2c2a18c",
+    "vendor/three/build/three.module.js": "d835eab0b3bca3fdfd51e2ce7d06911f4a089b08db73cc3cd70fe5e3005a623f",
+    "vendor/three/build/three.core.js": "283be43b2229e15f46dac84cd19354ede5f06cac7ffb185e765cfcfb2c1eec90",
+    "demos/horizon-lab/drive-bridge.js": "9cd848b539c2572a0d92039e860075dc2bc52170fcfe0357c43a81e87d069872",
+    "demos/horizon-lab/drive-compare.js": "b8d0514500a3f10288b200b4d17a57706775d16227efe7f6f1913d3979629683"
   },
   "opaqueHarness": {
     "scripts/browser-creator.js": {
@@ -1885,6 +1891,11 @@
         "offline/register.js"
       ],
       "reason": "The two trusted entry templates supply the packaged native startup and optional worker on HTTP. File launch reads only the generated, source-checked sibling archive and installs its document-owned module URLs."
+    },
+    "vendor/three/build/three.core.js": {
+      "sha256": "283be43b2229e15f46dac84cd19354ede5f06cac7ffb185e765cfcfb2c1eec90",
+      "roots": [],
+      "reason": "The exact r182 core exceeds the 1 MiB scanner limit. scripts/verify-three-vendor.mjs verifies its upstream blob and empty import inventory using the pinned Bun parser. HORIZON uses in-memory geometry and no loaders."
     }
   },
   "contracts": {
@@ -1959,6 +1970,15 @@
     "modules/render-packing/": [
       "docs/RENDER_PACKING_001.md",
       "tests/render-packing.test.js"
+    ],
+    "modules/interop/three/": [
+      "docs/INTEROP_THREE_API.md",
+      "tests/interop-three.test.js",
+      "tests/interop-drive.test.js"
+    ],
+    "vendor/three/": [
+      "scripts/verify-three-vendor.mjs",
+      "tests/three-vendor.test.js"
     ]
   }
 }

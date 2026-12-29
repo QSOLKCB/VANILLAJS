@@ -47,6 +47,8 @@ export async function packageEditorRuntime(root){
     for(const entry of await readdir(join(root,path),{withFileTypes:true})){
       const child=path+'/'+entry.name;
       if(entry.isSymbolicLink())throw Error('Editor runtime cannot contain symlinks');
+      // Only the root distribution carries the optional presentation closure.
+      if(child==='modules/interop/three/index.js'&&entry.isFile())continue;
       if(entry.isDirectory()){
         if(entry.name.startsWith('runtime-'))throw Error('Editor runtime must be packaged from fresh source');
         await collect(child,extensions);

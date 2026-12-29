@@ -1,5 +1,10 @@
 # Verification — VANILLAJS 1.0.0
 
+The [presentation contract](INTEROP_THREE_API.md) separates native draw
+capture, Three.js CPU resources and WebGL 2. See `docs/VJS_R005.md` in the
+checkout for the recorded camera comparisons, context recovery and the
+offline run with the adapter removed.
+
 The [input contract](API.md#input-and-rendering) covers source cancellation,
 controller neutral admission and detached readings. The VJS-R004 report in
 `docs/VJS_R004.md` separates 1,024 seeded command comparisons, the existing

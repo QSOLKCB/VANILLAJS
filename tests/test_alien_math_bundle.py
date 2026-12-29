@@ -20,6 +20,7 @@ SPEC.loader.exec_module(bundle)
 class CapsuleTests(unittest.TestCase):
     def test_real_capsule_inventory_includes_the_build_identity_verifier(self):
         self.assertIn('scripts/fps-source-identity.mjs', self.real_extra)
+        self.assertIn('scripts/verify-three-vendor.mjs', bundle.OPTIONAL_EXTRA)
 
     @classmethod
     def setUpClass(cls):
@@ -96,6 +97,7 @@ class CapsuleTests(unittest.TestCase):
                          'scripts/browser-dependencies.mjs', 'scripts/ci-execution-scope.mjs', 'scripts/service-worker.template.js',
                          'scripts/verify-offline.js', 'scripts/game-maker-runtime.mjs', 'scripts/horizon-race-runtime.mjs',
                          'scripts/public-documents.mjs', 'scripts/public-documents.json', 'scripts/js-runtime.mjs', 'scripts/flight-browser-preflight.mjs',
+                         'scripts/js-syntax.mjs', 'scripts/verify-three-vendor.mjs',
                          'scripts/bun-historical-bridge.mjs', 'scripts/bun-historical-bridge.json']
         # Derive the browser source fixture from the real capsule allowlist.
         # An omitted new import must fail inside the extracted package, rather
@@ -110,6 +112,11 @@ class CapsuleTests(unittest.TestCase):
         build_sources = list(dict.fromkeys(build_sources + browser_sources))
         for name in build_sources:
             fixture[name] = (bundle.ROOT / name).read_text()
+        # These are separate from the patched EXTRA list. Extraction must
+        # discover them through the real, revision-dependent build scope.
+        for name in bundle.THREE_BUILD:
+            fixture[name] = (bundle.ROOT / name).read_text()
+        fixture['vendor/three-dev/private.txt'] = 'fixture only'
         fixture['scripts/public-documents.json'] = json.dumps({
             'schema': 'qsol.vanillajs.public-documents.v1',
             'files': ['docs/API.md', 'docs/CREATOR_GUIDE.md']}) + '\n'
@@ -160,9 +167,9 @@ class CapsuleTests(unittest.TestCase):
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual((self.root / 'dist/manifest.json').read_bytes(),
                          (extracted / 'dist/manifest.json').read_bytes())
-        for name in ('BUILD_A_GAME.md', 'docs/CREATOR_GUIDE.md', 'docs/API.md'):
+        for name in ('BUILD_A_GAME.md', 'docs/CREATOR_GUIDE.md', 'docs/API.md', *bundle.THREE_BUILD):
             self.assertEqual((extracted / 'dist' / name).read_bytes(), (self.root / name).read_bytes())
-        for name in ('docs/private.json', 'docs/drafts/nested.md'):
+        for name in ('docs/private.json', 'docs/drafts/nested.md', 'vendor/three-dev/private.txt'):
             self.assertNotIn('source/' + name, self.payload)
             self.assertFalse((extracted / 'dist' / name).exists())
 

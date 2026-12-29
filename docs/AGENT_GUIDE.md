@@ -27,6 +27,12 @@ release labels; preserve them unless a separate migration is authorised.
 
 ## Extend a module safely
 
+For [optional presentation](INTEROP_THREE_API.md), keep imports out of core.
+Run `bun scripts/verify-three-vendor.mjs` and the three INTEROP test files
+listed in `docs/VJS_R005.md` in the checkout. Compare the matrices and the
+native replay after offline removal. Preserve the original MIT files and
+the exact capsule and package inventories.
+
 For [input changes](API.md#input-and-rendering), test held controls and
 cancelled edges separately. Run `bun test --timeout 120000 ./tests/universal-controller.test.js ./tests/input.test.js ./tests/mouse-look.test.js ./tests/gamepad.test.js`.
 Record accepted commands with the existing consumer, keep raw devices outside
