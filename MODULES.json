@@ -748,6 +748,17 @@
       "demo": "demos/creator-interop-lab/index.html",
       "description": "CREATOR-INTEROP-001: validated bounded authoring, original mesh and placement records, physical LOS/tactical adapters and SHA-256 sealed offline data packages"
     },
+    "asset-gateway": {
+      "entry": "modules/creator-interop/glb.js",
+      "depends": [
+        "creator-interop",
+        "scene-graph"
+      ],
+      "environment": "pure-js",
+      "status": "experimental",
+      "demo": "demos/creator-interop-lab/index.html",
+      "description": "ASSET-001: admit embedded static glTF 2.0 or GLB, inspect baked geometry and pivots, export offline GLB and keep provenance separate"
+    },
     "trajectory": {
       "entry": "modules/trajectory/index.js",
       "depends": [

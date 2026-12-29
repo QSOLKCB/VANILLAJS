@@ -54,6 +54,10 @@ function asset(value,ids){
   });
   return {id,dimension:a.dimension,vertices,triangles,origin:a.origin,license:a.license,sourceRef};
 }
+/** Own and validate one mesh under the same contract as a complete project. */
+export function validateCreatorAsset(value){
+  return freeze(asset(value,new Set()));
+}
 function placement(value,ids,assetIds){
   const p=record(value,['id','kind','assetId','position'],'placement');
   const id=identifier(p.id,ids,'placement id');
