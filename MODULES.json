@@ -8,7 +8,7 @@
       "depends": [],
       "environment": "pure-js",
       "status": "experimental",
-      "description": "Vectors, quaternions, matrices and seeded randomness"
+      "description": "Vectors, quaternions, camera and affine normal matrices, interpolation and seeded randomness"
     },
     "time": {
       "entry": "modules/time/index.js",

@@ -8,7 +8,7 @@
 
 ### VJS-R001 — THE INDEPENDENT ENGINE
 
-**Implemented for review.** In the [one-second HORIZON experiment](docs/VJS_R001.md)
+**Merged in [PR #163](https://github.com/QSOLKCB/VANILLAJS/pull/163).** In the [one-second HORIZON experiment](docs/VJS_R001.md)
 all 120 accepted commands produced the same per-tick states and events within
 each tested runtime. The steering fault first changed X at tick 31. The first
 difference between Bun and Chromium was right-front wheel slip at tick 34.
@@ -21,17 +21,44 @@ difference between Bun and Chromium was right-front wheel slip at tick 34.
   against [independent cases](tests/vehicle3d-reference.test.js).
 - [x] Keep [both receipts and the fault test](tests/independent-drive.test.js)
   separate from integer-exact replay and historical browser workloads.
-- [ ] Qualify the changed package under the existing evidence policies.
-  Its manifest differs from the original Flight and whole-package receipts.
-  The [first authorized PR #163 pass](docs/VJS_R001.md#hosted-touch-cancellation)
-  ran 13 standalone checks and 6,000 Endurance cycles. Flight failed at
-  HORIZON two-touch cancellation. Verify the corrected event check on the
-  exact candidate. Reusable main evidence still requires separate admission.
+- [x] Correct the [first touch cancellation failure](docs/VJS_R001.md#hosted-touch-cancellation).
+  The reviewed PR tree passed all 21 workflows, including
+  [52 fresh Flight checks](https://github.com/QSOLKCB/VANILLAJS/actions/runs/52427297071)
+  and [6,000 Endurance cycles](https://github.com/QSOLKCB/VANILLAJS/actions/runs/52427296985).
+- [ ] Qualify main separately. The same tree merged as `eae0813`. Six main
+  workflows succeeded. Fifteen stopped at evidence gates, including
+  [Flight](https://github.com/QSOLKCB/VANILLAJS/actions/runs/52431088565) and
+  [Endurance](https://github.com/QSOLKCB/VANILLAJS/actions/runs/52431088563).
+  PR results cannot automatically become reusable main evidence.
   Offline startup still produces one failed optional manifest probe per
   package under the pinned registrar.
 - [ ] A complete track, rivals, collisions and recovery need separate world
   authority. Physical devices, native GPU and cross-browser numerical
   equivalence remain unqualified.
+
+### VJS-R002 — THE MATHEMATICAL CORE
+
+**Implemented for review.** The [numerical report](docs/VJS_R002.md)
+records independent rotation, transform, projection and integer references.
+
+- [x] Keep finite directions usable when their norm overflows, preserve exact
+  interpolation endpoints and integrate body rotations by angular displacement.
+- [x] Use the same bounded inverse transpose in scene composition and lighting.
+  Reject singular inputs even when cancellation produces a nonzero determinant.
+- [x] Check 1,024 seeded cases, editor ray round trips, both retained drives,
+  the offline HORIZON workshop and exported players.
+- [ ] Complete [PR #164](https://github.com/QSOLKCB/VANILLAJS/pull/164)
+  hosted browser qualification. The [proposed scope](evidence/VJS-R002/proposed-targeted-browser-scope.json)
+  covers 52 Flight checks, all eight Endurance labs including visual (8,000
+  cycles) and 15 standalone jobs. Thirteen require a matching whole package.
+  [FX-PIPE](https://github.com/QSOLKCB/VANILLAJS/actions/runs/52433659119)
+  depends on the changed math. [Racing](https://github.com/QSOLKCB/VANILLAJS/actions/runs/52433659177)
+  received HTTP 404 for artifact `15920813519` and its original math input
+  also differs. PR #163's decision cannot authorize these executions. Keep
+  BLIT and COPPER outside that scope while their inputs qualify for reuse.
+
+VJS-R003 is next in refinement tracking. INTEROP-001 remains independently
+available as the next Third Dimension milestone.
 
 ### Proposed refinement tracking
 
@@ -42,7 +69,6 @@ MATERIAL-002 can then proceed in parallel, and PROC-001 follows both.
 
 | Proposed mission | Scope |
 | --- | --- |
-| VJS-R002 — THE MATHEMATICAL CORE | Review vectors, matrices, quaternions, frames, interpolation, integer calculations and independent stability references. |
 | VJS-R003 — THE PHYSICS FOUNDRY | Refine vehicles, rigid bodies, contacts, collision, spatial acceleration, trajectories and flight. |
 | VJS-R004 — THE UNIVERSAL CONTROLLER | Review keyboard, mouse, touch, analogue calibration, mappings and device-independent command recording. |
 | VJS-R005 — THE PRESENTATION BRIDGE | INTEROP-001. Exercise the optional locally vendored Three.js view with an existing consumer and retain native physics, collision and replay. |

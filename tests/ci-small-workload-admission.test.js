@@ -15,6 +15,9 @@ import {verifyBunSourceDelta} from '../scripts/bun-historical-bridge.mjs';
 const ROOT=resolve(import.meta.dirname,'..');
 const bridgeManifest=JSON.parse(await readFile(join(ROOT,'scripts/bun-historical-bridge.json')));
 async function originalHostSource(path){
+  // Static FX-PIPE fixture only. This retained copy matches the original
+  // closed source pin and is never substituted into live admission.
+  if(path==='modules/math/index.js')return readFile(join(ROOT,'tests/fixtures/horizon-004-reference',path));
   const candidate=await historicalControl(path),delta=bridgeManifest.files.find(row=>row.path===path);
   return delta?verifyBunSourceDelta(delta,candidate):candidate;
 }
@@ -42,6 +45,11 @@ async function sourceFixture(index=0,{beforeCommit}={}){
     // Original synthetic Node-domain source fixtures remain immutable in
     // meaning; native test imports are independently reversed byte for byte.
     for(const path of paths)await put(root,path,await originalHostSource(path));
+    if(entry.subset.catalogue.modules.math){
+      const catalogue=JSON.parse(await readFile(join(root,'MODULES.json')));
+      catalogue.modules.math.description=entry.subset.catalogue.modules.math.description;
+      await put(root,'MODULES.json',JSON.stringify(catalogue));
+    }
     // Build sources are inert fixture bytes, not an assertion that today's
     // changed build scripts were the historical producer's build scripts.
     for(const row of entry.subset.originalBuild)row.sha256=hash(await readFile(join(root,row.path)));
@@ -106,6 +114,16 @@ test('relevant source and actual packaged bytes reject independently',async()=>{
     const path=prefix+'modules/blit/index.js';await put(f.root,path,(await readFile(join(f.root,path),'utf8'))+'\n// mutation\n');
     await assert.rejects(qualifySmallInputs(f),/source\/packaged bytes changed/);
   });
+});
+
+test('VJS-R002 source, distribution and catalogue each invalidate the historical FX-PIPE fixture',async()=>{
+  const index=(await entriesPromise).findIndex(e=>e.workflow==='.github/workflows/fx-pipe-001.yml');
+  for(const path of ['modules/math/index.js','dist/modules/math/index.js','MODULES.json']){
+    await withFixture(index,async f=>{
+      await put(f.root,path,await readFile(join(ROOT,path.replace(/^dist\//,''))));
+      await assert.rejects(qualifySmallInputs(f),path==='MODULES.json'?/module contract changed/:/source\/packaged bytes changed/);
+    });
+  }
 });
 
 test('changed harness, source-bound contract and removed host pins reject',async()=>{

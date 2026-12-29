@@ -27,8 +27,10 @@
 
 In a full checkout run `bun scripts/check-independent-drive.mjs` and
 `bun test --timeout 120000 ./tests/independent-drive.test.js`. The first command
-checks the runtime source against the fixture commit. The second verifies both
-Bun receipts in `tests/fixtures/`. These are development tools outside the lab
+checks the runtime source against the current recording pin. The second verifies
+both original Bun receipts in `tests/fixtures/` under their original build,
+rejects their transfer to the new build and compares all 120 state and event
+records for each drive. These are development tools outside the lab
 distribution. Neither extends the public sampling rates or receipt format.
 
 The recorder samples HORIZON's directional input once per accepted 1/120 s

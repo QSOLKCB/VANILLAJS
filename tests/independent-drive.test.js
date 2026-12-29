@@ -15,10 +15,16 @@ const altered=structuredClone(source);
 altered.frames[30].steer=-1;
 
 test('VJS-R001 recorded HORIZON controls and both independently verified v1 fixtures',async()=>{
+  const originalBuild='72e914140a5815f3a6fee6b68e2792834fa92ced';
   for(const [name,plan] of [['original',source],['altered',altered]]){
     const text=(await readFile(new URL('./fixtures/vjs-r001-'+name+'.json',import.meta.url),'utf8')).trim();
-    const fixture=await importReplayReceipt(text,{expectedBuild});
-    assert.equal(exportReplayReceipt(await sealReplayReceipt(plan)),text);
+    const fixture=await importReplayReceipt(text,{expectedBuild:originalBuild});
+    assert.equal(exportReplayReceipt(await sealReplayReceipt({...plan,build:originalBuild})),text);
+    await assert.rejects(importReplayReceipt(text,{expectedBuild}),/build/);
+    const current=await sealReplayReceipt(plan);
+    assert.notEqual(current.sourceSha256,fixture.sourceSha256);
+    assert.deepEqual(current.trace,fixture.trace);
+    assert.equal(current.finalSha256,fixture.finalSha256);
     assert.equal(fixture.tickRate,120);
     assert.equal(fixture.mode,'float-same-runtime');
     assert.ok(fixture.trace.every(row=>row.events.length===0),'no barriers in the authority');
