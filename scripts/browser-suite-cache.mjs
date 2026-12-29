@@ -205,7 +205,16 @@ async function prepare(){
   }
   const {policy,profiles}=await sourceProfile(),token=process.env.GITHUB_TOKEN;
   let binding;
-  if(process.env.GITHUB_REF==='refs/pull/163/merge'){
+  // PR-only execution controls are not dependencies of the portable research
+  // capsule's pure profile and historical-receipt verification entry points.
+  if(process.env.GITHUB_EVENT_NAME==='pull_request'&&process.env.GITHUB_REF!=='refs/pull/163/merge'){
+    const {authorizePR,hasPRScope,verifyPRBrowser}=await import('./ci-pr-scope.mjs');
+    if(hasPRScope()){
+      binding=authorizePR({kind:'flight',workflow:policy.workflow,job:'prepare'});
+      verifyPRBrowser();
+      for(const profile of Object.values(profiles))assert.deepEqual(profile.issues,[],'unqualified Flight inputs');
+    }
+  }else if(process.env.GITHUB_REF==='refs/pull/163/merge'){
     const {authorizePR163,verifyPR163Browser}=await import('./ci-pr163-scope.mjs');
     binding=authorizePR163({kind:'flight',workflow:policy.workflow,job:'prepare'});
     verifyPR163Browser();

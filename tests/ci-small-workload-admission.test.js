@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Static tests only: original ZIPs are data; no archived source is executed.
 import {test} from 'bun:test';
+import {historicalControl} from './fixtures/historical-ci-controls.mjs';
 import assert from 'node:assert/strict';
 import {readFile,writeFile,mkdir,mkdtemp,rm,symlink} from 'node:fs/promises';
 import {join,resolve,dirname} from 'node:path';
@@ -14,7 +15,7 @@ import {verifyBunSourceDelta} from '../scripts/bun-historical-bridge.mjs';
 const ROOT=resolve(import.meta.dirname,'..');
 const bridgeManifest=JSON.parse(await readFile(join(ROOT,'scripts/bun-historical-bridge.json')));
 async function originalHostSource(path){
-  const candidate=await readFile(join(ROOT,path)),delta=bridgeManifest.files.find(row=>row.path===path);
+  const candidate=await historicalControl(path),delta=bridgeManifest.files.find(row=>row.path===path);
   return delta?verifyBunSourceDelta(delta,candidate):candidate;
 }
 const entriesPromise=readFile(join(ROOT,'scripts/ci-small-workload-admissions.json'),'utf8').then(JSON.parse).then(r=>r.entries);

@@ -25,10 +25,17 @@ beforeAll(async()=>{
   const originalInventory=[...entry.closure.map(row=>({path:row.path,mode:'100644',gitBlob:row.gitBlob})),{path:'scripts/build.js',mode:'100644',gitBlob:gitBlob(await read('scripts/build.js'))},{path:'README.md',mode:'100644',gitBlob:'a'.repeat(40)}];
   const promotedInventory=clone(originalInventory);
   const targetFiles=Object.fromEntries(await Promise.all(entry.targets.map(async r=>[r.path,await read(r.path)])));
+  if(entry.workflow==='.github/workflows/racing-lab.yml'){
+    targetFiles[entry.workflow]=await read('tests/fixtures/pr159-racing-workflow.yml');
+    assert.equal(hash(targetFiles[entry.workflow]),entry.targets.find(r=>r.path===entry.workflow).sha256);
+  }
   // Restore only the BUN-002 workflow in the synthetic PR159 fixture. Check
   // its exact pinned identity even in shallow Actions checkouts.
   if(entry.workflow==='.github/workflows/alien-math-freeze.yml'){
-    const current=targetFiles[entry.workflow].toString();
+    const current=targetFiles[entry.workflow].toString().replace('bun scripts/ci-pr-browser.mjs','bun scripts/ci-targeted-browser.mjs').replace(`          if [[ "$GITHUB_REF" == refs/pull/164/merge || "$GITHUB_REF" == refs/pull/165/merge ]]; then
+            bun scripts/ci-pr-scope.mjs browser
+          fi
+`,'');
     const scoped=`          python3 scripts/browser-tooling.py --root "$RUNNER_TEMP/flight-browser" --verify
           bun scripts/flight-browser-preflight.mjs
           if [[ "$GITHUB_REF" == refs/pull/163/merge ]]; then

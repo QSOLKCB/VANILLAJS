@@ -1,0 +1,167 @@
+{
+  "schema": "qsol.vanillajs.pr-browser-scope.v1",
+  "status": "TASK_SCOPED",
+  "repository": "QSOLKCB/VANILLAJS",
+  "pullRequest": 165,
+  "base": "eae08133a8b260bc53178fb7c9acdb25c2e2f8cc",
+  "packageManifestSHA256": "e03b7636c5fa06880a14b97b4551b965793e02a242885d87a2c427c73a87786d",
+  "executionBoundary": "GitHub-hosted ubuntu-24.04 x64 only. Qualified Bun 1.4.5, Playwright 1.64.0 and Chromium 156.0.8078.4.",
+  "tooling": [
+    {
+      "path": "scripts/js-runtime.mjs",
+      "sha256": "35199e76ff11328a8bff6a3ba3120a3cb531270d842ce9b360cb5527939337b5"
+    },
+    {
+      "path": "scripts/browser-tooling-pins.json",
+      "sha256": "c4ce818110f5c3a98e6008018fd3a8532a4866d785196f74de964c563b9d5307"
+    },
+    {
+      "path": "scripts/flight-browser-preflight.mjs",
+      "sha256": "58ac429f8bb3fb5ac030d409ca6225db0630bd146448e79ef99d97bf2dbc2f62"
+    }
+  ],
+  "jobs": [
+    {
+      "workflow": ".github/workflows/alien-math-freeze.yml",
+      "job": "browser-race",
+      "harness": "scripts/alien-math-browser-regression.mjs",
+      "harnessSHA256": "6d45c6c4b6b2e930c11baa9bc42499b04f704aa95f4ad805ce8ecca78ffb8afd"
+    },
+    {
+      "workflow": ".github/workflows/cad-forge.yml",
+      "job": "browser",
+      "harness": "scripts/cad-forge-browser-smoke.mjs",
+      "harnessSHA256": "2bb0b320045aacd698e6f45f7b0865c0236d2b6e7a4b658f78ba98b0e8cb498d"
+    },
+    {
+      "workflow": ".github/workflows/cad-lab.yml",
+      "job": "browser",
+      "harness": "scripts/cad-browser-smoke.mjs",
+      "harnessSHA256": "cb0117bd73ff3d60b0bc647616b72b684ff398da79c4bc4dbb25939d6df00060"
+    },
+    {
+      "workflow": ".github/workflows/cad-profile.yml",
+      "job": "browser",
+      "harness": "scripts/cad-profile-browser-smoke.mjs",
+      "harnessSHA256": "067b36ef72b0b44d6c55af0c6e2bf12d32335754435eef3684a3f8566f598f29"
+    },
+    {
+      "workflow": ".github/workflows/cockpit-lab.yml",
+      "job": "browser",
+      "harness": "scripts/cockpit-browser-smoke.mjs",
+      "harnessSHA256": "bfde0e5551fed5b903661dbadf05bbf3af8713afd9497daebfadf3ea3f19568b"
+    },
+    {
+      "workflow": ".github/workflows/creator-interop-001.yml",
+      "job": "acceptance",
+      "harness": "scripts/creator-interop-browser-smoke.mjs",
+      "harnessSHA256": "634055fdc4cf4b2187c46cd88ec1acff8897da2a5098dc45932cf07e6a27b436"
+    },
+    {
+      "workflow": ".github/workflows/fx-pipe-001.yml",
+      "job": "fx-pipe-001",
+      "harness": "scripts/fx-pipe-browser.mjs",
+      "harnessSHA256": "a21309551328721177d5ad80d0dded09c5f8ab69e33d89dd153e7091420a7f6e"
+    },
+    {
+      "workflow": ".github/workflows/material-001.yml",
+      "job": "acceptance",
+      "harness": "scripts/material-browser-smoke.mjs",
+      "harnessSHA256": "c4b5e410bcdca6110e61003ddbb0f8da72560250bd5a19bea76308ce1e12dd48"
+    },
+    {
+      "workflow": ".github/workflows/racing-lab.yml",
+      "job": "racing-browser",
+      "harness": "scripts/racing-smoke.mjs",
+      "harnessSHA256": "31c2c267a20ffe9875a9dc90179284296fca9ab7e9a7be4ca77e3c12bca701af"
+    },
+    {
+      "workflow": ".github/workflows/replay-audit-001.yml",
+      "job": "acceptance",
+      "harness": "scripts/replay-audit-browser-smoke.mjs",
+      "harnessSHA256": "2c8f0a8f7a98c2339baf95cfad2535c90e495b58faf8197ef2388141d8a76508"
+    },
+    {
+      "workflow": ".github/workflows/replay-transport-001.yml",
+      "job": "acceptance",
+      "harness": "scripts/replay-transport-browser.mjs",
+      "harnessSHA256": "0a2e0c899f243b2afd50dedaed15c6b5cbfbe5f0fa5fee0fc5ec81ddd2c72984"
+    },
+    {
+      "workflow": ".github/workflows/sensing-lab.yml",
+      "job": "browser",
+      "harness": "scripts/sensing-browser-smoke.mjs",
+      "harnessSHA256": "b55f07b2d99e6d1e38a5df2e9fa4ad046539a1af53f0f7df39d99e84ce704915"
+    },
+    {
+      "workflow": ".github/workflows/tactics-lab.yml",
+      "job": "browser",
+      "harness": "scripts/tactics-browser-smoke.mjs",
+      "harnessSHA256": "dfec41a2a73b9a00ffb274498e450135611cfce528d4176c0ccccada42e5518d"
+    },
+    {
+      "workflow": ".github/workflows/trajectory-001.yml",
+      "job": "acceptance",
+      "harness": "scripts/trajectory-browser-smoke.mjs",
+      "harnessSHA256": "9597d814905dcf734bfe0ac4a6b7d9fd0c8642f845c20f5b70d2e74ff97b342c"
+    },
+    {
+      "workflow": ".github/workflows/world-vis.yml",
+      "job": "browser",
+      "harness": "scripts/world-vis-browser-smoke.mjs",
+      "harnessSHA256": "6d3b0976e0eb80d8351d9fb70fc9357e4b92d29c225c23671de168da0b6a53ec"
+    }
+  ],
+  "flight": {
+    "workflow": ".github/workflows/flight-lab.yml",
+    "job": "chromium",
+    "checks": 52,
+    "inventory": {
+      "path": "scripts/browser-shards.mjs",
+      "sha256": "b0a619be9abe4459bbaa2d3a5cdae44836c88248dd795a6cba2dbbac5b89a29b"
+    },
+    "dispatcher": {
+      "path": "scripts/browser-check.js",
+      "sha256": "ed71734a7f1f81c33a6b3457abd7d1ece20b33f6c0de2b700a691fc07f23258a"
+    }
+  },
+  "endurance": {
+    "workflow": ".github/workflows/lab-endurance.yml",
+    "job": "headless-endurance",
+    "seed": 7337,
+    "iterationsPerLab": 1000,
+    "groups": {
+      "racing": [
+        "horizon",
+        "racing"
+      ],
+      "combat": [
+        "block-arena",
+        "weapon-feel"
+      ],
+      "creator": [
+        "sprite-foundry",
+        "game-maker"
+      ],
+      "visual": [
+        "narrative-foundry",
+        "demoscene"
+      ]
+    },
+    "inventory": {
+      "path": "scripts/lab-endurance-plan.mjs",
+      "sha256": "27579628bfb188f53b7842196c7b7785f2bec27e853121dc18ff24cb625ff590"
+    },
+    "harness": {
+      "path": "scripts/lab-endurance.mjs",
+      "sha256": "2d526d34de59c44a1f25d78db70007969f4d5ddd27f3eb19ad8b3add5b9194d0"
+    }
+  },
+  "excluded": [
+    "Other browser workloads",
+    "Personal and self-hosted runners",
+    "Receipt promotion",
+    "Main dispatch"
+  ],
+  "branch": "codex/hosted-pr-qualification-policy"
+}

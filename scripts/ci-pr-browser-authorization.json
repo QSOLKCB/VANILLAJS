@@ -1,0 +1,12 @@
+{
+  "schema": "qsol.vanillajs.pr-browser-execution.v1",
+  "status": "TASK_AUTHORIZED",
+  "basis": "Owner task: sort out the CI issues on PRs #164 and #165",
+  "repository": "QSOLKCB/VANILLAJS",
+  "pullRequest": 165,
+  "proposalSHA256": "13973e6139dc2aeca831267d742cc0a51fa1336ecd5021ffc60b1845a6161e86",
+  "sourceSHA256": "8cb55226624f144e328c01f47545b1848a61b004dde046fbd3bd4db74568ee28",
+  "previousHead": "45c6aa574cb138edabf84b8eb2a02e36e1b27c37",
+  "runAttempt": 1,
+  "promote": false
+}

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import {test} from 'bun:test';
+import {historicalControl} from './fixtures/historical-ci-controls.mjs';
 import assert from 'node:assert/strict';
 import {readFile,mkdir,mkdtemp,writeFile,rm,symlink} from 'node:fs/promises';
 import {join,dirname,resolve} from 'node:path';
@@ -12,7 +13,7 @@ const report=JSON.parse(await readFile(join(root,manifest.qualification.path)));
 async function fixture(workflow='.github/workflows/flight-lab.yml'){
   const scope=manifest.scopes[workflow],paths=[...new Set([...scope.sources,...scope.targets,...manifest.qualification.sourceBindings.map(row=>row.path)])];
   return {manifest:structuredClone(manifest),report:structuredClone(report),workflow,originalEnvironment:structuredClone(scope.environment),
-    currentFiles:Object.fromEntries(await Promise.all(paths.map(async path=>[path,await readFile(join(root,path))]))),environment:{}};
+    currentFiles:Object.fromEntries(await Promise.all(paths.map(async path=>[path,await historicalControl(path)]))),environment:{}};
 }
 test('all 18 bounded workflow projections retain Node observations and separate actual seven-check Bun evidence',async()=>{
   for(const workflow of Object.keys(manifest.scopes)){
@@ -93,7 +94,7 @@ test('I/O admission verifies actual report and source pins, rejects manifest edi
   const f=await fixture(),dir=await mkdtemp(join(tmpdir(),'bun-history-bridge-'));
   try{
     const paths=[BUN_BRIDGE_MANIFEST,manifest.qualification.path,...Object.keys(f.currentFiles)];
-    for(const path of paths){await mkdir(dirname(join(dir,path)),{recursive:true});await writeFile(join(dir,path),await readFile(join(root,path)));}
+    for(const path of paths){await mkdir(dirname(join(dir,path)),{recursive:true});await writeFile(join(dir,path),await historicalControl(path));}
     const options={root:dir,workflow:f.workflow,originalEnvironment:f.originalEnvironment,environment:{}};
     assert.equal((await readBunHistoricalBridge(options)).status,'QUALIFIED_SOURCE_PROJECTION');
     const evidence=join(dir,manifest.qualification.path);await writeFile(evidence,'{}');await assert.rejects(readBunHistoricalBridge(options),/qualification bytes/);
@@ -103,4 +104,11 @@ test('I/O admission verifies actual report and source pins, rejects manifest edi
     await writeFile(join(dir,BUN_BRIDGE_MANIFEST),JSON.stringify({...manifest,domain:'general bypass'}));
     await assert.rejects(readBunHistoricalBridge(options),/manifest changed/);
   }finally{await rm(dir,{recursive:true,force:true});}
+});
+
+test('current task execution controls cannot reuse the historical source projection',async()=>{
+  for(const workflow of ['.github/workflows/flight-lab.yml','.github/workflows/lab-endurance.yml','.github/workflows/cad-lab.yml']){
+    const f=await fixture(workflow);f.currentFiles[workflow]=await readFile(join(root,workflow));
+    assert.throws(()=>qualifyBunHistoricalBridge(f),/candidate source pin/);
+  }
 });
