@@ -27,6 +27,12 @@ release labels; preserve them unless a separate migration is authorised.
 
 ## Extend a module safely
 
+For geometry and camera changes, review the [math boundaries](API.md#numerical-boundaries-vjs-r002).
+Use `bun tests/helpers/math-reference.mjs` for the seeded error maxima and
+`bun test --timeout 120000 ./tests/math-core.test.js ./tests/independent-drive.test.js`
+for boundary cases and the retained recordings. Keep original receipt pins
+when qualifying a new recording build.
+
 State the reusable requirement and numerical domain before editing. Keep the
 one-way imports in the catalogue accurate. Pure modules cannot import browser
 globals, ambient clocks or unseeded randomness. Keep game-specific policy out.

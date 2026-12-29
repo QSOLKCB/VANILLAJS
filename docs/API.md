@@ -219,7 +219,7 @@ collision or mutual steering. See [the lab composition](FLOW_FIELDS.md).
 `add`, `subtract`, `scale`, `dot`, `cross`, `length`, `normalize`, `mix`, `clamp`,
 `finiteVector`; `quatNormalize`, `quatConjugate`, `quatMultiply`, `rotate`,
 `integrateOrientation`, `quatInterpolate`; `perspective`, `viewMatrix`,
-`multiplyMatrices`, `seededRandom`.
+`multiplyMatrices`, `normalMatrix3`, `seededRandom`.
 
 World +Y is up and forward is -Z. Positive rotations use the right-hand rule:
 positive yaw turns forward toward -X. Vectors have three elements; quaternion
@@ -228,6 +228,52 @@ normalisation returns a zero vector; zero quaternion normalisation throws.
 Matrices are column-major Float32Arrays for WebGL. Perspective takes vertical
 field of view in radians, aspect ratio, and positive near/far clip distances.
 Callers must provide `0 < fov < π`, `aspect > 0`, `0 < near < far`.
+
+### Numerical boundaries (VJS-R002)
+
+- Use ordinary numeric arrays for arithmetic. `finiteVector(value, size)`
+  reads each indexed value once into a new ordinary array, including from
+  typed arrays. Supply the expected dimension. Missing and nonfinite entries
+  throw. Custom iterators no longer determine the returned coordinates.
+- `normalize` maps norms ≤ 1e-12 to zero. `quatNormalize` requires four
+  components and throws below 1e-12. Both reject nonfinite directions and
+  rescale finite inputs if the norm overflows. `length` itself can still be
+  infinite. Arithmetic such as dot and cross requires representable products
+  and sums. Rotation requires a representable result.
+- `mix(a,b,t)` copies exact endpoints and uses weighted terms if subtracting
+  finite endpoints overflows. Use `0 ≤ t ≤ 1` for interpolation. Extrapolation
+  remains unclamped. `quatInterpolate` uses shortest-arc normalized linear
+  interpolation, intended for adjacent poses. A negative dot reverses the
+  second representation. At exactly zero dot the supplied sign breaks the tie.
+  It does not guarantee constant angular speed.
+- `integrateOrientation(q, omega, dt)` postmultiplies a **body-frame** rotation
+  in radians per second over seconds. Keep speed and speed × dt finite. The
+  small-angle branch uses half the angular displacement below 1e-8 rad in
+  magnitude. Vehicle world-frame angular velocity uses the opposite order.
+- `viewMatrix` and `quatInterpolate` require unit orientations within 1e-5
+  in length. Normalize usable inputs explicitly. Invalid perspective domains,
+  zeroed projection scales, malformed matrix products and nonfinite Float32
+  outputs now throw. Column vectors use `multiplyMatrices(projection, view)`.
+  A very remote far plane can round to the infinite-distance limit. Float32
+  cannot preserve arbitrary depth precision or separate all close planes.
+
+`normalMatrix3(matrix)` returns nine detached column-major Numbers, the
+inverse transpose of the linear part of a finite column-major 4×4 affine
+matrix. Translation does not affect the result. The last row must be
+`[0,0,0,1]` and all entries must be within ±10⁷. It rejects determinant
+magnitude below 1e-10 or at most eight times `Number.EPSILON` times the sum
+of absolute triple products in the determinant expansion. This guards
+cancellation, without guaranteeing a particular condition number. Keep the
+last accepted transform if editing fails. [Scene composition](SCENE_COMPOSITION.md)
+and [lit rendering](RENDER_LIT_API.md) retain their stricter limits.
+
+```js
+import {normalMatrix3} from '../modules/math/index.js';
+const model = [2,0,0,0, 1,3,0,0, 0,0,-4,0, 7,8,9,1];
+const normal = normalMatrix3(model);
+// The first column maps a local +X normal to [1/2, -1/6, 0].
+// Normalize the transformed normal before lighting.
+```
 
 ## FixedClock
 
