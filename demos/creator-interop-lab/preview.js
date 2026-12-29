@@ -28,6 +28,8 @@ export function drawMesh(canvas,asset,poses,pose=null,framing=[],surface=null){
       ctx.strokeStyle='#9ae9dc';ctx.lineWidth=1.5;ctx.stroke();
     }
   }
+  // The rig overlay changes the stroke width and the shaded path skips the face outlines.
+  ctx.lineWidth=1.5;
   ctx.font='bold 16px monospace';
   for(const [dx,dy,label,color] of [[26,15,'X','#fba092'],[0,-30,'Y','#9ce8a1'],[-26,15,'Z','#93c9ff']]){
     ctx.strokeStyle=ctx.fillStyle=color;
